@@ -1,9 +1,9 @@
-# Hereafter: hand-off (current to version 54, 15 Oct 2026)
+# Hereafter: hand-off (current to version 55, 15 Oct 2026)
 
 This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bindery" of 11 Oct, and the repository note of 15 Oct). Newest changes come first; the reference sections follow.
 
 **Links**
-- Live: https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti (version 54; "Anyone with the link")
+- Live: https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti (version 55; "Anyone with the link")
 - Test copy, titled "Hereafter Bound Edition": https://claude.ai/artifact/6o7c2xJxLR76MtPdsrqn7R (version 13; it predates the 15 Oct fixes)
 - Repository: github.com/daisylillian/hereafter (private)
 - Poetry companion (separate project): https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV
@@ -12,9 +12,9 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
-## 15 Oct 2026, after version 54: the source files (Phase 2; not yet republished)
+## 15 Oct 2026: the source files (Phase 2, version 55)
 
-**What changed.** The page is built from `src/`. `dist/hereafter.html` is the build output and is what gets published; nobody edits it by hand. The old root `hereafter.html` is removed. Its history stays in git: the last single-file version is commit `c173c8c`.
+**What changed.** Published as version 55 with no visible change. The page is built from `src/`. `dist/hereafter.html` is the build output and is what gets published; nobody edits it by hand. The old root `hereafter.html` is removed. Its history stays in git: the last single-file version is commit `c173c8c`.
 
 **Byte check.** The first build of the pieces is byte-identical to that file (1,847,091 bytes, sha256 `c4ce294c…2f0f2818f`). `npm run check` on the built page passes: 318 of 318 quotations fine, 29 of 29 scenes with their illustration, 22 animating, no console errors. A one-word test edit (the masthead button "How to use" changed to "How to use it" in `src/markup/02-header.html`) appeared in `dist/` and only there. It was then reverted, and the rebuild is identical again.
 
