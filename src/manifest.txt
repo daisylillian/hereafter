@@ -1,0 +1,79 @@
+# Build order for dist/hereafter.html (read by tools/build.mjs).
+#
+# Each line is one piece, joined in order with nothing added between them.
+# A path line inserts that file exactly as it is (bytes unchanged).
+# A line starting with ">" is literal text: the rest of the line, after one optional space,
+# followed by a newline. A bare ">" therefore inserts an empty line.
+#
+# Map of the page (line numbers are those of the last single-file version, 1.54, commit c173c8c):
+#   head              1-4        src/markup/00-head.html
+#   main stylesheet   6-1885     src/styles/01-03  (base 6-1439, Stage 2 CSS 1440-1612, Stage 3 CSS 1613-1885)
+#   skip link         1887-1897  src/markup/01-skip.html (SVG filter defs, skip link)
+#   crest stylesheet  1899-3406  src/styles/04-09  (crest 1899-1909, Stages 4 to 8 CSS)
+#   small stylesheets 3409-3460  src/styles/10-12  (tabs, colour overlay, Display panel)
+#   Bindery           3463-3793  src/styles/13-bindery.css (Stage 9 CSS, id="s9css")
+#   masthead          3795-3858  src/markup/02-header.html
+#   views             3859-3916  src/markup/03-views.html
+#   dialogues         3917-3920  src/markup/04-dialogues.html
+#   script            3922-11136 src/core, src/content, src/stages, src/init.js (one IIFE, in this order)
+#
+src/markup/00-head.html
+> <style>
+src/styles/01-base.css
+src/styles/02-stage2.css
+src/styles/03-stage3.css
+> </style>
+src/markup/01-skip.html
+> <style>
+src/styles/04-crest.css
+src/styles/05-stage4.css
+src/styles/06-stage5.css
+src/styles/07-stage6.css
+src/styles/08-stage7.css
+src/styles/09-stage8.css
+> </style>
+> <style>
+src/styles/10-tabs.css
+> </style>
+> <style>
+src/styles/11-overlay.css
+> </style>
+> <style>
+src/styles/12-display-panel.css
+> </style>
+> <style id="s9css">
+src/styles/13-bindery.css
+> </style>
+src/markup/02-header.html
+src/markup/03-views.html
+src/markup/04-dialogues.html
+> <script>
+src/core/00-open.js
+src/content/01-timeline.js
+src/content/02-trails.js
+src/content/03-echoes-charts.js
+src/content/04-more-data.js
+src/core/01-glyphs-state.js
+src/core/02-thread-views.js
+src/core/03-home-bank-quiz-plan.js
+src/core/04-people.js
+src/core/05-extracts-secrets.js
+src/core/06-games-classroom.js
+src/core/07-search-display.js
+src/core/08-dialogs-control.js
+src/content/05-play.js
+src/core/09-whole-play.js
+src/core/10-organiser.js
+src/core/11-arcs-mine-events.js
+src/stages/stage2.js
+src/stages/stage3.js
+src/stages/stage4.js
+src/stages/stage5.js
+src/stages/stage6.js
+src/stages/stage7.js
+src/stages/stage8.js
+src/stages/stage9.js
+src/init.js
+> </script>
+>
+>

@@ -9,13 +9,13 @@ Everything a new thread needs is in this repository and in the claude.ai project
 ```
 We're continuing Hereafter, my interactive Macbeth site.
 1. Attach the GitHub repository daisylillian/hereafter and read CLAUDE.md, docs/HANDOFF.md and docs/ROADMAP.md.
-2. Read the live artifact https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti and check that it matches hereafter.html (use tools/from-artifact.py). If it doesn't, commit the live version first.
+2. Read the live artifact https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti and check that it matches dist/hereafter.html (use tools/from-artifact.py). If it doesn't, commit the live copy first, as live-copy.html, and do not copy it over dist/.
 3. Run npm install and npm run check to confirm everything passes before changing anything.
-Then: start the next unticked item on the roadmap (Phase 2: split the file into source files, following its numbered steps).
+Then: start the next unticked item on the roadmap (docs/ROADMAP.md says which one).
 ```
 
 ## What Claude will do each time
-Claude edits `hereafter.html`, runs the checks, tests the change in a browser, commits and pushes, and then republishes the live link. Finally it updates `docs/HANDOFF.md`, `docs/ROADMAP.md` and the README's Versions table. The rules it follows are in `CLAUDE.md`. They include British English and keeping every illustration and animation.
+Claude edits the right piece in `src/`, builds `dist/hereafter.html`, runs the checks, tests the change in a browser, commits and pushes, and then republishes the live link. Finally it updates `docs/HANDOFF.md`, `docs/ROADMAP.md` and the README's Versions table. The rules it follows are in `CLAUDE.md`. They include British English and keeping every illustration and animation.
 
 ## If something goes wrong
 - **A change breaks the page:** every published version is a commit (see the README's Versions table). Ask Claude to "republish the version from commit `<hash>`".

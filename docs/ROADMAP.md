@@ -14,27 +14,27 @@
 - ☑ `tools/check.mjs`: all quotations checked against the play text, plus a smoke test of every view and scene.
 - ☐ *Follow-up, small:* a wider editorial read for other over-confident claims. Label things as text fact / a character's claim / a reading / a staging choice / historical evidence, where that matters. Make the AO guide separate official marks from classroom heuristics.
 
-## Phase 2: Split the file into source files (P0) ☐ *next*
+## Phase 2: Split the file into source files (P0) ◐ *built and checked; the republish waits for Daisy's OK*
 *Why now, not later:* every later phase adds code. In the current single file, new work goes on as yet another "stage" that patches earlier code, which is the pattern that already makes the page fragile. Splitting first means Phase 3 (export/import) and everything after it is written once, in the right place. The split is safe to do now because it is **mechanical**. It is proven by rebuilding a file identical, byte for byte, to the live page, so it needs no wider test suite first. The larger, behaviour-changing tidy-up (folding the stage patches together) does need that safety net, so it comes later and gradually (see "Running throughout").
 
 *What it is not:* no change anyone can see, no redesign, no rewriting into JavaScript modules, no framework, no minifying. The page that pupils use stays exactly the same.
 
 **What needs to be done, in order (about one session):**
-1. ☐ **Protect the bytes.** Add `.gitattributes` (`* text eol=lf`) so that editing on Windows can't change line endings and break the identical-rebuild check.
-2. ☐ **Map the seams.** List the file's natural parts, in order, with line numbers:
+1. ☑ **Protect the bytes.** Add `.gitattributes` (`* text eol=lf`) so that editing on Windows can't change line endings and break the identical-rebuild check.
+2. ☑ **Map the seams.** List the file's natural parts, in order, with line numbers:
    - the stylesheets: the main `<style>`, the crest `<style>` holding the Stage 4–8 CSS, and `s9css`;
    - the page markup: header, views, dialogues;
    - the script: the start of the IIFE; the content data (`EV`, `TR`, `EXTRACTS`, `PLAY`, `KOQ`, `S7Q`, `W8…` and the rest); the core functions; each stage block (3 to 9); INIT; the vignette observers; the end of the IIFE.
    Record the map in `docs/HANDOFF.md`.
-3. ☐ **Cut along the seams** into `src/`: `src/styles/*.css`, `src/markup/*.html`, `src/content/*.js` (one file per data set; `PLAY` gets a file of its own), `src/core/*.js`, `src/stages/stage3.js` … `stage9.js` and `src/init.js`. Add `src/manifest.txt` listing every piece in build order. The script pieces stay inside the one shared IIFE, so they are fragments, not stand-alone modules. That is expected, and it's what keeps behaviour identical.
-4. ☐ **Write `tools/build.mjs`.** Plain Node with no dependencies: it reads the manifest, joins the pieces and writes `dist/hereafter.html`. Add `npm run build`, plus `npm run verify`, which builds and confirms the output is byte-identical to the current `hereafter.html`.
-5. ☐ **Prove it.** `npm run verify` must report *identical*. Then `npm run check` must pass on the built file, with all 318 quotations fine and 29 of 29 illustrations (22 animating). Then make one deliberate one-word change in a source file and confirm that it, and only it, appears in the output.
-6. ☐ **Switch the workflow over.**
+3. ☑ **Cut along the seams** into `src/`: `src/styles/*.css`, `src/markup/*.html`, `src/content/*.js` (one file per data set; `PLAY` gets a file of its own), `src/core/*.js`, `src/stages/stage3.js` … `stage9.js` and `src/init.js`. Add `src/manifest.txt` listing every piece in build order. The script pieces stay inside the one shared IIFE, so they are fragments, not stand-alone modules. That is expected, and it's what keeps behaviour identical.
+4. ☑ **Write `tools/build.mjs`.** Plain Node with no dependencies: it reads the manifest, joins the pieces and writes `dist/hereafter.html`. Add `npm run build`, plus `npm run verify`, which builds and confirms the output is byte-identical to the current `hereafter.html`.
+5. ☑ **Prove it.** `npm run verify` must report *identical*. Then `npm run check` must pass on the built file, with all 318 quotations fine and 29 of 29 illustrations (22 animating). Then make one deliberate one-word change in a source file and confirm that it, and only it, appears in the output.
+6. ☑ **Switch the workflow over.**
    - The built `dist/hereafter.html` becomes the file that is published, and nobody edits it by hand.
    - Remove the old root `hereafter.html`, whose history stays in git.
    - Point `tools/check.mjs` and `tools/from-artifact.py` at `dist/`.
    - Update `CLAUDE.md`, `README.md`, `docs/CONTINUE.md` and `docs/HANDOFF.md`, saying where each feature now lives and "edit `src/`, build, check, publish".
-7. ☐ **Publish once from the build** (no visible change) and record it in the README's Versions table. Copy the updated docs to the Macbeth folder and the project.
+7. ☐ **Publish once from the build** (no visible change) and record it in the README's Versions table. Copy the updated docs to the Macbeth folder and the project. *Waiting for Daisy to confirm: this changes the public page.*
 
 **Done when:** the build reproduces the live page exactly, the checks pass on the built file, and a new thread following `CLAUDE.md` would edit `src/` rather than the built file.
 

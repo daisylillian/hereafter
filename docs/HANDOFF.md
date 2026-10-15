@@ -12,6 +12,67 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
+## 15 Oct 2026, after version 54: the source files (Phase 2; not yet republished)
+
+**What changed.** The page is built from `src/`. `dist/hereafter.html` is the build output and is what gets published; nobody edits it by hand. The old root `hereafter.html` is removed. Its history stays in git: the last single-file version is commit `c173c8c`.
+
+**Byte check.** The first build of the pieces is byte-identical to that file (1,847,091 bytes, sha256 `c4ce294c…2f0f2818f`). `npm run check` on the built page passes: 318 of 318 quotations fine, 29 of 29 scenes with their illustration, 22 animating, no console errors. A one-word test edit (the masthead button "How to use" changed to "How to use it" in `src/markup/02-header.html`) appeared in `dist/` and only there. It was then reverted, and the rebuild is identical again.
+
+**Tools.** `tools/build.mjs` (plain Node, no dependencies) reads `src/manifest.txt`, joins the pieces and writes `dist/hereafter.html`. Files are read and written as bytes. `npm run build`, `npm run verify` (fails unless `dist/` is the current build) and `npm run check` (build, then checks). `.gitattributes` forces LF line endings. `tools/check.mjs` now reads `dist/hereafter.html`.
+
+**Map of the pieces, in build order.** Line numbers are those of the single-file 1.54 page. Each piece is a contiguous run of lines, so joining them restores the page exactly. A line in the manifest that starts with `>` is literal text: the page's `<style>`, `<script>` and closing tags.
+
+| Piece | Lines | What it holds |
+|---|---|---|
+| `src/markup/00-head.html` | 1–4 | Page title, font links |
+| `src/styles/01-base.css` | 6–1439 | Main stylesheet: folio layout, views, dialogues, responsive, title page, quiz, games |
+| `src/styles/02-stage2.css` | 1440–1612 | Stage 2 styles |
+| `src/styles/03-stage3.css` | 1613–1885 | Stage 3 styles: scene pictures, games, classroom |
+| `src/markup/01-skip.html` | 1887–1897 | Rough-edge SVG filter, skip link |
+| `src/styles/04-crest.css` | 1899–1909 | Crest and masthead lockup |
+| `src/styles/05-stage4.css` | 1910–2160 | Stage 4 styles: Context |
+| `src/styles/06-stage5.css` | 2161–2326 | Stage 5 styles: title page, sisters, saved quotations |
+| `src/styles/07-stage6.css` | 2327–2451 | Stage 6 styles: Resources |
+| `src/styles/08-stage7.css` | 2452–3186 | Stage 7 styles: Step by step |
+| `src/styles/09-stage8.css` | 3187–3406 | Stage 8 styles: Workshop and puzzles |
+| `src/styles/10-tabs.css` | 3409–3411 | Tab spacing; Arcs and quiz card widths |
+| `src/styles/11-overlay.css` | 3414–3434 | Colour overlay, contrast, spacing |
+| `src/styles/12-display-panel.css` | 3437–3460 | Display panel and small secret styles |
+| `src/styles/13-bindery.css` | 3463–3793 | Stage 9 styles: the Bindery (`<style id="s9css">`) |
+| `src/markup/02-header.html` | 3795–3858 | Masthead and tabs |
+| `src/markup/03-views.html` | 3859–3916 | `<main>` and the view containers |
+| `src/markup/04-dialogues.html` | 3917–3920 | Hidden overlays, ruler, Step by step pill, toast |
+| `src/core/00-open.js` | 3922–3932 | IIFE opening, view cache |
+| `src/content/01-timeline.js` | 3933–4286 | DATA: acts, chapters, the 24 timeline events (`ACTS`, `CH`, `EV`) |
+| `src/content/02-trails.js` | 4287–4498 | Trails: characters, themes, motifs (`TR`) |
+| `src/content/03-echoes-charts.js` | 4499–4611 | `ECHOES`, `EXPLODE`, `PROPH`, `CHARTS` |
+| `src/content/04-more-data.js` | 4612–4882 | MORE DATA: act summaries, people, context, terms, quotation bank (`QB`), how-to, glyph data |
+| `src/core/01-glyphs-state.js` | 4883–4946 | Cut-paper glyphs, state helpers |
+| `src/core/02-thread-views.js` | 4947–5143 | Thread, Timeline, Trace, Arcs, Prophecies views; leaf helpers |
+| `src/core/03-home-bank-quiz-plan.js` | 5144–5325 | Title page, quotation bank, quiz, Plan |
+| `src/core/04-people.js` | 5326–5467 | People: data, map, panel |
+| `src/core/05-extracts-secrets.js` | 5468–5605 | Extract practice (`EXTRACTS`), the Porter's secrets |
+| `src/core/06-games-classroom.js` | 5606–5749 | Games, Classroom, more secrets |
+| `src/core/07-search-display.js` | 5750–5918 | Search, Display, speech, revision confidence, the 90-second tour, the sisters' question, flashcards, overlays, candlelight |
+| `src/core/08-dialogs-control.js` | 5919–6171 | Dialogues, control (`setView`, `setHash`, `go`, `renderAll`) |
+| `src/content/05-play.js` | 6172–6173 | `PLAY`: the full Arden text, 29 scenes (data only) |
+| `src/core/09-whole-play.js` | 6174–6401 | Reading view helpers, glosses, selection, listening, word hunt |
+| `src/core/10-organiser.js` | 6402–6555 | Organisers: data (`KOQ`, `KO9`, `KO10`), decode tool, self-test |
+| `src/core/11-arcs-mine-events.js` | 6556–6671 | Arcs charts, new games, My quotations, cold read, ruler, year group, events |
+| `src/stages/stage2.js` | 6672–7880 | Stage 2: quote explosions (three parts), Context (AO3), AO guide, teaching layers |
+| `src/stages/stage3.js` | 7881–8865 | Stage 3: scene pictures, props, games, teaching bank, teacher tools, hooks and familiars |
+| `src/stages/stage4.js` | 8866–9160 | Stage 4: Context rebuilt |
+| `src/stages/stage5.js` | 9161–9412 | Stage 5: title page, sisters, saved quotations |
+| `src/stages/stage6.js` | 9413–9549 | Stage 6: Resources |
+| `src/stages/stage7.js` | 9550–10386 | Stage 7: Step by step |
+| `src/stages/stage8.js` | 10387–10879 | Stage 8: Workshop, Hidden fours, Guess who? |
+| `src/stages/stage9.js` | 10880–11084 | Stage 9: the Bindery |
+| `src/init.js` | 11085–11136 | INIT: start-up, routing, the IIFE's closing `})();` |
+
+**How the cut was made.** The old script is one IIFE in which data, helper functions and stage patches are interleaved. So the pieces are cut only at line boundaries, where a new section starts. Some core pieces hold both data and functions, as the labels show. `PLAY` has a file of its own. Stages 2 to 9 each have one file. The pieces are fragments of one IIFE, not modules: do not add `import` or `export`.
+
+**Changing the page.** Find the piece with `grep -rn "text" src/`, edit it, then `npm run check`. Publishing is a separate step; see the roadmap.
+
 ## 15 Oct 2026: repository and correctness fixes (version 54)
 
 **Repository set up.** The commit after the initial one (`838a5e5`) is the live page exactly as published on 11 Oct, with the host's wrapper stripped. Every change since is a commit. The code has deliberately **not** been split into modules yet; bug fixes came first.
@@ -85,7 +146,7 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 - The core: a 24-event timeline (`EV`), the full Arden text `PLAY` (29 scenes, 2,263 lines, 1,658 glosses), 41 booklet `EXTRACTS`, the Year 9 and Year 10 knowledge organisers (`KOQ`, `KO9`, `KO10`), Trace (`TR`), Arcs, People, Prophecies, Quotes (`QB`, 74 quotations), Quiz, Plan, Extract, Classroom, AO guide and Search (`SINDEX`).
 
 ## Code reference
-- **Structure:** one IIFE. Later stages patch earlier renderers (`const _renderX=renderX; renderX=function(){…}`). Stage blocks sit just before `/* ================= INIT ================= */`. The view lists in `setView` and the INIT `routeHash` are hard-coded: add a view there, or wrap `setView`/`routeHash`/`setHash`/`renderAll` as Stages 7 and 8 do.
+- **Structure:** one IIFE, split across `src/` (see the map above). Later stages patch earlier renderers (`const _renderX=renderX; renderX=function(){…}`). Stage files sit just before `src/init.js`. The view lists in `setView` and the INIT `routeHash` are hard-coded: add a view there, or wrap `setView`/`routeHash`/`setHash`/`renderAll` as Stages 7 and 8 do.
 - **Routes:** `#e<id>` (timeline event), `#read-<1.1>` (play scene), `#people-<id>`, `#trace-<type>-<id>`, `#context-<sub>`, `#resources-<shelf>`, `#workshop…`, `#steps…`, and plain view names.
 - **Click handling:** Stage 7's capture listener matches `[data-s7…]` with `closest()`, so never put a `data-s7…` attribute on `<html>` or any ancestor element (the root uses `data-sbs`/`data-sbstier`). Avoid the existing class names `.gap`, `.tab` and `.acard`, and the data attributes `data-step`, `data-go`, `data-reveal` and `data-model`.
 - **Glyphs:** `.glyph .r` sets a CSS transform that overrides an SVG `transform` attribute, so wrap the red part in a transformed `<g>`.
