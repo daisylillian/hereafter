@@ -50,8 +50,8 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 | `src/core/01-glyphs-state.js` | 4883–4946 | Cut-paper glyphs, state helpers |
 | `src/core/02-thread-views.js` | 4947–5143 | Thread, Timeline, Trace, Arcs, Prophecies views; leaf helpers |
 | `src/core/03-home-bank-quiz-plan.js` | 5144–5325 | Title page, quotation bank, quiz, Plan |
-| `src/core/04-people.js` | 5326–5467 | People: data, map, panel |
-| `src/core/05-extracts-secrets.js` | 5468–5605 | Extract practice (`EXTRACTS`), the Porter's secrets |
+| `src/core/04-people.js` | 5326–5466 | People: data, map, panel |
+| `src/core/05-extracts-secrets.js` | 5467–5605 | Extract practice (`EXTRACTS`), the Porter's secrets |
 | `src/core/06-games-classroom.js` | 5606–5749 | Games, Classroom, more secrets |
 | `src/core/07-search-display.js` | 5750–5918 | Search, Display, speech, revision confidence, the 90-second tour, the sisters' question, flashcards, overlays, candlelight |
 | `src/core/08-dialogs-control.js` | 5919–6171 | Dialogues, control (`setView`, `setHash`, `go`, `renderAll`) |
@@ -70,6 +70,24 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 | `src/init.js` | 11085–11136 | INIT: start-up, routing, the IIFE's closing `})();` |
 
 **How the cut was made.** The old script is one IIFE in which data, helper functions and stage patches are interleaved. So the pieces are cut only at line boundaries, where a new section starts. Some core pieces hold both data and functions, as the labels show. `PLAY` has a file of its own. Stages 2 to 9 each have one file. The pieces are fragments of one IIFE, not modules: do not add `import` or `export`.
+
+**Pieces that still mix data and code (to refine later).** The cut kept every line in its original order, so several pieces hold data sets alongside the code that uses them. Sizes are approximate.
+
+*Can be cut out now without moving anything.* Each block below is one unbroken run of data, so it can become its own file in `src/content/` just by cutting the piece in two and adding the new file to the manifest. The page doesn't change. To prove that, run `npm run build` and confirm `git diff dist/` is empty.
+- `src/core/04-people.js`: `PEOPLE` (15 KB).
+- `src/core/06-games-classroom.js`: `DEC`, `HEAD`, `INSULTS`, `BODIES` (8 KB, game data).
+- `src/core/10-organiser.js`: `YR`, `KOQ`, `KOTAG`, `KOCH`, `KO9`, `KO10`, `KON` (15 KB, organiser content).
+- `src/stages/stage2.js`: the explosions `XNEW` and `XADD`, context `CTX` and `CTXHOW`, and the AO guide `AOG` (141 KB). These run from the start of the file up to "STAGE 2 · teaching layers".
+- `src/stages/stage3.js`: the game data from `EQV` to `TAUNTS`, and the teaching bank from `TQ` to `X3` (about 70 KB).
+- `src/stages/stage4.js`: `CX4G` to `CX4PAIR` (8 KB). `src/stages/stage5.js`: `SIS5`, `PRO5` (5 KB). `src/stages/stage6.js`: `RS6` (10 KB).
+- `src/stages/stage7.js`: from `S7SPINE` to `S7DIAG` (63 KB). `src/stages/stage8.js`: from `W8FOURS` to `W8VOC` (42 KB).
+
+*Needs code moved, so wait for the Phase 4 safety net.* Here the data is interleaved with functions, or one structure mixes data with drawing code. Separating it changes the order of the page, so it has to be tested by behaviour, not by the identical check. This belongs to the "fold the stages together" work on the roadmap.
+- `src/core/01-glyphs-state.js`: the glyph shapes `GL` (11 KB) sit among the glyph functions.
+- `src/core/03-home-bank-quiz-plan.js` (`GEN`, `QZ`) and `src/core/09-whole-play.js` (`MOT`, `OLDW`): small data sets between functions.
+- `src/stages/stage3.js`: the scene pictures `VIG` (29 KB) are data mixed with drawing helpers, and `PROPS` sits among the props functions.
+- `src/stages/stage9.js`: the Bindery art `A9` (8 KB) is functions, not plain data.
+- `src/content/04-more-data.js` holds several unrelated sets (act summaries, people, context, terms, `QB`, how-to). These could be split into one file each by cutting alone.
 
 **Changing the page.** Find the piece with `grep -rn "text" src/`, edit it, then `npm run check`. Publishing is a separate step; see the roadmap.
 

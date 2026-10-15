@@ -98,6 +98,7 @@ The Museum of Macbeth, the Trial of Macbeth, a rhythm lab, extra set-piece illus
 *This needs the Phase 4 safety net, because unlike the split it changes how the code runs.*
 - ☐ Whenever a phase works on a feature, fold that feature's stage patches (`const _renderX=renderX; renderX=function(){…}`) into the original function in `src/`. Remove the patch, run `npm run check` and the Phase 4 journeys, and commit that one fold on its own.
 - ☐ Move features out of `src/stages/` into `src/features/` as they are folded. When a stage file is empty, delete it.
+- ☐ Cut the remaining data sets out of the mixed pieces into `src/content/`. `docs/HANDOFF.md` ("Pieces that still mix data and code") lists which can be cut now with the page unchanged, and which need the Phase 4 checks first.
 - ☐ Later and optional: turn the big data sets (`PLAY`, `EXTRACTS`) into JSON files that the build inlines, so content can be edited without touching code.
 
 ---
