@@ -14,20 +14,45 @@
 - ☑ `tools/check.mjs`: all quotations checked against the play text, plus a smoke test of every view and scene.
 - ☐ *Follow-up, small:* a wider editorial read for other over-confident claims. Label things as text fact / a character's claim / a reading / a staging choice / historical evidence, where that matters. Make the AO guide separate official marks from classroom heuristics.
 
-## Phase 2: Saved work and the move to the school website (P0) ☐ *next*
+## Phase 2: Split the file into source files (P0) ☐ *next*
+*Why now, not later:* every later phase adds code. In the current single file, new work goes on as yet another "stage" that patches earlier code, which is the pattern that already makes the page fragile. Splitting first means Phase 3 (export/import) and everything after it is written once, in the right place. The split is safe to do now because it is **mechanical**. It is proven by rebuilding a file identical, byte for byte, to the live page, so it needs no wider test suite first. The larger, behaviour-changing tidy-up (folding the stage patches together) does need that safety net, so it comes later and gradually (see "Running throughout").
+
+*What it is not:* no change anyone can see, no redesign, no rewriting into JavaScript modules, no framework, no minifying. The page that pupils use stays exactly the same.
+
+**What needs to be done, in order (about one session):**
+1. ☐ **Protect the bytes.** Add `.gitattributes` (`* text eol=lf`) so that editing on Windows can't change line endings and break the identical-rebuild check.
+2. ☐ **Map the seams.** List the file's natural parts, in order, with line numbers:
+   - the stylesheets: the main `<style>`, the crest `<style>` holding the Stage 4–8 CSS, and `s9css`;
+   - the page markup: header, views, dialogues;
+   - the script: the start of the IIFE; the content data (`EV`, `TR`, `EXTRACTS`, `PLAY`, `KOQ`, `S7Q`, `W8…` and the rest); the core functions; each stage block (3 to 9); INIT; the vignette observers; the end of the IIFE.
+   Record the map in `docs/HANDOFF.md`.
+3. ☐ **Cut along the seams** into `src/`: `src/styles/*.css`, `src/markup/*.html`, `src/content/*.js` (one file per data set; `PLAY` gets a file of its own), `src/core/*.js`, `src/stages/stage3.js` … `stage9.js` and `src/init.js`. Add `src/manifest.txt` listing every piece in build order. The script pieces stay inside the one shared IIFE, so they are fragments, not stand-alone modules. That is expected, and it's what keeps behaviour identical.
+4. ☐ **Write `tools/build.mjs`.** Plain Node with no dependencies: it reads the manifest, joins the pieces and writes `dist/hereafter.html`. Add `npm run build`, plus `npm run verify`, which builds and confirms the output is byte-identical to the current `hereafter.html`.
+5. ☐ **Prove it.** `npm run verify` must report *identical*. Then `npm run check` must pass on the built file, with all 318 quotations fine and 29 of 29 illustrations (22 animating). Then make one deliberate one-word change in a source file and confirm that it, and only it, appears in the output.
+6. ☐ **Switch the workflow over.**
+   - The built `dist/hereafter.html` becomes the file that is published, and nobody edits it by hand.
+   - Remove the old root `hereafter.html`, whose history stays in git.
+   - Point `tools/check.mjs` and `tools/from-artifact.py` at `dist/`.
+   - Update `CLAUDE.md`, `README.md`, `docs/CONTINUE.md` and `docs/HANDOFF.md`, saying where each feature now lives and "edit `src/`, build, check, publish".
+7. ☐ **Publish once from the build** (no visible change) and record it in the README's Versions table. Copy the updated docs to the Macbeth folder and the project.
+
+**Done when:** the build reproduces the live page exactly, the checks pass on the built file, and a new thread following `CLAUDE.md` would edit `src/` rather than the built file.
+
+## Phase 3: Saved work and the move to the school website (P0) ☐
 *Why it is urgent:* saved work lives in each browser **for one web address**. When Hereafter moves to the school website, pupils lose their ticks, drafts, saved quotations and scores unless they can carry them over.
 - ☐ **Export my work** (one file) and **Import my work**, covering every `lf-…lf9-` key. Never silently overwrite: show what will change first.
 - ☐ A version number on saved data, and a safe message when storage is blocked.
 - ☐ Optional: a printable "my notebook" (saved quotations, drafts).
 - ☐ Before going public: confirm with school that the Arden edited text and glosses can be published. Find out how the school website will host the page (an uploaded file or an embed). Decide whether the fonts must work offline.
+- ☐ Build it as its own source file (`src/features/savedwork.js`), not as another stage patch.
 - **Done when:** a pupil can export from the artifact link and import on the school site with nothing lost.
 
-## Phase 3: Safety net (P0) ☐
+## Phase 4: Safety net (P0) ☐
 - ☐ Extend `tools/check.mjs` with key journeys: open a scene → gloss → quotation → trace → back; quiz feedback; save and restore a paragraph; reload and return; Step by step deep links; keyboard dialogue open and close.
 - ☐ Screenshots of each scene's illustration to compare before and after a change.
 - ☐ Optional: run the checks automatically on GitHub after each push.
 
-## Phase 4: Wayfinding and streamlining (P1) ☐
+## Phase 5: Wayfinding and streamlining (P1) ☐
 *Partly done already: the Bindery groups the tabs into four, and the ribbon keeps your place.*
 - ☐ **Visible search everywhere.** A result opens the exact scene and line or quotation.
 - ☐ **Phone navigation:** a clearly labelled section menu instead of a faded, swipe-only row.
@@ -39,7 +64,7 @@
 - ☐ Bigger essential labels and tap targets (the 10–12px mono labels).
 - **Done when:** a new pupil can find, read, revise or write without help, on a phone too.
 
-## Phase 5: Teaching repairs (P1) ☐
+## Phase 6: Teaching repairs (P1) ☐
 - ☐ Every game ends with a short **transfer task** ("Now use what you noticed in one sentence").
 - ☐ **Rival readings** at a few scenes (1.2 heroic or troubling; 1.5 authority or insecurity; 3.1 power or fear; 5.5 nihilism or exhaustion), with evidence for each.
 - ☐ **Find evidence against your claim** and **best evidence of three**, in Quotes.
@@ -48,7 +73,7 @@
 - ☐ Small game fixes: Diagnose the line asks for the effect of the exact words; Hidden fours accepts a defended alternative group; timed games keep an equally visible untimed option.
 - ✕ *Kept as they are:* the Grade 4/6/8 labels (shown as guides) and Step by step's 3→4 / 4→5 purpose.
 
-## Phase 6: Accessibility (P1) ☐
+## Phase 7: Accessibility (P1) ☐
 - ☐ Tabs: either complete the tab pattern (arrow keys) or use plain links with `aria-current`.
 - ☐ Return focus after re-rendering, closing dialogues and checking quizzes. `Escape` closes everything.
 - ☐ A faster keyboard route through the full play text (it currently has many focusable lines).
@@ -56,25 +81,27 @@
 - ☐ Quieter screen-reader announcements; keyboard equivalents for hover-only effects.
 - ☐ A real test with a keyboard and a screen reader (NVDA/VoiceOver), done by a person.
 
-## Phase 7: Connected learning, a pilot (P2) ☐
+## Phase 8: Connected learning, a pilot (P2) ☐
 - ☐ **1.3 as the template:** Enter (the existing vignette) → read a short passage → decide what the witches predict and what Macbeth adds → compare two readings → find the exact words → connect forward (spoiler-aware) → two-sentence argument → revisit later.
 - ☐ **Revisit queue:** "three things to revisit", spaced over days, in a different format each time.
 - ☐ **Evidence notebook:** turn My quotations into saved thinking (claim, lines, counter-evidence, revised claim), usable in Plan and Workshop.
 
-## Phase 8: Signature features (P2) ☐
+## Phase 9: Signature features (P2) ☐
 - ☐ **Director's Table, 3.4:** two ghost-staging choices plus a short director's note on the audience's knowledge. It builds on the existing "director's choice" block. Trial it in a lesson before extending to 2.1 and 5.5.
 - ☐ **"Who knows what?":** four moments (1.6, 2.2, 3.4, 5.1), each showing public claims, private knowledge and the audience's knowledge.
 - ☐ **Motif evolution:** blood, sleep, darkness and others, showing changes of use with counter-evidence. Replace the pseudo-precise numbers in Arcs with qualitative markers.
 
 ## Parked (P3) ✕
-The Museum of Macbeth, the Trial of Macbeth, a rhythm lab, extra set-piece illustrations, and a sound score. Sound is impractical in a computer room of 30. Revisit only after phases 2–7.
+The Museum of Macbeth, the Trial of Macbeth, a rhythm lab, extra set-piece illustrations, and a sound score. Sound is impractical in a computer room of 30. Revisit only after phases 2–8.
 
-## Running throughout: tidy the code gradually ☐
-- ☐ Fold each stage's patches into the code it patches while working on that feature, not all at once.
-- ☐ Later: split into source files with a small build that joins them back into one `hereafter.html`. The first build must be identical to the live page.
+## Running throughout, after Phase 4: fold the stages together ☐
+*This needs the Phase 4 safety net, because unlike the split it changes how the code runs.*
+- ☐ Whenever a phase works on a feature, fold that feature's stage patches (`const _renderX=renderX; renderX=function(){…}`) into the original function in `src/`. Remove the patch, run `npm run check` and the Phase 4 journeys, and commit that one fold on its own.
+- ☐ Move features out of `src/stages/` into `src/features/` as they are folded. When a stage file is empty, delete it.
+- ☐ Later and optional: turn the big data sets (`PLAY`, `EXTRACTS`) into JSON files that the build inlines, so content can be edited without touching code.
 
 ---
 
 ## Trial and feedback
-- ☐ Feed the Year 11 trial feedback sheets into this list. If pupils got lost, move Phase 4 ahead of Phase 5.
+- ☐ Feed the Year 11 trial feedback sheets into this list. If pupils got lost, move Phase 5 (wayfinding) ahead of Phase 6 (teaching).
 - ☐ After each phase, a short observed test: find the witches' prediction; place a quotation in context; find evidence *against* "Macbeth becomes fearless"; improve a paragraph; return to yesterday's work.

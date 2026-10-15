@@ -11,7 +11,7 @@ We're continuing Hereafter, my interactive Macbeth site.
 1. Attach the GitHub repository daisylillian/hereafter and read CLAUDE.md, docs/HANDOFF.md and docs/ROADMAP.md.
 2. Read the live artifact https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti and check that it matches hereafter.html (use tools/from-artifact.py). If it doesn't, commit the live version first.
 3. Run npm install and npm run check to confirm everything passes before changing anything.
-Then: start the next unticked item on the roadmap (Phase 2: export and import of saved work).
+Then: start the next unticked item on the roadmap (Phase 2: split the file into source files, following its numbered steps).
 ```
 
 ## What Claude will do each time
