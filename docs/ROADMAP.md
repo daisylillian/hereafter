@@ -14,7 +14,7 @@
 - ☑ `tools/check.mjs`: all quotations checked against the play text, plus a smoke test of every view and scene.
 - ☐ *Follow-up, small:* a wider editorial read for other over-confident claims. Label things as text fact / a character's claim / a reading / a staging choice / historical evidence, where that matters. Make the AO guide separate official marks from classroom heuristics.
 
-## Phase 2: Split the file into source files (P0) ◐ *built and checked; the republish waits for Daisy's OK*
+## Phase 2: Split the file into source files (P0) ☑ *done 15 Oct, version 55*
 *Why now, not later:* every later phase adds code. In the current single file, new work goes on as yet another "stage" that patches earlier code, which is the pattern that already makes the page fragile. Splitting first means Phase 3 (export/import) and everything after it is written once, in the right place. The split is safe to do now because it is **mechanical**. It is proven by rebuilding a file identical, byte for byte, to the live page, so it needs no wider test suite first. The larger, behaviour-changing tidy-up (folding the stage patches together) does need that safety net, so it comes later and gradually (see "Running throughout").
 
 *What it is not:* no change anyone can see, no redesign, no rewriting into JavaScript modules, no framework, no minifying. The page that pupils use stays exactly the same.
@@ -34,7 +34,7 @@
    - Remove the old root `hereafter.html`, whose history stays in git.
    - Point `tools/check.mjs` and `tools/from-artifact.py` at `dist/`.
    - Update `CLAUDE.md`, `README.md`, `docs/CONTINUE.md` and `docs/HANDOFF.md`, saying where each feature now lives and "edit `src/`, build, check, publish".
-7. ☐ **Publish once from the build** (no visible change) and record it in the README's Versions table. Copy the updated docs to the Macbeth folder and the project. *Waiting for Daisy to confirm: this changes the public page.*
+7. ◐ **Publish once from the build** (no visible change) and record it in the README's Versions table. Published as version 55 on 15 Oct. ☐ Still to do: copy the updated docs to the Macbeth folder and the claude.ai project.
 
 **Done when:** the build reproduces the live page exactly, the checks pass on the built file, and a new thread following `CLAUDE.md` would edit `src/` rather than the built file.
 
