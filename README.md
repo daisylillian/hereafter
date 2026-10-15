@@ -36,4 +36,9 @@ The check confirms every quotation (bank, organisers, Step by step, Trace, parag
 
 ## Versions
 
-Tags mark published versions: `v51-baseline` (as live on 11 Oct 2026) and `v54` (the editorial and game fixes of 15 Oct 2026).
+Each published version is a commit. Add a row here whenever the live artifact is republished.
+
+| Live version | Date | Commit | What changed |
+|---|---|---|---|
+| 51 | 11 Oct 2026 | `838a5e5` | Baseline: the page as live before the repository existed (Stage 9, the Bindery) |
+| 54 | 15 Oct 2026 | `5a44caa` | Editorial corrections and game-marking fixes; checks added |

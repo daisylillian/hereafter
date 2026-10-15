@@ -14,9 +14,9 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ## 15 Oct 2026: repository and correctness fixes (version 54)
 
-**Repository set up.** The commit after the initial one (`v51-baseline`) is the live page exactly as published on 11 Oct, with the host's wrapper stripped. Every change since is a commit. The code has deliberately **not** been split into modules yet; bug fixes came first.
+**Repository set up.** The commit after the initial one (`838a5e5`) is the live page exactly as published on 11 Oct, with the host's wrapper stripped. Every change since is a commit. The code has deliberately **not** been split into modules yet; bug fixes came first.
 
-**Fixed (tag `v54`):**
+**Fixed (commit `5a44caa`):**
 - **1.3 quiz:** the explanation said nobody mentions murder in 1.3. It now says the word comes from Macbeth's aside ("My thought, whose murder yet is but fantastical"), while the witches only predict.
 - **5.1:** "asleep and alone" is now "asleep, watched by a Doctor and a Gentlewoman she does not know are there".
 - **Freytag caption:** "one way to map" the play onto the pyramid, with rival turning points (2.2, 3.4) and a question for the pupil.

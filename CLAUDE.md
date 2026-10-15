@@ -22,7 +22,7 @@ Hereafter is Daisy's interactive *Macbeth* companion for Year 9 and AQA GCSE (Ye
 2. Edit `hereafter.html`. Use exact, unique string replacements (a Python read/replace/assert-count-1 script works well), never bulk regex over literary text.
 3. Run `npm run check`, or `node tools/check.mjs`. It checks every quotation against `PLAY`, then opens every view and all 29 scenes at 1280px and 390px. Expected: all quotations fine, and 29 of 29 scenes with their illustration (22 of them animate, as in the baseline). No console errors or horizontal scroll.
 4. Test the specific change in the browser. Chromium is at `/opt/pw-browsers` in cloud sessions. To reach internal state, make a copy that inserts `window.__x={…}` just before `/* ================= INIT ================= */`.
-5. Commit with a clear message, then push.
+5. Commit with a clear message, then push. (Pushing tags is blocked from cloud sessions, so record each published version in the README's Versions table instead.)
 6. Publish `hereafter.html` to the live URL with the Artifact tool. For risky work, publish to the test URL first.
 7. Update `docs/HANDOFF.md` (what changed) and tick off `docs/ROADMAP.md`. If the change matters to Daisy's planning, also update the project docs on claude.ai.
 
