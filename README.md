@@ -1,16 +1,39 @@
 # Hereafter
 
-An interactive *Macbeth* companion for Year 9 and AQA GCSE.
+**Hereafter** is an interactive *Macbeth* companion for Year 9 and AQA GCSE English Literature, made by Daisy. It is bound like a First Folio, in oxblood leather with woodcut illustrations, and it holds:
 
-- `hereafter.html` — the whole site in one self-contained page. This is what is published to the artifact and the school website.
-- `tools/` — checking scripts (quotations against the embedded play text, browser smoke tests).
+- the full play text with glosses, scene by scene, with an animated illustration for each of the 29 scenes;
+- a timeline of 24 key moments, People, Prophecies, Context, Trace (themes, motifs and characters) and Arcs;
+- a quotation bank with five-lens "explosions", knowledge organisers for Year 9 and Year 10, quizzes and games;
+- exam practice: Extract, Plan, Workshop (paragraph builder, Grade 4/6/8 models, Find and fix, Word explorer), and an AO guide;
+- **Step by step**, a calm guided route through Story, Quotes, Extract, Write and Exam;
+- Classroom and Resources for teachers.
+
+The whole site is **one self-contained HTML page**, so it can be published anywhere as a single file.
 
 Live: https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti
+
+## What's in this repository
+
+| Path | What it is |
+|---|---|
+| `hereafter.html` | The site. Edit this, then publish it. |
+| `CLAUDE.md` | Working rules and the workflow for every change. Read this first. |
+| `docs/HANDOFF.md` | How the site and its code work, and what changed when. |
+| `docs/ROADMAP.md` | What to do next, in order. |
+| `docs/brief/` | The improvement brief (five files) that the roadmap was built from. |
+| `tools/check.mjs` | Checks: quotations against the play text, then every view and scene in a browser. |
+| `tools/from-artifact.py` | Turns a saved copy of the live artifact back into `hereafter.html`. |
 
 ## Checking a change
 
 ```
-node tools/check.mjs
+npm install        # first time only (installs Playwright)
+npm run check
 ```
 
-This checks every quotation in the bank, organisers, Step by step, Trace and the paragraph builder against the embedded play text (`PLAY`), then opens every view and all 29 scenes at 1280px and 390px, looking for console errors, horizontal scroll and missing illustrations. Baseline (v51): 318 quotations fine; 29 of 29 scenes show their illustration, 22 animating.
+The check confirms every quotation (bank, organisers, Step by step, Trace, paragraph builder) appears in the embedded play text. It then opens every view and all 29 scenes at 1280px and 390px, looking for console errors, horizontal scroll and missing illustrations. Expected: all quotations fine; 29 of 29 scenes show their illustration, and 22 of them animate.
+
+## Versions
+
+Tags mark published versions: `v51-baseline` (as live on 11 Oct 2026) and `v54` (the editorial and game fixes of 15 Oct 2026).

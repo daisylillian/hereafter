@@ -1,0 +1,110 @@
+# Hereafter: hand-off (current to version 54, 15 Oct 2026)
+
+This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bindery" of 11 Oct, and the repository note of 15 Oct). Newest changes come first; the reference sections follow.
+
+**Links**
+- Live: https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti (version 54; "Anyone with the link")
+- Test copy, titled "Hereafter Bound Edition": https://claude.ai/artifact/6o7c2xJxLR76MtPdsrqn7R (version 13; it predates the 15 Oct fixes)
+- Repository: github.com/daisylillian/hereafter (private)
+- Poetry companion (separate project): https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV
+
+**Status:** Hereafter has been trialled with a class (an independent Year 11 cover lesson, mixed attainment, projected grades 4–8). It works well, and the next round is improvement, not a rebuild. It will move to the school website; until then the artifact link is its home. The department, the head of department and the senior team have received it well. The HoD has asked for *An Inspector Calls* and poetry editions.
+
+---
+
+## 15 Oct 2026: repository and correctness fixes (version 54)
+
+**Repository set up.** The commit after the initial one (`v51-baseline`) is the live page exactly as published on 11 Oct, with the host's wrapper stripped. Every change since is a commit. The code has deliberately **not** been split into modules yet; bug fixes came first.
+
+**Fixed (tag `v54`):**
+- **1.3 quiz:** the explanation said nobody mentions murder in 1.3. It now says the word comes from Macbeth's aside ("My thought, whose murder yet is but fantastical"), while the witches only predict.
+- **5.1:** "asleep and alone" is now "asleep, watched by a Doctor and a Gentlewoman she does not know are there".
+- **Freytag caption:** "one way to map" the play onto the pyramid, with rival turning points (2.2, 3.4) and a question for the pupil.
+- **Prose:** the glossary entry and an organiser note no longer equate prose with madness. The glossary now lists letters, comedy, servants and the Porter, plain talk, and disturbed minds.
+- **Grade 6 model (ambition, 1.7):** "dramatic irony, because the audience sees that he knows exactly what will happen" was wrong. It is now "the audience knows what Duncan, at supper in the castle, does not". The Word explorer sentence that quotes it was updated to match (Word explorer sentences must appear verbatim in a model).
+- **Jacobean generalisations:** these are qualified ("King James I taught the Divine Right of Kings…", "Many in a Jacobean audience…") in the Grade 6/8 models, the context ladder's "Better" example, the paragraph builder and the Word explorer.
+- **"Dramatic irony" elsewhere:** two loose uses were reworded. The 1.1 Stretch note is now "a riddle that comes true twice", and the 2.2 water note is now "bitterly ironic in hindsight".
+- **The Banquet:** a quotation now earns 2 points at its home theme **or** at any theme of its event (`e.themes`). The feedback says "one quotation can serve more than one argument". The maximum score is still guests × 2, so saved best scores stay comparable.
+- **Organiser self-test:** "Which number is this quotation on the organiser?" became "Which scene is it from?" (`kind==="num"` in `koQuizGen`).
+- **Learn by heart (`memCheck`):** this now aligns the words with a longest common subsequence instead of comparing them by position. One missed word no longer marks every later word wrong. Extra words show as "(+N extra words)" and prevent full credit. Punctuation-only tokens count as matched.
+
+**Tools added:**
+- `tools/check.mjs` (`npm run check`) checks 318 quotations against `PLAY`: the bank (`QB`), the organisers (`KOQ`), Step by step (`S7Q`), Trace (`TR`) and the paragraph builder (`W8PB`). It then opens all 18 views and all 29 scenes at 1280px and 390px, failing on console errors, horizontal scroll or a missing illustration. Baseline: 29 of 29 scenes show their illustration and 22 animate. It was tested against a deliberately broken quotation and caught it.
+- `tools/from-artifact.py` strips the host's wrapper from a saved artifact read. It reproduces the baseline byte for byte.
+
+**Deliberately not changed (decisions):**
+- The Grade 4/6/8 labels stay, marked as guides. Pupils find them useful.
+- Step by step keeps its 3→4 and 4→5 purpose (Daisy's steer).
+- The "against her nature" reading stays, because it is already framed as one side of a debate.
+
+---
+
+## 11 Oct 2026: Stage 9, the Bindery (version 51)
+
+**The idea:** Hereafter is bound as the sister volume to Commonplace. Commonplace is navy cloth; Hereafter is oxblood goatskin with gilt tooling. The references were the First Folio, red-and-black woodcut pages, cut-paper silhouettes, ribbon bookmarks and decorated endpapers.
+
+- **Masthead:** an oxblood leather band with a gilt wordmark. The tabs are in four groups (the play, revise, write, teach) split by thin gilt rules, and each tab has a hover description. On phones the tabs are one swipeable row. The leather grain is a 5 KB PNG tile.
+- **Toolbar:** "Read at" (Story / Study / Stretch), formerly "Depth", shows on the title page, Timeline, Context and Quotes. Its hint reads "What happens." / "Why it matters." / "Argue about it."
+- **Ribbon bookmark:** a button. On any page it keeps your place, and the bookplate then offers "Your ribbon is at … →". On desktop it hangs from the sticky masthead in the right gutter; on phones it hangs from the top of the leather band.
+- **Title page:** the spine, the endpaper and a sticky bookplate (Who's reading? Year 9 / GCSE; the ribbon; progress) beside the First Folio title leaf. The subtitle is "Every scene, line, quotation and thread of the play." The leaf also has a † footnote (the Folio is Macbeth's only early text), a woodcut (the thread, a blinking eye, the full stop dripping into the cauldron) and the imprint.
+- **Catalogue** headpiece above the ways in. On phones the ways are compact two-column tiles. **Colophon:** Finis., the printer's device and "What's done, cannot be undone".
+- **Print conventions:** chain lines, the running head, printer's flowers, ¶ rubrics, and one woodcut initial per page title.
+- **Secrets:** 43 in all.
+- **Freytag's pyramid** sits inside "Five acts, five sentences" and draws itself on open. Its caption was revised on 15 Oct.
+- **Title spread above 980px:** Commonplace's proportions (board 0.86 to leaf 1.14, a 56px spine, a bookplate up to 400px), with a sticky, slightly tilted bookplate.
+- **Less scrolling (v18.3):** the home sections and Resources shelves start closed (`HS5` and `RS6OPEN` defaults are 0, but saved choices win). The organiser sections fold (`lf9-ko`). The quotation bank shows 12 quotations, then "Show all 74 quotations". "In their own words" shows 6 per character. At 390px, the home page went from 14.9 to 7.1 screenfuls and the organiser from 19.4 to 3.5.
+- **Earlier fixes:** a clipped Display panel, the initials, duplicate eyebrows, the Latin scene line, animated art drawn outside the filter, a slow crown animation (the SVG-filter grain was replaced), organiser card columns and tab dividers.
+- **Code:** CSS is in `<style id="s9css">` before `<header class="bar">`. The JS block `STAGE 9 · THE BINDERY` sits before INIT. A rAF-debounced MutationObserver on `#main` runs `ini9` (initials), `ko9` (organiser folds) and `qb9` (the "show all" lists). Other pieces are `bind9`, `frey9`, the `stopEgg` override, `ribbon9` / `lay9` / `back9`, `tabs9`, the `setDepth` wrapper and `EGGS.push`. Desktop title-spread rules are in `@media (min-width:981px)` just before `/* ---------- the catalogue ---------- */`.
+
+---
+
+## 3 Oct 2026: Stage 8, Workshop and puzzles (version 38)
+
+- **New view, Workshop** (`#workshop`, `#workshop-build|models|fix|words`; `sGo` kind `wk:<tool>`). It holds four tools that render into `[data-w8box="w8pb|w8mod|w8fix|w8voc"]` and are found with `.view:not([hidden]) [data-w8box=…]`, because the same tools also appear in Step by step. Clicks go through one **window capture** listener on `data-w8…` attributes. Storage uses `lf8-`.
+- **Paragraph builder** (`W8PB`, six paragraphs). Pieces are of these kinds: stem, point/analysis, quotation, context, link, plus two labelled decoys. They can be dragged (pointer events, touch, auto-scroll), tapped, or moved with the keyboard. **Check** marks pieces that follow on correctly. **Compare with the model** colour-codes both paragraphs.
+- **Grades 4, 6 and 8** (`W8MOD`: ambition 1.7, guilt 5.1). The inline markup `[t|…][q|…][m|…][c|…][w|…][i|…]` is counted automatically by `w8count` for the "At a glance" table.
+- **Find and fix** (`W8FIX`, four essays, seven mistake types in `W8FT`). Drafts are stored in `lf8-fixta-…` and best scores in `lf8-fix-<id>`.
+- **Word explorer** (`W8VOC`, 35 words). Each `m` sentence must appear verbatim in the models, the builder or the fix essays.
+- **Puzzles:** Hidden fours (`W8FOURS`, eight puzzles) and Guess who? (16 characters, 14 questions, evidence in `W8GWF`).
+- These tools are also linked from Step by step's Step 4 and Step 5.
+
+## 2 Oct 2026: Stage 7, Step by step (version 31)
+
+- **A mode inside the site.** It has its own calm masthead: Start · 1 Story · 2 Quotes · 3 Extract · 4 Write · 5 Exam · Teachers. Routes: `#steps`, `#steps-<page>`, `#steps-quotes-<id>`, `#steps-extract-<id>`. While `lf7-on`=1, a "← Back to Step by step" pill shows on full-site views, and the bare URL reopens the mode at `lf7-last`.
+- **Show:** Must know / + Useful / + Stretch (cumulative; keys 1/2/3; `lf7-tier`). Tier shapes: ■ red, ● gilt, ▲ blue. The body font is Atkinson Hyperlegible; Shakespeare's words stay in IM Fell. "Hear it" uses speechSynthesis (en-GB).
+- **Every step has the same page shape:** goal, "In short", Must know, Useful, Stretch, "Check yourself" (three ticks, `lf7-chk`), a folded "Teaching this step" note, and prev/next.
+- **Data:** `S7SPINE`, `S7WHY`, `S7Q` (6 + 6 + 3 quotations), `S7FIVE`, `S7X` (six extracts, four passes), `S7XFIVE`, `S7PBDEV`, `S7AIM`. The Start page has a "Which grade are you working towards?" chooser (`lf7-aim`).
+- **Teachers page:** practical, with no sources list. It covers towards a 4 / towards a 5, finding the bottleneck, a 25-minute session, six weeks, prompt cards, feedback codes, EAL and SEND as features to use, access arrangements 2026/27, tracking and printing.
+- **Source pack:** Daisy's SEND / EAL / Grade 4 guidance (ten Markdown files, 2 Oct).
+
+## Earlier stages (3–6), in brief
+- Stage 3 (`lf3-`): games, including The Equivocator, Double double, Diagnose the line, More or less?, Lay on Macduff and The Banquet. Stage 3 CSS is at the end of the main `<style>`; Stage 4–8 CSS is at the end of the small crest `<style>` before `<a class="skip">`.
+- Stage 4 (`lf4-`): Context (`CX4`).
+- Stage 5 (`lf5-`): the quotation explosions. A window capture listener overrides an older document capture listener on `[data-mine-exp]`.
+- Stage 6 (`lf6-`): Resources (`RS6`), from Daisy's Resources.md (2 Oct).
+- The core: a 24-event timeline (`EV`), the full Arden text `PLAY` (29 scenes, 2,263 lines, 1,658 glosses), 41 booklet `EXTRACTS`, the Year 9 and Year 10 knowledge organisers (`KOQ`, `KO9`, `KO10`), Trace (`TR`), Arcs, People, Prophecies, Quotes (`QB`, 74 quotations), Quiz, Plan, Extract, Classroom, AO guide and Search (`SINDEX`).
+
+## Code reference
+- **Structure:** one IIFE. Later stages patch earlier renderers (`const _renderX=renderX; renderX=function(){…}`). Stage blocks sit just before `/* ================= INIT ================= */`. The view lists in `setView` and the INIT `routeHash` are hard-coded: add a view there, or wrap `setView`/`routeHash`/`setHash`/`renderAll` as Stages 7 and 8 do.
+- **Routes:** `#e<id>` (timeline event), `#read-<1.1>` (play scene), `#people-<id>`, `#trace-<type>-<id>`, `#context-<sub>`, `#resources-<shelf>`, `#workshop…`, `#steps…`, and plain view names.
+- **Click handling:** Stage 7's capture listener matches `[data-s7…]` with `closest()`, so never put a `data-s7…` attribute on `<html>` or any ancestor element (the root uses `data-sbs`/`data-sbstier`). Avoid the existing class names `.gap`, `.tab` and `.acard`, and the data attributes `data-step`, `data-go`, `data-reveal` and `data-model`.
+- **Glyphs:** `.glyph .r` sets a CSS transform that overrides an SVG `transform` attribute, so wrap the red part in a transformed `<g>`.
+- **Art:** the scene vignettes are `.vig` / `.vig-svg`. An IntersectionObserver pauses animations that are off-screen (`vig-off`), and a ResizeObserver pads tap targets for hidden props (`padProps`).
+- **Saved work** (per browser, per web address): confidence ratings, weave drafts, saved quotations, fulfilled prophecies, quiz and puzzle results, opened resources, Step by step notes, ticks and paragraphs, and Find and fix drafts.
+
+## Known limits
+- Line numbers between the booklet's printed anchors can be one out (2.2 has a duplicate 35). Step by step shows only line ranges on extracts.
+- The printed organisers use a few non-Arden forms; the page uses Arden wording.
+- Hecate (3.5) is flagged as probably Middleton's.
+- Artifact pages block embedded players (YouTube), so the page links out to them instead.
+- Step by step's "Print this page" depends on the browser allowing printing from the artifact frame.
+- With 16 tabs the masthead wraps at about 1300px (the Bindery groups help).
+- **Before the move to the school website:** saved work will not carry over without export/import (see the roadmap). The Arden edited text and glosses are under copyright, so check with school before the page is public.
+
+## Ideas not built (from earlier rounds)
+- "Mark my paragraph" / "Ask Claude" (needs the `sample` capability; signed-in viewers only).
+- A class wall or leaderboard (needs `db`).
+- Flashcards from My quotations with spaced repetition.
+- More Grade 4/6/8 questions, more Find and fix essays, and a teacher-made Hidden fours.
+- More Step by step extracts (4.3, 1.2), and bilingual glosses.
+- An *An Inspector Calls* edition.
