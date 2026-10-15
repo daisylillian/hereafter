@@ -1,5 +1,6 @@
 // Hereafter checks: quotations against the embedded play text, then a browser smoke test of every view.
-// Run: node tools/check.mjs   (needs Playwright + Chromium)
+// Run: npm run check   (builds dist/hereafter.html from src/, then needs Playwright + Chromium)
+// Or on any file: node tools/check.mjs <path>
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -7,7 +8,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 let pw; try { pw = require("playwright"); } catch { pw = require("/opt/npm-tools/node_modules/playwright"); }
 
-const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/") ? process.argv[2] : process.cwd() + "/" + process.argv[2])) : new URL("../hereafter.html", import.meta.url);
+const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/") ? process.argv[2] : process.cwd() + "/" + process.argv[2])) : new URL("../dist/hereafter.html", import.meta.url);
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");

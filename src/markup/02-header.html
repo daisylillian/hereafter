@@ -1,0 +1,64 @@
+<header class="bar">
+  <div class="bar-in">
+    <a class="crest" href="https://fishermore.lancs.sch.uk/" target="_blank" rel="noopener" aria-label="Fisher More RC High School website (opens in a new tab)"><i class="crest-img" aria-hidden="true"></i></a>
+    <button type="button" class="mark" id="home-btn" aria-label="Hereafter: back to the title page">
+      <span id="logo"></span>
+      <span><span class="h1">Hereafter</span><small>Macbeth, from ‘Fair is foul’ to ‘Hail, King of Scotland’</small></span>
+    </button>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" id="tab-timeline" data-view="timeline" title="The play scene by scene, with notes" aria-selected="true">Timeline</button>
+      <button class="tab" role="tab" id="tab-read" data-view="read" title="Read all 29 scenes, glossed" aria-selected="false">Play</button>
+      <button class="tab" role="tab" id="tab-people" data-view="people" title="The characters and how they are bound together" aria-selected="false">People</button>
+      <button class="tab" role="tab" id="tab-know" data-view="know" title="Your knowledge organiser, with Cover and recall" aria-selected="false">Organiser</button>
+      <button class="tab" role="tab" id="tab-context" data-view="context" title="Why the play mattered in 1606, and how to use it" aria-selected="false">Context</button>
+      <span class="s9-sep" aria-hidden="true"></span>
+      <button class="tab" role="tab" id="tab-quotes" data-view="quotes" title="Quotation bank, explosions, flashcards and word hunts" aria-selected="false">Quotes</button>
+      <button class="tab" role="tab" id="tab-trace" data-view="trace" title="Follow a theme, motif or character through the play" aria-selected="false">Trace</button>
+      <button class="tab" role="tab" id="tab-arcs" data-view="arcs" title="How the characters change, charted" aria-selected="false">Arcs</button>
+      <button class="tab" role="tab" id="tab-prophecies" data-view="prophecies" title="What the witches said, what Macbeth heard, what happened" aria-selected="false">Prophecies</button>
+      <button class="tab" role="tab" id="tab-quiz" data-view="quiz" title="Retrieval games" aria-selected="false">Games</button>
+      <span class="s9-sep" aria-hidden="true"></span>
+      <button class="tab" role="tab" id="tab-extract" data-view="extract" title="Practise an exam extract against the clock" aria-selected="false">Extract</button>
+      <button class="tab" role="tab" id="tab-plan" data-view="plan" title="Plan an exam answer" aria-selected="false">Plan</button>
+      <button class="tab" role="tab" id="tab-workshop" data-view="workshop" title="Build paragraphs, compare grades, fix mistakes" aria-selected="false">Workshop</button>
+      <button class="tab" role="tab" id="tab-aos" data-view="aos" title="What earns marks" aria-selected="false">AO guide</button>
+      <span class="s9-sep" aria-hidden="true"></span>
+      <button class="tab" role="tab" id="tab-resources" data-view="resources" title="Videos, podcasts, guides and productions" aria-selected="false">Resources</button>
+      <button class="tab" role="tab" id="tab-classroom" data-view="classroom" title="For teachers: tools for the board" aria-selected="false">Classroom</button>
+    </nav>
+    <nav class="s7tabs" id="s7tabs" aria-label="Step by step"><button type="button" class="s7tab" data-s7go="start">Start</button><button type="button" class="s7tab" data-s7go="story"><span class="s7tn">1</span>Story</button><button type="button" class="s7tab" data-s7go="quotes"><span class="s7tn">2</span>Quotes</button><button type="button" class="s7tab" data-s7go="extract"><span class="s7tn">3</span>Extract</button><button type="button" class="s7tab" data-s7go="write"><span class="s7tn">4</span>Write</button><button type="button" class="s7tab" data-s7go="exam"><span class="s7tn">5</span>Exam</button><button type="button" class="s7tab s7tt" data-s7go="teachers">Teachers</button></nav>
+  </div>
+  <div class="tools">
+    <span class="depthbox" id="depthbox">
+    <span class="seg-lab" id="depth-lab">Read at</span>
+    <div class="seg" role="group" aria-labelledby="depth-lab">
+      <button type="button" id="d1" data-depth="1" aria-pressed="true">Story</button>
+      <button type="button" id="d2" data-depth="2" aria-pressed="false">Study</button>
+      <button type="button" id="d3" data-depth="3" aria-pressed="false">Stretch</button>
+    </div>
+    <span class="depth-hint" id="depth-hint">What happens.</span>
+    </span>
+    <button type="button" class="tog s7entry" id="t-steps" data-s7go="last" title="A calmer route through the play, for grades 4 and 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 21H18V6H14V10H10V14H6V18H2Z"/><path fill="currentColor" opacity=".55" d="M18 2H22V21H18Z"/></svg>Step by step</button>
+    <span class="s7tools" id="s7tools"><span class="seg-lab" id="s7tier-lab">Show</span><span class="seg" role="group" aria-labelledby="s7tier-lab"><button type="button" data-s7tier="1" aria-pressed="false">Must know</button><button type="button" data-s7tier="2" aria-pressed="true">+ Useful</button><button type="button" data-s7tier="3" aria-pressed="false">+ Stretch</button></span></span>
+    <span class="spacer"></span>
+    <span class="yearbox"><span class="seg-lab" id="yr-lab">Class</span><span class="seg" role="group" aria-labelledby="yr-lab"><button type="button" data-yr="9" aria-pressed="false">Year 9</button><button type="button" data-yr="10" aria-pressed="true">GCSE</button></span></span>
+    <button type="button" class="tog" id="t-present" aria-pressed="false" title="Larger text for the board">Present</button>
+    <button type="button" class="tog" id="t-recall" aria-pressed="false" title="Hide answers so you can test yourself">Recall</button>
+    <button type="button" class="tog plain" id="t-search" title="Search everything (press /)">Search</button>
+    <button type="button" class="tog plain" id="t-full" data-s7exit title="Leave Step by step and open the full site">Full site</button>
+    <span class="disp-wrap"><button type="button" class="tog plain" id="t-display" aria-expanded="false" aria-controls="display-panel">Display</button>
+    <span class="disp-panel" id="display-panel" hidden><span class="mono">Display</span>
+      <span class="disp-row"><span>Text size</span><span class="seg" role="group" aria-label="Text size"><button type="button" data-size="s" aria-pressed="false">A−</button><button type="button" data-size="m" aria-pressed="true">A</button><button type="button" data-size="l" aria-pressed="false">A+</button><button type="button" data-size="xl" aria-pressed="false">A++</button></span></span>
+      <span class="disp-row"><span id="ov-lab">Colour overlay</span><span class="ov-sw" role="group" aria-labelledby="ov-lab"><button type="button" data-ov="off" aria-pressed="true" aria-label="Off overlay" title="Off" style="--sw:transparent"></button><button type="button" data-ov="cream" aria-pressed="false" aria-label="Cream overlay" title="Cream" style="--sw:#FFF1BF"></button><button type="button" data-ov="peach" aria-pressed="false" aria-label="Peach overlay" title="Peach" style="--sw:#FFD2AE"></button><button type="button" data-ov="rose" aria-pressed="false" aria-label="Rose overlay" title="Rose" style="--sw:#FFC3D0"></button><button type="button" data-ov="mint" aria-pressed="false" aria-label="Mint overlay" title="Mint" style="--sw:#C4EFD2"></button><button type="button" data-ov="blue" aria-pressed="false" aria-label="Blue overlay" title="Blue" style="--sw:#BCDDF7"></button><button type="button" data-ov="lavender" aria-pressed="false" aria-label="Lavender overlay" title="Lavender" style="--sw:#DCCAF5"></button><button type="button" data-ov="grey" aria-pressed="false" aria-label="Grey overlay" title="Grey" style="--sw:#CFCFCF"></button></span><label class="ov-str" for="ov-str"><span>Strength</span><input type="range" id="ov-str" min="10" max="100" step="5" value="45" disabled><output id="ov-out" for="ov-str">45%</output></label></span>
+      <span class="disp-row"><span id="sp-lab">Line and letter spacing</span><span class="seg" role="group" aria-labelledby="sp-lab"><button type="button" data-spacing="normal" aria-pressed="true">Normal</button><button type="button" data-spacing="wide" aria-pressed="false">Wide</button><button type="button" data-spacing="wider" aria-pressed="false">Wider</button></span></span>
+      <button type="button" class="tog" id="t-contrast" aria-pressed="false" title="Black and white, stronger colours, no paper texture">High contrast</button>
+      <button type="button" class="tog" id="t-clear" aria-pressed="false" title="Plainer font, larger text, no paper texture">Clear reading</button>
+      <button type="button" class="tog" id="t-night" aria-pressed="false" title="Switch between light and dark">Thick night</button>
+      <button type="button" class="tog" id="t-calm" aria-pressed="false" title="Turn off animations">Calmer motion</button>
+      <button type="button" class="tog" id="t-candle" aria-pressed="false" title="Darken the page except around the pointer">Candlelight</button>
+      <button type="button" class="tog" id="t-ruler" aria-pressed="false" title="A band that follows your pointer to help you keep your place">Reading ruler</button>
+      <button type="button" class="tog" id="t-witch" aria-pressed="false" hidden>Witching hour</button>
+    </span></span>
+    <button type="button" class="tog plain" id="t-help" aria-pressed="false">How to use</button>
+  </div>
+</header>

@@ -17,21 +17,26 @@ Live: https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti
 
 | Path | What it is |
 |---|---|
-| `hereafter.html` | The site. Edit this, then publish it. |
+| `src/` | The site, in pieces (styles, markup, data, core code, stages 2 to 9, start-up). Edit these. |
+| `src/manifest.txt` | The order the pieces are joined in. |
+| `dist/hereafter.html` | The built, single-file site. Never edit it by hand; it is what gets published. |
 | `CLAUDE.md` | Working rules and the workflow for every change. Read this first. |
 | `docs/HANDOFF.md` | How the site and its code work, and what changed when. |
 | `docs/ROADMAP.md` | What to do next, in order. |
 | `docs/CONTINUE.md` | How to pick this up in a new thread (with a prompt to paste). |
 | `docs/brief/` | The improvement brief (five files) that the roadmap was built from. |
 | `tools/check.mjs` | Checks: quotations against the play text, then every view and scene in a browser. |
-| `tools/from-artifact.py` | Turns a saved copy of the live artifact back into `hereafter.html`. |
+| `tools/build.mjs` | Joins `src/` into `dist/hereafter.html` (`npm run build`). `npm run verify` checks the built page is up to date. |
+| `tools/from-artifact.py` | Turns a saved copy of the live artifact into a plain page, for comparing with `dist/hereafter.html`. |
 
 ## Checking a change
 
 ```
 npm install        # first time only (installs Playwright)
-npm run check
+npm run check      # builds dist/hereafter.html from src/, then checks it
 ```
+
+To rebuild without checking: `npm run build`. To confirm `dist/` is up to date: `npm run verify`.
 
 The check confirms every quotation (bank, organisers, Step by step, Trace, paragraph builder) appears in the embedded play text. It then opens every view and all 29 scenes at 1280px and 390px, looking for console errors, horizontal scroll and missing illustrations. Expected: all quotations fine; 29 of 29 scenes show their illustration, and 22 of them animate.
 
