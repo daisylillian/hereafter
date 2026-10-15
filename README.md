@@ -21,6 +21,7 @@ Live: https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti
 | `CLAUDE.md` | Working rules and the workflow for every change. Read this first. |
 | `docs/HANDOFF.md` | How the site and its code work, and what changed when. |
 | `docs/ROADMAP.md` | What to do next, in order. |
+| `docs/CONTINUE.md` | How to pick this up in a new thread (with a prompt to paste). |
 | `docs/brief/` | The improvement brief (five files) that the roadmap was built from. |
 | `tools/check.mjs` | Checks: quotations against the play text, then every view and scene in a browser. |
 | `tools/from-artifact.py` | Turns a saved copy of the live artifact back into `hereafter.html`. |

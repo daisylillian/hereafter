@@ -8,7 +8,7 @@ Hereafter is Daisy's interactive *Macbeth* companion for Year 9 and AQA GCSE (Ye
 - Live: https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti (shared as "Anyone with the link"; pupils use it)
 - Test copy ("Hereafter Bound Edition"): https://claude.ai/artifact/6o7c2xJxLR76MtPdsrqn7R
 - Sister resource (poetry): https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV
-- Read next: `docs/HANDOFF.md` (how the code works, every stage) and `docs/ROADMAP.md` (what to do next, in order).
+- Read next: `docs/HANDOFF.md` (how the code works, every stage) and `docs/ROADMAP.md` (what to do next, in order). `docs/CONTINUE.md` is Daisy's guide to starting a new thread.
 
 ## Rules
 1. **Write in standard British English.** This applies to copy on the site and to messages to Daisy.
