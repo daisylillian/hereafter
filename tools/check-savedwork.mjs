@@ -9,7 +9,7 @@ let pw; try { pw = require("playwright"); } catch { try { pw = require("/opt/npm
 const SRC = new URL("../dist/hereafter.html", import.meta.url);
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
-html = html.replace(MARK, "window.__sw={SW_VER,SW_FORMAT,swCollect,swExportText,swParse,swPlan,swRule,swMerge,SWS};\n" + MARK);
+html = html.replace(MARK, "window.__sw={SW_VER,SW_FORMAT,swCollect,swExportText,swParse,swPlan,swRule,swMerge,SWS,PLAY,SCI};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-sw-"));
 const FILE = join(dir, "test.html");
 writeFileSync(FILE, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -166,6 +166,140 @@ for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
   const hb = await page.$('#dlg-help [data-sw-open]'); ok(!!hb && await hb.isVisible(), "How to use lists it"); await hb.click(); await page.waitForTimeout(100);
   ok(await page.evaluate(() => !document.querySelector("#dlg-help").open && document.querySelector("#dlg-sw").open), "help closes, My work opens"); await ctx.close(); }
 
+
+// ---- fixes from the review of this feature (each of these fails on the code before the fixes) ----
+const rawSnap = page => page.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; });
+const mkDoc = data => JSON.stringify({ app: "hereafter", format: 1, ver: 1, data });
+/* a fake quota: setItem throws QuotaExceededError once the characters stored (keys and values) would pass the limit */
+const installQuota = (page, cfg) => page.evaluate(cfg => {
+  const o = Storage.prototype.setItem, size = () => { let n = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += k.length + localStorage.getItem(k).length; } return n; };
+  let cap = cfg.cap == null ? null : cfg.cap;
+  window.__qcap = c => { cap = c; }; window.__qsize = size;
+  Storage.prototype.setItem = function (k, v) { v = String(v);
+    if (cfg.capAfterUndo != null && k === "lf-sw-undo" && cap == null) { o.call(this, k, v); cap = size() + cfg.capAfterUndo; return; }
+    if (cap != null) { const old = this.getItem(k), after = size() - (old == null ? 0 : k.length + old.length) + k.length + v.length;
+      if (after > cap) { if (cfg.tight) cap = size(); throw new DOMException("full", "QuotaExceededError"); } }
+    return o.call(this, k, v); };
+}, cfg);
+const LONG = "long device note ".repeat(200);   /* about 3,400 characters */
+const BIGSEEN = JSON.stringify(Array.from({ length: 800 }, (_, i) => i + 2));
+const rollbackFile = mkDoc({ "lf-1b-m": "short", "lf-seen": BIGSEEN, "lf3-zz-bs": "x".repeat(2000) });
+const PRIOR_UNDO = JSON.stringify({ at: "2026-10-01T10:00:00.000Z", n: 1, before: { "lf-best": "3" } });
+
+console.log("8. Rollback under a real quota keeps work, and says so honestly");
+{ const { ctx, page, errors } = await fresh(); await seed(page, { "lf-1b-m": LONG, "lf-seen": "[1]", "lf-best": "3", "lf-sw-undo": PRIOR_UNDO }); await page.reload(); await page.waitForTimeout(300);
+  const before = await rawSnap(page); await openSW(page); await pasteImport(page, rollbackFile); await page.check('input[name="sw-r-notes"][value="file"]');
+  await installQuota(page, { capAfterUndo: 100 }); await page.click('[data-sw="apply"]'); await page.waitForTimeout(300);
+  ok(/nothing was changed/.test(await page.textContent("#sw-m-in")), "clean rollback says so: " + await page.textContent("#sw-m-in"));
+  ok(same(before, await rawSnap(page)), "every key back exactly (the long note too), and the last import's safety copy is back");
+  ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+{ const { ctx, page } = await fresh(); await seed(page, { "lf-1b-m": LONG, "lf-seen": "[1]" }); await page.reload(); await page.waitForTimeout(300);
+  const before = await snap(page); await openSW(page); await pasteImport(page, rollbackFile); await page.check('input[name="sw-r-notes"][value="file"]');
+  await installQuota(page, { capAfterUndo: 100, tight: true }); await page.click('[data-sw="apply"]'); await page.waitForTimeout(300);
+  const msg = await page.textContent("#sw-m-in");
+  ok(/not everything could be put back/.test(msg) && !/nothing was changed/.test(msg), "unclean rollback is honest: " + msg);
+  ok(await page.evaluate(() => !!localStorage.getItem("lf-sw-undo")) && await page.isVisible('[data-sw="undo"]'), "safety copy kept, Undo offered");
+  await page.evaluate(() => window.__qcap(null)); if (await page.$('[data-sw="undo"]')) { await page.click('[data-sw="undo"]'); await page.click('[data-sw="undo"]'); } await page.waitForTimeout(800);
+  const after = await snap(page); ok(same(before, after), "Undo then puts every key back (the long note is " + (after["lf-1b-m"] || "").length + " characters)"); await ctx.close(); }
+
+console.log("9. Quota error shows the warning even when a small test write fits");
+{ const { ctx, page } = await fresh(); await installQuota(page, { cap: null });
+  await page.evaluate(() => window.__qcap(window.__qsize() + 300));
+  await page.evaluate(() => { const t = document.createElement("textarea"); t.dataset.note = "1b-m"; document.body.append(t); t.value = "word ".repeat(100); t.dispatchEvent(new Event("input", { bubbles: true })); });
+  await page.waitForTimeout(150);
+  ok(await page.evaluate(() => localStorage.getItem("lf-1b-m") === null), "the long note did not fit");
+  ok(await page.isVisible("#sw-warn") && /running out of room/.test(await page.textContent("#sw-warn")), "warning: running out of room"); await ctx.close(); }
+
+console.log("10. Empty strings: a cleared box is not a difference");
+{ const { ctx, page } = await fresh(); await seed(page, { "lf-1b-m": "", "lf-1b-i": "My careful imagery note.", "lf-x-8-character:macbeth-ck1": "", "lf-x-8-character:macbeth-ck2": "1" }); await page.reload(); await page.waitForTimeout(300);
+  const F = { "lf-1b-m": "The file’s meaning note.", "lf-1b-i": "", "lf-x-8-character:macbeth-ck1": "1", "lf-x-8-character:macbeth-ck2": "" };
+  const P = await page.evaluate(F => window.__sw.swPlan(F, {}), F);
+  ok(P.writes["lf-1b-m"] === F["lf-1b-m"] && P.cats.notes.new === 1, "device \"\" is like a missing key: the file’s note is new");
+  ok(!("lf-1b-i" in P.writes) && !("lf-x-8-character:macbeth-ck2" in P.writes), "file \"\" is never written");
+  ok(P.cats.notes.differ.length === 0 && P.cats.ticks.differ.length === 0, "and is not “different”");
+  ok(P.writes["lf-x-8-character:macbeth-ck1"] === "1", "tick: device \"\" and file \"1\" is new");
+  const P2 = await page.evaluate(F => window.__sw.swPlan(F, { notes: "file", ticks: "file" }), F);
+  ok(!("lf-1b-i" in P2.writes) && !("lf-x-8-character:macbeth-ck2" in P2.writes), "not even when the file’s choices are used");
+  await openSW(page); await pasteImport(page, mkDoc(F)); ok(!(await page.$("input[data-swr]")), "no choice asked in the preview");
+  await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(800);
+  const A = await snap(page); ok(A["lf-1b-m"] === F["lf-1b-m"] && A["lf-1b-i"] === "My careful imagery note." && A["lf-x-8-character:macbeth-ck2"] === "1", "after applying: new note in, device notes and ticks kept"); await ctx.close(); }
+
+console.log("11. Files with values of the wrong shape");
+{ const { ctx, page, errors } = await fresh();
+  const BAD = [["lf-mine", '{"x":1}'], ["lf-mine", '[1,null]'], ["lf-mine", '[{"t":1}]'], ["lf-mine", "garbage"], ["lf-myx", '{"a":1}'], ["lf-myx", '[[1]]'], ["lf-myx", '[["9.9",1,2,3]]'], ["lf-myx", '[["2.1",5,2,3]]'],
+    ["lf-seen", '"str"'], ["lf-eggs", "{}"], ["lf-props", "5"], ["lf3-fam", "3"], ["lf-conf", "[1]"], ["lf-kc-9", "[]"], ["lf-kc-10", '{"1":"x"}'], ["lf5-fulfilled", "7"], ["lf5-fulfilled", "{}"], ["lf5-days", '{"a":1}'], ["lf5-days", '["a"]'],
+    ["lf4-cxseen", "5"], ["lf4-cxseen", "{}"], ["lf4-cxconf", '"x"'], ["lf4-cxbest", "5"], ["lf6-seen", "{}"], ["lf6-seen", "5"], ["lf7-chk", "5"], ["lf7-chk", '{"story":5}'], ["lf7-chk", '{"story":"abc"}'],
+    ["lf5-hs", "5"], ["lf5-hs", "[]"], ["lf6-rs", "5"], ["lf6-rs", "[]"], ["lf9-ko", "3"], ["lf9-ko", '{"a":"x"}'], ["lf9-ribbon", "[1]"], ["lf9-ribbon", '{"h":5}'], ["lf3-clf", "[1]"], ["lf3-clf", '{"sc":5}']];
+  const left = await page.evaluate(BAD => BAD.filter(([k, v]) => { const r = window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { [k]: v } })); return !(r.err === "nothing" && r.skipped === 1); }).map(x => x.join("=")), BAD);
+  ok(!left.length, "all " + BAD.length + " wrong shapes are left out" + (left.length ? ": " + left.join(", ") : ""));
+  const GOOD = { "lf-mine": SEED["lf-mine"], "lf-myx": SEED["lf-myx"], "lf-seen": "[1,\"a\"]", "lf5-days": "[20700,20701]", "lf9-ribbon": SEED["lf9-ribbon"], "lf3-clf": '{"sc":"1.1","ch":"","th":""}', "lf5-hs": '{"a":true}', "lf6-rs": '{}', "lf9-ko": '{"9:x":false}', "lf7-chk": SEED["lf7-chk"], "lf-conf": SEED["lf-conf"], "lf4-cxbest": '{"weave":4}', "lf9-ribbon-x": "x", "lf-mine-empty": "" };
+  const acc = await page.evaluate(GOOD => Object.keys(window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: GOOD })).F || {}), GOOD);
+  ok(["lf-mine", "lf-myx", "lf-seen", "lf5-days", "lf9-ribbon", "lf3-clf", "lf5-hs", "lf6-rs", "lf9-ko", "lf7-chk", "lf-conf", "lf4-cxbest"].every(k => acc.includes(k)), "right shapes are kept (" + acc.length + " of " + Object.keys(GOOD).length + ")");
+  ok(await page.evaluate(() => { const m = window.__sw.swMerge; return m("set", "[1]", '[2,{"a":1},null,"x"]') === '[1,2,"x"]' && m("days", "[3]", '[1,"z",null]') === "[1,3]" && m("mine", "[]", '[null,{"t":1},{"t":"a","sp":"b","ref":"c","sc":"d"}]') === '[{"t":"a","sp":"b","ref":"c","sc":"d"}]' && m("obj", '{"1":2}', '{"2":"x","3":1,"__proto__":{"p":1}}') === '{"1":2,"3":1}' && m("chk", '{"a":[true]}', '{"a":5,"b":[false]}') === '{"a":[true],"b":[false]}'; }), "merging skips entries of the wrong shape");
+  // end to end: the good key goes in, the bad ones are reported, and every view still opens
+  await openSW(page); await pasteImport(page, mkDoc({ "lf-best": "6", ...Object.fromEntries(BAD.slice(0, 1)), "lf5-days": '{"a":1}', "lf-seen": '"str"', "lf7-chk": '{"story":5}', "lf5-fulfilled": "7", "lf4-cxseen": "{}" }));
+  ok(/6 items in the file were left out/.test(await page.textContent(".sw-prev")), "preview reports them as left out");
+  await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(800);
+  const views = await page.$$eval(".view", els => els.map(e => e.id.replace(/^view-/, ""))); let shown = 0;
+  for (const v of views) { await page.evaluate(n => { location.hash = n; }, v); await page.waitForTimeout(120); if (await page.evaluate(id => !document.getElementById("view-" + id).hidden && document.getElementById("view-" + id).textContent.length > 50, v)) shown++; }
+  ok(shown >= views.length - 1 && (await snap(page))["lf-best"] === "6", "every view opens (" + shown + " of " + views.length + ") and the good key is in");
+  ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+
+console.log("12. Explosion ids with underscores");
+{ const { ctx, page } = await fresh(); const ids = ["x3_5", "x3_6", "x4_2", "x5_4", "x5_6", "x5_7"];
+  const rules = await page.evaluate(ids => ids.flatMap(id => ["m", "i", "f", "a", "l", "solo"].map(l => window.__sw.swRule("lf-" + id + "-" + l).join())), ids);
+  ok(rules.every(r => r === "notes,text"), "all " + rules.length + " lens-note keys group under Notes and drafts");
+  await seed(page, { "lf-x3_5-m": "My own meaning note on this one." }); await page.reload(); await page.waitForTimeout(300);
+  await openSW(page); await pasteImport(page, mkDoc({ "lf-x3_5-m": "The file has a different and longer meaning note." }));
+  const prev = await page.textContent(".sw-prev"); ok(/Notes and drafts/.test(prev) && /Explosion notes · .* · Meaning/.test(prev) && !/lf-x3_5-m/.test(prev), "labelled as an explosion note, not by its key"); await ctx.close(); }
+
+console.log("13. Pupil extracts over the page’s cap of 30");
+{ const { ctx, page } = await fresh();
+  const mk = (from, n) => page.evaluate(([from, n]) => { const { PLAY, SCI } = window.__sw, si = PLAY.findIndex(s => s.r.length > 70), id = PLAY[si].id; return JSON.stringify(Array.from({ length: n }, (_, i) => [id, from + i, from + i + 1, 1e10 + si * 1e8 + (from + i) * 1e4 + from + i + 1])); }, [from, n]);
+  const dev = await mk(0, 20), more = await mk(20, 20), few = await mk(20, 8);
+  await seed(page, { "lf-myx": dev }); await page.reload(); await page.waitForTimeout(300);
+  const P = await page.evaluate(F => window.__sw.swPlan(F, {}), { "lf-myx": more });
+  ok(P.cats.quotes.differ.includes("lf-myx") && !("lf-myx" in P.writes), "20 + 20 would pass 30: the pupil is asked, nothing is merged");
+  const P2 = await page.evaluate(F => window.__sw.swPlan(F, {}), { "lf-myx": few });
+  ok(!P2.cats.quotes.differ.length && JSON.parse(P2.writes["lf-myx"]).length === 28, "20 + 8 still joins (28)");
+  const P3 = await page.evaluate(F => window.__sw.swPlan(F, { quotes: "file" }), { "lf-myx": more });
+  ok(P3.writes["lf-myx"] === more, "choosing the file’s uses it as it is"); await ctx.close(); }
+
+console.log("14. One click, one file");
+{ const { ctx, page } = await fresh({ init: () => { window.__dlClicks = 0; const c = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.download) window.__dlClicks++; return c.apply(this, arguments); }; } });
+  await seed(page, SEED); await page.reload(); await page.waitForTimeout(300); await openSW(page);
+  await page.evaluate(() => { const b = document.querySelector('[data-sw="save"]'); b.click(); b.click(); }); await page.waitForTimeout(300);
+  ok(await page.evaluate(() => window.__dlClicks) === 1, "a double click starts one download (" + await page.evaluate(() => window.__dlClicks) + ")");
+  await page.waitForTimeout(1600); await page.click('[data-sw="save"]'); await page.waitForTimeout(300);
+  ok(await page.evaluate(() => window.__dlClicks) === 2, "and a later click still works (" + await page.evaluate(() => window.__dlClicks) + ")"); await ctx.close(); }
+
+console.log("15. The claude.ai frame fallback is never silent");
+for (const [name, init] of [["use() resolves null", () => { window.claude = { use: async () => null }; }], ["use() never answers", () => { window.claude = { use: () => new Promise(() => {}) }; }]]) {
+  const { ctx, page } = await fresh({ init }); await seed(page, SEED); await page.reload(); await page.waitForTimeout(300); await openSW(page);
+  const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 5000 }), page.click('[data-sw="save"]')]); await page.waitForTimeout(200);
+  ok(!!dl && await page.isVisible("#sw-out") && (await page.inputValue("#sw-out")).startsWith("{") && /If no file appeared, select all the text below and copy it/.test(await page.textContent("#sw-m-save")), name + ": download and the text to copy"); await ctx.close(); }
+{ const { ctx, page } = await fresh({ init: () => { window.claude = { use: async () => ({ save: () => new Promise(() => {}) }) }; } }); await seed(page, SEED); await page.reload(); await page.waitForTimeout(300); await openSW(page);
+  await page.click('[data-sw="save"]'); await page.waitForTimeout(1000); ok(/Getting your file ready/.test(await page.textContent("#sw-m-save")), "while waiting: getting ready");
+  await page.waitForTimeout(8000); ok(/Still waiting\. If no save box appeared, you can use Copy as text/.test(await page.textContent("#sw-m-save")), "after 8 seconds: " + await page.textContent("#sw-m-save")); await ctx.close(); }
+
+console.log("16. Counts agree, the safety copy is flagged, pasted text hint, tap targets");
+{ const { ctx, page } = await fresh(); await seed(page, { "lf-seen": "[2,5]", "lf-best": "2" }); await page.reload(); await page.waitForTimeout(300);
+  await openSW(page); await pasteImport(page, JSON.stringify({ app: "hereafter", format: 1, ver: 1, data: { ...SEED, "lf-seen": "[1,2,3]" } }));
+  const grp = (await page.$$eval(".sw-ct", e => e.map(x => x.textContent))).join(" "), sum = await page.textContent("#sw-sum");
+  const groups = [...grp.matchAll(/(\d+) (?:new|joined together)/g)].reduce((a, m) => a + +m[1], 0), said = +(sum.match(/change (\d+) saved/) || [])[1];
+  ok(groups === said && groups > 0, "summary (" + said + ") matches the group lines (" + groups + ")"); ok(!/replaces the safety copy/.test(sum), "no earlier safety copy: no warning");
+  await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(800);
+  ok(+((await page.textContent("#s7toast")).match(/(\d+) items? added/) || [])[1] === said, "toast says the same number (" + said + ")");
+  await openSW(page); await pasteImport(page, mkDoc({ "lf-bz": "9" })); ok(/replaces the safety copy from your last import/.test(await page.textContent("#sw-sum")), "second import: summary says it replaces the safety copy");
+  await page.click('[data-sw="cancel"]'); await page.click("#dlg-sw .sw-paste summary"); await page.fill("#sw-in", "{not json"); await page.click('[data-sw="check"]');
+  ok(/choose the saved file instead/.test(await page.textContent("#sw-m-in")), "pasted text that fails: " + await page.textContent("#sw-m-in")); await ctx.close(); }
+for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+  const { ctx, page } = await fresh({ viewport: vp }); await seed(page, { "lf-1b-m": "mine", "lf-1b-i": "mine too", "lf-size": "s" }); await page.reload(); await page.waitForTimeout(300); await openSW(page);
+  await pasteImport(page, mkDoc({ "lf-1b-m": "file", "lf-1b-i": "file too", "lf-best": "1", "lf-size": "xl" }));
+  await page.evaluate(() => { const d = document.querySelector("#dlg-sw .sw-diff"); if (d) d.open = true; });
+  const hs = await page.$$eval("#dlg-sw .sw-row .small-btn, #dlg-sw .sw-diff summary", els => els.map(e => e.getBoundingClientRect().height));
+  await page.click('[data-sw="cancel"]'); hs.push(...await page.$$eval("#dlg-sw .sw-paste summary", els => els.map(e => e.getBoundingClientRect().height)));
+  ok(hs.length >= 4 && hs.every(h => h >= 35.9), vp.width + "px: “for everything”, “See what’s different”, “Paste text instead” are at least 36px (" + hs.map(h => Math.round(h)).join(", ") + ")"); await ctx.close(); }
 await browser.close();
 console.log(failures ? `\n${failures} problem(s) found.` : "\nAll saved-work checks passed.");
 process.exit(failures ? 1 : 0);

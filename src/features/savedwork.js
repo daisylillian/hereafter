@@ -24,11 +24,24 @@ const SW_PAT=[
  [/^lf-wgbest-/,"scores","hi"],[/^lf3-(diagnose|banquet)-best-/,"scores","hi"],[/^lf3-pairs-best-/,"scores","lo"],[/^lf3-[a-z0-9]+-bs$/,"scores","hi"],
  [/^lf8-fix-/,"scores","frac"],[/^lf8-fours-/,"scores","fours"],
  [/^lf3-lv-/,"settings","text"],
- [/^lf-[0-9a-z]+-(m|i|f|a|l|solo)$/,"notes","text"]];   /* explosion lens notes: lf-<quotation id>-<lens>; keep last */
+ [/^lf-[0-9a-z_]+-(m|i|f|a|l|solo)$/,"notes","text"]];   /* explosion lens notes: lf-<quotation id>-<lens>; keep last */
 /* values the page writes for itself at start-up: on this device they count as "not set", so a file's choice wins */
 const SW_DEFAULTS={"lf-size":"m","lf-calm":"0","lf-candle":"0","lf-ov":"off","lf-ov-a":"45","lf-spacing":"normal","lf-contrast":"0","lf-ruler":"0","lf-depth":"1","lf-year":"10","lf-clear":"0","lf-rcol":"0","lf-witch-on":"0"};
+/* the JSON each key needs, as its reader in src/ uses it: [container, test for one entry]. Container: a = array, o = object, x = the whole value.
+   Looked up by key, then by kind. A file value of the wrong shape is left out (it would stop the page loading). "" (a cleared box) is always fine. */
+const swIsO=v=>!!v&&typeof v==="object"&&!Array.isArray(v),swS=x=>typeof x==="string",swN=x=>typeof x==="number"&&isFinite(x),swB=x=>typeof x==="boolean",swHas=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const SW_SHAPE={
+ set:["a",x=>swS(x)||swN(x)],days:["a",swN],obj:["o",swN],objmax:["o",swN],chk:["o",a=>Array.isArray(a)&&a.every(swB)],
+ mine:["a",o=>swIsO(o)&&swS(o.t)&&swS(o.sp)&&swS(o.ref)&&swS(o.sc)],
+ myx:["a",m=>Array.isArray(m)&&(m.length===3||m.length===4)&&swS(m[0])&&SCI[m[0]]!=null&&Number.isInteger(m[1])&&Number.isInteger(m[2])&&m[1]>=0&&m[1]<=m[2]&&m[2]<PLAY[SCI[m[0]]].r.length&&(m.length<4||swN(m[3]))],
+ "lf5-hs":["o",swB],"lf6-rs":["o",swB],"lf9-ko":["o",swB],
+ "lf9-ribbon":["x",m=>swIsO(m)&&swS(m.h)&&swS(m.l)&&(m.y==null||swN(m.y))],
+ "lf3-clf":["x",o=>swIsO(o)&&["sc","ch","th"].every(f=>o[f]==null||swS(o[f]))]};
+const SW_MAXMYX=30;   /* the page's own cap on pupil extracts (makeExtract) */
 function swRule(k){if(SW_EXACT[k])return SW_EXACT[k];if(SW_SETTINGS.has(k))return ["settings","text"];for(const [re,c,m] of SW_PAT)if(re.test(k))return [c,m];return ["other","text"]}
 function swJ(s){try{return JSON.parse(s)}catch(e){return undefined}}
+function swOk(k,v){const t=SW_SHAPE[k]||SW_SHAPE[swRule(k)[1]];if(!t||v==="")return true;const j=swJ(v);
+ return t[0]==="a"?Array.isArray(j)&&j.every(t[1]):t[0]==="o"?swIsO(j)&&Object.values(j).every(t[1]):t[1](j)}
 const swArr=s=>{const v=swJ(s);return Array.isArray(v)?v:null};
 const swObj=s=>{const v=swJ(s);return v&&typeof v==="object"&&!Array.isArray(v)?v:null};
 function swNum(s){if(s==null||String(s).trim()==="")return null;const n=+String(s).split("/")[0];return isNaN(n)?null:n}
@@ -37,15 +50,16 @@ function swMerge(kind,h,f,pick){
  if(kind==="flag")return h==="1"||f==="1"?"1":h;
  if(kind==="hi"||kind==="lo"||kind==="frac"){const a=swNum(h),b=swNum(f);if(a==null)return b==null?null:f;if(b==null)return h;return (kind==="lo"?b<a:b>a)?f:h}
  if(kind==="fours"){const a=swNum(h),b=swNum(f);if(b==null)return h;if(a==null)return f;return b<a?f:h}
- if(kind==="set"||kind==="days"){const A=swArr(h),B=swArr(f);if(!A||!B)return null;const seen=new Set(A.map(x=>JSON.stringify(x))),r=A.slice();
-  B.forEach(x=>{const s=JSON.stringify(x);if(!seen.has(s)){seen.add(s);r.push(x)}});
+ if(kind==="set"||kind==="days"){const A=swArr(h),B=swArr(f);if(!A||!B)return null;const ok=SW_SHAPE[kind][1],seen=new Set(A.map(x=>JSON.stringify(x))),r=A.slice();
+  B.forEach(x=>{const s=JSON.stringify(x);if(ok(x)&&!seen.has(s)){seen.add(s);r.push(x)}});
   return JSON.stringify(kind==="days"?r.filter(x=>typeof x==="number").sort((x,y)=>x-y).slice(-60):r)}
  if(kind==="mine"){const A=swArr(h),B=swArr(f);if(!A||!B)return null;const id=o=>o&&typeof o==="object"?o.t+"|"+o.ref:JSON.stringify(o),seen=new Set(A.map(id)),r=A.slice();
-  B.forEach(o=>{const i=id(o);if(!seen.has(i)){seen.add(i);r.push(o)}});return JSON.stringify(r.slice(0,200))}
+  B.forEach(o=>{const i=id(o);if(SW_SHAPE.mine[1](o)&&!seen.has(i)){seen.add(i);r.push(o)}});return JSON.stringify(r.slice(0,200))}
  if(kind==="myx"){const A=swArr(h),B=swArr(f);if(!A||!B)return null;const ids=new Set(A.map(m=>Array.isArray(m)?String(m[3]):"")),lines=new Set(A.map(m=>Array.isArray(m)?m.slice(0,3).join(","):"")),r=A.slice();
-  B.forEach(m=>{if(!Array.isArray(m)||m.length<4)return;const L=m.slice(0,3).join(",");if(ids.has(String(m[3]))||lines.has(L))return;ids.add(String(m[3]));lines.add(L);r.push(m)});return JSON.stringify(r)}
- if(kind==="obj"||kind==="objmax"||kind==="chk"){const A=swObj(h),B=swObj(f);if(!A||!B)return null;const r=Object.assign({},A);
-  for(const k of Object.keys(B)){const a=r[k],b=B[k];if(!(k in r)){r[k]=b;continue}if(JSON.stringify(a)===JSON.stringify(b))continue;
+  B.forEach(m=>{if(!SW_SHAPE.myx[1](m)||m.length<4)return;const L=m.slice(0,3).join(",");if(ids.has(String(m[3]))||lines.has(L))return;ids.add(String(m[3]));lines.add(L);r.push(m)});
+  return r.length>SW_MAXMYX?null:JSON.stringify(r)}   /* over the page's cap: the pupil chooses, rather than the page dropping some */
+ if(kind==="obj"||kind==="objmax"||kind==="chk"){const A=swObj(h),B=swObj(f);if(!A||!B)return null;const ok=SW_SHAPE[kind][1],r=Object.assign({},A);
+  for(const k of Object.keys(B)){const a=r[k],b=B[k];if(k==="__proto__"||!ok(b))continue;if(!swHas(r,k)){r[k]=b;continue}if(JSON.stringify(a)===JSON.stringify(b))continue;
    if(kind==="objmax"){if(typeof b==="number"&&(typeof a!=="number"||b>a))r[k]=b}
    else if(kind==="chk"&&Array.isArray(a)&&Array.isArray(b)){r[k]=Array.from({length:Math.max(a.length,b.length)},(_,i)=>!!(a[i]||b[i]))}
    else if(pick==="file")r[k]=b}
@@ -73,18 +87,20 @@ const SWM={empty:"There’s nothing saved on this device yet. When you tick, wri
  blocked:"Nothing can be brought in, because this browser isn’t letting Hereafter keep work."};
 function swSay(slot,text,bad){const p=$("#sw-m-"+slot);if(!p)return;p.textContent=text||"";p.classList.toggle("bad",!!bad)}
 function swShowText(text,msg){const b=$("#sw-textbox"),o=$("#sw-out");if(!b||!o)return;o.value=text;b.hidden=false;swSay("save",msg);o.focus();o.select()}
-function swBlob(text,name){try{const u=URL.createObjectURL(new Blob([text],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=name;a.rel="noopener";a.hidden=true;
+function swBlob(text,name,box){try{const u=URL.createObjectURL(new Blob([text],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=name;a.rel="noopener";a.hidden=true;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);
-  swSay("save","Your file should now be in your Downloads folder: "+name+". If nothing appeared, use Copy as text.")}
+  if(box)swShowText(text,"Your file should now be in your Downloads folder: "+name+". If no file appeared, select all the text below and copy it (Ctrl+A, then Ctrl+C; Cmd on a Mac).");
+  else swSay("save","Your file should now be in your Downloads folder: "+name+". If nothing appeared, use Copy as text.")}
  catch(e){swShowText(text,SWM.noFiles)}}
 function swHasWork(){const H=swCollect();return Object.keys(H).some(k=>swCount(k,H[k])>0)}
-function swSave(){if(!swHasWork()){swSay("save",SWM.empty);return}
- const text=swExportText(),name=swFileName();
- if(!SWS.dl){swBlob(text,name);return}   /* no claude.ai host: download at once, inside the click */
- swSay("save","Getting your file ready…");
+function swSave(){if(SWS.saving)return;if(!swHasWork()){swSay("save",SWM.empty);return}
+ const text=swExportText(),name=swFileName();SWS.saving=true;   /* one save at a time: a double click must not give two files */
+ if(!SWS.dl){swBlob(text,name);setTimeout(()=>{SWS.saving=false},1500);return}   /* no claude.ai host: download at once, inside the click */
+ swSay("save","Getting your file ready…");let slow;const fin=()=>{clearTimeout(slow);SWS.saving=false};
  Promise.race([SWS.dl,new Promise(r=>setTimeout(()=>r("wait"),2500))]).then(dl=>{
-  if(!dl||dl==="wait"||typeof dl.save!=="function"){swBlob(text,name);return}
-  dl.save({filename:name,data:text}).then(()=>swSay("save","Saved. Look for "+name+" where your downloads usually go."),e=>{const c=e&&e.code;
+  if(!dl||dl==="wait"||typeof dl.save!=="function"){fin();swBlob(text,name,true);return}   /* a sandboxed frame may drop a download without a word: the text is there too */
+  slow=setTimeout(()=>{if(SWS.saving)swSay("save","Still waiting. If no save box appeared, you can use Copy as text instead.")},8000);
+  dl.save({filename:name,data:text}).then(()=>{fin();swSay("save","Saved. Look for "+name+" where your downloads usually go.")},e=>{fin();const c=e&&e.code;
    if(c==="declined")swSay("save","Not saved. You can try again, or use Copy as text.");
    else if(c==="rate_limited")swSay("save","A save box is already open. Finish with that one first, then try again.");
    else swShowText(text,SWM.noFiles)})})}
@@ -103,7 +119,7 @@ function swParse(text){if(typeof text!=="string"||!text.trim())return {err:"empt
  if(!Number.isInteger(d.format)||d.format<1||!d.data||typeof d.data!=="object"||Array.isArray(d.data))return {err:"notjson"};
  const ver=Number.isInteger(d.ver)&&d.ver>0?d.ver:1;if(d.format>SW_FORMAT||ver>SW_VER)return {err:"newer"};
  const ks=Object.keys(d.data);if(ks.length>SW_MAXKEYS)return {err:"big"};
- let F={},skipped=0;for(const k of ks){const v=d.data[k];if(swAllowed(k)&&k.length<=200&&typeof v==="string"&&v.length<=SW_MAXVAL)F[k]=v;else skipped++}
+ let F={},skipped=0;for(const k of ks){const v=d.data[k];if(swAllowed(k)&&k.length<=200&&typeof v==="string"&&v.length<=SW_MAXVAL&&swOk(k,v))F[k]=v;else skipped++}
  if(ver<SW_VER)F=swMigrateData(F,ver);
  if(!Object.keys(F).length)return {err:"nothing",skipped};
  return {F,skipped,at:typeof d.exportedAt==="string"?d.exportedAt:"",from:typeof d.from==="string"?d.from:""}}
@@ -114,32 +130,39 @@ function swErr(r){switch(r.err){
  case "newer":return "This file was made by a newer version of Hereafter. Open the newest Hereafter and bring it in there.";
  case "nothing":return "This file has no saved work from Hereafter in it.";
  default:return "This doesn’t look like saved work from Hereafter. If you copied it, make sure you copied all of it, from the first { to the last }."}}
+const SW_PASTEHINT=" If you can, choose the saved file instead.";
 /* what an import would do. picks: {category: "here"|"file"} for values that differ */
-function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0};SW_CATS.forEach(([c])=>{P.cats[c]={new:0,joined:0,differ:[],same:0,here:0}});
+function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0,things:0};SW_CATS.forEach(([c])=>{P.cats[c]={new:0,joined:0,differ:[],same:0,here:0}});
  for(const k of Object.keys(F)){const [c,kind]=swRule(k),C=P.cats[c],f=F[k],h=H[k],pick=(picks&&picks[c])||"here";
-  if(h===undefined||(SW_DEFAULTS[k]===h&&f!=="")){if(f!==""&&f!==h){P.writes[k]=f;C.new+=Math.max(1,swCount(k,f))}else C.same+=swCount(k,f);continue}
+  if(f==="")continue;   /* a box the pupil emptied counts as nothing: never written, never "different" */
+  if(h===undefined||h===""||SW_DEFAULTS[k]===h){if(f!==h){const n=Math.max(1,swCount(k,f));P.writes[k]=f;C.new+=n;P.things+=n}else C.same+=swCount(k,f);continue}
   if(h===f){C.same+=swCount(k,h);continue}
   const m=swMerge(kind,h,f,pick);
-  if(m==null){C.differ.push(k);if(pick==="file")P.writes[k]=f;continue}
+  if(m==null){C.differ.push(k);if(pick==="file"){P.writes[k]=f;P.things+=Math.max(1,swCount(k,f))}continue}
   if(m===h){C.same+=swCount(k,h);continue}
-  P.writes[k]=m;C.joined+=Math.max(1,swCount(k,m)-swCount(k,h))}
- for(const k of Object.keys(H))if(!(k in F))P.cats[swRule(k)[0]].here+=swCount(k,H[k]);
+  const n=Math.max(1,swCount(k,m)-swCount(k,h));P.writes[k]=m;C.joined+=n;P.things+=n}
+ for(const k of Object.keys(H))if(!swHas(F,k)||F[k]==="")P.cats[swRule(k)[0]].here+=swCount(k,H[k]);
  P.total=Object.keys(P.writes).length;return P}
-function swRead(text){if(SWS.st==="blocked"){swSay("in",SWM.blocked,true);return}
- const r=swParse(text);if(r.err){swSay("in",swErr(r),true);return}
+function swRead(text,pasted){if(SWS.st==="blocked"){swSay("in",SWM.blocked,true);return}
+ const r=swParse(text);if(r.err){swSay("in",swErr(r)+(pasted&&r.err==="notjson"?SW_PASTEHINT:""),true);return}
  SWS.file=r;SWS.picks={};const box=$("#sw-imp");if(box)box.innerHTML=swImpHTML();const h=$("#sw-h-prev");if(h)h.focus()}
 function swReadFile(file){if(file.size>SW_MAXFILE){swSay("in",swErr({err:"big"}),true);return}swSay("in","Reading the file…");
  (file.text?file.text():new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result));fr.onerror=rej;fr.readAsText(file)}))
   .then(swRead,()=>swSay("in","That file couldn’t be opened. Try saving it again.",true))}
 function swApply(){if(SWS.busy||!SWS.file)return;const P=swPlan(SWS.file.F,SWS.picks),ks=Object.keys(P.writes);if(!ks.length)return;SWS.busy=true;
  const before={};ks.forEach(k=>{before[k]=lsGet(k)});   /* null: the key was not here */
- let L;try{L=localStorage;L.setItem("lf-sw-undo",JSON.stringify({at:new Date().toISOString(),n:ks.length,before}))}
+ const prev=lsGet("lf-sw-undo");   /* the last import's safety copy: back again if this import is rolled back */
+ let L;try{L=localStorage;L.setItem("lf-sw-undo",JSON.stringify({at:new Date().toISOString(),n:P.things,before}))}
  catch(e){SWS.busy=false;swSay("in","There isn’t enough room on this device to bring this in safely. Nothing was changed.",true);return}
  const done=[];
  try{for(const k of ks){L.setItem(k,P.writes[k]);done.push(k)}}
- catch(e){for(const k of done){try{before[k]==null?L.removeItem(k):L.setItem(k,before[k])}catch(_){}}try{L.removeItem("lf-sw-undo")}catch(_){}
-  SWS.busy=false;swSay("in","There wasn’t room on this device for all of it, so nothing was changed.",true);return}
- swReload("added",ks.length)}
+ catch(e){let bad=false;   /* put back in the reverse of the order written, so each step fits as it did before */
+  for(const k of done.reverse()){try{before[k]==null?L.removeItem(k):L.setItem(k,before[k])}catch(_){bad=true}}
+  SWS.busy=false;
+  if(bad){SWS.undoAsk=false;swRender();swSay("in","There wasn’t room for all of it, and not everything could be put back as it was. Use ‘Undo that import’ below to put your work back.",true);return}
+  try{prev==null?L.removeItem("lf-sw-undo"):L.setItem("lf-sw-undo",prev)}catch(_){}   /* the last import stays undoable */
+  swSay("in","There wasn’t room on this device for all of it, so nothing was changed.",true);return}
+ swReload("added",P.things)}
 function swUndo(){const u=swObj(lsGet("lf-sw-undo")||"");if(!u||!u.before||typeof u.before!=="object")return;
  try{const L=localStorage;for(const k of Object.keys(u.before)){if(!swAllowed(k))continue;const v=u.before[k];if(v==null)L.removeItem(k);else L.setItem(k,String(v))}L.removeItem("lf-sw-undo")}
  catch(e){swSay("undo","Sorry, the undo didn’t finish. Try again, or ask your teacher.",true);return}
@@ -161,7 +184,7 @@ function swLabel(k){if(SW_NAMES[k])return SW_NAMES[k];let m;
  if(/^lf7-n-/.test(k))return "Step by step · your note";
  if(/^lf8-fixta-/.test(k))return "Find and fix · your fix";
  if(/^lf3-lv-/.test(k))return "Games · level";
- if((m=k.match(/^lf-([0-9a-z]+)-(m|i|f|a|l|solo)$/))){const X=EXPLODE[m[1]];return "Explosion notes · "+(X&&X.q?"‘"+swShort(String(X.q).split(" / ")[0],40)+"’":"your own quotation")+" · "+SW_LENS[m[2]]}
+ if((m=k.match(/^lf-([0-9a-z_]+)-(m|i|f|a|l|solo)$/))){const X=EXPLODE[m[1]];return "Explosion notes · "+(X&&X.q?"‘"+swShort(String(X.q).split(" / ")[0],40)+"’":"your own quotation")+" · "+SW_LENS[m[2]]}
  return k}
 function swWords(s){const n=String(s).trim()?String(s).trim().split(/\s+/).length:0;return n===1?"1 word":n+" words"}
 function swDiffText(h,f,c){if(c==="notes")return "this device: "+swWords(h)+" · file: "+swWords(f);
@@ -171,7 +194,7 @@ function swFrom(s){if(!s||s==="null")return "";if(s==="file")return "a copy of t
 function swHaveHTML(){const H=swCollect(),n={};Object.keys(H).forEach(k=>{const c=swRule(k)[0];n[c]=(n[c]||0)+swCount(k,H[k])});
  const parts=SW_CATS.filter(([c])=>n[c]).map(([c,t])=>esc(t)+": <b>"+n[c]+"</b>");
  return '<p class="sw-have">'+(parts.length?"On this device: "+parts.join(" · "):"Nothing is saved on this device yet.")+'</p>'}
-function swSumText(P,nd){return P.total?"Adding this will change "+P.total+" saved item"+(P.total===1?"":"s")+" on this device. A safety copy of each is kept first, so you can undo it."
+function swSumText(P,nd){return P.total?"Adding this will change "+P.things+" saved item"+(P.things===1?"":"s")+" on this device. A safety copy of each is kept first, so you can undo it."+(lsGet("lf-sw-undo")?" This replaces the safety copy from your last import.":"")
  :nd?"Nothing will change unless you choose ‘Use the file’s’ above.":"Nothing new: everything in this file is already here."}
 function swPrevHTML(){const R=SWS.file,P=swPlan(R.F,SWS.picks),when=swWhen(R.at),from=swFrom(R.from);let nd=0;
  const rows=SW_CATS.map(([c,t])=>{const C=P.cats[c],d=C.differ.length;if(!(C.new||C.joined||d||C.same||C.here))return "";if(d)nd++;
@@ -186,7 +209,7 @@ function swPrevHTML(){const R=SWS.file,P=swPlan(R.F,SWS.picks),when=swWhen(R.at)
   ((when||from)?'<p class="sw-meta">Saved'+(when?" "+esc(when):"")+(from?", from "+esc(from):"")+'.</p>':'')+
   '<ul class="sw-cats">'+rows+'</ul>'+
   (nd>1?'<div class="sw-row"><button type="button" class="small-btn" data-sw="allhere">Keep this device’s for everything</button><button type="button" class="small-btn" data-sw="allfile">Use the file’s for everything</button></div>':'')+
-  (R.skipped?'<p class="sw-note">'+(R.skipped===1?"1 item in the file was":R.skipped+" items in the file were")+' left out, because Hereafter doesn’t use them.</p>':'')+
+  (R.skipped?'<p class="sw-note">'+(R.skipped===1?"1 item in the file was":R.skipped+" items in the file were")+' left out, because Hereafter can’t use them.</p>':'')+
   '<p class="sw-sum" id="sw-sum">'+swSumText(P,nd)+'</p>'+
   '<div class="sw-row"><button type="button" class="btn red" data-sw="apply"'+(P.total?"":" disabled")+'>Add to my work</button><button type="button" class="btn" data-sw="cancel">Choose another file</button></div>'+
   '<p class="sw-msg" id="sw-m-in" role="status"></p></div>'}
@@ -213,7 +236,7 @@ function swOpen(opener){const d=$("#dlg-sw");if(!d)return;
  const pn=$("#display-panel");if(opener&&pn&&opener.closest("#display-panel")){pn.hidden=true;$("#t-display").setAttribute("aria-expanded","false")}
  const help=$("#dlg-help");if(opener&&help&&opener.closest("#dlg-help"))closeDlg(help);
  SWS.ret=!opener?null:opener.closest("#display-panel")?$("#t-display"):opener.closest("#dlg-help")?$("#t-help"):opener;
- SWS.file=null;SWS.picks={};SWS.undoAsk=false;SWS.busy=false;
+ SWS.file=null;SWS.picks={};SWS.undoAsk=false;SWS.busy=false;SWS.saving=false;
  if(!SWS.dl&&window.claude&&typeof window.claude.use==="function")SWS.dl=Promise.resolve().then(()=>window.claude.use("downloads")).catch(()=>null);
  swRender();openDlg(d);const h=$("#sw-title");if(h)h.focus()}
 function swClosed(){const r=SWS.ret;SWS.ret=null;const ok=el=>el&&el.isConnected&&el.getClientRects().length;if(ok(r)){r.focus();return}const b=$("#t-display");if(ok(b))b.focus()}
@@ -221,7 +244,7 @@ function swSum(){if(!SWS.file)return;const P=swPlan(SWS.file.F,SWS.picks),nd=SW_
  if(s)s.textContent=swSumText(P,nd);if(b)b.disabled=!P.total}
 /* the warning when work can't be kept: on load if storage is blocked or full, or the first time a save fails */
 function swWarn(){const w=$("#sw-warn");if(!w||SWS.warnHidden||!w.hidden)return;
- const mode=SWS.st!=="ok"?SWS.st:swFail.n?swProbe():"ok";if(mode==="ok")return;
+ const mode=SWS.st!=="ok"?SWS.st:swFail.n?(swFail.q?"full":swProbe()):"ok";   /* a quota error says "full" itself; a small probe can still fit */if(mode==="ok")return;
  w.innerHTML=mode==="full"?'<b>Hereafter is running out of room on this device.</b> New work may not be kept. <button type="button" class="small-btn" data-sw-open>Save my work to a file</button> <button type="button" class="small-btn" data-sw="hide">Hide this</button>'
   :'<b>Your work isn’t being saved.</b> This browser isn’t letting Hereafter keep anything, so ticks, notes and scores will be lost when you close the page. Try a normal window (not a private one), or another browser. <button type="button" class="small-btn" data-sw="hide">Hide this</button>';
  w.hidden=false}
@@ -235,7 +258,7 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Eleme
  if(k==="hide"){SWS.warnHidden=true;$("#sw-warn").hidden=true;return}
  if(k==="save"){swSave();return}
  if(k==="copy"){swCopy();return}
- if(k==="check"){const i=$("#sw-in");swRead(i?i.value:"");return}
+ if(k==="check"){const i=$("#sw-in");swRead(i?i.value:"",true);return}
  if(k==="apply"){swApply();return}
  if(k==="cancel"){SWS.file=null;SWS.picks={};const b=$("#sw-imp");if(b)b.innerHTML=swImpHTML();const f=$("#sw-file");if(f)f.focus();return}
  if(k==="allhere"||k==="allfile"){const v=k==="allfile"?"file":"here";SW_CATS.forEach(([c])=>{SWS.picks[c]=v});document.querySelectorAll("#dlg-sw input[data-swr]").forEach(r=>{r.checked=r.value===v});swSum();return}
