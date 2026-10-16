@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
-let pw; try { pw = require("playwright"); } catch { pw = require("/opt/npm-tools/node_modules/playwright"); }
+let pw; try { pw = require("playwright"); } catch { try { pw = require("/opt/npm-tools/node_modules/playwright"); } catch { pw = require("/opt/node22/lib/node_modules/playwright"); } }
 
 const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/") ? process.argv[2] : process.cwd() + "/" + process.argv[2])) : new URL("../dist/hereafter.html", import.meta.url);
 let html = readFileSync(SRC, "utf8");
