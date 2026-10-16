@@ -14,7 +14,7 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ## 16 Oct 2026: saved work (Phase 3, version 56, not yet published)
 
-**Status.** Built on the branch `claude/hereafter-next-roadmap-item-jj2nwz` (commits `f9f4a31` and `176fc0a`). It is version 56 (not yet published). Daisy must approve publishing, then it needs a hand-check on the test link (see the end of this section).
+**Status.** Built on the branch `claude/hereafter-next-roadmap-item-jj2nwz` (commits `f9f4a31`, `176fc0a` and `49d90cd`; the later two fix what a code review and a pupil-style test found). It is version 56 (not yet published). Daisy must approve publishing, then it needs a hand-check on the test link (see the end of this section).
 
 **What pupils see.** A button, **Save or move my work**, in four places: on the title page's bookplate, in the Display panel, in How to use, and by opening a link that ends `#mywork`. It opens a dialogue with:
 - **Save to a file**, and **Copy as text** (always works, even if a download is blocked).
