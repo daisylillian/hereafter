@@ -72,7 +72,7 @@ function swCount(k,v){if(v==null||v===""||k==="lf5-days"||SW_DEFAULTS[k]===v)ret
  return 1}
 function swProbe(){try{const L=localStorage;L.setItem("lf-sw-probe","1");L.removeItem("lf-sw-probe");return "ok"}catch(e){return e&&e.name==="QuotaExceededError"?"full":"blocked"}}
 function swCollect(){const o={};try{const L=localStorage;for(let i=0;i<L.length;i++){const k=L.key(i);if(swAllowed(k)){const v=L.getItem(k);if(v!=null)o[k]=v}}}catch(e){}return o}
-const SWS={st:swProbe(),file:null,picks:{},ret:null,dl:null,undoAsk:false,busy:false,warnHidden:false};
+const SWS={st:swProbe(),file:null,picks:{},ret:null,dl:null,undoAsk:false,busy:false,failed:false,warnHidden:false};
 if(SWS.st==="full"&&!Object.keys(swCollect()).length)SWS.st="blocked";
 
 /* ---------- export ---------- */
@@ -102,7 +102,7 @@ function swSave(){if(SWS.saving)return;if(!swHasWork()){swSay("save",SWM.empty);
   slow=setTimeout(()=>{if(SWS.saving){SWS.saving=false;swSay("save","Still waiting. If no save box appeared, you can use Copy as text instead.")}},8000);
   dl.save({filename:name,data:text}).then(()=>{fin();swSay("save","Saved. Look for "+name+" where your downloads usually go.")},e=>{fin();const c=e&&e.code;
    if(c==="declined")swSay("save","Not saved. You can try again, or use Copy as text.");
-   else if(c==="rate_limited")swSay("save","A save box is already open. Finish with that one first, then try again.");
+   else if(c==="rate_limited")swSay("save","A save box is already open. Finish with that one first, then try again. If you can’t see one, use Copy as text.");
    else swShowText(text,SWM.noFiles)})})}
 function swCopy(){if(!swHasWork()){swSay("save",SWM.empty);return}
  const text=swExportText(),ok=()=>swSay("save","Copied. Paste it somewhere safe, such as an email to yourself.");
@@ -149,7 +149,7 @@ function swRead(text,pasted){if(SWS.st==="blocked"){swSay("in",SWM.blocked,true)
 function swReadFile(file){if(file.size>SW_MAXFILE){swSay("in",swErr({err:"big"}),true);return}swSay("in","Reading the file…");
  (file.text?file.text():new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result));fr.onerror=rej;fr.readAsText(file)}))
   .then(swRead,()=>swSay("in","That file couldn’t be opened. Try saving it again.",true))}
-function swApply(){if(SWS.busy||!SWS.file)return;const P=swPlan(SWS.file.F,SWS.picks),ks=Object.keys(P.writes);if(!ks.length)return;SWS.busy=true;
+function swApply(){if(SWS.busy||!SWS.file)return;const P=swPlan(SWS.file.F,SWS.picks),ks=Object.keys(P.writes);if(!ks.length)return;SWS.busy=true;SWS.failed=false;
  const before={};ks.forEach(k=>{before[k]=lsGet(k)});   /* null: the key was not here */
  const prev=lsGet("lf-sw-undo");   /* the last import's safety copy: back again if this import is rolled back */
  let L;try{L=localStorage;L.setItem("lf-sw-undo",JSON.stringify({at:new Date().toISOString(),n:P.things,before}))}
@@ -159,12 +159,13 @@ function swApply(){if(SWS.busy||!SWS.file)return;const P=swPlan(SWS.file.F,SWS.p
  catch(e){let bad=false;   /* put back in the reverse of the order written, so each step fits as it did before */
   for(const k of done.reverse()){try{before[k]==null?L.removeItem(k):L.setItem(k,before[k])}catch(_){bad=true}}
   SWS.busy=false;
-  if(bad){SWS.undoAsk=false;SWS.file=null;SWS.picks={};swRender();swSay("in","There wasn’t room for all of it, and not everything could be put back as it was. Use ‘Undo that import’ below to put your work back.",true);const ub=$("#dlg-sw [data-sw=undo]");if(ub)ub.focus();else{const m=$("#sw-m-in");if(m){m.tabIndex=-1;m.focus()}}return}
+  if(bad){SWS.failed=true;SWS.undoAsk=false;SWS.file=null;SWS.picks={};swRender();swSay("in","There wasn’t room for all of it, and not everything could be put back as it was. Use ‘Undo that import’ below to put your work back.",true);const ub=$("#dlg-sw [data-sw=undo]");if(ub){ub.setAttribute("aria-describedby","sw-m-in");ub.focus()}else{const m=$("#sw-m-in");if(m){m.tabIndex=-1;m.focus()}}return}
   try{prev==null?L.removeItem("lf-sw-undo"):L.setItem("lf-sw-undo",prev)}catch(_){}   /* the last import stays undoable */
   swSay("in","There wasn’t room on this device for all of it, so nothing was changed.",true);return}
  swReload("added",P.things)}
 function swUndo(){const u=swObj(lsGet("lf-sw-undo")||"");if(!u||!u.before||typeof u.before!=="object")return;
- try{const L=localStorage;for(const k of Object.keys(u.before).reverse()){if(!swAllowed(k))continue;const v=u.before[k];if(v==null)L.removeItem(k);else L.setItem(k,String(v))}L.removeItem("lf-sw-undo")}
+ try{const L=localStorage;const sz=(k,v)=>v==null?0:k.length+String(v).length,cur=k=>{const c=L.getItem(k);return c==null?0:k.length+c.length};   /* least room first: keys that shrink or go, then those that grow */
+  for(const k of Object.keys(u.before).filter(swAllowed).sort((a,b)=>(sz(a,u.before[a])-cur(a))-(sz(b,u.before[b])-cur(b)))){const v=u.before[k];if(v==null)L.removeItem(k);else L.setItem(k,String(v))}L.removeItem("lf-sw-undo")}
  catch(e){swSay("undo","Sorry, the undo didn’t finish. Try again, or ask your teacher.",true);return}
  swReload("undone",0)}
 /* reload so every part of the page reads the new work; come back to the same place */
@@ -219,7 +220,7 @@ function swImpHTML(){if(SWS.file)return swPrevHTML();
  '<details class="sw-paste"><summary>Paste text instead</summary><label class="sr-only" for="sw-in">Paste your saved work</label><textarea id="sw-in" rows="5" spellcheck="false" placeholder="Paste all of it, from the first { to the last }"></textarea><button type="button" class="btn" data-sw="check">Check this text</button></details>'+
  '<p class="sw-msg" id="sw-m-in" role="status"></p>'}
 function swUndoHTML(){const u=swObj(lsGet("lf-sw-undo")||"");if(!u||!u.before)return "";const when=swWhen(u.at),n=+u.n||Object.keys(u.before).length;
- return '<section class="sw-sec" aria-labelledby="sw-h-undo"><h3 id="sw-h-undo">Undo the last import</h3><p>You brought in work'+(when?" on "+esc(when):"")+' ('+n+' item'+(n===1?"":"s")+' changed). Undo puts back what was here before.</p>'+
+ return '<section class="sw-sec" aria-labelledby="sw-h-undo"><h3 id="sw-h-undo">Undo the last import</h3>'+(SWS.failed?'<p>An import did not finish'+(when?" on "+esc(when):"")+'. Undo puts back what was here before.</p>':'<p>You brought in work'+(when?" on "+esc(when):"")+' ('+n+' item'+(n===1?"":"s")+' changed). Undo puts back what was here before.</p>')+
  '<div class="sw-row"><button type="button" class="btn" data-sw="undo">Undo that import</button></div><p class="sw-msg" id="sw-m-undo" role="status"></p></section>'}
 function swRender(){const d=$("#dlg-sw");if(!d)return;
  d.innerHTML='<div class="dlg-top"><div><p class="mono">My work</p><h2 id="sw-title" tabindex="-1">Keep your work safe.</h2></div><button type="button" class="x" data-close>Close</button></div>'+

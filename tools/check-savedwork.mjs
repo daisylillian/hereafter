@@ -282,10 +282,10 @@ for (const [name, init] of [["use() resolves null", () => { window.claude = { us
   const { ctx, page } = await fresh({ init }); await seed(page, SEED); await page.reload(); await page.waitForTimeout(300); await openSW(page);
   const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 5000 }), page.click('[data-sw="save"]')]); await page.waitForTimeout(200);
   ok(!!dl && await page.isVisible("#sw-out") && (await page.inputValue("#sw-out")).startsWith("{") && /If no file appeared, select all the text below and copy it/.test(await page.textContent("#sw-m-save")), name + ": download and the text to copy"); await ctx.close(); }
-{ const { ctx, page } = await fresh({ init: () => { window.claude = { use: async () => ({ save: () => new Promise(() => {}) }) }; } }); await seed(page, SEED); await page.reload(); await page.waitForTimeout(300); await openSW(page);
+{ const { ctx, page } = await fresh({ init: () => { let open = false; window.claude = { use: async () => ({ save: () => open ? Promise.reject({ code: "rate_limited", message: "x" }) : (open = true, new Promise(() => {})) }) }; } }); await seed(page, SEED); await page.reload(); await page.waitForTimeout(300); await openSW(page);
   await page.click('[data-sw="save"]'); await page.waitForTimeout(1000); ok(/Getting your file ready/.test(await page.textContent("#sw-m-save")), "while waiting: getting ready");
   await page.waitForTimeout(8000); ok(/Still waiting\. If no save box appeared, you can use Copy as text/.test(await page.textContent("#sw-m-save")), "after 8 seconds: " + await page.textContent("#sw-m-save"));
-  await page.click('[data-sw="save"]'); await page.waitForTimeout(200); ok(/Getting your file ready/.test(await page.textContent("#sw-m-save")), "after “Still waiting”, Save to a file can be pressed again"); await ctx.close(); }
+  await page.click('[data-sw="save"]'); await page.waitForTimeout(500); const rl = await page.textContent("#sw-m-save"); ok(/A save box is already open\. Finish with that one first, then try again\. If you can’t see one, use Copy as text\./.test(rl), "after “Still waiting”, Save can be pressed again; a busy host (rate_limited) shows a way out: " + rl); await ctx.close(); }
 
 console.log("16. Counts agree, the safety copy is flagged, pasted text hint, tap targets");
 { const { ctx, page } = await fresh(); await seed(page, { "lf-seen": "[2,5]", "lf-best": "2" }); await page.reload(); await page.waitForTimeout(300);
@@ -319,7 +319,19 @@ console.log("17. Review fixes: gaps in Step by step ticks, Undo under a tight qu
   await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(800);
   await installQuota(page, {}); await page.evaluate(() => window.__qcap(window.__qsize() + 200));
   await openSW(page); await page.click('[data-sw="undo"]'); await Promise.all([page.waitForEvent("load", { timeout: 5000 }).catch(() => null), page.click('[data-sw="undo"]')]); await page.waitForTimeout(800);
-  ok(same(before, await snap(page)), "Undo succeeds with storage nearly full (keys go back in reverse order)"); await ctx.close(); }
+  ok(same(before, await snap(page)), "Undo succeeds with storage nearly full (a key that shrinks goes back before one that grows)"); await ctx.close(); }
+{ const { ctx, page } = await fresh(); await seed(page, { "lf-1b-m": LONG, "lf-seen": "[1]" }); await page.reload(); await page.waitForTimeout(300);
+  const before = await snap(page); await openSW(page); await pasteImport(page, mkDoc({ "lf-1a-m": "y".repeat(4000), "lf-1b-m": "short" })); await page.check('input[name="sw-r-notes"][value="file"]');
+  await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(800);
+  await installQuota(page, {}); await page.evaluate(() => window.__qcap(window.__qsize() + 200));
+  await openSW(page); await page.click('[data-sw="undo"]'); await Promise.all([page.waitForEvent("load", { timeout: 5000 }).catch(() => null), page.click('[data-sw="undo"]')]); await page.waitForTimeout(800);
+  ok(same(before, await snap(page)), "Undo succeeds when the key that grows comes first in the file and storage is tight"); await ctx.close(); }
+{ const { ctx, page } = await fresh(); await seed(page, { "lf-1b-m": LONG, "lf-seen": "[1]" }); await page.reload(); await page.waitForTimeout(300);
+  await openSW(page); await pasteImport(page, rollbackFile); await page.check('input[name="sw-r-notes"][value="file"]');
+  await installQuota(page, { capAfterUndo: 100, tight: true }); await page.click('[data-sw="apply"]'); await page.waitForTimeout(300);
+  const f = await page.evaluate(() => ({ d: document.activeElement.getAttribute("aria-describedby"), t: document.activeElement.textContent, u: document.querySelector("#sw-h-undo").parentElement.querySelector("p").textContent }));
+  ok(f.d === "sw-m-in" && /Undo/.test(f.t), "after an unclean rollback the focused Undo button is described by the message (" + f.d + ")");
+  ok(/An import did not finish/.test(f.u) && !/item/.test(f.u), "and the Undo section says the import did not finish, with no count: " + f.u); await ctx.close(); }
 { const { ctx, page } = await fresh(); await seed(page, { "lf-conf": "oops" }); await page.reload(); await page.waitForTimeout(300);
   const n = await page.evaluate(() => { const r = window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { "lf-conf": '{"1":3,"2":1,"3":2}' } })); return window.__sw.swPlan(r.F, { ticks: "file" }).things; });
   ok(n === 1, "a different key taken from the file counts as 1 thing (" + n + ")"); await ctx.close(); }
