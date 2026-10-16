@@ -89,8 +89,10 @@ async function j1(page, calm) {
   const T22 = await page.evaluate(() => window.__x.PLAY[window.__x.SCI["2.2"]].t);
   await page.evaluate(() => { location.hash = "#read-2.2"; });
   ok(await hashIs(page, "#read-2.2") && await until(page, t => document.getElementById("rd-title")?.textContent.trim() === t, T22), "a hash change opens 2.2 with its own title: " + T22);
+  ok(await store(page, "lf-read") === "2.2", "lf-read follows the hash to 2.2");
   await page.goBack(); await settle(page);
   ok(await hashIs(page, "#read-1.3") && await until(page, () => document.getElementById("rd-title")?.textContent.trim() === "The witches greet Macbeth and Banquo"), "back restores 1.3 and its title");
+  ok(await store(page, "lf-read") === "1.3", "lf-read follows back to 1.3");
   ok(await page.evaluate(() => !!document.querySelector('.rd-sc.on[data-rsc="2"]')), "back restores the 1.3 index button as current");
   // trace
   await page.click('.rd-side [data-openev="3"]');
@@ -218,8 +220,12 @@ async function j5(page) {
   await here("#steps-exam", "exam", "exam");
   await here("#steps-teachers", "teachers", "teachers");
   // an unknown sub-page falls back to its parent
-  await page.evaluate(() => { location.hash = "#steps-quotes-nonsense"; }); await until(page, () => document.querySelector("#s7-body .s7page")?.dataset.page === "quotes");
-  ok(await page_(page) === "quotes", "#steps-quotes-nonsense falls back to quotes");
+  // an unknown sub-page falls back to its parent, the address bar is corrected and the parent is saved
+  for (const [h, want, fix, last] of [["#steps-quotes-nonsense", "quotes", "#steps-quotes", "quotes"], ["#steps-story-nonsense", "story", "#steps-story", "story"], ["#steps-nonsense", "start", "#steps", "start"]]) {
+    await page.evaluate(() => { location.hash = "#steps-exam"; }); await until(page, () => document.querySelector("#s7-body .s7page")?.dataset.page === "exam");
+    await page.evaluate(h => { location.hash = h; }, h); await until(page, w => document.querySelector("#s7-body .s7page")?.dataset.page === w, want);
+    ok(await page_(page) === want && await hashIs(page, fix) && await store(page, "lf7-last") === last, `${h} → ${want}, address ${fix}, lf7-last ${last}`);
+  }
   // card then back
   await page.evaluate(() => { location.hash = "#steps-quotes"; }); await until(page, () => document.querySelector("#s7-body .s7page")?.dataset.page === "quotes");
   const first = await page.getAttribute("[data-s7q]", "data-s7q");
@@ -239,6 +245,11 @@ async function j5(page) {
   ok(await hashIs(page, "#home"), "full site goes to #home");
   ok(await store(page, "lf7-on") === "0", "lf7-on is 0");
   ok(await page.evaluate(() => document.getElementById("s7pill").hidden), "pill hidden again");
+  // “Read it in the play” from a Step by step quotation card remembers its scene
+  await page.evaluate(() => { location.hash = "#steps-quotes-vaulting"; }); await until(page, () => document.querySelector("#s7-body .s7page")?.dataset.page === "quotes-one");
+  await page.keyboard.press("3");
+  const rd = page.locator("#s7-body [data-s7read]"); const sc = await rd.getAttribute("data-s7read"); await rd.scrollIntoViewIfNeeded(); await rd.click();
+  ok(await hashIs(page, "#read-" + sc) && await store(page, "lf-read") === sc, "“Read it in the play” opens #read-" + sc + " and lf-read is " + sc);
 }
 // ---------- J6: keyboard dialogues ----------
 async function j6(page) {
@@ -277,22 +288,37 @@ async function j6(page) {
   ok(await until(page, () => document.getElementById("dlg-sw").open), "Enter on Saved work opens its dialogue");
   await page.keyboard.press("Escape");
   ok(!(await open(page)).length && await until(page, () => document.activeElement.id === "t-display"), "Escape closes it and focus returns to Display");
-  // KNOWN ISSUE: with the Search button, “3.4” and Enter should go to #e16 and close the dialogue, but it reopens.
-  // Going to #e16 is a hard check; only the reopening is the known issue.
+  // search opened with the button: Enter on “3.4” goes to #e16 and the dialogue stays closed
   await page.evaluate(() => { location.hash = "#home"; }); await hashIs(page, "#home");
   await page.click("#t-search"); await page.keyboard.type("3.4"); await page.keyboard.press("Enter");
-  const jumped = await hashIs(page, "#e16");
-  ok(jumped, "Enter on “3.4” in search goes to #e16");
-  await page.waitForTimeout(400);   // the reopening, when it happens, comes after the jump
-  if (!jumped) { /* already failed above: nothing to say about the dialogue */ }
-  else if ((await open(page)).includes("dlg-search")) {
-    KNOWN.push("search opened with the button: the dialogue reopens after Enter on “3.4”");
-    console.log("  ! known issue: " + KNOWN[0]);
-  } else {
-    fixed = true;
-    console.log("  ✓ search closes after Enter on “3.4”");
-    console.log("  !!! known issue no longer reproduces: remove it from the KNOWN array in tools/check-journeys.mjs");
-  }
+  ok(await hashIs(page, "#e16"), "Enter on “3.4” in search goes to #e16");
+  await page.waitForTimeout(400);   // a reopening would come after the jump
+  ok(!(await open(page)).length && await activeId(page) === "t-search", "search stays closed and focus returns to the Search button");
+}
+
+// ---------- J7: a deep-linked scene is remembered; a gloss near the bottom of a phone screen ----------
+async function j7(page) {
+  ok(await store(page, "lf-read") === "2.2", "a deep link to #read-2.2 sets lf-read");
+  await page.click("#home-btn"); await page.reload(); await page.waitForSelector("#tab-read");
+  await page.click("#tab-read");
+  const T22 = await page.evaluate(() => window.__x.PLAY[window.__x.SCI["2.2"]].t);
+  ok(await hashIs(page, "#read-2.2") && await until(page, t => document.getElementById("rd-title")?.textContent.trim() === t, T22), "after a reload the Play tab reopens 2.2");
+  // tap mode: put a glossed word 40px above the bottom edge, then click it
+  const gw = page.locator('#rd-text .gw[data-gw="6"]'); await gw.scrollIntoViewIfNeeded(); await settle(page);
+  const wb = await gw.boundingBox(); await page.mouse.wheel(0, wb.y - (844 - 40)); await settle(page);
+  await gw.click();
+  const g = () => page.evaluate(() => { const p = document.getElementById("gpop"), w = document.querySelector('#rd-text .gw[data-gw="6"]').getBoundingClientRect(), r = p.getBoundingClientRect(); return { hidden: p.hidden, top: r.top, bottom: r.bottom, wt: w.top, ih: innerHeight }; });
+  let r = await g();
+  ok(!r.hidden && r.top >= 0 && r.bottom <= r.ih && r.bottom <= r.wt, `the popover opens above the word, on screen (${Math.round(r.top)}–${Math.round(r.bottom)} of ${r.ih})`);
+  await page.mouse.wheel(0, 150); await settle(page); r = await g();
+  ok(!r.hidden, "a small scroll keeps the popover open");
+  await page.mouse.wheel(0, 2000); await settle(page); r = await g();
+  ok(r.hidden, "scrolling the word off screen closes it");
+  // margin mode on a phone: the glossary sits below the play, so a tap must not jump the page there
+  await page.click('[data-rgl="margin"]'); await settle(page);
+  const m = page.locator('#rd-text .gw[data-gw="6"]'); await m.scrollIntoViewIfNeeded(); await settle(page);
+  const y0 = await page.evaluate(() => scrollY); await m.click(); await settle(page);
+  ok(await page.evaluate(y => Math.abs(scrollY - y) < 4 && !document.getElementById("gpop").hidden, y0), "margin mode at 390px: the page stays put and the popover shows");
 }
 
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
@@ -306,6 +332,7 @@ await run("J4 reload and return (390px)", { hash: "#home", viewport: { width: 39
 await run("J4 reopens on Step by step", { init: () => { try { if (!localStorage.getItem("lf7-on")) { localStorage.setItem("lf7-on", "1"); localStorage.setItem("lf7-last", "extract-sleep"); } } catch {} } }, j4c);
 await run("J5 Step by step deep links", { hash: "#steps" }, j5);
 await run("J6 keyboard dialogues", { hash: "#home" }, j6);
+await run("J7 deep link and a gloss near the bottom (390px)", { hash: "#read-2.2", viewport: { width: 390, height: 844 } }, j7);
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));
