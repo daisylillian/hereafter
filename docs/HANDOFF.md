@@ -42,7 +42,7 @@ If a write fails part-way, the import is rolled back from the safety copy.
 - `tools/check-savedwork.mjs`: `npm run check:savedwork` builds the page and tests export, import, merge, undo, blocked storage and bad files in a browser.
 - Not stage patches: no existing function is wrapped. The view lists in `setView` and `routeHash` are untouched.
 
-**One-line edits to existing files.** `src/core/01-glyphs-state.js` (`lsSet` calls `swFail(e)` when a write fails), `src/markup/02-header.html` (the Display panel button), `src/markup/03-views.html` (the warning paragraph and the dialogue), `src/stages/stage9.js` (the bookplate and How to use entries), `src/manifest.txt` and `package.json` (the new script).
+**One-line edits to existing files.** `src/core/01-glyphs-state.js` (`lsSet` calls `swFail(e)` when a write fails), `src/markup/02-header.html` (the Display panel button), `src/markup/03-views.html` (the warning paragraph and the dialogue), `src/stages/stage9.js` (the bookplate button, in `bind9`), `src/manifest.txt` and `package.json` (the new script). The How to use entry is not an edit: `savedwork.js` pushes it into `HOWTO`/`HT5`, as stages 3 to 7 do.
 
 **Keys.** `lf-ver` holds the saved-data version (1 is the shape as of version 55; missing means 1). Keys starting `lf-sw-` are reserved for this feature (`lf-sw-undo`, `lf-sw-return`, `lf-sw-probe`) and are never exported or imported.
 
