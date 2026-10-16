@@ -27,6 +27,8 @@ Live: https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti
 | `docs/brief/` | The improvement brief (five files) that the roadmap was built from. |
 | `src/features/` | Saved work (export, import, undo, storage warning), written as its own pieces. |
 | `tools/check-savedwork.mjs` | Checks saved work in a browser (`npm run check:savedwork`). |
+| `tools/check-journeys.mjs` | Journey checks with real clicks (`npm run check:journeys`). |
+| `tools/shots.mjs`, `tools/png.mjs` | Compares scene illustrations with the last commit (`npm run shots`). |
 | `tools/check.mjs` | Checks: quotations against the play text, then every view and scene in a browser. |
 | `tools/build.mjs` | Joins `src/` into `dist/hereafter.html` (`npm run build`). `npm run verify` checks the built page is up to date. |
 | `tools/from-artifact.py` | Turns a saved copy of the live artifact into a plain page, for comparing with `dist/hereafter.html`. |
@@ -38,7 +40,13 @@ npm install        # first time only (installs Playwright)
 npm run check      # builds dist/hereafter.html from src/, then checks it
 ```
 
+`npm run check` also runs the journeys (real clicks through the main routes; `npm run check:journeys` runs them alone).
+
 To check saved work (export, import, undo, blocked storage): `npm run check:savedwork`.
+
+To compare every scene illustration with the last commit (still and mid-animation): `npm run shots`. It exits 1 and writes before/after/diff images if any scene changed.
+
+GitHub runs verify, check and check:savedwork on pushes to main and on pull requests.
 
 To rebuild without checking: `npm run build`. To confirm `dist/` is up to date: `npm run verify`.
 

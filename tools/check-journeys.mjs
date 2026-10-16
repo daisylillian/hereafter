@@ -1,0 +1,312 @@
+// Journey checks: real clicks and keys through the main routes a pupil takes. Run: npm run check:journeys
+// (builds dist/hereafter.html first), or on any built page: node tools/check-journeys.mjs <page.html>. Needs Playwright + Chromium; set CHROMIUM=/opt/pw-browsers/chromium if needed.
+// Several stages grab clicks in the capture phase, so every action here is a real click or key press.
+// window.__x is only used to read state (and to pick a quiz answer).
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+let pw; try { pw = require("playwright"); } catch { try { pw = require("/opt/npm-tools/node_modules/playwright"); } catch { pw = require("/opt/node22/lib/node_modules/playwright"); } }
+const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereafter.html", import.meta.url);
+let html = readFileSync(SRC, "utf8");
+const MARK = "/* ================= INIT ================= */";
+if (!html.includes(MARK)) throw new Error("INIT marker not found");
+html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI};\n" + MARK);
+const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
+process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
+const FILE = join(dir, "test.html");
+writeFileSync(FILE, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
+const URL_ = pathToFileURL(FILE).href;
+const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
+
+let checks = 0, failures = 0, runs = 0, passed = 0;
+const ok = (c, m) => { checks++; if (c) console.log("  ✓ " + m); else { failures++; console.log("  ✗ " + m); } };
+const KNOWN = [];   // known issues that still reproduce: reported, never counted as failures
+let fixed = false;  // a known issue that no longer reproduces
+const T0 = Date.now();
+
+// Smooth scrolling fires scroll events, and a scroll hides the gloss popover: wait until the page stops moving.
+const settle = p => p.evaluate(() => new Promise(r => { let l = -1, s = 0, n = 0; const t = () => { if (scrollY === l) { if (++s >= 3) return r(); } else { s = 0; l = scrollY; } if (++n > 120) return r(); requestAnimationFrame(t); }; t(); }));
+const hashIs = async (page, h) => { try { await page.waitForFunction(h => location.hash === h, h, { timeout: 3000 }); return true; } catch { return false; } };
+const until = async (page, fn, arg) => { try { await page.waitForFunction(fn, arg, { timeout: 3000 }); return true; } catch { return false; } };
+const text = (page, sel) => page.evaluate(s => { const e = document.querySelector(s); return e ? e.textContent.trim() : null; }, sel);
+const store = (page, k) => page.evaluate(k => localStorage.getItem(k), k);
+const open = page => page.evaluate(() => [...document.querySelectorAll("dialog[open]")].map(d => d.id));
+const activeId = page => page.evaluate(() => document.activeElement?.id || null);
+const page_ = page => page.evaluate(() => { const e = document.querySelector("#s7-body .s7page"); return e ? e.dataset.page : null; });
+
+// One fresh context per journey run, so no saved work leaks between them.
+async function run(name, opts, fn) {
+  runs++; const before = failures;
+  console.log(`\n${name}`);
+  const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1280, height: 900 }, reducedMotion: opts.rm || "no-preference", permissions: opts.permissions || [] });
+  ctx.setDefaultTimeout(5000);   // fail quickly: a missing element should not hold the run for 30 s
+  if (opts.init) await ctx.addInitScript(opts.init);
+  const page = await ctx.newPage(); const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  page.on("console", m => { if (m.type() === "error" && !/fonts|ERR_FAILED|net::/.test(m.text())) errors.push(m.text()); });
+  await page.route("**/fonts.googleapis.com/**", r => r.abort());
+  await page.route("**/fonts.gstatic.com/**", r => r.abort());
+  try {
+    await page.goto(URL_ + (opts.hash || "")); await page.waitForSelector("#t-help", { state: "attached" });
+    await fn(page, ctx);
+  } catch (e) { ok(false, "stopped early: " + String(e.message).split("\n")[0]); }
+  ok(!errors.length, "no page or console errors" + (errors.length ? ": " + [...new Set(errors)].join(" | ") : ""));
+  await ctx.close();
+  if (failures === before) passed++;
+}
+
+// ---------- J1: scene, gloss, quotation, trace, back ----------
+async function j1(page, calm) {
+  const X = await page.evaluate(() => ({ g0: window.__x.PLAY[window.__x.SCI["1.3"]].g[0][0] }));
+  if (calm) {
+    await page.click("#t-display"); await page.click("#t-calm"); await page.click("#t-display");
+    ok(await page.evaluate(() => document.documentElement.dataset.calm) === "1", "Calm is on (<html data-calm=\"1\">)");
+  }
+  await page.click("#tab-read"); await page.click('.rd-sc[data-rsc="2"]'); await settle(page);
+  ok(await hashIs(page, "#read-1.3"), "scene index opens #read-1.3");
+  ok(await text(page, "#rd-title") === "The witches greet Macbeth and Banquo", "scene title: " + await text(page, "#rd-title"));
+  ok(await store(page, "lf-read") === "1.3", "lf-read remembers 1.3");
+  ok(await page.evaluate(() => !!document.querySelector(".view:not([hidden]) .vig-svg")), "illustration present");
+  // gloss: scroll first and wait, or the scroll after the click hides the popover
+  const gw = page.locator('#rd-text .gw[data-gw="0"]'); await gw.scrollIntoViewIfNeeded(); await settle(page); await gw.click();
+  ok(await page.evaluate(() => document.getElementById("gpop")?.hidden === false), "clicking a glossed word opens the popover");
+  ok(await page.evaluate(() => document.querySelector("#gpop b")?.textContent) === X.g0, "popover headword is “" + X.g0 + "”");
+  ok(await page.evaluate(() => document.getElementById("gpop")?.dataset.gi) === "0", "popover is for gloss 0");
+  await page.keyboard.press("Escape");
+  ok(await page.evaluate(() => document.getElementById("gpop")?.hidden === true), "Escape closes the popover");
+  // quotation
+  await page.click('#rd-text .rl[data-r="2"]', { position: { x: 4, y: 4 } });
+  ok(await page.isVisible("#rd-bar") && (await text(page, "#rd-bar")).startsWith("1.3.1 · 1 line"), "line selected, bar says: " + (await text(page, "#rd-bar")).slice(0, 20));
+  ok(await page.evaluate(() => document.querySelector('#rd-text .rl[data-r="2"]').classList.contains("sel")), "selected row has .sel");
+  await page.click('#rd-bar [data-rb="save"]');
+  ok(await text(page, '#rd-bar [data-rb="save"]') === "Saved", "Save button reads Saved");
+  const mine = JSON.parse(await store(page, "lf-mine") || "[]")[0] || {};
+  ok(mine.t === "Where hast thou been, sister?" && mine.sp === "FIRST WITCH" && mine.ref === "1.3.1" && mine.sc === "1.3", "lf-mine holds the line with speaker, reference and scene");
+  // another scene by hash, then back: the first scene, its title and its index button come back
+  const T22 = await page.evaluate(() => window.__x.PLAY[window.__x.SCI["2.2"]].t);
+  await page.evaluate(() => { location.hash = "#read-2.2"; });
+  ok(await hashIs(page, "#read-2.2") && await until(page, t => document.getElementById("rd-title")?.textContent.trim() === t, T22), "a hash change opens 2.2 with its own title: " + T22);
+  await page.goBack(); await settle(page);
+  ok(await hashIs(page, "#read-1.3") && await until(page, () => document.getElementById("rd-title")?.textContent.trim() === "The witches greet Macbeth and Banquo"), "back restores 1.3 and its title");
+  ok(await page.evaluate(() => !!document.querySelector('.rd-sc.on[data-rsc="2"]')), "back restores the 1.3 index button as current");
+  // trace
+  await page.click('.rd-side [data-openev="3"]');
+  ok(await hashIs(page, "#e3"), "timeline link goes to #e3");
+  ok(await page.evaluate(() => !document.getElementById("view-timeline").hidden && document.getElementById("view-read").hidden && document.getElementById("rd-bar").hidden), "timeline shown, Play hidden, bar hidden");
+  const tr = await page.getAttribute("#view-timeline .btn[data-trace]", "data-trace");
+  await page.click("#view-timeline .btn[data-trace]");
+  ok(await hashIs(page, "#trace-" + tr.replace(":", "-")), "trace link goes to #trace-" + tr.replace(":", "-"));
+  ok(await page.evaluate(() => !document.getElementById("thread-block").hidden), "thread block shown");
+  ok(await page.evaluate(t => !!document.querySelector(`#view-trace .pick[data-trace="${t}"][aria-pressed="true"]`), tr), "picker shows " + tr + " as pressed");
+  ok((await text(page, "#trail")).toLowerCase().includes(tr.split(":")[1]), "trail mentions “" + tr.split(":")[1] + "”");
+  // back and forward
+  await page.goBack(); ok(await hashIs(page, "#e3") && await page.evaluate(() => !document.getElementById("view-timeline").hidden), "back: timeline");
+  await page.goBack(); await settle(page); ok(await hashIs(page, "#read-1.3") && await until(page, () => document.getElementById("rd-title")?.textContent.trim() === "The witches greet Macbeth and Banquo"), "back again: the scene, right title");
+  await page.goForward(); ok(await hashIs(page, "#e3"), "forward: #e3");
+  // my quotations
+  await page.click("#tab-quotes"); await page.click('[data-qv="mine"]');
+  ok((await text(page, '[data-qv="mine"]')).endsWith(" 1"), "My quotations tab counts 1");
+  const q = await text(page, "#qv-main");
+  ok(q.includes("Where hast thou been, sister?") && q.includes("1.3.1"), "saved line listed with its reference");
+  await page.click('[data-mine-read="0"]');
+  ok(await hashIs(page, "#read-1.3"), "“read in scene” returns to #read-1.3");
+  ok(await until(page, () => !!document.querySelector('.rl.flash[data-r="2"]')), "the saved line flashes");
+}
+
+// ---------- J2: quiz feedback ----------
+async function j2(page, pick) {
+  ok(/1 of 10$/.test(await text(page, "#qz-main .qz-kind")), "first question reads: " + await text(page, "#qz-main .qz-kind"));
+  const k = await page.evaluate(p => { const q = window.__x.QZ.qs[window.__x.QZ.k]; const i = q.opts.indexOf(q.ans); return p === "right" ? i : (i + 1) % q.opts.length; }, pick);
+  await page.click(`[data-qz-opt="${k}"]`);
+  const r = await page.evaluate(() => ({
+    fb: document.querySelector("#qz-main .qz-fb")?.className, mono: document.querySelector("#qz-main .qz-fb .mono")?.textContent.trim(), fbt: document.querySelector("#qz-main .qz-fb")?.textContent,
+    right: document.querySelector("#qz-main .qz-opt.right")?.textContent, wrong: !!document.querySelector("#qz-main .qz-opt.wrong"),
+    dis: [...document.querySelectorAll("#qz-main .qz-opt")].every(b => b.disabled), dot: document.querySelector("#qz-main .score i")?.className, ev: !!document.querySelector("#qz-main .qz-fb [data-openev]"),
+  }));
+  if (pick === "right") {
+    ok(/\bgood\b/.test(r.fb) && r.mono === "Correct", "right answer: green feedback, “Correct”");
+  } else {
+    ok(/\bbad\b/.test(r.fb), "wrong answer: .qz-fb.bad");
+    ok(r.fbt.includes("Not quite · the answer is " + r.right.slice(1)), "feedback names the answer: " + r.mono);
+    ok(r.wrong && await page.evaluate(k => document.querySelectorAll("#qz-main .qz-opt")[k].classList.contains("wrong"), k), "clicked option marked wrong");
+  }
+  ok(r.dis, "every option is disabled");
+  const want = pick === "right" ? "ok" : "no";
+  ok(new RegExp("\\b" + want + "\\b").test(r.dot) && !new RegExp("\\b" + (want === "ok" ? "no" : "ok") + "\\b").test(r.dot), "first score dot is " + want + " (" + r.dot + ")");
+  ok(r.ev, "feedback links to the timeline");
+  await page.click("[data-qz-next]");
+  ok(/2 of 10$/.test(await text(page, "#qz-main .qz-kind")), "next reads: " + await text(page, "#qz-main .qz-kind"));
+  for (let i = 1; i < 10; i++) { await page.click('[data-qz-opt="0"]'); await page.click("[data-qz-next]"); }
+  ok(await until(page, () => /Round complete/.test(document.getElementById("qz-main").textContent)), "round completes");
+  const end = await page.evaluate(() => ({ t: document.getElementById("qz-main").textContent, ok: document.querySelectorAll("#qz-main .score i.ok").length }));
+  const n = +(end.t.match(/Round complete\s*(\d+)\s*\/\s*10/) || [])[1];
+  ok(n >= 0 && n === end.ok, `score ${n}/10 matches ${end.ok} green dots`);
+  ok(await store(page, "lf-best") === String(n), "lf-best is " + n);
+}
+
+// ---------- J3: save and restore a paragraph ----------
+async function j3(page) {
+  const S = ["Shakespeare presents Macbeth as ambitious.", "He calls it his ‘vaulting ambition’.", "This shows desire outrunning judgement.", "It links to his fall."];
+  const keys = ["a", "e", "x", "c"].map(s => "pb-ambition-" + s);
+  await page.click('#s7pb .s7rounds [data-s7round="4"]');
+  const vis = await page.$$eval("#s7pb textarea[data-s7n]", t => t.filter(x => x.offsetParent).map(x => x.dataset.s7n));
+  ok(JSON.stringify(vis) === JSON.stringify(keys), "round 4 shows four boxes: " + vis.join(", "));
+  for (let i = 0; i < 4; i++) await page.fill(`#s7pb textarea[data-s7n="${keys[i]}"]`, S[i]);
+  const got = await page.evaluate(k => k.map(x => localStorage.getItem("lf7-n-" + x)), keys);
+  ok(JSON.stringify(got) === JSON.stringify(S), "each box is saved as lf7-n-…");
+  ok(await store(page, "lf7-round") === "4", "lf7-round is 4");
+  await page.reload(); await page.waitForSelector("#s7pb textarea[data-s7n]");
+  ok(await page.evaluate(() => location.hash) === "#steps-write", "reload keeps #steps-write");
+  const back = []; for (const k of keys) back.push(await page.inputValue(`#s7pb textarea[data-s7n="${k}"]`));
+  ok(JSON.stringify(back) === JSON.stringify(S), "every box restored after reload");
+  await page.locator(`#s7pb textarea[data-s7n="${keys[0]}"]`).press("End"); await page.keyboard.type(" More.");
+  ok(await store(page, "lf7-n-" + keys[0]) === S[0] + " More.", "typing updates storage");
+  await page.click('[data-s7copy="pb-ambition"]');
+  ok(await until(page, () => document.querySelector('[data-s7copy="pb-ambition"]').textContent.trim() === "Copied"), "Copy button reads Copied");
+  const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => null);
+  ok(clip === [S[0] + " More.", S[1], S[2], S[3]].join(" "), "clipboard holds the four sentences joined by spaces");
+}
+
+// ---------- J4: reload and return ----------
+async function j4(page) {
+  await page.evaluate(() => { location.hash = "#read-2.2"; }); await page.reload(); await page.waitForSelector("#rd-title");   // a hash-only goto would not reload
+  await page.click('[data-rgl="margin"]'); await page.reload(); await page.waitForSelector("#rd-title");
+  ok(await page.evaluate(() => location.hash) === "#read-2.2", "reload keeps #read-2.2");
+  const t22 = await page.evaluate(() => window.__x.PLAY[window.__x.SCI["2.2"]].t);
+  ok(await text(page, "#rd-title") === t22, "and shows the 2.2 scene: " + t22);
+  ok(await page.getAttribute('[data-rgl="margin"]', "aria-pressed") === "true", "margin glosses stay on");
+  ok(await page.evaluate(() => !!document.querySelector(".rd-gl")), "margin glosses drawn");
+  ok(await store(page, "lf-rgl") === "margin", "lf-rgl is margin");
+  // ribbon
+  await page.evaluate(() => { location.hash = "#read-2.1"; }); await hashIs(page, "#read-2.1");
+  const label = "2.1 · Banquo’s unease and the dagger";
+  await page.click(".s9-ribbon");
+  ok(await page.getAttribute(".s9-ribbon", "aria-pressed") === "true", "ribbon laid");
+  const rb = JSON.parse(await store(page, "lf9-ribbon") || "{}");
+  ok(rb.h === "#read-2.1" && rb.l === label, "lf9-ribbon holds the place: " + rb.l);
+  ok(await page.isVisible("#egg"), "first-time note shown"); await page.click("#egg [data-eggclose]");
+  await page.click("#home-btn"); await page.reload(); await page.waitForSelector("[data-s9back]");
+  ok((await text(page, "[data-s9back]")) === label + " →", "home offers: " + await text(page, "[data-s9back]"));
+  await page.click("[data-s9back]");
+  ok(await hashIs(page, "#read-2.1"), "back to #read-2.1");
+  ok(await until(page, () => !document.getElementById("view-read").hidden), "Play view shown");
+  ok(await until(page, () => document.querySelector(".s9-ribbon")?.getAttribute("aria-pressed") === "true"), "ribbon still laid");
+}
+async function j4c(page) {
+  ok(await page.evaluate(() => window.__x.S.view) === "steps", "lf7-on opens Step by step");
+  ok(await page_(page) === "extract", "on the last page, extract");
+}
+
+// ---------- J5: Step by step deep links ----------
+async function j5(page) {
+  const here = async (h, want, tab, extra) => {
+    await page.evaluate(h => { location.hash = h; }, h);
+    await until(page, w => document.querySelector("#s7-body .s7page")?.dataset.page === w, want);
+    const r = await page.evaluate(() => ({ p: document.querySelector("#s7-body .s7page")?.dataset.page, a: document.querySelector('#s7tabs [aria-current="page"]')?.dataset.s7go, last: localStorage.getItem("lf7-last"), sbs: document.documentElement.dataset.sbs }));
+    ok(r.p === want && r.a === tab && r.sbs === "1" && r.last === (h === "#steps" ? "start" : h.slice(7)), `${h} → ${r.p}, tab ${r.a}, lf7-last ${r.last}`);
+    if (extra) ok(await extra(), `${h}: ${extra.label}`);
+  };
+  await here("#steps", "start", "start");
+  await here("#steps-story", "story", "story");
+  await here("#steps-quotes", "quotes", "quotes");
+  await here("#steps-quotes-vaulting", "quotes-one", "quotes", Object.assign(async () => await text(page, "#s7h1") === "Explode the quote", { label: "heading is “Explode the quote”" }));
+  await here("#steps-extract-sleep", "extract", "extract", Object.assign(() => page.evaluate(() => document.querySelector('[data-s7x="sleep"]')?.getAttribute("aria-pressed") === "true"), { label: "sleep extract picked" }));
+  await here("#steps-write", "write", "write");
+  await here("#steps-exam", "exam", "exam");
+  await here("#steps-teachers", "teachers", "teachers");
+  // an unknown sub-page falls back to its parent
+  await page.evaluate(() => { location.hash = "#steps-quotes-nonsense"; }); await until(page, () => document.querySelector("#s7-body .s7page")?.dataset.page === "quotes");
+  ok(await page_(page) === "quotes", "#steps-quotes-nonsense falls back to quotes");
+  // card then back
+  await page.evaluate(() => { location.hash = "#steps-quotes"; }); await until(page, () => document.querySelector("#s7-body .s7page")?.dataset.page === "quotes");
+  const first = await page.getAttribute("[data-s7q]", "data-s7q");
+  await page.click("[data-s7q]");
+  ok(await hashIs(page, "#steps-quotes-" + first), "first card (" + first + ") opens #steps-quotes-" + first);
+  await page.goBack(); ok(await hashIs(page, "#steps-quotes"), "back returns to #steps-quotes");
+  // the way-back pill: hidden at tier 1, offered from tier 3
+  await page.evaluate(() => { location.hash = "#steps-extract-sleep"; }); await until(page, () => document.querySelector("#s7-body .s7page")?.dataset.page === "extract");
+  ok(await page.evaluate(() => document.getElementById("s7pill").hidden && !document.querySelector('#s7-body [data-view-go="extract"]').offsetParent), "at tier 1 the pill and the full-site link are hidden");
+  await page.keyboard.press("3");
+  const go = page.locator('#s7-body [data-view-go="extract"]'); await go.scrollIntoViewIfNeeded(); await go.click();
+  ok(await hashIs(page, "#extract"), "“open in the full site” goes to #extract");
+  ok(await until(page, () => !document.getElementById("s7pill").hidden), "pill shown at tier 3");
+  await page.click("#s7pill");
+  ok(await hashIs(page, "#steps-extract-sleep"), "pill returns to #steps-extract-sleep");
+  await page.click("#t-full");
+  ok(await hashIs(page, "#home"), "full site goes to #home");
+  ok(await store(page, "lf7-on") === "0", "lf7-on is 0");
+  ok(await page.evaluate(() => document.getElementById("s7pill").hidden), "pill hidden again");
+}
+// ---------- J6: keyboard dialogues ----------
+async function j6(page) {
+  await page.focus("body").catch(() => {}); await page.evaluate(() => document.activeElement && document.activeElement.blur());
+  await page.keyboard.press("?");
+  ok((await open(page)).join() === "dlg-help", "? opens help");
+  await page.keyboard.press("Escape"); ok(!(await open(page)).length, "Escape closes it");
+  await page.focus("#t-help"); await page.keyboard.press("Enter");
+  ok((await open(page)).join() === "dlg-help", "Enter on Help opens it");
+  await page.keyboard.press("Escape");
+  ok(!(await open(page)).length && await until(page, () => document.activeElement.id === "t-help"), "Escape closes it and focus returns to Help");
+  // search
+  await page.evaluate(() => document.activeElement.blur()); await page.keyboard.press("/");
+  ok((await open(page)).join() === "dlg-search" && await activeId(page) === "srch", "/ opens search with focus in the box");
+  await page.keyboard.type("dagger");
+  ok(await until(page, () => !!document.querySelector("#srch-res button.srch-it")), "typing “dagger” gives results");
+  await page.keyboard.press("Escape"); await page.keyboard.press("Escape");
+  ok(!(await open(page)).length, "Escape twice closes search (the first clears the box)");
+  // reading
+  await page.evaluate(() => { location.hash = "#read-1.3"; }); await hashIs(page, "#read-1.3"); await page.waitForSelector('#rd-text .rl[data-r="2"]');
+  await page.focus('#rd-text .rl[data-r="2"]'); await page.keyboard.press("Enter");
+  ok(await page.isVisible("#rd-bar"), "Enter on a line opens the bar");
+  await page.focus('#rd-text .rl[data-r="2"]'); await page.keyboard.press("Escape");
+  ok(await until(page, () => document.getElementById("rd-bar")?.hidden === true && !document.querySelector("#rd-text .rl.sel")), "Escape on the line clears the selection and hides the bar");
+  await page.focus('#rd-text .rl[data-r="2"]'); await page.keyboard.press("Enter");
+  ok(await page.isVisible("#rd-bar"), "Enter selects the line again");
+  await page.focus('#rd-bar [data-rb="explode"]'); await page.keyboard.press("Enter");
+  ok(await until(page, () => document.getElementById("dlg-explode").open), "Enter on Explode opens its dialogue");
+  await page.keyboard.press("Escape");
+  ok(!(await open(page)).length && await until(page, () => document.activeElement.dataset.rb === "explode"), "Escape closes it and focus returns to Explode");
+  await page.focus("#rd-title"); await page.keyboard.press("ArrowRight");
+  ok(await hashIs(page, "#read-1.4"), "ArrowRight on the title goes to #read-1.4");
+  // saved work
+  await page.focus("#t-display"); await page.keyboard.press("Enter");
+  await page.focus("#display-panel [data-sw-open]"); await page.keyboard.press("Enter");
+  ok(await until(page, () => document.getElementById("dlg-sw").open), "Enter on Saved work opens its dialogue");
+  await page.keyboard.press("Escape");
+  ok(!(await open(page)).length && await until(page, () => document.activeElement.id === "t-display"), "Escape closes it and focus returns to Display");
+  // KNOWN ISSUE: with the Search button, “3.4” and Enter should go to #e16 and close the dialogue, but it reopens.
+  // Going to #e16 is a hard check; only the reopening is the known issue.
+  await page.evaluate(() => { location.hash = "#home"; }); await hashIs(page, "#home");
+  await page.click("#t-search"); await page.keyboard.type("3.4"); await page.keyboard.press("Enter");
+  const jumped = await hashIs(page, "#e16");
+  ok(jumped, "Enter on “3.4” in search goes to #e16");
+  await page.waitForTimeout(400);   // the reopening, when it happens, comes after the jump
+  if (!jumped) { /* already failed above: nothing to say about the dialogue */ }
+  else if ((await open(page)).includes("dlg-search")) {
+    KNOWN.push("search opened with the button: the dialogue reopens after Enter on “3.4”");
+    console.log("  ! known issue: " + KNOWN[0]);
+  } else {
+    fixed = true;
+    console.log("  ✓ search closes after Enter on “3.4”");
+    console.log("  !!! known issue no longer reproduces: remove it from the KNOWN array in tools/check-journeys.mjs");
+  }
+}
+
+await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
+await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
+await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
+await run("J2 quiz, right answer", { hash: "#quiz" }, p => j2(p, "right"));
+await run("J2 quiz, wrong answer", { hash: "#quiz" }, p => j2(p, "wrong"));
+await run("J3 save and restore a paragraph", { hash: "#steps-write", permissions: ["clipboard-read", "clipboard-write"] }, j3);
+await run("J4 reload and return (1280px)", { hash: "#home" }, j4);
+await run("J4 reload and return (390px)", { hash: "#home", viewport: { width: 390, height: 844 } }, j4);
+await run("J4 reopens on Step by step", { init: () => { try { if (!localStorage.getItem("lf7-on")) { localStorage.setItem("lf7-on", "1"); localStorage.setItem("lf7-last", "extract-sleep"); } } catch {} } }, j4c);
+await run("J5 Step by step deep links", { hash: "#steps" }, j5);
+await run("J6 keyboard dialogues", { hash: "#home" }, j6);
+
+await browser.close();
+console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));
+process.exit(failures ? 1 : 0);

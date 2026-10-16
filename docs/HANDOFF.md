@@ -12,6 +12,15 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
+## 16 Oct 2026: the safety net (Phase 4, tooling only, not published)
+Nothing pupils see changed. Playwright is pinned to 1.56.1.
+- `tools/check-journeys.mjs` (`npm run check:journeys`, also the last step of `npm run check`): 11 journey runs, 186 checks, using real clicks and key presses. It can also test any built page: `node tools/check-journeys.mjs <page.html>`. `window.__x` is used only to read state. Expected last line: `Journeys: 11 of 11 passed (… checks), 1 known issue not counted`.
+- **Known issues:** the `KNOWN` array in that file holds issues that still reproduce. They are reported with `!` and never counted as failures. When one is fixed, the run says so: remove its entry.
+- `tools/shots.mjs` (`npm run shots`) renders all 29 illustrations, still (reduced motion) and frame (animations paused at 1.5 s), and compares them with `dist/hereafter.html` at HEAD, rendered in the same browser. Options: `--ref <rev>` (another revision), `--file <page.html>` (any built page), `--out <dir>` (where images go). Changed scenes get `<id>-<mode>-before|after|diff.png`. Exit codes: 0 no change, 1 changed, 2 error. `tools/png.mjs` is its PNG reader and differ. Baselines are not stored.
+- `.github/workflows/check.yml` runs `npm run verify`, `npm run check` and `npm run check:savedwork` on pushes to main and on pull requests.
+- **Gotcha:** capture-phase click listeners with `stopImmediatePropagation` (stages 2 to 8, and `src/core/11-arcs-mine-events.js`) intercept clicks, so a script that calls `element.click()` or dispatches synthetic events can miss the real behaviour. Journeys must use real clicks.
+- **Found, not yet fixed:** see "Found while building it" under Phase 4 in `docs/ROADMAP.md`.
+
 ## 16 Oct 2026: saved work (Phase 3, version 56, live)
 
 **Status.** Built on the branch `claude/hereafter-next-roadmap-item-jj2nwz` (commits `f9f4a31`, `176fc0a` and `49d90cd`; the later two fix what a code review and a pupil-style test found). Daisy hand-checked it on the test link ("it went well") and approved publishing. It is live as version 56 (commit `e31df2b`, which also drops "or the school website" from the dialogue introduction). The artifact declares the `downloads` capability; later redeploys must leave `capabilities` out to keep it.
@@ -213,7 +222,7 @@ The three rows above were added in Phase 3, so they have no line numbers in the 
 - The core: a 24-event timeline (`EV`), the full Arden text `PLAY` (29 scenes, 2,263 lines, 1,658 glosses), 41 booklet `EXTRACTS`, the Year 9 and Year 10 knowledge organisers (`KOQ`, `KO9`, `KO10`), Trace (`TR`), Arcs, People, Prophecies, Quotes (`QB`, 74 quotations), Quiz, Plan, Extract, Classroom, AO guide and Search (`SINDEX`).
 
 ## Code reference
-- **Structure:** one IIFE, split across `src/` (see the map above). Later stages patch earlier renderers (`const _renderX=renderX; renderX=function(){…}`). Stage files sit just before `src/init.js`. The view lists in `setView` and the INIT `routeHash` are hard-coded: add a view there, or wrap `setView`/`routeHash`/`setHash`/`renderAll` as Stages 7 and 8 do.
+- **Structure:** one IIFE, split across `src/` (see the map above). Few stage wraps remain: only `setView`, `setDepth` and `renderHome` are still wrapped (all in `src/stages/stage9.js`). What stages 2 to 8 do add is capture-phase click listeners that use `stopImmediatePropagation`. Stage files sit just before `src/init.js`. The view lists in `setView` and the INIT `routeHash` are hard-coded: add a view there, or wrap `setView` as Stage 9 does.
 - **Routes:** `#e<id>` (timeline event), `#read-<1.1>` (play scene), `#people-<id>`, `#trace-<type>-<id>`, `#context-<sub>`, `#resources-<shelf>`, `#workshop…`, `#steps…`, and plain view names.
 - **Click handling:** Stage 7's capture listener matches `[data-s7…]` with `closest()`, so never put a `data-s7…` attribute on `<html>` or any ancestor element (the root uses `data-sbs`/`data-sbstier`). Avoid the existing class names `.gap`, `.tab` and `.acard`, and the data attributes `data-step`, `data-go`, `data-reveal` and `data-model`.
 - **Glyphs:** `.glyph .r` sets a CSS transform that overrides an SVG `transform` attribute, so wrap the red part in a transformed `<g>`.

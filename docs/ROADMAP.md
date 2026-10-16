@@ -51,10 +51,16 @@
 - ☑ Build it as its own source file (`src/features/savedwork.js`), not as another stage patch.
 - ◐ **Done when:** a pupil can export from the artifact link and import on the school site with nothing lost. Not yet proven: test on the real school site.
 
-## Phase 4: Safety net (P0) ☐
-- ☐ Extend `tools/check.mjs` with key journeys: open a scene → gloss → quotation → trace → back; quiz feedback; save and restore a paragraph; reload and return; Step by step deep links; keyboard dialogue open and close.
-- ☐ Screenshots of each scene's illustration to compare before and after a change.
-- ☐ Optional: run the checks automatically on GitHub after each push.
+## Phase 4: Safety net (P0) ☑ *built 16 Oct; tooling only, nothing pupils see changed*
+- ☑ Key journeys (open a scene → gloss → quotation → trace → back; quiz feedback; save and restore a paragraph; reload and return; Step by step deep links; keyboard dialogue open and close). `tools/check-journeys.mjs`: 11 journey runs, 186 checks, part of `npm run check`.
+- ☑ Screenshots: `npm run shots` compares all 29 illustrations, still and mid-animation, against the last commit. Baselines are not stored.
+- ☑ GitHub Actions (`.github/workflows/check.yml`) runs verify, check and check:savedwork on pushes to main and on pull requests.
+
+**Found while building it (not yet fixed):**
+1. Search reopens itself after pressing Enter when opened with the Search button. Fix: `ev.preventDefault()` in the search Enter branch, `src/core/08-dialogs-control.js`. It is tracked as a known issue in the journeys.
+2. On a phone, a gloss near the bottom of the screen opens off-screen, and scrolling to it hides it.
+3. The Play tab forgets a scene reached by link, back/forward or deep link (`lf-read` is not saved in `routeHash`).
+4. Minor: an unknown Step by step sub-page stays in the address bar and is saved as the last page.
 
 ## Phase 5: Wayfinding and streamlining (P1) ☐
 *Partly done already: the Bindery groups the tabs into four, and the ribbon keeps your place.*
@@ -99,7 +105,7 @@
 The Museum of Macbeth, the Trial of Macbeth, a rhythm lab, extra set-piece illustrations, and a sound score. Sound is impractical in a computer room of 30. Revisit only after phases 2–8.
 
 ## Running throughout, after Phase 4: fold the stages together ☐
-*This needs the Phase 4 safety net, because unlike the split it changes how the code runs.*
+*This needed the Phase 4 safety net, because unlike the split it changes how the code runs. The safety net is now built, so this work is unblocked.*
 - ☐ Whenever a phase works on a feature, fold that feature's stage patches (`const _renderX=renderX; renderX=function(){…}`) into the original function in `src/`. Remove the patch, run `npm run check` and the Phase 4 journeys, and commit that one fold on its own.
 - ☐ Move features out of `src/stages/` into `src/features/` as they are folded. When a stage file is empty, delete it.
 - ☐ Cut the remaining data sets out of the mixed pieces into `src/content/`. `docs/HANDOFF.md` ("Pieces that still mix data and code") lists which can be cut now with the page unchanged, and which need the Phase 4 checks first.
