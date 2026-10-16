@@ -45,7 +45,9 @@
 - ☑ **Export my work** (one file) and **Import my work**, covering every `lf-…lf9-` key. Never silently overwrite: show what will change first.
 - ☑ A version number on saved data, and a safe message when storage is blocked.
 - ☐ Optional: a printable "my notebook" (saved quotations, drafts).
-- ☐ Before going public: confirm with school that the Arden edited text and glosses can be published. Find out how the school website will host the page (an uploaded file or an embed). Decide whether the fonts must work offline.
+- ☑ Before going public: the school has confirmed the Arden edited text can be published. The glosses are Daisy's own (Daisy, 16 Oct).
+- ☑ The fonts do not need to work offline (Daisy, 16 Oct).
+- ☐ Find out how the school website will host the page (an uploaded file or an embed).
 - ☑ Build it as its own source file (`src/features/savedwork.js`), not as another stage patch.
 - ◐ **Done when:** a pupil can export from the artifact link and import on the school site with nothing lost. Not yet proven: test on the real school site.
 

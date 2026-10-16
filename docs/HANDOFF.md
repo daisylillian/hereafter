@@ -228,7 +228,7 @@ The three rows above were added in Phase 3, so they have no line numbers in the 
 - Step by step's "Print this page" depends on the browser allowing printing from the artifact frame.
 - With 16 tabs the masthead wraps at about 1300px (the Bindery groups help).
 - Saved work can now be exported and imported (Phase 3, live in version 56). Bad values already stored in a browser (not from a file) can still break views, because the page trusts what it reads from storage.
-- **Before the move to the school website:** check with school. The Arden edited text and glosses are under copyright, so check with school before the page is public.
+- **Before the move to the school website:** the school has confirmed the Arden edited text can be published, and the glosses are Daisy's own. The fonts do not need to work offline. Still to find out: how the school website will host the page (an uploaded file or an embed). (Daisy, 16 Oct 2026.)
 
 ## Ideas not built (from earlier rounds)
 - "Mark my paragraph" / "Ask Claude" (needs the `sample` capability; signed-in viewers only).
