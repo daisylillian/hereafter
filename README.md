@@ -53,3 +53,4 @@ Each published version is a commit. Add a row here whenever the live artifact is
 | 51 | 11 Oct 2026 | `838a5e5` | Baseline: the page as live before the repository existed (Stage 9, the Bindery) |
 | 54 | 15 Oct 2026 | `5a44caa` | Editorial corrections and game-marking fixes; checks added |
 | 55 | 15 Oct 2026 | `5fa3727` | Published from the build (`dist/hereafter.html`); the page is split into `src/`. No visible change |
+| 56 | 16 Oct 2026 | `e31df2b` | Saved work (Phase 3): save or move my work to a file or as text, import with preview and undo, and a storage-blocked warning. Declares the `downloads` capability |

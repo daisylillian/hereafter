@@ -39,13 +39,15 @@
 **Done when:** the build reproduces the live page exactly, the checks pass on the built file, and a new thread following `CLAUDE.md` would edit `src/` rather than the built file.
 
 ## Phase 3: Saved work and the move to the school website (P0) ◐
-*Built 16 Oct on the branch; waiting for Daisy's go-ahead to publish, then a hand-check on the test link.*
+*Built, hand-checked and published as version 56 on 16 Oct. What remains is the school questions and the move itself.*
 
 *Why it is urgent:* saved work lives in each browser **for one web address**. When Hereafter moves to the school website, pupils lose their ticks, drafts, saved quotations and scores unless they can carry them over.
 - ☑ **Export my work** (one file) and **Import my work**, covering every `lf-…lf9-` key. Never silently overwrite: show what will change first.
 - ☑ A version number on saved data, and a safe message when storage is blocked.
 - ☐ Optional: a printable "my notebook" (saved quotations, drafts).
-- ☐ Before going public: confirm with school that the Arden edited text and glosses can be published. Find out how the school website will host the page (an uploaded file or an embed). Decide whether the fonts must work offline.
+- ☑ Before going public: the school has confirmed the Arden edited text can be published. The glosses are Daisy's own (Daisy, 16 Oct).
+- ☑ The fonts do not need to work offline (Daisy, 16 Oct).
+- ☐ Find out how the school website will host the page (an uploaded file or an embed).
 - ☑ Build it as its own source file (`src/features/savedwork.js`), not as another stage patch.
 - ◐ **Done when:** a pupil can export from the artifact link and import on the school site with nothing lost. Not yet proven: test on the real school site.
 
