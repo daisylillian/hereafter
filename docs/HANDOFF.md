@@ -1,4 +1,4 @@
-# Hereafter: hand-off (current to version 55, 15 Oct 2026; Phase 3, saved work, is built on the branch and not yet published)
+# Hereafter: hand-off (current to version 56, 16 Oct 2026; Phase 3, saved work, is live)
 
 This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bindery" of 11 Oct, and the repository note of 15 Oct). Newest changes come first; the reference sections follow.
 
@@ -12,9 +12,9 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
-## 16 Oct 2026: saved work (Phase 3, version 56, not yet published)
+## 16 Oct 2026: saved work (Phase 3, version 56, live)
 
-**Status.** Built on the branch `claude/hereafter-next-roadmap-item-jj2nwz` (commits `f9f4a31`, `176fc0a` and `49d90cd`; the later two fix what a code review and a pupil-style test found). It is version 56 (not yet published). Daisy must approve publishing, then it needs a hand-check on the test link (see the end of this section).
+**Status.** Built on the branch `claude/hereafter-next-roadmap-item-jj2nwz` (commits `f9f4a31`, `176fc0a` and `49d90cd`; the later two fix what a code review and a pupil-style test found). Daisy hand-checked it on the test link ("it went well") and approved publishing. It is live as version 56 (commit `e31df2b`, which also drops "or the school website" from the dialogue introduction). The artifact declares the `downloads` capability; later redeploys must leave `capabilities` out to keep it.
 
 **What pupils see.** A button, **Save or move my work**, in four places: on the title page's bookplate, in the Display panel, in How to use, and by opening a link that ends `#mywork`. It opens a dialogue with:
 - **Save to a file**, and **Copy as text** (always works, even if a download is blocked).
@@ -52,7 +52,7 @@ If a write fails part-way, the import is rolled back from the safety copy.
 
 **The `downloads` capability.** On claude.ai, *Save to a file* needs the artifact to declare it. Publish with `capabilities: {downloads: true}`. Later redeploys must leave `capabilities` out, so the page keeps it. Without it, the dialogue falls back to showing the text to copy.
 
-**Still to check by hand on the test link.** Signed in, and again in a private window: save to a file, copy as text, choose a file, import and return to the same place, undo, and the storage warning. Then export from the artifact and import into a local copy of `dist/hereafter.html`.
+**Still to prove.** Export from the artifact and import into a local copy of `dist/hereafter.html`, and later on the real school site once its address is known.
 
 ---
 
@@ -227,7 +227,7 @@ The three rows above were added in Phase 3, so they have no line numbers in the 
 - Artifact pages block embedded players (YouTube), so the page links out to them instead.
 - Step by step's "Print this page" depends on the browser allowing printing from the artifact frame.
 - With 16 tabs the masthead wraps at about 1300px (the Bindery groups help).
-- Saved work can now be exported and imported (Phase 3, not yet published). Bad values already stored in a browser (not from a file) can still break views, because the page trusts what it reads from storage.
+- Saved work can now be exported and imported (Phase 3, live in version 56). Bad values already stored in a browser (not from a file) can still break views, because the page trusts what it reads from storage.
 - **Before the move to the school website:** check with school. The Arden edited text and glosses are under copyright, so check with school before the page is public.
 
 ## Ideas not built (from earlier rounds)

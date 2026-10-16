@@ -39,7 +39,7 @@
 **Done when:** the build reproduces the live page exactly, the checks pass on the built file, and a new thread following `CLAUDE.md` would edit `src/` rather than the built file.
 
 ## Phase 3: Saved work and the move to the school website (P0) ◐
-*Built 16 Oct on the branch; waiting for Daisy's go-ahead to publish, then a hand-check on the test link.*
+*Built, hand-checked and published as version 56 on 16 Oct. What remains is the school questions and the move itself.*
 
 *Why it is urgent:* saved work lives in each browser **for one web address**. When Hereafter moves to the school website, pupils lose their ticks, drafts, saved quotations and scores unless they can carry them over.
 - ☑ **Export my work** (one file) and **Import my work**, covering every `lf-…lf9-` key. Never silently overwrite: show what will change first.
