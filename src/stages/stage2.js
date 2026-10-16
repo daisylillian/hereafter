@@ -403,7 +403,7 @@ Object.assign(XNEW,{
  p:"Macbeth says being king means nothing unless he is safe. He fears losing the crown.",
  k:[["thus","like this (king)"],["safely","securely, without danger"]],
  st:"Notice the cycle: fear → violence → more enemies → greater fear. A thesis built on this line can carry an entire essay on power.",
- cx:"rule",cxw:"James I’s Basilikon Doron said a tyrant rules through fear while a good king rules for his people; Macbeth’s fear marks him as a tyrant.",
+ cx:"rule",cxw:"James I’s Basilikon Doron (1599) contrasts a good king, who serves his people, with a tyrant, who serves himself and keeps power through division and oppression. Reading Macbeth’s fear-driven violence as tyranny is our analysis, not a quotation from James.",
  ln:["14b","x16a","17"],arg:"Stolen power brings fear rather than security."},
 
 "14b":{q:"Naught’s had, all’s spent, / Where our desire is got without content.",s:"Lady Macbeth · 3.2",L:{
@@ -616,15 +616,15 @@ Object.assign(XNEW,{
 
 "x19b":{q:"The king-becoming graces, / As justice, verity, temperance, stableness, / Bounty, perseverance, mercy, lowliness, / Devotion, patience, courage, fortitude",s:"Malcolm · 4.3",ev:19,sc:"4.3",L:{
  m:["What is Malcolm listing?","The qualities a good king should have."],
- i:["What does the list create?","A portrait of the ideal king, everything Macbeth is not."],
+ i:["What does the list create?","A portrait of the ideal king, in which Macbeth has courage but lacks most of the moral virtues."],
  f:["Why does he say he has none of them?","He is testing Macduff, pretending to be worse than Macbeth."],
  a:["Why include a list of virtues?","To define good kingship clearly, so the audience can measure Macbeth against it."],
  l:["Who has these qualities?","Duncan (justice, mercy), Edward of England (healing). Compare Macbeth: ‘bloody, / Luxurious, avaricious, false, deceitful’ (4.3)."]},
- w:"Malcolm’s list of ‘king-becoming graces’, from ‘justice, verity’ to ‘courage, fortitude’, defines legitimate kingship as moral character rather than mere power. The catalogue works as a measuring stick for Macbeth, who possesses courage and almost nothing else. Shakespeare gives the restoration of order a moral programme, not just a change of ruler.",
+ w:"Malcolm’s list of ‘king-becoming graces’, from ‘justice, verity’ to ‘courage, fortitude’, defines legitimate kingship as moral character rather than mere power. The catalogue works as a measuring stick for Macbeth, who has courage but lacks key moral virtues such as justice and mercy. Shakespeare gives the restoration of order a moral programme, not just a change of ruler.",
  p:"Malcolm lists the good qualities a king should have, such as justice, truth, self-control, generosity and mercy.",
  k:[["king-becoming","suitable for a king"],["verity","truthfulness"],["temperance","self-control"],["lowliness","humility"]],
  st:"Malcolm lies to test Macduff, an equivocation used for good. A stronger reading asks whether Malcolm’s cautious, testing kingship is wiser than Duncan’s trust, or colder.",
- cx:"rule",cxw:"James I wrote a book, Basilikon Doron, advising his son on the virtues of a good king; Malcolm’s list reads like that kind of advice.",
+ cx:"rule",cxw:"James I wrote a book, Basilikon Doron (1599), advising his son on the difference between a good king and a tyrant; Malcolm’s list can be read as that kind of advice.",
  ln:["x4b","x19","24"],arg:"Shakespeare defines good kingship as virtue, against which Macbeth is a tyrant."},
 
 "20b":{q:"All the perfumes of Arabia will not sweeten this little hand.",s:"Lady Macbeth · 5.1",L:{
@@ -892,8 +892,8 @@ const CTX=[
  ask:"If the witches never tell Macbeth to kill, where does their evil lie?"},
 {id:"source",t:"Where the story came from",k:"Historical and literary",d:"1040–1587",
  one:"Shakespeare based the play on a history book but changed the facts to make a better story.",
- x:"Shakespeare took the outline from Holinshed’s Chronicles (1587). The historical Macbeth reigned from 1040 to 1057 and, according to Holinshed, ruled well for ten years. Duncan was a young, weak king; Banquo helped Macbeth kill him. Shakespeare compresses the reign into a short, sleepless one, makes Duncan old and saintly, and turns Banquo into a man who resists temptation.",
- why:"Every change is a choice. Making Duncan virtuous makes the murder indefensible; making Banquo innocent creates a foil and may have pleased James; compressing time makes the fall feel fast and nightmarish.",
+ x:"Shakespeare took the outline from Holinshed’s Chronicles (1587). The historical Macbeth reigned from 1040 to 1057 and, according to Holinshed, ruled well for ten years. In Holinshed, Duncan is a gentle but ineffective ruler, and Banquo helps Macbeth kill him. Shakespeare compresses the reign into a short, sleepless one, makes Duncan an older, virtuous king, removes Banquo’s involvement in the murder, and turns Banquo into a man who resists temptation.",
+ why:"Every change is a choice, and its effect is a reading, not a fact. Making Duncan virtuous may make the murder harder to excuse; making Banquo innocent may create a foil and may have pleased James; compressing time may make the fall feel fast and nightmarish.",
  ev:[2,4,13,15],qs:["x4b","3b","13"],th:["power","ambition"],
  bad:"Shakespeare got the story from Holinshed.",
  good:"In Holinshed, Banquo is Macbeth’s accomplice; Shakespeare makes him a man who distrusts the witches (‘can the devil speak true?’), which turns him into a foil whose restraint suggests that Macbeth’s murder was a choice.",
@@ -919,11 +919,11 @@ const CTX=[
  ask:"Is Macbeth damned by God, or by his own conscience?"},
 {id:"rule",t:"The good king and the tyrant",k:"Political",d:"1598–1606",
  one:"People argued about what makes a good king and what makes a tyrant.",
- x:"James I wrote about kingship himself: The True Law of Free Monarchies (1598) and Basilikon Doron (1599), advice to his son, which contrasts a good king, who rules for his people, with a tyrant, who rules for himself and through fear. In 4.3 Shakespeare includes the English king Edward the Confessor, who was believed to cure illness by touch; James continued the royal ceremony of ‘touching for the King’s Evil’.",
+ x:"James I wrote about kingship himself: The True Law of Free Monarchies (1598) and Basilikon Doron (1599), advice to his son, which contrasts a good king, who serves his people, with a tyrant, who serves himself and maintains power through division and oppression. Reading Macbeth’s fear-driven violence as tyranny is our analysis, not a quotation from James. In 4.3 Shakespeare includes the English king Edward the Confessor, who was believed to cure illness by touch; James continued the royal ceremony of ‘touching for the King’s Evil’.",
  why:"It gives the play its measuring sticks: Duncan’s nurturing (‘I have begun to plant thee’), Malcolm’s ‘king-becoming graces’, Edward’s healing, against Macbeth’s fear, spies and murders. A tyrant makes his country ‘bleed’.",
  ev:[4,13,18,19,21,24],qs:["x4b","x19b","13b","19b","21"],th:["power","order"],
  bad:"James I believed in good kings.",
- good:"Malcolm’s list of ‘king-becoming graces’ reads like the advice James gave his own son, so the audience could measure Macbeth against a definition of kingship that he fails on every count but courage.",
+ good:"Malcolm’s list of ‘king-becoming graces’ reads like the advice James gave his own son, so the audience could measure Macbeth against a definition of kingship in which he has courage but lacks the key moral virtues.",
  st:"Is Duncan a good king or a weak one? His trust fails him twice. Malcolm, cautious and testing, may be the better ruler, but he is also colder. The play may be asking whether goodness and political skill can coexist.",
  ask:"Which is the best king in the play, and why?"},
 {id:"mind",t:"Sleep, guilt and the sick mind",k:"Social and scientific",d:"c.1600",

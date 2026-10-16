@@ -79,7 +79,7 @@ const PEOPLE={
   avoid:["Don’t ignore why he left his family. His wife’s complaint is part of the play’s argument.","Remember he is the exception to the prophecy: link 4.1 with 5.8."],
   question:"Starting with the extract, explore how Shakespeare presents Macduff as a hero."},
  malcolm:{glyph:"sunrise",sentence:"Duncan’s elder son and heir, who flees after the murder, tests Macduff’s loyalty in England, leads the army that defeats Macbeth, and is crowned at the end.",
-  purpose:"Shakespeare uses Malcolm to show kingship being learned and restored: he names the ‘king-becoming graces’ that Macbeth lacks.",
+  purpose:"Shakespeare uses Malcolm to show kingship being learned and restored: he names the ‘king-becoming graces’, such as justice and mercy, that Macbeth’s rule lacks (he has courage, but not these moral virtues).",
   traits:[["Cautious","I’ll to England",11,"He flees rather than trust anyone at court. It looks guilty, but it keeps him alive."],
    ["Shrewd","Unspeak mine own detraction",19,"He pretends to be wicked to test Macduff, learning what his father never did."],
    ["A defender of good kingship","the king-becoming graces",19,"He lists justice, mercy and patience as what a king needs."],

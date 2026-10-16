@@ -44,7 +44,7 @@ const CX4TL=[
  ["1590",1590,"Storms batter James’s voyage home from Denmark with his bride. Witches are blamed, and the North Berwick trials follow.","witch"],
  ["1597",1597,"James publishes Daemonologie, his book about witchcraft.","witch"],
  ["1598",1598,"James writes The True Law of Free Monarchies: kings answer to God alone.","divine"],
- ["1599",1599,"James writes Basilikon Doron, advice for his son on good kingship. The Globe opens on Bankside.","rule"],
+ ["1599",1599,"James writes Basilikon Doron, advice for his son that contrasts a good king, who serves his people, with a tyrant, who serves himself. The Globe opens on Bankside.","rule"],
  ["1603",1603,"Elizabeth I dies. James VI of Scotland becomes James I of England, and Shakespeare’s company becomes the King’s Men.","james"],
  ["1604",1604,"A new Witchcraft Act makes it a capital crime to invoke or consult evil spirits.","witch"],
  ["1605",1605,"5 November: the Gunpowder Plot to blow up the King and Parliament is discovered.","plot"],
@@ -77,7 +77,7 @@ const CX4MYTH=[
  ["The Hecate scenes may not have been written by Shakespeare.",1,"Many scholars think Thomas Middleton added them: the songs they call for also appear in his play The Witch.","stage",0],
  ["Missing church on Sunday could get you fined.",1,"Church attendance was required by law, and people who refused could face heavy fines.","faith",1],
  ["Jacobean doctors thought guilt was purely a bodily illness that medicine could cure.",0,"They distinguished the body from a troubled conscience. The Doctor says it himself: ‘More needs she the divine than the physician.’","mind",1],
- ["Shakespeare made Duncan old and saintly, though the historical Duncan was a young king.",1,"Holinshed’s Duncan is young and weak. A virtuous old king makes the murder indefensible.","source",0],
+ ["In Holinshed, Duncan is a gentle but ineffective ruler; Shakespeare makes him an older, virtuous king.",1,"This is Shakespeare’s change to his source (Banquo’s part in the murder goes too). Readers often argue that a virtuous king makes the murder harder to excuse, but that effect is a reading.","source",0],
  ["James I became King of England when he was already King of Scotland.",1,"He had been James VI of Scotland since 1567, and united the two crowns in 1603.","james",1]
 ];
 const CX4PAIR=["witch","plot","james","gender","stage","tragedy"];
