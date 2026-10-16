@@ -11270,7 +11270,7 @@ function swSave(){if(SWS.saving)return;if(!swHasWork()){swSay("save",SWM.empty);
    else if(c==="rate_limited")swSay("save","A save box is already open. Finish with that one first, then try again. If you can’t see one, use Copy as text.");
    else swShowText(text,SWM.noFiles)})})}
 function swCopy(){if(!swHasWork()){swSay("save",SWM.empty);return}
- const text=swExportText(),ok=()=>swSay("save","Copied. Paste it somewhere safe, such as an email to yourself.");
+ const text=swExportText(),ok=()=>swSay("save","Copied. Paste it somewhere safe, such as an email to yourself or a file in your school OneDrive.");
  const fb=()=>{let done=false;try{const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";
    ($("#dlg-sw")||document.body).appendChild(ta);ta.select();done=document.execCommand("copy");ta.remove()}catch(e){}
   if(done)ok();else swShowText(text,"Your browser wouldn’t copy it for you. Select all the text below (Ctrl+A, or Cmd+A on a Mac), then copy it (Ctrl+C or Cmd+C).")};
@@ -11392,7 +11392,7 @@ function swRender(){const d=$("#dlg-sw");if(!d)return;
  '<p class="sw-lede">Hereafter keeps your ticks, notes, saved quotations and scores in this browser, at this web address only. To use them somewhere else, such as another computer or the school website, save them to a file here, then bring the file in there.</p>'+
  (SWS.st==="blocked"?'<p class="sw-alert"><b>This browser isn’t letting Hereafter keep your work.</b> Nothing is saved here, so there is nothing to save to a file, and nothing can be brought in. Try a normal window (not a private one), or another browser.</p>':
  swHaveHTML()+
- '<section class="sw-sec" aria-labelledby="sw-h-save"><h3 id="sw-h-save">Save my work</h3><p>One file with all of it. Keep it somewhere safe, such as an email to yourself.</p>'+
+ '<section class="sw-sec" aria-labelledby="sw-h-save"><h3 id="sw-h-save">Save my work</h3><p>One file with all of it. Keep it somewhere safe, such as an email to yourself or your school OneDrive.</p>'+
  '<div class="sw-row"><button type="button" class="btn red" data-sw="save">Save to a file</button><button type="button" class="btn" data-sw="copy">Copy as text</button></div>'+
  '<p class="sw-msg" id="sw-m-save" role="status"></p>'+
  '<div class="sw-text" id="sw-textbox" hidden><label for="sw-out">Your work as text</label><textarea id="sw-out" rows="6" readonly spellcheck="false"></textarea></div></section>'+
