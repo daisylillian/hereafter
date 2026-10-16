@@ -12,7 +12,7 @@
 - ☑ Fix the confirmed literary errors: the 1.3 murder claim, 5.1 "alone", the Freytag caption, prose = madness, misused "dramatic irony", Jacobean generalisations.
 - ☑ Fix the game marking: Banquet "home table" scoring, the organiser asking for site numbers, the positional quotation checker.
 - ☑ `tools/check.mjs`: all quotations checked against the play text, plus a smoke test of every view and scene.
-- ☑ *Follow-up, small:* a wider editorial read for other over-confident claims. Label things as text fact / a character's claim / a reading / a staging choice / historical evidence, where that matters. Make the AO guide separate official marks from classroom heuristics. *(done 16 Oct: 30 findings, 65 wording edits; not yet published)*
+- ☑ *Follow-up, small:* a wider editorial read for other over-confident claims. Label things as text fact / a character's claim / a reading / a staging choice / historical evidence, where that matters. Make the AO guide separate official marks from classroom heuristics. *(done 16 Oct: 30 findings, 65 wording edits; published as version 57)*
 
 **Left for Daisy to decide or check** (from the editorial pass):
 - ☑ Step by step said Macbeth has "none" of the king-becoming graces. Resolved on 16 Oct per Daisy's review: the gap-fill, model, Kingship paragraph example and related notes now say Macbeth has courage in battle but lacks key moral virtues such as justice and mercy (gap answers are now "good qualities" and "moral virtues").
