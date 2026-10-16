@@ -28,7 +28,7 @@ const EV=[
  arc:null,
  then:{t:"The witches have chosen Macbeth, so they will meet him on the heath.",to:3},
  insight:"Shakespeare opens with paradox and disorder before Macbeth even appears, so uncertainty becomes part of the play’s structure.",
- deep:["The chant’s short, heavy lines set the witches apart from the blank verse of the nobles: their language sounds like a spell before anything has been decided. ‘The battle’s lost, and won’ is true for both sides at once, which is exactly how their prophecies will work later. <span class='ao'>AO2</span>","The play was written for a king who had published a book on witchcraft. Opening on witches rather than on the king makes the supernatural the frame for everything that follows. <span class='ao'>AO3</span>"],
+ deep:["The chant’s short, heavy lines set the witches apart from the blank verse of the nobles: their language sounds like a spell before anything has been decided. ‘The battle’s lost, and won’ is true for both sides at once, which is exactly how their prophecies will work later. <span class='ao'>AO2</span>","The play was written early in the reign of a king who had published a book on witchcraft. Opening on witches rather than on the king makes the supernatural the frame for everything that follows. <span class='ao'>AO3</span>"],
  debate:"Do the witches cause what happens, or only see it coming?",explode:1},
 
 {id:2,act:1,sc:"1.2",place:"A camp near Forres",title:"Brave Macbeth",short:"Macbeth is the hero of the battle.",glyph:"sword",
@@ -56,7 +56,7 @@ const EV=[
  arc:["Loyal and victorious","Startled, then fascinated","Acts to make the prophecy come true"],
  then:{t:"One prophecy comes true at once, so Macbeth begins to believe the rest.",to:4},
  insight:"The witches predict; they never tell Macbeth to kill. That keeps his responsibility at the centre of the play and leaves fate ambiguous.",
- deep:["Why does Macbeth ‘start’ and ‘seem to fear / Things that do sound so fair’? Banquo’s question suggests the thought of murder may already be there. Banquo is a foil: he hears similar promises and warns that ‘instruments of darkness tell us truths’ in order to betray us. <span class='ao'>AO2</span>","James I believed he was descended from Banquo, so ‘Thou shalt get kings’ flattered the king most likely to be watching. <span class='ao'>AO3</span>"],
+ deep:["Why does Macbeth ‘start’ and ‘seem to fear / Things that do sound so fair’? Banquo’s question suggests the thought of murder may already be there. Banquo is a foil: he hears similar promises and warns that ‘instruments of darkness tell us truths’ in order to betray us. <span class='ao'>AO2</span>","James I believed he was descended from Banquo, so ‘Thou shalt get kings’ is often read as a compliment to the king, the company’s patron. <span class='ao'>AO3</span>"],
  debate:"Why does Macbeth look frightened by good news?"},
 
 {id:4,act:1,sc:"1.3–1.4",place:"The heath, then the palace at Forres",title:"Murder enters his mind",short:"Macbeth imagines killing Duncan.",glyph:"eye",
@@ -84,7 +84,7 @@ const EV=[
  arc:["First appearance: reading alone","Decisive, calling on spirits","Haunted by what she asked for (5.1)"],
  then:{t:"When Macbeth arrives with news that Duncan will stay the night, she is ready with a plan.",to:6},
  insight:"Her rejection of pity links ambition to ideas about gender, and shows how unnatural she believes murder requires her to become.",
- deep:["The speech is built on imperatives: ‘Come’, ‘unsex’, ‘fill’, ‘Make thick’, ‘Stop up’, as if she can command her own body. She links womanhood with ‘milk’ and ‘remorse’, and asks for them to be replaced with ‘gall’. <span class='ao'>AO2</span>","A wife who plans a king’s murder would have been deeply unsettling to an audience that expected women to be gentle and obedient. But she has to ask for help to become cruel, which suggests cruelty does not come naturally to her. <span class='ao'>AO3</span>"],
+ deep:["The speech is built on imperatives: ‘Come’, ‘unsex’, ‘fill’, ‘Make thick’, ‘Stop up’, as if she can command her own body. She links womanhood with ‘milk’ and ‘remorse’, and asks for them to be replaced with ‘gall’. <span class='ao'>AO2</span>","A wife who plans a king’s murder would probably have unsettled an audience brought up to expect women to be gentle and obedient. But she has to ask for help to become cruel, which suggests cruelty does not come naturally to her. <span class='ao'>AO3</span>"],
  debate:"Is Lady Macbeth evil, or forcing herself to act against her nature?",explode:1},
 
 {id:6,act:1,sc:"1.5–1.6",place:"Inverness: Macbeth’s castle",title:"The innocent flower",short:"The Macbeths put on a mask.",glyph:"flower",
@@ -182,7 +182,7 @@ const EV=[
  arc:null,
  then:{t:"Macbeth is crowned king, but he does not feel safe.",to:13},
  insight:"Shakespeare turns a political crime into cosmic disorder, linking a rightful king with the health of the whole natural world.",
- deep:["This scene works like a chorus: minor characters step back and interpret. A ‘mousing’ owl (a low bird) kills a ‘towering’ falcon (a high one): the murder retold as nature. <span class='ao'>AO2</span>","The Great Chain of Being ranked everything from God down to stones. Killing a God-appointed king breaks the chain, so nature breaks too. Macduff’s absence from the coronation is the first sign of resistance. <span class='ao'>AO3</span>"],
+ deep:["This scene works like a chorus: minor characters step back and interpret. A ‘mousing’ owl (a low bird) kills a ‘towering’ falcon (a high one): the murder retold as nature. <span class='ao'>AO2</span>","The Great Chain of Being, a widely held idea, ranked everything from God down to stones. In the play, killing a God-appointed king breaks the chain, and nature breaks too. Macduff’s absence from the coronation is the first sign of resistance. <span class='ao'>AO3</span>"],
  debate:"Why use minor characters to describe these events?"},
 
 {id:13,act:3,sc:"3.1",place:"Forres: the palace",title:"A fruitless crown",short:"Macbeth turns on Banquo.",glyph:"fruitless",
@@ -251,7 +251,7 @@ const EV=[
  arc:["Met the witches by chance (1.3)","Demands answers from them","Clings to the prophecies to the end (5.3–5.8)"],
  then:{t:"Macbeth feels safe, then learns Macduff has fled to England, and takes revenge on Macduff’s family.",to:18},
  insight:"Equivocation becomes the play’s method: the prophecies are true, but Macbeth hears the meaning he wants.",
- deep:["The witches once came to him; now he seeks them out. He has moved from temptation to dependence. Each apparition is a disguised clue: an armed head (his own, later cut off), a bloody child (Macduff, ‘untimely ripped’), a crowned child holding a tree (Malcolm, with Birnam’s branches). <span class='ao'>AO2</span>","The procession of eight kings, the last holding a mirror, reached out towards James I in the audience. <span class='ao'>AO3</span>"],
+ deep:["The witches once came to him; now he seeks them out. He has moved from temptation to dependence. Each apparition can be read as a disguised clue: an armed head (his own, later cut off), a bloody child (Macduff, ‘untimely ripped’), a crowned child holding a tree (Malcolm, with Birnam’s branches). <span class='ao'>AO2</span>","The procession of eight kings, the last holding a mirror, is often read as reaching out towards James I, who claimed Banquo as an ancestor. <span class='ao'>AO3</span>"],
  debate:"If the prophecies are true, are they lies?"},
 
 {id:18,act:4,sc:"4.1–4.2",place:"Fife: Macduff’s castle",title:"Macbeth becomes the tyrant",short:"Macduff’s family is killed.",glyph:"nest",
@@ -279,7 +279,7 @@ const EV=[
  arc:["Suspicious; refused to attend the coronation","Grieving, then resolved","Kills Macbeth (5.8)"],
  then:{t:"Malcolm and Macduff lead an English army into Scotland.",to:21},
  insight:"Macduff directly challenges Lady Macbeth’s idea of manhood: feeling grief and acting bravely can go together.",
- deep:["The scene is long and slow on purpose. Malcolm’s test proves he has learned the lesson his father never did: faces can lie. The ‘king-becoming graces’ define a true king by contrast with Macbeth. <span class='ao'>AO2</span>","A holy king who heals by touch sets up Scotland as a sick country waiting for a cure. James I also ‘touched’ the sick, so the compliment reached the audience. <span class='ao'>AO3</span>"],
+ deep:["The scene is long and slow on purpose. Malcolm’s test suggests he has learned the lesson his father never did: faces can lie. The ‘king-becoming graces’ define a true king by contrast with Macbeth. <span class='ao'>AO2</span>","A holy king who heals by touch sets up Scotland as a sick country waiting for a cure. James I also ‘touched’ the sick, so the passage is often read as a compliment to him. <span class='ao'>AO3</span>"],
  debate:"Why does Malcolm lie to Macduff?"},
 
 {id:20,act:5,sc:"5.1",place:"Dunsinane: Macbeth’s castle, night",title:"Out, damned spot",short:"Lady Macbeth sleepwalks.",glyph:"candle",

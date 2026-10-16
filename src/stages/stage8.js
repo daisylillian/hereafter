@@ -139,10 +139,10 @@ const W8FIX=[
    ["She shows her ruthlessness when she says ‘Is this a dagger which I see before me’.","misquote","Macbeth says this, alone, in 2.1. It shows his imagination, not her ruthlessness.","She shows her ruthlessness when she calls on spirits to ‘unsex me here’."],
    ["Her advice to ‘look like the innocent flower, / But be the serpent under’t’ teaches Macbeth duplicity.",null,"A precise quotation used for a precise point."],
    ["Her euphemism ‘He that’s coming / Must be provided for’ makes murder sound like hospitality.",null,"Names the method and says what it does."]],
-  [["Shakespeare wrote Macbeth in 1606, and King James was on the throne.","bolt","True, but it says nothing about Lady Macbeth.","Her call to evil spirits would have alarmed an audience under King James, who had written a book about witchcraft, because it makes her sound like a witch herself."],
+  [["Shakespeare wrote Macbeth around 1606, and King James was on the throne.","bolt","True, but it says nothing about Lady Macbeth.","Her call to evil spirits would have alarmed an audience under King James, who had written a book about witchcraft, because it makes her sound like a witch herself."],
    ["In the sleepwalking scene Shakespeare uses prose.","spot","It names the method, but what does the prose show?","In the sleepwalking scene she speaks in prose, not verse, which suggests that her controlled mind has broken down."],
    ["Her line ‘What’s done, cannot be undone’ echoes her earlier advice that ‘what’s done, is done’, but now it sounds hopeless rather than practical.",null,"An echo across the play, and what the change means."],
-   ["In the end, Macduff kills Lady Macbeth in battle.","fact","Macduff kills Macbeth. Lady Macbeth dies offstage.","In the end she dies offstage, and Malcolm reports that she took her own life ‘by self and violent hands’."]]]},
+   ["In the end, Macduff kills Lady Macbeth in battle.","fact","Macduff kills Macbeth. Lady Macbeth dies offstage.","In the end she dies offstage, and Malcolm reports that she is thought to have taken her own life ‘by self and violent hands’."]]]},
  {id:"witch",n:"The witches",q:"How does Shakespeare present the witches?",p:[
   [["Shakespeare presents the witches as malevolent figures who unsettle the natural order.",null,"A clear argument with a precise adjective."],
    ["The thunder and lightning that open the play work as pathetic fallacy, because the storm mirrors the chaos the witches will bring.",null,"Names the method and explains it."],

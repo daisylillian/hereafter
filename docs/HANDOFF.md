@@ -12,6 +12,14 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
+## 16 Oct 2026: editorial pass (Phase 1 follow-up, wording only, not yet published)
+30 findings, 65 wording edits in `src/`. No code, art or motion changed.
+- Claims about James I watching, or the play being written for him, are hedged.
+- Beliefs of the time are attributed ("many people then believed…") rather than stated as fact.
+- The AO guide now separates official AQA wording and marks from classroom advice.
+- Readings are labelled as readings.
+- Left open for Daisy: see "Left for Daisy to decide or check" under Phase 1 in `docs/ROADMAP.md`.
+
 ## 16 Oct 2026: the safety net (Phase 4, tooling only, not published)
 Nothing pupils see changed. Playwright is pinned to 1.56.1.
 - `tools/check-journeys.mjs` (`npm run check:journeys`, also the last step of `npm run check`): 11 journey runs, 186 checks, using real clicks and key presses. It can also test any built page: `node tools/check-journeys.mjs <page.html>`. `window.__x` is used only to read state. Expected last line: `Journeys: 11 of 11 passed (… checks), 1 known issue not counted`.

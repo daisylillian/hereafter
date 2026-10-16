@@ -12,7 +12,15 @@
 - ☑ Fix the confirmed literary errors: the 1.3 murder claim, 5.1 "alone", the Freytag caption, prose = madness, misused "dramatic irony", Jacobean generalisations.
 - ☑ Fix the game marking: Banquet "home table" scoring, the organiser asking for site numbers, the positional quotation checker.
 - ☑ `tools/check.mjs`: all quotations checked against the play text, plus a smoke test of every view and scene.
-- ☐ *Follow-up, small:* a wider editorial read for other over-confident claims. Label things as text fact / a character's claim / a reading / a staging choice / historical evidence, where that matters. Make the AO guide separate official marks from classroom heuristics.
+- ☑ *Follow-up, small:* a wider editorial read for other over-confident claims. Label things as text fact / a character's claim / a reading / a staging choice / historical evidence, where that matters. Make the AO guide separate official marks from classroom heuristics. *(done 16 Oct: 30 findings, 65 wording edits; not yet published)*
+
+**Left for Daisy to decide or check** (from the editorial pass):
+- Step by step says Macbeth has "none" of the king-becoming graces, though the list includes courage. Fixing it needs a change to the gap-fill answer.
+- The organiser's "AQA, June 2024" label on its exam question needs checking against the published paper.
+- "Holinshed's Duncan is young" is unverified.
+- The *Basilikon Doron* "rules through fear" wording needs checking against the text.
+- The `EXPLODE` entries and `CONTEXT` array in `src/content/04-more-data.js` are dead data, replaced at load by `XNEW` and `CTX` in `stage2.js`.
+- Two Workshop-model hedges are left as they were, because Word explorer sentences must appear verbatim in the models.
 
 ## Phase 2: Split the file into source files (P0) ☑ *done 15 Oct, version 55*
 *Why now, not later:* every later phase adds code. In the current single file, new work goes on as yet another "stage" that patches earlier code, which is the pattern that already makes the page fragile. Splitting first means Phase 3 (export/import) and everything after it is written once, in the right place. The split is safe to do now because it is **mechanical**. It is proven by rebuilding a file identical, byte for byte, to the live page, so it needs no wider test suite first. The larger, behaviour-changing tidy-up (folding the stage patches together) does need that safety net, so it comes later and gradually (see "Running throughout").

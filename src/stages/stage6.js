@@ -124,7 +124,7 @@ PRO5[1].push(
  ["Lend thine ear, and hear us speak: / the podcasts wait for those who seek.","res:listen"]);
 PRO5[2].push(
  ["The scholars’ shelves are open wide: / go further, with the library for guide.","res:further"],
- ["King James feared witches; so did all: / the Library’s papers line the hall.","res:item:bl-context"]);
+ ["King James feared witches; did they all? / the Library’s papers line the hall.","res:item:bl-context"]);
 
 /* ---------- clicks ---------- */
 document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;let el;

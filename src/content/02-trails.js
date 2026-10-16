@@ -203,7 +203,7 @@ motif:[
  {id:"disease",name:"Disease & cure",gloss:"A sick country, a sick mind.",thesis:"Scotland is sick: watch who claims they can cure it.",steps:[
   {e:14,q:"After life’s fitful fever, he sleeps well",n:"Macbeth sees life itself as a fever; only the dead rest."},
   {e:19,q:"Let’s make us medicines of our great revenge, / To cure this deadly grief",n:"Revenge offered as medicine; England has a king who heals by touch."},
-  {e:20,q:"More needs she the divine than the physician",n:"Her sickness is of the soul, not the body."},
+  {e:20,q:"More needs she the divine than the physician",n:"The Doctor judges her sickness to be of the soul, not the body."},
   {e:21,q:"Canst thou not minister to a mind diseased",n:"He asks about his wife, but means himself."}]}
 ]};
 

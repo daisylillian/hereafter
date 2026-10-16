@@ -62,7 +62,7 @@ const CX4TL=[
 /* true or myth: [statement, true?, why, card, Year 9 too] */
 const CX4MYTH=[
  ["Macbeth was a real Scottish king.",1,"He ruled Scotland from 1040 to 1057. Shakespeare squeezed seventeen years into what feels like a few frantic months.","source",1],
- ["In Shakespeare’s source, Banquo helps Macbeth kill Duncan.",1,"In Holinshed, Banquo is an accomplice. Shakespeare made him innocent, which flattered King James, who claimed Banquo as an ancestor.","source",1],
+ ["In Shakespeare’s source, Banquo helps Macbeth kill Duncan.",1,"In Holinshed, Banquo is an accomplice. Shakespeare made him innocent, which is often read as a compliment to King James, who claimed Banquo as an ancestor.","source",1],
  ["Plays at the Globe were performed at night, by candlelight.",0,"The Globe was open to the sky and plays began in the afternoon. Darkness in Macbeth had to be made from words: ‘Come, thick night’.","stage",1],
  ["King James wrote a book about witchcraft.",1,"Daemonologie, published in 1597. He believed witches had raised storms against his ship in 1590.","witch",1],
  ["Everyone in 1606 agreed that witches were real and dangerous.",0,"Belief was contested. Reginald Scot argued in 1584 that most accused ‘witches’ were poor, old women, not servants of the Devil.","witch",1],
@@ -71,7 +71,7 @@ const CX4MYTH=[
  ["Macbeth was printed during Shakespeare’s lifetime.",0,"It first appeared in the First Folio of 1623, seven years after he died.","stage",0],
  ["Macbeth is Shakespeare’s longest tragedy.",0,"It is his shortest: little more than half the length of Hamlet.","tragedy",0],
  ["People believed a king chosen by God could cure illness by touch.",1,"The ‘King’s Evil’, scrofula, was thought to be cured by the monarch’s touch. Malcolm praises Edward the Confessor for it in 4.3.","rule",1],
- ["Killing a king was seen as an ordinary crime, like any other murder.",0,"Regicide was sacrilege: it broke the Great Chain of Being, which is why nature itself seems to rebel after Duncan’s death.","divine",1],
+ ["Killing a king was seen as an ordinary crime, like any other murder.",0,"Regicide was seen as sacrilege, a break in the Great Chain of Being, which is why nature itself seems to rebel after Duncan’s death.","divine",1],
  ["Henry Garnet was executed in 1606 after trials that made ‘equivocation’ notorious.",1,"Garnet, a Jesuit priest, was accused of teaching people to mislead with technically true words. Compare the Porter’s ‘equivocator’ in 2.3.","plot",0],
  ["Aristotle’s word for the tragic hero’s error or flaw is ‘catharsis’.",0,"It is hamartia. Catharsis is the release of pity and fear that the audience feels.","tragedy",0],
  ["The Hecate scenes may not have been written by Shakespeare.",1,"Many scholars think Thomas Middleton added them: the songs they call for also appear in his play The Witch.","stage",0],
@@ -241,7 +241,7 @@ EGGS.push(
 );
 function cx4Sparks(){if(calm())return;const fx=$("#fx");if(!fx)return;for(let k=0;k<26;k++){const d=document.createElement("i");d.className="spark4";d.setAttribute("aria-hidden","true");d.style.left=(6+Math.random()*88)+"vw";d.style.setProperty("--dx",((Math.random()-.5)*180).toFixed(0)+"px");d.style.setProperty("--h",(-(38+Math.random()*48)).toFixed(0)+"vh");d.style.animationDelay=(Math.random()*.8).toFixed(2)+"s";d.style.background=["var(--gilt)","var(--blood)","#E8A33A"][k%3];fx.appendChild(d);setTimeout(()=>d.remove(),3600)}}
 let buf4="";document.addEventListener("keydown",ev=>{if(ev.key.length!==1||ev.metaKey||ev.ctrlKey||ev.altKey)return;buf4=(buf4+ev.key.toLowerCase()).slice(-30);if(buf4.replace(/[^a-z]/g,"").endsWith("rememberremember")){buf4="";cx4Sparks();
- egg("gunpowder","barrel","Remember, remember","<blockquote>Faith, here’s an equivocator … who committed treason enough for God’s sake, yet could not equivocate to heaven.</blockquote><p>The Porter, 2.3. Months after the Gunpowder Plot, the joke had a target everyone knew: Henry Garnet, executed in May 1606. An Act of the same year made 5 November a day of thanksgiving, and the bonfires never went out.</p>")}});
+ egg("gunpowder","barrel","Remember, remember","<blockquote>Faith, here’s an equivocator … who committed treason enough for God’s sake, yet could not equivocate to heaven.</blockquote><p>The Porter, 2.3. Months after the Gunpowder Plot, the joke had a likely target: Henry Garnet, executed in May 1606. An Act of the same year made 5 November a day of thanksgiving, and the bonfires never went out.</p>")}});
 function cx4CheckTapestry(){const c=cx4Conf(),all=cx4All();if(all.every(x=>c[x.id]===3)&&!eggsFound().has("tapestry"))setTimeout(()=>egg("tapestry","loom","The tapestry","<p>Every context card marked <b>Got it</b>. Fact, choice, effect: the threads of 1606 are woven into the play. The best test now is to teach one card to someone else without looking.</p>"),500)}
 
 /* ---------- events ---------- */
