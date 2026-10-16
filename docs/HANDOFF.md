@@ -1,4 +1,4 @@
-# Hereafter: hand-off (current to version 56, 16 Oct 2026; Phase 3, saved work, is live)
+# Hereafter: hand-off (current to version 57, 16 Oct 2026; the editorial pass is live)
 
 This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bindery" of 11 Oct, and the repository note of 15 Oct). Newest changes come first; the reference sections follow.
 
@@ -12,7 +12,7 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
-## 16 Oct 2026: editorial pass (Phase 1 follow-up, wording only, not yet published)
+## 16 Oct 2026: editorial pass (Phase 1 follow-up, wording only, published as version 57)
 30 findings, 65 wording edits in `src/`. No code, art or motion changed.
 - Claims about James I watching, or the play being written for him, are hedged.
 - Beliefs of the time are attributed ("many people then believed…") rather than stated as fact.
