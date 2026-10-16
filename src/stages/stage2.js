@@ -23,7 +23,7 @@ const XNEW={
  p:"A wounded soldier tells King Duncan how bravely Macbeth fought. He says Macbeth really deserves to be called brave.",
  k:[["brave","courageous; also splendid"],["deserves","has earned"]],
  st:"‘Brave’ is an epithet, a label that works as a judgement. Notice that the play’s first account of Macbeth is reported action: we never see the battle. Is the Captain’s version reliable, or is Scotland’s praise of violence part of the problem?",
- cx:"gender",cxw:"A nobleman’s honour rested on courage in battle, so ‘brave’ was the highest praise a Jacobean audience could give a soldier.",
+ cx:"gender",cxw:"A nobleman’s honour rested on courage in battle, so ‘brave’ was high praise for a soldier.",
  ln:["2b","17b","24b"],arg:"Shakespeare shows that the violence Scotland celebrates in Macbeth is the same violence that will destroy it."},
 
 "2b":{q:"Which smoked with bloody execution",s:"Captain · 1.2",L:{
@@ -127,7 +127,7 @@ const XNEW={
  p:"Macbeth thinks: if fate wants me to be king, it can make me king without me doing anything.",
  k:[["chance","fate, luck"],["stir","action, effort"]],
  st:"This is the play’s clearest statement of an alternative path. Use it to argue that Macbeth is a tragic hero in the strict sense: his fall comes through a choice he could have refused, not through a fate he could not escape.",
- cx:"tragedy",cxw:"In tragedy the hero’s own choice causes his fall; this line proves that the choice was real.",
+ cx:"tragedy",cxw:"In many tragedies the hero’s own choice causes his fall; this line suggests that the choice was real.",
  ln:["3","7","18"],arg:"Macbeth could have waited for fate, so the murder is his choice."},
 
 "x4":{q:"There’s no art / To find the mind’s construction in the face",s:"Duncan · 1.4",ev:4,sc:"1.4",L:{
@@ -270,7 +270,7 @@ const XNEW={
  p:"After the murder, Macbeth thinks he heard a voice shouting that he will never sleep again, because he has killed sleep.",
  k:[["methought","I thought"],["murder sleep","destroy all rest and peace"]],
  st:"Sleep is physical, psychological, religious (the sleep of the innocent) and political (a usurper cannot rest). A Level 6 answer might show one motif working on several levels at once.",
- cx:"mind",cxw:"A guilty conscience was believed to rob the sinner of sleep; the audience would recognise the punishment as both natural and divine.",
+ cx:"mind",cxw:"A guilty conscience was believed to rob the sinner of sleep; many in the audience may have recognised the punishment as both natural and divine.",
  ln:["9b","14","20"],arg:"Guilt in the play is a physical punishment that begins the moment the crime is committed."},
 
 "9b":{q:"‘Amen’ / Stuck in my throat.",s:"Macbeth · 2.2",L:{
@@ -335,7 +335,7 @@ const XNEW={
  p:"The drunk Porter pretends to be the gatekeeper of hell. He jokes about letting in an ‘equivocator’, a person who tells half-truths to trick people.",
  k:[["equivocator","someone who uses true words to mislead"],["Faith","truly (a mild oath)"]],
  st:"The comic interlude is a dramatic tradition (compare the gravediggers in Hamlet). Ask what the Porter’s prose does to the rhythm of the play after the tense verse of 2.2.",
- cx:"plot",cxw:"Audiences in 1606 would hear a reference to Garnet and the Gunpowder trials, linking regicide in the play with an attempt on their own king.",
+ cx:"plot",cxw:"Many in an audience in 1606 would probably have heard a reference to Garnet and the Gunpowder trials, linking regicide in the play with an attempt on their own king.",
  ln:["x3c","17","x22"],arg:"Equivocation links the play’s language to a real attempt to kill King James."},
 
 "x11":{q:"There’s daggers in men’s smiles",s:"Donalbain · 2.3",ev:11,sc:"2.3",L:{
@@ -390,7 +390,7 @@ Object.assign(XNEW,{
  p:"Macbeth is angry that he has no son to be king after him. His crown is useless because Banquo’s family will rule instead.",
  k:[["fruitless","producing nothing; with no children"],["barren","unable to have children"],["gripe","grip, grasp"]],
  st:"The obsession with lineage reflects succession anxiety in 1606: James had only recently brought peace to a disputed succession after Elizabeth I died childless. A ‘barren sceptre’ would carry real political weight.",
- cx:"james",cxw:"James I claimed descent from Banquo through Fleance, so Macbeth’s ‘barren’ crown flatters the king whose line did continue.",
+ cx:"james",cxw:"James I claimed descent from Banquo through Fleance, so Macbeth’s ‘fruitless crown’ is often read as a compliment to the king whose line did continue.",
  ln:["x4b","13b","17","15"],arg:"Tyranny is presented as sterile: it cannot create a future."},
 
 "13b":{q:"To be thus is nothing, but to be safely thus",s:"Macbeth · 3.1",L:{
@@ -403,7 +403,7 @@ Object.assign(XNEW,{
  p:"Macbeth says being king means nothing unless he is safe. He fears losing the crown.",
  k:[["thus","like this (king)"],["safely","securely, without danger"]],
  st:"Notice the cycle: fear → violence → more enemies → greater fear. A thesis built on this line can carry an entire essay on power.",
- cx:"rule",cxw:"James I’s Basilikon Doron said a tyrant rules through fear while a good king rules for his people; Macbeth’s fear marks him as a tyrant.",
+ cx:"rule",cxw:"James I’s Basilikon Doron (1599) contrasts a good king, who serves his people, with a tyrant, who serves himself and keeps power through division and oppression. Reading Macbeth’s fear-driven violence as tyranny is our analysis, not a quotation from James.",
  ln:["14b","x16a","17"],arg:"Stolen power brings fear rather than security."},
 
 "14b":{q:"Naught’s had, all’s spent, / Where our desire is got without content.",s:"Lady Macbeth · 3.2",L:{
@@ -455,7 +455,7 @@ Object.assign(XNEW,{
  p:"As Banquo is attacked, he shouts at his son Fleance to run away. Fleance escapes.",
  k:[["fly","run away, flee"]],
  st:"Fleance’s escape matters to the Stuart myth: James I traced his line through Fleance. The scene is short, dark and offstage in meaning: we never see Fleance again, but the procession of kings is his legacy.",
- cx:"james",cxw:"Because James I believed he descended from Fleance, the audience at court would see their own king’s ancestry saved in this moment.",
+ cx:"james",cxw:"Because James I believed he descended from Fleance, an audience who knew this could see their own king’s ancestry saved in this moment.",
  ln:["13","15b","17"],arg:"Macbeth’s attempt to control the future through violence fails."},
 
 "15b":{q:"Who did strike out the light?",s:"Third Murderer · 3.3",L:{
@@ -468,7 +468,7 @@ Object.assign(XNEW,{
  p:"The torch goes out during the attack. In the dark, Fleance runs away.",
  k:[["strike out","knock out, put out"]],
  st:"A mysterious Third Murderer appears in this scene. Some productions make him Macbeth himself, or Seyton. What would each choice say about Macbeth’s trust?",
- cx:"stage",cxw:"Torches and candles were the only way to show darkness in an indoor performance, so putting one out was both a plot device and a symbol.",
+ cx:"stage",cxw:"On a stage lit by daylight or candles, a torch carried on was a common sign of night, so putting one out was both a plot device and a symbol.",
  ln:["15","4","22b"],arg:"The darkness Macbeth summons eventually works against him."},
 
 "16":{q:"Thou canst not say I did it: never shake / Thy gory locks at me.",s:"Macbeth · 3.4",L:{
@@ -546,7 +546,7 @@ Object.assign(XNEW,{
  p:"A witch feels her thumbs tingle and knows something evil is coming. It is Macbeth.",
  k:[["pricking","tingling, prickling"],["wicked","evil"]],
  st:"‘Something’ not ‘someone’: Macbeth is reduced to a thing. The trochaic chant marks the witches’ speech as different from human blank verse.",
- cx:"witch",cxw:"Witches were believed to sense evil through their bodies; the line makes Macbeth part of the supernatural evil the audience feared.",
+ cx:"witch",cxw:"The witch claims to sense evil through her body; the line makes Macbeth part of the supernatural evil the audience feared.",
  ln:["2","24b","3"],arg:"Macbeth’s transformation from hero to villain is complete by Act 4."},
 
 "x17":{q:"Macbeth shall never vanquished be, until / Great Birnam Wood to high Dunsinane Hill / Shall come against him.",s:"Third Apparition · 4.1",ev:17,sc:"4.1",L:{
@@ -616,15 +616,15 @@ Object.assign(XNEW,{
 
 "x19b":{q:"The king-becoming graces, / As justice, verity, temperance, stableness, / Bounty, perseverance, mercy, lowliness, / Devotion, patience, courage, fortitude",s:"Malcolm · 4.3",ev:19,sc:"4.3",L:{
  m:["What is Malcolm listing?","The qualities a good king should have."],
- i:["What does the list create?","A portrait of the ideal king, everything Macbeth is not."],
+ i:["What does the list create?","A portrait of the ideal king, in which Macbeth has courage but lacks most of the moral virtues."],
  f:["Why does he say he has none of them?","He is testing Macduff, pretending to be worse than Macbeth."],
  a:["Why include a list of virtues?","To define good kingship clearly, so the audience can measure Macbeth against it."],
  l:["Who has these qualities?","Duncan (justice, mercy), Edward of England (healing). Compare Macbeth: ‘bloody, / Luxurious, avaricious, false, deceitful’ (4.3)."]},
- w:"Malcolm’s list of ‘king-becoming graces’, from ‘justice, verity’ to ‘courage, fortitude’, defines legitimate kingship as moral character rather than mere power. The catalogue works as a measuring stick for Macbeth, who possesses courage and almost nothing else. Shakespeare gives the restoration of order a moral programme, not just a change of ruler.",
+ w:"Malcolm’s list of ‘king-becoming graces’, from ‘justice, verity’ to ‘courage, fortitude’, defines legitimate kingship as moral character rather than mere power. The catalogue works as a measuring stick for Macbeth, who has courage but lacks key moral virtues such as justice and mercy. Shakespeare gives the restoration of order a moral programme, not just a change of ruler.",
  p:"Malcolm lists the good qualities a king should have, such as justice, truth, self-control, generosity and mercy.",
  k:[["king-becoming","suitable for a king"],["verity","truthfulness"],["temperance","self-control"],["lowliness","humility"]],
  st:"Malcolm lies to test Macduff, an equivocation used for good. A stronger reading asks whether Malcolm’s cautious, testing kingship is wiser than Duncan’s trust, or colder.",
- cx:"rule",cxw:"James I wrote a book, Basilikon Doron, advising his son on the virtues of a good king; Malcolm’s list reads like that kind of advice.",
+ cx:"rule",cxw:"James I wrote a book, Basilikon Doron (1599), advising his son on the difference between a good king and a tyrant; Malcolm’s list can be read as that kind of advice.",
  ln:["x4b","x19","24"],arg:"Shakespeare defines good kingship as virtue, against which Macbeth is a tyrant."},
 
 "20b":{q:"All the perfumes of Arabia will not sweeten this little hand.",s:"Lady Macbeth · 5.1",L:{
@@ -637,7 +637,7 @@ Object.assign(XNEW,{
  p:"Lady Macbeth says that even all the perfume in Arabia could not make her hand smell clean. She can still smell blood.",
  k:[["Arabia","a land famous for expensive perfumes"],["sweeten","make smell sweet"]],
  st:"Her speech is now prose, fragmented and repetitive. Some productions present her with great tenderness, others with horror. Which does the text invite?",
- cx:"mind",cxw:"The Doctor says ‘More needs she the divine than the physician’: the audience would see her illness as spiritual as well as medical.",
+ cx:"mind",cxw:"The Doctor says ‘More needs she the divine than the physician’: the play invites the audience to see her illness as spiritual as well as medical.",
  ln:["10","10b","20","x20a"],arg:"Guilt overwhelms Lady Macbeth’s senses, reversing her earlier confidence."},
 
 "x20a":{q:"What, will these hands ne’er be clean?",s:"Lady Macbeth · 5.1",ev:20,sc:"5.1",L:{
@@ -741,7 +741,7 @@ Object.assign(XNEW,{
  p:"Macbeth begins to realise the witches’ promises were tricks: words that sounded true but were meant to fool him.",
  k:[["equivocation","speaking in a way that is true but misleading"],["fiend","devil"]],
  st:"The play makes equivocation its governing form: ‘Fair is foul’ is the grammar of the whole tragedy. But not all double speech is evil: Malcolm tests Macduff with lies, and Lennox speaks ironically to survive.",
- cx:"plot",cxw:"Equivocation had become a notorious word after Garnet’s trial in 1606, so the audience would hear treason in it.",
+ cx:"plot",cxw:"Equivocation had become a notorious word after Garnet’s trial in 1606, so many in the audience may have heard treason in it.",
  ln:["11b","17","x3c","23"],arg:"Macbeth is destroyed by trusting words he wanted to be true."},
 
 "23":{q:"Macduff was from his mother’s womb / Untimely ripped.",s:"Macduff · 5.8",L:{
@@ -780,7 +780,7 @@ Object.assign(XNEW,{
  p:"At the end everyone greets Malcolm as the new King of Scotland. Order is restored.",
  k:[["hail","greet (as king)"]],
  st:"Some productions end with Fleance, or Donalbain, looking at the crown. Is the ending closed or open? The echo of ‘hail’ supports both readings.",
- cx:"james",cxw:"The rightful line is restored, which pleased a Jacobean audience; and Banquo’s line, James’s ancestors, will rule later still.",
+ cx:"james",cxw:"The rightful line is restored, which would probably have pleased many in a Jacobean audience; and Banquo’s line, James’s ancestors, will rule later still.",
  ln:["3","x19b","24b"],arg:"Order is restored, but the echo of the witches leaves the ending uneasy."},
 
 "24b":{q:"this dead butcher, and his fiend-like queen",s:"Malcolm · 5.9",L:{
@@ -813,10 +813,10 @@ Object.assign(XNEW,{
 /* Extra fields for the ten explosions written in earlier versions */
 const XADD={
  1:{p:"The witches chant that good things are bad and bad things are good. Nothing is what it seems.",k:[["fair","good, beautiful"],["foul","evil, ugly"]],st:"A paradox and a chiasmus. ‘Fair is foul’ is the grammar of the whole play: fair/foul, lost/won, king/tyrant. Some critics read the witches as voicing a world already confused, rather than causing confusion.",cx:"witch",cxw:"Witches were believed to invert God’s order; a world where fair is foul is their world.",ln:["1b","x3a","x22"],arg:"From the first scene, Shakespeare makes moral confusion the condition of the play."},
- 5:{p:"Lady Macbeth calls on evil spirits to take away her womanly feelings and fill her with cruelty, so she can help kill the king.",k:[["unsex","remove the qualities of my sex"],["mortal","deadly; human"],["tend on","serve"]],st:"‘Unsex me’ is not ‘make me a man’: she asks to be emptied of feeling. The speech exposes how far gender was thought to define nature, while accepting that cruelty is ‘masculine’. Remember that a boy actor spoke it.",cx:"gender",cxw:"Women were expected to be gentle and nurturing, so a woman calling on spirits to remove those qualities would shock a Jacobean audience.",ln:["5b","x5","19","20"],arg:"Lady Macbeth tries to destroy her own humanity, and fails."},
+ 5:{p:"Lady Macbeth calls on evil spirits to take away her womanly feelings and fill her with cruelty, so she can help kill the king.",k:[["unsex","remove the qualities of my sex"],["mortal","deadly; human"],["tend on","serve"]],st:"‘Unsex me’ is not ‘make me a man’: she asks to be emptied of feeling. The speech exposes how far gender was thought to define nature, while accepting that cruelty is ‘masculine’. Remember that a boy actor spoke it.",cx:"gender",cxw:"Women were expected to be gentle and nurturing, so a woman calling on spirits to remove those qualities would probably shock many in a Jacobean audience.",ln:["5b","x5","19","20"],arg:"Lady Macbeth tries to destroy her own humanity, and fails."},
  6:{p:"Lady Macbeth tells her husband to look innocent and welcoming, like a flower, while hiding evil plans, like a snake under the flower.",k:[["serpent","snake (and the Devil in Eden)"],["under’t","under it"]],st:"The serpent alludes to Genesis. Is Lady Macbeth Eve, or the serpent? The play resists a simple Eve figure: Macbeth already wanted the crown.",cx:"faith",cxw:"The serpent was the Devil in the Garden of Eden, so the image makes the murder a sin as well as a crime.",ln:["x4","x7c","x14"],arg:"Shakespeare shows that evil hides behind innocent appearances."},
- 7:{p:"Macbeth admits that his only reason to kill the king is ambition, his wish to be king, and he knows it could make him fall.",k:[["spur","a pointed tool to make a horse go faster"],["vaulting","leaping"],["o’er-leaps","jumps too far"]],st:"The broken-off metaphor is completed by Lady Macbeth’s entrance: she becomes the spur. Ambition here is ‘surplus desire’: Macbeth already has honour, title and the king’s love.",cx:"tragedy",cxw:"Tragic heroes fall through their own choices; Macbeth names his fatal flaw (hamartia) before he acts on it.",ln:["x3b","7b","x7b","22"],arg:"Macbeth chooses murder knowing exactly why it is wrong."},
- 8:{p:"Macbeth thinks he sees a dagger floating in the air, pointing him towards Duncan’s room. He is not sure if it is real.",k:[["before me","in front of me"],["handle toward my hand","the handle turned so he can grab it"]],st:"The dagger externalises intention. Whether staged or imagined, it leads him ‘the way that I was going’: it shows him a road he has already chosen.",cx:"witch",cxw:"Many believed the Devil could create false visions to tempt people into sin, so the audience would fear the dagger was demonic.",ln:["x8","8b","16"],arg:"Shakespeare leaves the supernatural uncertain so that Macbeth remains responsible."},
+ 7:{p:"Macbeth admits that his only reason to kill the king is ambition, his wish to be king, and he knows it could make him fall.",k:[["spur","a pointed tool to make a horse go faster"],["vaulting","leaping"],["o’er-leaps","jumps too far"]],st:"The broken-off metaphor is completed by Lady Macbeth’s entrance: she becomes the spur. Ambition here is ‘surplus desire’: Macbeth already has honour, title and the king’s love.",cx:"tragedy",cxw:"Tragic heroes often fall through their own choices; Macbeth names his flaw or error (hamartia) before he acts on it.",ln:["x3b","7b","x7b","22"],arg:"Macbeth chooses murder knowing exactly why it is wrong."},
+ 8:{p:"Macbeth thinks he sees a dagger floating in the air, pointing him towards Duncan’s room. He is not sure if it is real.",k:[["before me","in front of me"],["handle toward my hand","the handle turned so he can grab it"]],st:"The dagger externalises intention. Whether staged or imagined, it leads him ‘the way that I was going’: it shows him a road he has already chosen.",cx:"witch",cxw:"Many believed the Devil could create false visions to tempt people into sin, so some in the audience might fear the dagger was demonic.",ln:["x8","8b","16"],arg:"Shakespeare leaves the supernatural uncertain so that Macbeth remains responsible."},
  10:{p:"After the murder, Macbeth asks whether all the water in the ocean could wash the blood off his hand. He thinks not.",k:[["Neptune","Roman god of the sea"],["incarnadine","turn red"]],st:"Hyperbole reveals the scale of guilt; compare Lady Macbeth’s understatement. The pairing is one of the clearest structural reversals in Shakespeare.",cx:"faith",cxw:"Water cleansed sin in baptism; Macbeth fears that no water could cleanse this sin.",ln:["2b","10b","x20a","20b"],arg:"Macbeth knows at once that guilt cannot be washed away."},
  14:{p:"Macbeth tells his wife his mind is full of scorpions. His thoughts are painful and poisonous.",k:[["scorpions","small creatures with a poisonous sting"]],st:"The tender address hides exclusion: he is about to keep Banquo’s murder from her. Power has made him less secure, not more.",cx:"mind",cxw:"Guilt and fear were understood as torments of the soul that could poison the body and mind.",ln:["13b","x14","x14b","x21"],arg:"Power brings Macbeth mental torment, not peace."},
  18:{p:"Macbeth decides that from now on he will act on his first thought, straight away, without stopping to think.",k:[["firstlings","first-born; first thoughts"]],st:"The chiasmus-like balance heart/hand shows thought and action fused. Compare 1.7: a whole soliloquy of hesitation. A rise in decisiveness is a fall in humanity.",cx:"rule",cxw:"A good king was expected to govern with counsel and judgement; acting on impulse marks Macbeth as a tyrant.",ln:["x3b","7","x16b","18b"],arg:"Macbeth’s decline is measured by the disappearance of his hesitation."},
@@ -832,7 +832,7 @@ Object.assign(XNEW,{
  f:["How does he feel?","Tired, uneasy and afraid of his own mind."],
  a:["Why show Banquo tempted too?","He has the same temptation as Macbeth but asks God for help to resist it."],
  l:["Who is he contrasted with?","Macbeth, moments later: ‘Is this a dagger which I see before me’. One prays; the other follows the vision."]},
- w:"Banquo’s prayer, ‘Merciful powers, / Restrain in me the cursèd thoughts that nature / Gives way to in repose’, shows that he too is tempted by the prophecy. The difference is his response: he asks heaven to restrain him, whereas Macbeth asks the stars to hide his desires. Shakespeare places the two men side by side in 2.1, so that Banquo’s resistance proves that temptation does not force anyone to act.",
+ w:"Banquo’s prayer, ‘Merciful powers, / Restrain in me the cursèd thoughts that nature / Gives way to in repose’, shows that he too is tempted by the prophecy. The difference is his response: he asks heaven to restrain him, whereas Macbeth asks the stars to hide his desires. Shakespeare places the two men side by side in 2.1, so that Banquo’s resistance suggests that temptation does not force anyone to act.",
  p:"Banquo prays to God to stop the wicked thoughts that come to him in his sleep. He is tempted too, but he asks for help to resist.",
  k:[["merciful powers","angels; heaven"],["cursèd","evil, wicked"],["repose","rest, sleep"]],
  st:"Banquo is a foil, but an imperfect one: he has dreamed of the witches and still hopes for his sons. The play may be suggesting that goodness is not the absence of temptation but the choice to resist it.",
@@ -857,15 +857,15 @@ const CTX=[
 {id:"james",t:"A Scottish king in London",k:"Political",d:"1603",
  one:"The new king, James I, was Scottish and believed Banquo was his ancestor.",
  x:"James VI of Scotland became James I of England in 1603, about three years before the play was written. Shakespeare’s company became the King’s Men, under James’s patronage. James’s family, the Stuarts, traced their line back to Banquo and his son Fleance, a legend Shakespeare found in Holinshed.",
- why:"It explains why Banquo is noble and resists temptation, why Fleance must escape, and why the procession of eight kings (4.1) ends with a mirror showing many more. A ‘fruitless crown’ for Macbeth means a fruitful one for James’s line.",
+ why:"It may help explain why Banquo is noble and resists temptation, why Fleance must escape, and why the procession of eight kings (4.1) ends with a mirror showing many more. A ‘fruitless crown’ for Macbeth means a fruitful one for James’s line.",
  ev:[3,13,15,17],qs:["13","15","24"],th:["power","fate"],
  bad:"James I was king when Shakespeare wrote Macbeth and he liked Banquo.",
  good:"Because James I traced his ancestry to Banquo, Macbeth’s ‘fruitless crown’ is more than personal bitterness: it reminds the first audience that the murderer’s line ends while the king’s own line, through Fleance, continues.",
  st:"Was the play flattery or warning? It praises the Stuart line, but it also shows how a monarch can become a tyrant. Political critics argue that Shakespeare’s play is not simple propaganda.",
  ask:"Does the play celebrate kingship, or examine its dangers?"},
 {id:"divine",t:"Killing a king",k:"Religious and political",d:"Divine Right",
- one:"People believed God chose kings, so killing a king was a sin against God and nature.",
- x:"Many believed that kings were appointed by God and answerable to God alone (the Divine Right of Kings, which James defended in his writing). The ‘Great Chain of Being’ ranked all creation from God down through angels, kings, people, animals and plants. Killing a king, regicide, broke that chain.",
+ one:"Many people believed God chose kings, so killing a king was seen as a sin against God and nature.",
+ x:"Many believed that kings were appointed by God and answerable to God alone (the Divine Right of Kings, which James defended in his writing). The ‘Great Chain of Being’ ranked all creation from God down through angels, kings, people, animals and plants. Killing a king, regicide, was thought to break that chain.",
  why:"It explains why Duncan’s murder is followed by unnatural events (darkness by day, an owl killing a falcon, horses eating each other) and why Macduff calls the murder sacrilege: ‘The Lord’s anointed temple’. The crime is cosmic, not just criminal.",
  ev:[9,11,12,24],qs:["11","12","19b"],th:["power","order"],
  bad:"In Shakespeare’s time people believed in the Divine Right of Kings.",
@@ -892,11 +892,11 @@ const CTX=[
  ask:"If the witches never tell Macbeth to kill, where does their evil lie?"},
 {id:"source",t:"Where the story came from",k:"Historical and literary",d:"1040–1587",
  one:"Shakespeare based the play on a history book but changed the facts to make a better story.",
- x:"Shakespeare took the outline from Holinshed’s Chronicles (1587). The historical Macbeth reigned from 1040 to 1057 and, according to Holinshed, ruled well for ten years. Duncan was a young, weak king; Banquo helped Macbeth kill him. Shakespeare compresses the reign into a short, sleepless one, makes Duncan old and saintly, and turns Banquo into a man who resists temptation.",
- why:"Every change is a choice. Making Duncan virtuous makes the murder indefensible; making Banquo innocent creates a foil and flatters James; compressing time makes the fall feel fast and nightmarish.",
+ x:"Shakespeare took the outline from Holinshed’s Chronicles (1587). The historical Macbeth reigned from 1040 to 1057 and, according to Holinshed, ruled well for ten years. In Holinshed, Duncan is a gentle but ineffective ruler, and Banquo helps Macbeth kill him. Shakespeare compresses the reign into a short, sleepless one, makes Duncan an older, virtuous king, removes Banquo’s involvement in the murder, and turns Banquo into a man who resists temptation.",
+ why:"Every change is a choice, and its effect is a reading, not a fact. Making Duncan virtuous may make the murder harder to excuse; making Banquo innocent may create a foil and may have pleased James; compressing time may make the fall feel fast and nightmarish.",
  ev:[2,4,13,15],qs:["x4b","3b","13"],th:["power","ambition"],
  bad:"Shakespeare got the story from Holinshed.",
- good:"In Holinshed, Banquo is Macbeth’s accomplice; Shakespeare makes him a man who distrusts the witches (‘can the devil speak true?’), which turns him into a foil whose restraint proves that Macbeth’s murder was a choice.",
+ good:"In Holinshed, Banquo is Macbeth’s accomplice; Shakespeare makes him a man who distrusts the witches (‘can the devil speak true?’), which turns him into a foil whose restraint suggests that Macbeth’s murder was a choice.",
  st:"Ask why Shakespeare cut ten years of good rule. A play in which Macbeth governed well would make tyranny the result of insecurity rather than of character, which is arguably closer to what the play shows anyway.",
  ask:"What does Shakespeare gain by making Duncan so good?"},
 {id:"gender",t:"Men, women and manhood",k:"Social",d:"Jacobean society",
@@ -906,11 +906,11 @@ const CTX=[
  ev:[2,5,7,16,18,19],qs:["5","7b","19","16b"],th:["gender"],
  bad:"Women had no rights in Shakespeare’s time so Lady Macbeth is unusual.",
  good:"In a society that expected wives to be gentle and obedient, Lady Macbeth’s plea to be ‘unsex[ed]’ reveals that she believes cruelty belongs to men, an assumption the play tests when Macduff insists he must ‘feel it as a man’.",
- st:"Does Lady Macbeth escape gender roles, or rely on them? She rejects femininity by embracing an already masculine ideal of violence, so she reproduces patriarchy rather than escaping it.",
+ st:"Does Lady Macbeth escape gender roles, or rely on them? She rejects femininity by embracing an already masculine ideal of violence, so, on this reading, she reproduces patriarchy rather than escaping it.",
  ask:"Is Lady Macbeth a rebel against her society, or its product?"},
 {id:"faith",t:"Sin, damnation and the soul",k:"Religious",d:"Protestant England",
  one:"Almost everyone was Christian. Murder was a sin that could send your soul to hell.",
- x:"England was officially Protestant, and church attendance was required by law. Audiences knew the Bible: the Fall in Eden, the Devil as tempter and father of lies, judgement after death. Hell was real and eternal.",
+ x:"England was officially Protestant, and church attendance was required by law. Most of the audience knew the Bible: the Fall in Eden, the Devil as tempter and father of lies, judgement after death. For most people, hell was real and eternal.",
  why:"It explains Macbeth’s horror at not being able to say ‘Amen’, the Porter imagining the castle as hell’s gate, the serpent under the flower, and the Doctor’s ‘More needs she the divine than the physician’. The play measures crime as sin.",
  ev:[6,9,11,20],qs:["9b","6","x20d","x16b"],th:["guilt","supernatural"],
  bad:"People were very religious in the 1600s.",
@@ -919,11 +919,11 @@ const CTX=[
  ask:"Is Macbeth damned by God, or by his own conscience?"},
 {id:"rule",t:"The good king and the tyrant",k:"Political",d:"1598–1606",
  one:"People argued about what makes a good king and what makes a tyrant.",
- x:"James I wrote about kingship himself: The True Law of Free Monarchies (1598) and Basilikon Doron (1599), advice to his son, which contrasts a good king, who rules for his people, with a tyrant, who rules for himself and through fear. In 4.3 Shakespeare includes the English king Edward the Confessor, who was believed to cure illness by touch; James continued the royal ceremony of ‘touching for the King’s Evil’.",
+ x:"James I wrote about kingship himself: The True Law of Free Monarchies (1598) and Basilikon Doron (1599), advice to his son, which contrasts a good king, who serves his people, with a tyrant, who serves himself and maintains power through division and oppression. Reading Macbeth’s fear-driven violence as tyranny is our analysis, not a quotation from James. In 4.3 Shakespeare includes the English king Edward the Confessor, who was believed to cure illness by touch; James continued the royal ceremony of ‘touching for the King’s Evil’.",
  why:"It gives the play its measuring sticks: Duncan’s nurturing (‘I have begun to plant thee’), Malcolm’s ‘king-becoming graces’, Edward’s healing, against Macbeth’s fear, spies and murders. A tyrant makes his country ‘bleed’.",
  ev:[4,13,18,19,21,24],qs:["x4b","x19b","13b","19b","21"],th:["power","order"],
  bad:"James I believed in good kings.",
- good:"Malcolm’s list of ‘king-becoming graces’ reads like the advice James gave his own son, so the audience could measure Macbeth against a definition of kingship that he fails on every count but courage.",
+ good:"Malcolm’s list of ‘king-becoming graces’ reads like the advice James gave his own son, so the audience could measure Macbeth against a definition of kingship in which he has courage but lacks the key moral virtues.",
  st:"Is Duncan a good king or a weak one? His trust fails him twice. Malcolm, cautious and testing, may be the better ruler, but he is also colder. The play may be asking whether goodness and political skill can coexist.",
  ask:"Which is the best king in the play, and why?"},
 {id:"mind",t:"Sleep, guilt and the sick mind",k:"Social and scientific",d:"c.1600",
@@ -965,14 +965,14 @@ const CTX=[
 ];
 /* how to use context: the method */
 const CTXHOW={
- steps:[["Fact","State only what you need, accurately.","James I traced his ancestry to Banquo."],["Choice","Link it to a choice Shakespeare made.","Shakespeare makes Banquo resist the witches, though in his source Banquo helped kill Duncan."],["Effect","Say what it changes about the meaning or the audience’s response.","So the foil proves that Macbeth’s murder was a choice, and flatters the king watching."]],
+ steps:[["Fact","State only what you need, accurately.","James I traced his ancestry to Banquo."],["Choice","Link it to a choice Shakespeare made.","Shakespeare makes Banquo resist the witches, though in his source Banquo helped kill Duncan."],["Effect","Say what it changes about the meaning or the audience’s response.","So the foil suggests that Macbeth’s murder was a choice, and may have been meant to please the king."]],
  pairs:[["Witchcraft","uncertainty about what the witches cause"],["Garnet’s equivocation","true words that mislead: the prophecies"],["The Stuart succession","‘fruitless crown’, Fleance, the eight kings"],["Boy actors","gender as a performance"],["The daylight Globe","darkness made from words"],["Seneca","private passion becomes public catastrophe"]],
  starters:["For an audience who believed…, this moment would…","Writing soon after…, Shakespeare…","This would have been especially shocking because…","Shakespeare changes his source here: …, which…","A Jacobean audience might see…, whereas a modern audience might…"],
  game:[
   ["Macbeth kills a king. This is bad because killing a king was against God.","Regicide was sacrilege as well as murder, so the darkness that ‘strangles the travelling lamp’ makes the whole of nature a witness to the crime.",1],
   ["Lady Macbeth’s plea to be ‘unsex[ed]’ assumes that cruelty belongs to men, an assumption a patriarchal audience shared and the play then questions.","In Shakespeare’s time women were not allowed to do much, so Lady Macbeth is unusual.",0],
   ["The witches were scary to people in 1606 because King James wrote a book about them.","The witches never order Macbeth to kill, so for an audience who feared witches as the Devil’s agents, the play becomes a test of how far temptation removes responsibility.",1],
-  ["Because James traced his line to Banquo, Fleance’s escape keeps the rightful future alive in front of the king who claimed to descend from it.","James I was the king and he was related to Banquo.",0],
+  ["Because James traced his line to Banquo, Fleance’s escape keeps the rightful future alive for the king who claimed to descend from it.","James I was the king and he was related to Banquo.",0],
   ["The Porter talks about equivocators, which links to the Gunpowder Plot of 1605.","The Porter’s joke about an ‘equivocator’ at hell’s gate ties Macbeth’s crime to the recent treason trials, preparing the audience to hear the apparitions’ promises as traitor’s language.",1]
  ]
 };
@@ -1018,13 +1018,13 @@ const AOG={
   ladder:[
    ["Weak","In Jacobean times people believed in the Divine Right of Kings. Killing a king was very bad.","Bolted on: true, but it explains nothing in the extract."],
    ["Better","Many in a Jacobean audience believed kings were chosen by God, so they would be shocked that Macbeth is planning to kill Duncan.","Linked to the play. Now tie it to the words and to Shakespeare’s purpose."],
-   ["Best","Because Duncan is God’s anointed king as well as Macbeth’s kinsman and guest, Macbeth’s own reasons against the murder spell out exactly the bonds a Jacobean audience held sacred, so ambition is shown overriding not just law but what the play presents as natural and divine order.","Context sharpens the analysis of the speech itself and the audience’s response."]],
+   ["Best","Because Duncan is God’s anointed king as well as Macbeth’s kinsman and guest, Macbeth’s own reasons against the murder spell out exactly the bonds many in a Jacobean audience held sacred, so ambition is shown overriding not just law but what the play presents as natural and divine order.","Context sharpens the analysis of the speech itself and the audience’s response."]],
   ladder9:[
    ["Weak","In the past people believed in God.","True, but it does not say anything about Macbeth."],
    ["Better","People in 1606 believed God chose kings, so killing Duncan was very serious.","Linked to the play. Now say what it helps us understand."],
-   ["Best","People in 1606 believed God chose the king, so when Macbeth murders Duncan he breaks God’s order as well as the law. This helps answer our enquiry question: Duncan’s right to rule came from God and birth, while Macbeth’s came only from murder.","Context explains the play and answers the enquiry question."]],
+   ["Best","Many people in 1606 believed God chose the king, so when Macbeth murders Duncan he breaks God’s order as well as the law. This helps answer our enquiry question: Duncan’s right to rule came from God and birth, while Macbeth’s came only from murder.","Context explains the play and answers the enquiry question."]],
   frames:["For an audience who believed …, this moment would …","Writing soon after …, Shakespeare …","Shakespeare changes his source here, which …"],
-  frames9:["In 1606 people believed …, so …","This would shock the audience because …","This helps answer our question because …"],
+  frames9:["In 1606 many people believed …, so …","This would shock the audience because …","This helps answer our question because …"],
   check:["Does every context sentence mention the play?","Is my fact accurate and brief?","Have I said what the context changes?"],
   go:[["Context cards","view:context"],["Organiser: big ideas","view:know"]]},
  {ao:"AO4",pct:"5",mk:4,c:"madder",name:"Write accurately",full:"Spelling, punctuation and grammar; vocabulary and sentence structures",y9:0,
@@ -1060,9 +1060,9 @@ const AOG={
   ["In Holinshed, Banquo helps kill Duncan; Shakespeare makes him innocent.","AO3","Literary context: the source and Shakespeare’s change."]],
  spot9:[
   ["Macbeth is presented as a man who chooses murder.","AO1","A point that answers the question."],
-  ["In 1606 people believed God chose kings, so killing Duncan was a sin.","AO3","Context: what people believed."],
+  ["In 1606 many people believed God chose kings, so killing Duncan was a sin.","AO3","Context: what people believed."],
   ["Macbeth says ‘Vaulting ambition’, which suggests he wants power too much.","AO1","A quotation used as evidence, with an inference."],
-  ["King James believed he was related to Banquo, so Banquo is shown as a good man.","AO3","Context explaining a choice."],
+  ["King James believed he was descended from Banquo, which may be why Banquo is shown as a good man.","AO3","Context explaining a choice."],
   ["Alternatively, Lady Macbeth may be hiding her fear.","AO1","An alternative inference."],
   ["Many people were afraid of witches, so the audience would fear them too.","AO3","Context explaining the audience’s reaction."]]
 };
@@ -1114,12 +1114,12 @@ function renderAOs(){const y9=isY9(),L=aoList();if(!L.find(a=>a.ao===AV.sel))AV.
  const strip='<div class="aostrip" role="tablist" aria-label="Assessment objectives">'+L.map(a=>'<button type="button" role="tab" class="aotab" data-aosel="'+a.ao+'" aria-selected="'+(a.ao===AV.sel)+'" style="--ac:var(--'+a.c+')"><span class="mono">'+a.ao+'</span><b>'+esc(a.name)+'</b>'+(y9?'':'<span class="aopct"><i style="width:'+(+a.pct/42.5*100)+'%"></i></span><em>'+a.pct+'% of GCSE · '+a.mk+' marks here</em>')+'</button>').join("")+'</div>'+(y9?'<p class="ao-note"><span class="mono">Year 9</span> AO2 (analysing Shakespeare’s language and methods) becomes a main focus at GCSE. For now, aim for a clear point, a short quotation, an inference, and context that explains.</p>':'');
  const lad=(y9&&A.ladder9)||A.ladder,frames=(y9&&A.frames9)||A.frames;
  const body='<section class="aobody" style="--ac:var(--'+A.c+')"><header><span class="mono">'+A.ao+'</span><h3>'+esc(A.full)+'</h3><p class="ao-plain">'+esc((y9&&A.plain9)||A.plain)+'</p></header>'+
- '<div class="ko-two"><div><p class="lab">What earns marks</p><ul class="ko-ul tick">'+A.rew.map(r=>'<li>'+esc(r)+'</li>').join("")+'</ul></div><div><p class="lab">What loses them</p><ul class="ko-ul cross">'+A.dont.map(r=>'<li>'+esc(r)+'</li>').join("")+'</ul></div></div>'+
+ '<div class="ko-two"><div><p class="lab">What earns marks</p><ul class="ko-ul tick">'+A.rew.map(r=>'<li>'+esc(r)+'</li>').join("")+'</ul></div><div><p class="lab">What holds answers back</p><ul class="ko-ul cross">'+A.dont.map(r=>'<li>'+esc(r)+'</li>').join("")+'</ul></div></div>'+
  '<p class="lab" style="margin-top:22px">Weak → better → best'+(y9?' · '+esc(AOG.q9):' · '+esc(AOG.q10))+'</p><ol class="aoladder">'+lad.map((l,i)=>'<li class="r'+i+'"><span class="mono">'+esc(l[0])+'</span><p>'+esc(l[1])+'</p><button type="button" class="small-btn" data-why>Why?</button><p class="aowhy" hidden>'+esc(l[2])+'</p></li>').join("")+'</ol>'+
  '<div class="ko-two"><div><p class="lab">Sentence starters</p><ul class="frames">'+frames.map(f=>'<li>'+esc(f)+'</li>').join("")+'</ul></div><div><p class="lab">Check before you hand it in</p><div class="checks">'+A.check.map((c,k)=>{const ck="lf-aock-"+(isY9()?"9-":"")+A.ao+"-"+k;return '<label><input type="checkbox" data-ck="'+ck+'"'+(lsGet(ck)==="1"?" checked":"")+'> '+esc(c)+'</label>'}).join("")+'</div></div></div>'+
  '<div class="q-actions"><span class="mono" style="align-self:center">Practise it here</span>'+A.go.filter(g=>!(y9&&/extract|plan/.test(g[1]))).map(g=>'<button type="button" class="btn" data-aonav="'+g[1]+'">'+esc(g[0])+' →</button>').join("")+'</div></section>';
  const model=y9?'':'<section class="ao-model"><p class="lab">One paragraph, every AO · '+esc(AOG.model.q)+'</p><div class="game-picks">'+["AO1","AO2","AO3"].map(a=>'<button type="button" class="pick" data-aohl="'+a+'" aria-pressed="'+(AV.hl===a)+'" style="--ac:var(--'+AOC[a]+')">Show '+a+'</button>').join("")+'<button type="button" class="pick" data-aohl="AO4" aria-pressed="'+(AV.hl==="AO4")+'">Show AO4</button></div><p class="ao-para'+(AV.hl?' hl-'+AV.hl:'')+'">'+AOG.model.segs.map(s=>'<span class="seg-'+s[1]+'">'+esc(s[0])+'</span>').join("")+'</p>'+(AV.hl==="AO4"?'<p class="ao-note">'+esc(AOG.model.ao4)+'</p>':'')+'</section>';
- const levels=y9?'':'<section class="ao-levels"><p class="lab">What each level sounds like · 30 marks + 4 for AO4</p><ol class="aolv">'+AOG.levels.map(l=>'<li><b>'+esc(l[2])+'</b><span class="mono">Level '+l[0]+' · '+l[1]+'</span><p>'+esc(l[3])+'</p></li>').join("")+'</ol><p class="ao-note">Each level up the ladder adds a word: simple → supported → explained → clear → thoughtful → convincing. The jump to the top is from <i>explaining</i> to <i>exploring</i>: weighing more than one reading.</p></section>';
+ const levels=y9?'':'<section class="ao-levels"><p class="lab">What each level sounds like · 30 marks + 4 for AO4</p><ol class="aolv">'+AOG.levels.map(l=>'<li><b>'+esc(l[2])+'</b><span class="mono">Level '+l[0]+' · '+l[1]+'</span><p>'+esc(l[3])+'</p></li>').join("")+'</ol><p class="ao-note">AQA’s key words for the six levels: simple → supported → explained → clear → thoughtful → convincing. The jump to the top is from <i>explaining</i> to <i>exploring</i>. Weighing more than one reading is one good way to explore.</p></section>';
  $("#aos-body").innerHTML=head+strip+body+model+'<section class="ao-spot" id="ao-spot">'+spotHTML()+'</section>'+levels;
 }
 function spotList(){return isY9()?AOG.spot9:AOG.spot}

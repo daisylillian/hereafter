@@ -36,7 +36,7 @@ const PEOPLE={
   readings:[["The play’s moral centre","He resists temptation, prays for restraint and dies protecting his son."],["Not so innocent","He suspects Macbeth after the murder and keeps quiet, perhaps hoping the prophecy for his own children will come true."]],
   ladder:["Banquo is a good character who does not trust the witches.",
    "Shakespeare uses Banquo as a foil to Macbeth: both hear the witches’ prophecies, but Banquo warns that ‘instruments of darkness tell us truths’ in order to deceive, which highlights Macbeth’s choice to act.",
-   "Banquo’s silence in 3.1 complicates his role as a foil: writing for a king who claimed descent from him, Shakespeare makes him resist temptation, yet lets him keep his suspicions to himself, so that even the play’s most virtuous thane seems touched by the prophecy’s appeal."],
+   "Banquo’s silence in 3.1 complicates his role as a foil: writing under a king who claimed descent from him, Shakespeare makes him resist temptation, yet lets him keep his suspicions to himself, so that even the play’s most virtuous thane seems touched by the prophecy’s appeal."],
   avoid:["Don’t forget the context: James I believed he was descended from Banquo.","Don’t ignore his silence in 3.1. It is the most interesting thing about him."],
   question:"Starting with the extract, explore how Shakespeare presents Banquo as a contrast to Macbeth."},
  witches:{glyph:"witches",sentence:"The weïrd sisters, who greet Macbeth with prophecies that are true but misleading, and whose power over events the play never fully defines.",
@@ -57,7 +57,7 @@ const PEOPLE={
   traits:[["Generous","O valiant cousin, worthy gentleman",2,"He rewards loyalty openly and warmly."],
    ["Trusting, perhaps too trusting","There’s no art / To find the mind’s construction in the face",4,"He admits he misjudged one traitor, then trusts another."],
    ["Virtuous","hath borne his faculties so meek",7,"Even his murderer calls him a good king."],
-   ["Sacred","Duncan’s horses… / Turned wild in nature",12,"His death throws nature itself into disorder."]],
+   ["Sacred","Duncan’s horses… / Turned wild in nature",12,"After his death, others report nature itself thrown into disorder."]],
   foils:[["macbeth","Rule by trust against rule by fear."],["malcolm","His son learns the lesson he never did: test before you trust."]],
   readings:[["The ideal king","Gentle, grateful and ‘clear in his great office’: the order Macbeth destroys."],["A poor judge of character","He trusted the first Thane of Cawdor and trusts the second. Is his kindness a failure of judgement?"]],
   ladder:["Duncan is a kind king who trusts Macbeth.",
@@ -79,7 +79,7 @@ const PEOPLE={
   avoid:["Don’t ignore why he left his family. His wife’s complaint is part of the play’s argument.","Remember he is the exception to the prophecy: link 4.1 with 5.8."],
   question:"Starting with the extract, explore how Shakespeare presents Macduff as a hero."},
  malcolm:{glyph:"sunrise",sentence:"Duncan’s elder son and heir, who flees after the murder, tests Macduff’s loyalty in England, leads the army that defeats Macbeth, and is crowned at the end.",
-  purpose:"Shakespeare uses Malcolm to show kingship being learned and restored: he names the ‘king-becoming graces’ that Macbeth lacks.",
+  purpose:"Shakespeare uses Malcolm to show kingship being learned and restored: he names the ‘king-becoming graces’, such as justice and mercy, that Macbeth’s rule lacks (he has courage, but not these moral virtues).",
   traits:[["Cautious","I’ll to England",11,"He flees rather than trust anyone at court. It looks guilty, but it keeps him alive."],
    ["Shrewd","Unspeak mine own detraction",19,"He pretends to be wicked to test Macduff, learning what his father never did."],
    ["A defender of good kingship","the king-becoming graces",19,"He lists justice, mercy and patience as what a king needs."],
@@ -118,7 +118,7 @@ function personPageHTML(){const id=S.person,P0=PEOPLE[id],T=TR.character.find(c=
    '<section class="pp-sec"><p class="lab">What Shakespeare uses '+(id==="witches"?"them":"this character")+' for <span class="ao">AO2</span></p><p class="purpose">'+esc(P0.purpose)+'</p></section>'+
    '<section class="pp-sec"><p class="lab">Four key traits, with evidence</p><div class="traits">'+P0.traits.map(t=>'<div class="trait"><h4>'+esc(t[0])+'</h4><button type="button" class="tq" data-openev="'+t[2]+'">‘'+verse(t[1])+'’ <span class="mono">'+byId(t[2]).sc+'</span></button><p>'+esc(t[3])+'</p></div>').join("")+'</div></section>'+
    '<section class="pp-sec"><p class="lab">Two ways to read '+(id==="witches"?"them":esc(T.name))+' <span class="ao">AO1</span></p><div class="readings">'+P0.readings.map((r,k)=>'<div class="reading"><span class="mono">Reading '+(k?"B":"A")+'</span><h4>'+esc(r[0])+'</h4><p>'+esc(r[1])+'</p></div>').join("")+'</div><p class="argue"><span class="mono">Argue it</span> Which reading does the text support more? Find one moment for each, then decide.</p></section>'+
-   '<section class="pp-sec"><p class="lab">From clear to critical: one idea, three levels</p><ol class="ladder">'+P0.ladder.map((l,k)=>'<li class="lv'+(k+4)+'"><span class="mono">Level '+(k+4)+' · '+["clear","thoughtful and developed","critical and exploratory"][k]+'</span><p>'+esc(l)+'</p></li>').join("")+'</ol><p class="ladder-note">What changes up the levels is not more quotations or longer words, but a sharper argument: from what happens, to how Shakespeare builds it, to why it matters.</p></section>'+
+   '<section class="pp-sec"><p class="lab">From clear to critical: one idea, three levels</p><ol class="ladder">'+P0.ladder.map((l,k)=>'<li class="lv'+(k+4)+'"><span class="mono">Level '+(k+4)+' · '+["clear","thoughtful and developed","critical and exploratory"][k]+'</span><p>'+esc(l)+'</p></li>').join("")+'</ol><p class="ladder-note">What changes up the levels is not more quotations or longer words, but a sharper argument: from what happens, to how Shakespeare builds it, to why it matters. AQA gives levels to a whole answer, not to one sentence: these show the kind of thinking each level describes.</p></section>'+
   '</div><div>'+
    '<section class="pp-sec"><p class="lab">Their journey</p><ol class="journey-list">'+T.steps.map(s=>'<li><button type="button" data-openev="'+s.e+'"><span class="mono">'+(s.r||byId(s.e).sc)+'</span><q>'+esc(s.q.split(" / ")[0])+'</q><span class="jn">'+esc(s.n)+'</span></button></li>').join("")+'</ol><button type="button" class="btn" data-trace="character:'+id+'" data-goview="trace">Light up the thread →</button></section>'+
    '<section class="pp-sec"><p class="lab">Foils and contrasts</p><ul class="foils">'+P0.foils.map(f=>'<li>'+(PEOPLE[f[0]]?'<button type="button" data-mapsel="'+f[0]+'">'+esc(nm(f[0]))+' →</button>':'<b>'+esc(nm(f[0]))+'</b>')+'<span>'+esc(f[1])+'</span></li>').join("")+'</ul></section>'+

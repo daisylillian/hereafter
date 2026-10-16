@@ -69,7 +69,7 @@ theme:[
   {e:13,q:"Upon my head they placed a fruitless crown",n:"Macbeth holds the crown but cannot pass it on."},
   {e:16,q:"Stand not upon the order of your going / But go at once",n:"The royal feast, a symbol of order, breaks up in confusion."},
   {e:18,q:"The castle of Macduff I will surprise",n:"The king now kills families: power has become tyranny."},
-  {e:19,q:"the king-becoming graces",n:"Malcolm lists justice, mercy and patience: everything Macbeth’s rule lacks."},
+  {e:19,q:"the king-becoming graces",n:"Malcolm lists justice, mercy and patience. Macbeth has courage but lacks these moral virtues."},
   {e:21,q:"like a giant’s robe / Upon a dwarfish thief",n:"The title hangs loose, and his lords desert him."},
   {e:24,q:"Hail, King of Scotland",n:"Rightful succession returns, confirmed by the whole court."}]},
  {id:"fate",name:"Fate & free will",gloss:"Is the story written in advance, or chosen?",thesis:"The witches predict; Macbeth chooses. The play never lets us settle which matters more.",steps:[
@@ -203,7 +203,7 @@ motif:[
  {id:"disease",name:"Disease & cure",gloss:"A sick country, a sick mind.",thesis:"Scotland is sick: watch who claims they can cure it.",steps:[
   {e:14,q:"After life’s fitful fever, he sleeps well",n:"Macbeth sees life itself as a fever; only the dead rest."},
   {e:19,q:"Let’s make us medicines of our great revenge, / To cure this deadly grief",n:"Revenge offered as medicine; England has a king who heals by touch."},
-  {e:20,q:"More needs she the divine than the physician",n:"Her sickness is of the soul, not the body."},
+  {e:20,q:"More needs she the divine than the physician",n:"The Doctor judges her sickness to be of the soul, not the body."},
   {e:21,q:"Canst thou not minister to a mind diseased",n:"He asks about his wife, but means himself."}]}
 ]};
 

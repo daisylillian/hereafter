@@ -28,7 +28,7 @@ const EXPLODE={
   f:["Does she sound confident, or afraid of herself?","The commands sound fearless, but she needs help to become cruel: she fears that ‘compunctious visitings of nature’ might still stop her."],
   a:["What might Shakespeare be exploring?","How far ambition will go against nature, and a society’s fear of a woman who rejects the role expected of her."],
   l:["Where does this lead?","Her ‘thick’ blood and blocked remorse break open in 5.1. Macduff’s ‘feel it as a man’ (4.3) answers her idea of gender."]},
-  w:"Lady Macbeth’s command ‘unsex me here’ asks the spirits to remove the pity she associates with womanhood, as though cruelty could be poured into her ‘from the crown to the toe’. Yet the very need to call on spirits suggests that ruthlessness is not natural to her, and that the ‘compunctious visitings of nature’ she fears are real, as the sleepwalking scene will prove."},
+  w:"Lady Macbeth’s command ‘unsex me here’ asks the spirits to remove the pity she associates with womanhood, as though cruelty could be poured into her ‘from the crown to the toe’. Yet the very need to call on spirits suggests that ruthlessness is not natural to her, and that the ‘compunctious visitings of nature’ she fears are real, as the sleepwalking scene suggests."},
  6:{q:"look like the innocent flower, / But be the serpent under’t",s:"Lady Macbeth · 1.5",L:{
   m:["What is she telling Macbeth to do?","To look harmless and welcoming while hiding a deadly purpose. ‘Look like’ and ‘be’ split appearance from reality."],
   i:["What do the two images make you picture?","A pretty flower with a snake coiled beneath it: danger hidden by beauty."],

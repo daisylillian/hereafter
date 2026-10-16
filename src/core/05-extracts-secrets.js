@@ -102,7 +102,7 @@ let knocks=[],crownClicks=[];
 function glyphClick(g){
  const kind=g.dataset.egg,now=Date.now();
  if(kind==="door"){knocks=knocks.filter(t=>now-t<2200);knocks.push(now);const lf=S.view==="read"?document.querySelector(".rd-page"):$("#leaf");if(!lf)return;lf.classList.remove("shake");void lf.offsetWidth;lf.classList.add("shake");
-  if(knocks.length>=3){knocks=[];egg("knock","door","Knock, knock","<blockquote>Here’s a knocking indeed: if a man were porter of Hell Gate, he should have old turning the key. Knock, knock, knock. Who’s there, i’th’ name of Belzebub?</blockquote><p>The Porter, 2.3. The knocking began the moment Duncan died: Shakespeare turns the morning after the murder into a joke about hell’s gate.</p>")}}
+  if(knocks.length>=3){knocks=[];egg("knock","door","Knock, knock","<blockquote>Here’s a knocking indeed: if a man were porter of Hell Gate, he should have old turning the key. Knock, knock, knock. Who’s there, i’th’ name of Belzebub?</blockquote><p>The Porter, 2.3. The knocking began minutes after Duncan died: Shakespeare turns the morning after the murder into a joke about hell’s gate.</p>")}}
  if(kind==="snuff"){lightsOut();return}
  if(kind==="letter"){letterEgg();return}
  if(kind==="eclipse"){eclipseEgg();return}
