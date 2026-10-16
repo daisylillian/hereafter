@@ -25,6 +25,8 @@ Live: https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti
 | `docs/ROADMAP.md` | What to do next, in order. |
 | `docs/CONTINUE.md` | How to pick this up in a new thread (with a prompt to paste). |
 | `docs/brief/` | The improvement brief (five files) that the roadmap was built from. |
+| `src/features/` | Saved work (export, import, undo, storage warning), written as its own pieces. |
+| `tools/check-savedwork.mjs` | Checks saved work in a browser (`npm run check:savedwork`). |
 | `tools/check.mjs` | Checks: quotations against the play text, then every view and scene in a browser. |
 | `tools/build.mjs` | Joins `src/` into `dist/hereafter.html` (`npm run build`). `npm run verify` checks the built page is up to date. |
 | `tools/from-artifact.py` | Turns a saved copy of the live artifact into a plain page, for comparing with `dist/hereafter.html`. |
@@ -35,6 +37,8 @@ Live: https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti
 npm install        # first time only (installs Playwright)
 npm run check      # builds dist/hereafter.html from src/, then checks it
 ```
+
+To check saved work (export, import, undo, blocked storage): `npm run check:savedwork`.
 
 To rebuild without checking: `npm run build`. To confirm `dist/` is up to date: `npm run verify`.
 

@@ -21,10 +21,10 @@ Hereafter is Daisy's interactive *Macbeth* companion for Year 9 and AQA GCSE (Ye
 ## Workflow for every change
 1. If the live artifact may have changed since the last commit, read it with the Artifact tool (`action: "read"`). Then run `python3 tools/from-artifact.py <saved file> /tmp/live.html` and `diff` it against `dist/hereafter.html`. If they differ, stop: commit the live copy as `live-copy.html` at the root first, so nothing is lost, then work out which `src/` piece holds the change. Never copy the live page over `dist/`. (A new conversation must read the artifact before it can publish to it anyway.)
 2. Find the piece that holds the code or copy (`grep -rn "text" src/`), then edit that file in `src/`. Use exact, unique string replacements (a Python read/replace/assert-count-1 script works well), never bulk regex over literary text. Keep line endings as they are (`.gitattributes` forces LF).
-3. Run `npm run check`. It builds `dist/hereafter.html` from `src/`, then checks every quotation against `PLAY`, and opens every view and all 29 scenes at 1280px and 390px. Expected: all quotations fine, and 29 of 29 scenes with their illustration (22 of them animate, as in the baseline). No console errors or horizontal scroll.
+3. Run `npm run check`. It builds `dist/hereafter.html` from `src/`, then checks every quotation against `PLAY`, and opens every view and all 29 scenes at 1280px and 390px. Expected: all quotations fine, and 29 of 29 scenes with their illustration (22 of them animate, as in the baseline). No console errors or horizontal scroll. Run `npm run check:savedwork` too when touching storage or saved work.
 4. Test the specific change in the browser. Chromium is at `/opt/pw-browsers` in cloud sessions. To reach internal state, make a copy of `dist/hereafter.html` that inserts `window.__x={…}` just before `/* ================= INIT ================= */` (that line is in `src/init.js`).
 5. Commit the `src/` change and the rebuilt `dist/hereafter.html` together, with a clear message, then push. (Pushing tags is blocked from cloud sessions, so record each published version in the README's Versions table instead.)
-6. Publish `dist/hereafter.html` to the live URL with the Artifact tool. For risky work, publish to the test URL first.
+6. Publish `dist/hereafter.html` to the live URL with the Artifact tool. For risky work, publish to the test URL first. The artifacts declare the `downloads` capability, so redeploys must leave `capabilities` out to keep it.
 7. Update `docs/HANDOFF.md` (what changed) and tick off `docs/ROADMAP.md`. If the change matters to Daisy's planning, also update the project docs on claude.ai.
 
 ## Code gotchas (details in docs/HANDOFF.md)
@@ -32,4 +32,5 @@ Hereafter is Daisy's interactive *Macbeth* companion for Year 9 and AQA GCSE (Ye
 - The view lists in `setView` and `routeHash` are hard-coded.
 - Never put a `data-s7…` attribute on `<html>` or any ancestor element. Avoid existing class names (`.gap`, `.tab`, `.acard`) and data attributes that the main handler reads (`data-step`, `data-go`, `data-reveal`, `data-model`).
 - `.glyph .r` sets a CSS transform, so wrap red SVG parts in a transformed `<g>`.
+- Keys `lf-ver` and `lf-sw-…` are reserved. Add any new storage key to the saved-work rules in `src/features/savedwork.js`.
 - Storage keys are prefixed `lf-`, `lf3-` … `lf9-`. Saved work is per browser **and per web address**.

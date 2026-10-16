@@ -1,0 +1,56 @@
+/* ---------- Saved work: the My work dialogue, the storage warning, the entry points (prefix sw-) ---------- */
+dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
+.sw-dlg h2:focus,.sw-dlg h4:focus{outline:none}
+.sw-dlg h2:focus-visible,.sw-dlg h4:focus-visible{outline:2px solid var(--blood);outline-offset:3px}
+.sw-lede{margin:14px 0 0;max-width:62ch;color:var(--ink-2)}
+.sw-have{margin:12px 0 0;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.8;color:var(--ink-3)}
+.sw-have b{color:var(--ink);font-weight:500}
+.sw-alert{margin:14px 0 0;padding:12px 14px;border:1.5px solid var(--blood);background:var(--blood-wash)}
+.sw-alert b{color:var(--blood)}
+.sw-sec{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule)}
+.sw-sec h3{font-family:var(--f-display);font-weight:400;font-size:1.4rem;line-height:1.1;margin:0 0 6px}
+.sw-sec p{margin:6px 0 0;max-width:62ch}
+.sw-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.sw-pick{cursor:pointer}
+.sw-pick:focus-within{outline:2px solid var(--blood);outline-offset:2px}
+.sw-msg{margin-top:10px;font-size:.95rem;color:var(--verdigris)}
+.sw-msg.bad{color:var(--blood)}
+.sw-msg:empty{display:none}
+.sw-dlg textarea{display:block;width:100%;min-height:7.5em;resize:vertical;font-family:var(--f-mono);font-size:.78rem;line-height:1.45;background:var(--paper);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
+.sw-text{margin-top:12px}
+.sw-text label{display:block;margin-bottom:6px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.sw-paste{margin-top:12px}
+.sw-paste summary{cursor:pointer;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:9px 0;min-height:36px;box-sizing:border-box}
+.sw-paste .btn{margin-top:8px}
+.sw-prev h4{font-family:var(--f-display);font-weight:400;font-size:1.2rem;margin:0}
+.sw-meta{color:var(--ink-3);font-style:italic}
+.sw-cats{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.sw-cat{border:1px solid var(--rule);background:var(--paper);padding:10px 12px;min-width:0}
+.sw-cn{margin:0!important;font-family:var(--f-display);font-size:1.08rem}
+.sw-ct{margin:2px 0 0!important;font-size:.92rem;color:var(--ink-2)}
+.sw-new{color:var(--verdigris);font-weight:700}
+.sw-dif{color:var(--blood);font-weight:700}
+.sw-r{border:0;padding:0;margin:8px 0 0;min-width:0}
+.sw-r legend{padding:0;font-size:.92rem}
+.sw-r label{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:2px 18px 0 0;cursor:pointer}
+.sw-r input{width:18px;height:18px;accent-color:var(--blood-fill);margin:0}
+.sw-diff{margin-top:4px}
+.sw-diff summary{cursor:pointer;font-size:.88rem;color:var(--ink-2);padding:7px 0;min-height:36px;box-sizing:border-box}
+.sw-diff ul{margin:6px 0 0;padding-left:1.1rem;display:grid;gap:6px;font-size:.88rem}
+.sw-diff b{font-weight:400;color:var(--ink)}
+.sw-diff span{display:block;color:var(--ink-3);overflow-wrap:anywhere}
+.sw-note{font-size:.9rem;color:var(--ink-3)}
+.sw-sum{margin-top:14px!important;font-weight:700}
+.sw-dlg .btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.sw-dlg .btn:not(.red)[disabled]:hover{background:none;color:inherit}
+.sw-plate{margin:2px 0 0;width:100%;display:flex;justify-content:center}
+.sw-plate .btn{white-space:normal;text-align:center;justify-content:center}
+.sw-disp{padding-top:10px;border-top:1px solid var(--rule)}
+.sw-disp .tog{width:100%}
+.sw-warn{margin:12px 0 0;padding:10px 14px;border:1.5px solid var(--blood);background:var(--blood-wash);color:var(--ink);font-size:.95rem;line-height:1.45;overflow-wrap:anywhere}
+.sw-warn b{color:var(--blood)}
+.sw-warn .small-btn{margin:6px 6px 0 0}
+.sw-row .small-btn,.sw-warn .small-btn{min-height:36px}
+@media (max-width:520px){.sw-row .btn{flex:1 1 100%;justify-content:center}}
+@media print{.sw-warn,dialog.sw-dlg{display:none!important}}
+
