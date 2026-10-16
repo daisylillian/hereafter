@@ -6214,7 +6214,7 @@ document.addEventListener("click",ev=>{
 document.addEventListener("keydown",ev=>{if($("#tour").hidden)return;ev.stopImmediatePropagation();
  if(ev.key==="Escape")closeTour();else if(ev.key==="ArrowRight"){TOUR.i=Math.min(EV.length-1,TOUR.i+1);renderTour();tourTimer()}else if(ev.key==="ArrowLeft"){TOUR.i=Math.max(0,TOUR.i-1);renderTour();tourTimer()}else return;ev.preventDefault()},true);
 document.addEventListener("keydown",ev=>{
- if(ev.key==="Enter"&&ev.target.id==="srch"){const f=document.querySelector("#srch-res button.srch-it");if(f)f.click();return}
+ if(ev.key==="Enter"&&ev.target.id==="srch"){const f=document.querySelector("#srch-res button.srch-it");if(f){ev.preventDefault();f.click()}return}
  if(ev.target.closest("input,textarea,select")||document.querySelector("dialog[open]"))return;
  if(ev.key==="/"){ev.preventDefault();openSearch();return}
  if(ev.key==="?"){ev.preventDefault();renderHelp();return}
@@ -6388,9 +6388,9 @@ function readTo(scid,ln,text){const si=SCI[scid];if(si==null)return;const s=PLAY
 
 /* ---- gloss popover ---- */
 function showGloss(btn){const gi=+btn.dataset.gw,g=PLAY[R.si].g[gi];let pop=$("#gpop");if(!pop){pop=document.createElement("div");pop.id="gpop";pop.className="gpop";pop.setAttribute("role","status");document.body.appendChild(pop)}
- if(R.gloss==="margin"){const it=document.querySelector('[data-glist="'+gi+'"]');if(it){it.classList.remove("hit");void it.offsetWidth;it.classList.add("hit");it.scrollIntoView({block:"nearest",behavior:calm()?"auto":"smooth"})}}
+ if(R.gloss==="margin"){const it=document.querySelector('[data-glist="'+gi+'"]');if(it){it.classList.remove("hit");void it.offsetWidth;it.classList.add("hit");if(matchMedia("(min-width:1081px)").matches)it.scrollIntoView({block:"nearest",behavior:calm()?"auto":"smooth"})}}
  pop.innerHTML='<b>'+esc(g[0])+'</b><span>'+esc(g[1])+'</span>';pop.hidden=false;const r=btn.getBoundingClientRect(),w=Math.min(320,window.innerWidth-24);pop.style.width=w+"px";
- let x=r.left+window.scrollX;x=Math.max(12,Math.min(x,window.scrollX+window.innerWidth-w-12));pop.style.left=x+"px";pop.style.top=(r.bottom+window.scrollY+8)+"px";pop.dataset.gi=gi;announce(g[0]+": "+g[1])}
+ let x=r.left+window.scrollX;x=Math.max(12,Math.min(x,window.scrollX+window.innerWidth-w-12));pop.style.left=x+"px";const h=pop.offsetHeight,b=$(".bar"),t=b?Math.max(0,b.getBoundingClientRect().bottom):0,up=r.bottom+8+h>window.innerHeight-12&&r.top-8-h>=t+12;pop.style.top=((up?r.top-8-h:r.bottom+8)+window.scrollY)+"px";pop._gw=btn;pop.dataset.gi=gi;announce(g[0]+": "+g[1])}
 function hideGloss(){const p=$("#gpop");if(p)p.hidden=true}
 
 /* ---- selection bar ---- */
@@ -6748,7 +6748,7 @@ document.addEventListener("change",ev=>{const el=ev.target;
 document.addEventListener("input",ev=>{const el=ev.target;if(el.id==="wh-in2"){QV.word2=el.value;renderHunt(false)}if(el.dataset&&el.dataset.decNote)lsSet(el.dataset.decNote,el.value)});
 document.addEventListener("keydown",ev=>{if(S.view!=="read")return;if(ev.target.closest("input,textarea,select")||document.querySelector("dialog[open]"))return;if(ev.metaKey||ev.ctrlKey||ev.altKey)return;
  if(ev.key==="ArrowRight"){ev.preventDefault();ev.stopImmediatePropagation();setScene(R.si+1)}else if(ev.key==="ArrowLeft"){ev.preventDefault();ev.stopImmediatePropagation();setScene(R.si-1)}else if(ev.key==="Escape"){hideGloss();if(R.sel){R.sel=null;renderRead()}}},true);
-window.addEventListener("scroll",()=>hideGloss(),{passive:true});
+window.addEventListener("scroll",()=>{const p=$("#gpop");if(!p||p.hidden)return;const w=p._gw,r=w&&w.isConnected&&w.getBoundingClientRect(),b=$(".bar"),t=b?Math.max(0,b.getBoundingClientRect().bottom):0;if(!r||r.bottom<t||r.top>window.innerHeight)hideGloss()},{passive:true});
 
 /* ===== STAGE 2 · Quote explosions, part 1 (Acts 1–2) ===== */
 const XNEW={
@@ -10439,7 +10439,7 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;le
  if(d.s7replay!=null){const tg=$("#"+d.s7replay);if(tg){tg.classList.remove("play");void tg.offsetWidth;tg.classList.add("play")}return}
  if(d.s7boom!=null){const tg=$("#s7ex");if(tg){tg.classList.remove("play");void tg.offsetWidth;tg.classList.add("play")}return}
  if(d.s7exit!=null){lsSet("lf7-on","0");try{speechSynthesis.cancel()}catch(e){}setView("home");window.scrollTo({top:0});return}
- if(d.s7read!=null){if(SCI[d.s7read]!=null){R.si=SCI[d.s7read];setView("read");window.scrollTo({top:0})}return}
+ if(d.s7read!=null){if(SCI[d.s7read]!=null){R.si=SCI[d.s7read];lsSet("lf-read",d.s7read);setView("read");window.scrollTo({top:0})}return}
  if(d.s7print!=null){window.print();return}
  if(d.s7gl!=null){const open=el.getAttribute("aria-expanded")==="true";document.querySelectorAll('.s7gl[aria-expanded="true"]').forEach(g=>g.setAttribute("aria-expanded","false"));el.setAttribute("aria-expanded",String(!open));return}
  if(d.s7uncover!=null){const p=el.nextElementSibling;if(p)p.hidden=false;el.remove();return}
@@ -11465,8 +11465,8 @@ applyRuler(lsGet("lf-ruler")==="1");
 function routeHash(){
  let h=(location.hash||"").slice(1);let m;
  if((m=h.match(/^workshop(?:-(build|models|fix|words))?$/))){if(m[1]){W8.tool=(w8y9()&&W8Y9.includes(m[1]))?"fix":m[1];lsSet("lf8-tool",W8.tool)}setView("workshop",true);return}
- if((m=h.match(/^steps(?:-(story|quotes|extract|write|exam|teachers))?(?:-([a-z]+))?$/))){S7.page=m[1]||"start";S7.sub=m[2]||null;if(S7.page==="quotes"&&S7.sub&&!s7qById(S7.sub))S7.sub=null;if(S7.page==="extract"&&S7.sub){if(S7X.some(x=>x.id===S7.sub)){S7.x=S7.sub;S7.pass=1;S7.xp={picked:[],checked:false}}else S7.sub=null}
-  lsSet("lf7-on","1");lsSet("lf7-last",S7.page+(S7.sub?"-"+S7.sub:""));setView("steps",true);window.scrollTo({top:0});return}
+ if((m=h.match(/^steps(?:-(story|quotes|extract|write|exam|teachers))?(?:-([a-z]+))?$/))){S7.page=m[1]||"start";S7.sub=m[2]||null;if(S7.page==="quotes"&&S7.sub&&!s7qById(S7.sub))S7.sub=null;if(S7.page==="extract"&&S7.sub){if(S7X.some(x=>x.id===S7.sub)){S7.x=S7.sub;S7.pass=1;S7.xp={picked:[],checked:false}}else S7.sub=null}if(S7.page!=="quotes"&&S7.page!=="extract")S7.sub=null;
+  lsSet("lf7-on","1");lsSet("lf7-last",S7.page+(S7.sub?"-"+S7.sub:""));setView("steps",true);setHash(false);window.scrollTo({top:0});return}
  if(!h&&lsGet("lf7-on")==="1"){const l=(lsGet("lf7-last")||"start").split("-");S7.page=S7P.includes(l[0])?l[0]:"start";S7.sub=l[1]||null;setView("steps",true);return}
  if((m=h.match(/^resources(?:-([a-z0-9-]+))?$/))){if(m[1])RS6ST.jump=m[1];setView("resources",true);scrollThread();return}
  if((m=h.match(/^context-([a-z]+)$/))){if(CX4SUBS.some(s=>s[0]===m[1])&&m[1]!=="explore"){CX4.sub=m[1];setView("context",true);return}if(cx4C(m[1])){CX4.sub="explore";CX4.cur=m[1];setView("context",true);return}}
@@ -11474,7 +11474,7 @@ function routeHash(){
  if((m=h.match(/^e(\d+)$/))&&byId(+m[1])){S.i=idx(+m[1]);setView("timeline",true)}
  else if((m=h.match(/^people-([a-z]+)$/))&&PEOPLE[m[1]]){S.person=S.mapSel=m[1];setView("people",true)}
  else if((m=h.match(/^trace-(character|theme|motif)-([a-z]+)$/))&&TR[m[1]].some(t=>t.id===m[2])){S.trace={type:m[1],id:m[2]};setView("trace",true)}
- else if((m=h.match(/^read-(\d\.\d)$/))&&SCI[m[1]]!=null){R.si=SCI[m[1]];setView("read",true)}
+ else if((m=h.match(/^read-(\d\.\d)$/))&&SCI[m[1]]!=null){R.si=SCI[m[1]];lsSet("lf-read",m[1]);setView("read",true)}
  else{const last=+lsGet("lf-last");S.i=byId(last)?idx(last):0;
   if(["arcs","prophecies","trace","quotes","quiz","plan","home","people","extract","classroom","read","know","context","aos","resources"].includes(h))setView(h,true);else setView("home",true)}
  requestAnimationFrame(scrollThread);

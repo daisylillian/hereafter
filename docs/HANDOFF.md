@@ -1,4 +1,4 @@
-# Hereafter: hand-off (current to version 57, 16 Oct 2026; the editorial pass is live)
+# Hereafter: hand-off (current to version 58, 16 Oct 2026; 58 is on the test link, 57 is live)
 
 This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bindery" of 11 Oct, and the repository note of 15 Oct). Newest changes come first; the reference sections follow.
 
@@ -20,14 +20,21 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 - Readings are labelled as readings.
 - Left open for Daisy: see "Left for Daisy to decide or check" under Phase 1 in `docs/ROADMAP.md`.
 
+## 16 Oct 2026: Phase 4 bug fixes (version 58, on the test link; live after Daisy's yes)
+Four bugs found while building the journeys, fixed one by one. Journeys now 12 of 12 (203 checks), no known issue.
+- Search: Enter no longer reopens the dialogue (`ev.preventDefault()`, `src/core/08-dialogs-control.js`).
+- Phone glosses: the popover stays open on a small scroll, closes once its word is out of view or behind the sticky toolbar, and flips above only if it clears the toolbar.
+- Play tab: a scene reached by link, back/forward or deep link is remembered (`lf-read`).
+- Step by step: an unknown sub-page address is no longer kept in the address bar or saved as the last page.
+
 ## 16 Oct 2026: the safety net (Phase 4, tooling only, not published)
 Nothing pupils see changed. Playwright is pinned to 1.56.1.
-- `tools/check-journeys.mjs` (`npm run check:journeys`, also the last step of `npm run check`): 11 journey runs, 186 checks, using real clicks and key presses. It can also test any built page: `node tools/check-journeys.mjs <page.html>`. `window.__x` is used only to read state. Expected last line: `Journeys: 11 of 11 passed (… checks), 1 known issue not counted`.
+- `tools/check-journeys.mjs` (`npm run check:journeys`, also the last step of `npm run check`): 12 journey runs, 203 checks, using real clicks and key presses. It can also test any built page: `node tools/check-journeys.mjs <page.html>`. `window.__x` is used only to read state. Expected last line: `Journeys: 12 of 12 passed (… checks)`, with no known issue.
 - **Known issues:** the `KNOWN` array in that file holds issues that still reproduce. They are reported with `!` and never counted as failures. When one is fixed, the run says so: remove its entry.
 - `tools/shots.mjs` (`npm run shots`) renders all 29 illustrations, still (reduced motion) and frame (animations paused at 1.5 s), and compares them with `dist/hereafter.html` at HEAD, rendered in the same browser. Options: `--ref <rev>` (another revision), `--file <page.html>` (any built page), `--out <dir>` (where images go). Changed scenes get `<id>-<mode>-before|after|diff.png`. Exit codes: 0 no change, 1 changed, 2 error. `tools/png.mjs` is its PNG reader and differ. Baselines are not stored.
 - `.github/workflows/check.yml` runs `npm run verify`, `npm run check` and `npm run check:savedwork` on pushes to main and on pull requests.
 - **Gotcha:** capture-phase click listeners with `stopImmediatePropagation` (stages 2 to 8, and `src/core/11-arcs-mine-events.js`) intercept clicks, so a script that calls `element.click()` or dispatches synthetic events can miss the real behaviour. Journeys must use real clicks.
-- **Found, not yet fixed:** see "Found while building it" under Phase 4 in `docs/ROADMAP.md`.
+- **Found while building it:** all four are fixed in version 58 (see the entry above).
 
 ## 16 Oct 2026: saved work (Phase 3, version 56, live)
 

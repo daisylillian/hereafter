@@ -215,7 +215,7 @@ document.addEventListener("click",ev=>{
 document.addEventListener("keydown",ev=>{if($("#tour").hidden)return;ev.stopImmediatePropagation();
  if(ev.key==="Escape")closeTour();else if(ev.key==="ArrowRight"){TOUR.i=Math.min(EV.length-1,TOUR.i+1);renderTour();tourTimer()}else if(ev.key==="ArrowLeft"){TOUR.i=Math.max(0,TOUR.i-1);renderTour();tourTimer()}else return;ev.preventDefault()},true);
 document.addEventListener("keydown",ev=>{
- if(ev.key==="Enter"&&ev.target.id==="srch"){const f=document.querySelector("#srch-res button.srch-it");if(f)f.click();return}
+ if(ev.key==="Enter"&&ev.target.id==="srch"){const f=document.querySelector("#srch-res button.srch-it");if(f){ev.preventDefault();f.click()}return}
  if(ev.target.closest("input,textarea,select")||document.querySelector("dialog[open]"))return;
  if(ev.key==="/"){ev.preventDefault();openSearch();return}
  if(ev.key==="?"){ev.preventDefault();renderHelp();return}

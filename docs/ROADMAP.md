@@ -60,15 +60,15 @@
 - ◐ **Done when:** a pupil can export from the artifact link and import on the school site with nothing lost. Not yet proven: test on the real school site.
 
 ## Phase 4: Safety net (P0) ☑ *built 16 Oct; tooling only, nothing pupils see changed*
-- ☑ Key journeys (open a scene → gloss → quotation → trace → back; quiz feedback; save and restore a paragraph; reload and return; Step by step deep links; keyboard dialogue open and close). `tools/check-journeys.mjs`: 11 journey runs, 186 checks, part of `npm run check`.
+- ☑ Key journeys (open a scene → gloss → quotation → trace → back; quiz feedback; save and restore a paragraph; reload and return; Step by step deep links; keyboard dialogue open and close). `tools/check-journeys.mjs`: 12 journey runs, 203 checks, part of `npm run check`.
 - ☑ Screenshots: `npm run shots` compares all 29 illustrations, still and mid-animation, against the last commit. Baselines are not stored.
 - ☑ GitHub Actions (`.github/workflows/check.yml`) runs verify, check and check:savedwork on pushes to main and on pull requests.
 
-**Found while building it (not yet fixed):**
-1. Search reopens itself after pressing Enter when opened with the Search button. Fix: `ev.preventDefault()` in the search Enter branch, `src/core/08-dialogs-control.js`. It is tracked as a known issue in the journeys.
-2. On a phone, a gloss near the bottom of the screen opens off-screen, and scrolling to it hides it.
-3. The Play tab forgets a scene reached by link, back/forward or deep link (`lf-read` is not saved in `routeHash`).
-4. Minor: an unknown Step by step sub-page stays in the address bar and is saved as the last page.
+**Found while building it: fixed 16 Oct (version 58, on the test link; live after Daisy's yes):**
+1. ☑ Search reopens itself after pressing Enter when opened with the Search button. Fixed: `ev.preventDefault()` in the search Enter branch, `src/core/08-dialogs-control.js`. The known issue is gone from the journeys.
+2. ☑ On a phone, a gloss near the bottom of the screen opened off-screen, and scrolling to it hid it. Fixed: the gloss now stays open on a small scroll and closes once its word is out of view or behind the sticky toolbar; it flips above only if it clears the toolbar.
+3. ☑ The Play tab forgot a scene reached by link, back/forward or deep link. Fixed: the linked scene is now saved (`lf-read`) when the route changes.
+4. ☑ Minor: an unknown Step by step sub-page stayed in the address bar and was saved as the last page. Fixed: a bad address is no longer kept or saved.
 
 ## Phase 5: Wayfinding and streamlining (P1) ☐
 *Partly done already: the Bindery groups the tabs into four, and the ribbon keeps your place.*
