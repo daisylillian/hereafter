@@ -199,6 +199,8 @@ console.log("8. Rollback under a real quota keeps work, and says so honestly");
   const msg = await page.textContent("#sw-m-in");
   ok(/not everything could be put back/.test(msg) && !/nothing was changed/.test(msg), "unclean rollback is honest: " + msg);
   ok(await page.evaluate(() => !!localStorage.getItem("lf-sw-undo")) && await page.isVisible('[data-sw="undo"]'), "safety copy kept, Undo offered");
+  ok(!(await page.$(".sw-prev")) && !(await page.$('[data-sw="apply"]:not([disabled])')) && await page.evaluate(() => !window.__sw.SWS.file), "after an unclean rollback the preview is gone, so Add to my work cannot be pressed again");
+  ok(await page.evaluate(() => document.activeElement && document.activeElement.dataset.sw === "undo"), "focus moves to Undo that import");
   await page.evaluate(() => window.__qcap(null)); if (await page.$('[data-sw="undo"]')) { await page.click('[data-sw="undo"]'); await page.click('[data-sw="undo"]'); } await page.waitForTimeout(800);
   const after = await snap(page); ok(same(before, after), "Undo then puts every key back (the long note is " + (after["lf-1b-m"] || "").length + " characters)"); await ctx.close(); }
 
@@ -236,6 +238,8 @@ console.log("11. Files with values of the wrong shape");
   const acc = await page.evaluate(GOOD => Object.keys(window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: GOOD })).F || {}), GOOD);
   ok(["lf-mine", "lf-myx", "lf-seen", "lf5-days", "lf9-ribbon", "lf3-clf", "lf5-hs", "lf6-rs", "lf9-ko", "lf7-chk", "lf-conf", "lf4-cxbest"].every(k => acc.includes(k)), "right shapes are kept (" + acc.length + " of " + Object.keys(GOOD).length + ")");
   ok(await page.evaluate(() => { const m = window.__sw.swMerge; return m("set", "[1]", '[2,{"a":1},null,"x"]') === '[1,2,"x"]' && m("days", "[3]", '[1,"z",null]') === "[1,3]" && m("mine", "[]", '[null,{"t":1},{"t":"a","sp":"b","ref":"c","sc":"d"}]') === '[{"t":"a","sp":"b","ref":"c","sc":"d"}]' && m("obj", '{"1":2}', '{"2":"x","3":1,"__proto__":{"p":1}}') === '{"1":2,"3":1}' && m("chk", '{"a":[true]}', '{"a":5,"b":[false]}') === '{"a":[true],"b":[false]}'; }), "merging skips entries of the wrong shape");
+  ok(await page.evaluate(() => ['{"story":[null,true]}', '{"story":[null,null,null,true]}', '{"story":[true,false,true]}'].every(v => window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { "lf7-chk": v } })).F["lf7-chk"] === v) && !("lf7-chk" in (window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { "lf7-chk": '{"story":[null,"x"]}' } })).F || {}))), "Step by step ticks with gaps are kept; junk in them is not");
+  ok(await page.evaluate(() => window.__sw.swMerge("chk", '{"story":[true]}', '{"story":[null,true]}') === '{"story":[true,true]}' && window.__sw.swMerge("chk", '{"story":[null,true]}', '{"story":[true]}') === '{"story":[true,true]}'), "ticks with gaps merge as either-ticked");
   // end to end: the good key goes in, the bad ones are reported, and every view still opens
   await openSW(page); await pasteImport(page, mkDoc({ "lf-best": "6", ...Object.fromEntries(BAD.slice(0, 1)), "lf5-days": '{"a":1}', "lf-seen": '"str"', "lf7-chk": '{"story":5}', "lf5-fulfilled": "7", "lf4-cxseen": "{}" }));
   ok(/6 items in the file were left out/.test(await page.textContent(".sw-prev")), "preview reports them as left out");
@@ -280,7 +284,8 @@ for (const [name, init] of [["use() resolves null", () => { window.claude = { us
   ok(!!dl && await page.isVisible("#sw-out") && (await page.inputValue("#sw-out")).startsWith("{") && /If no file appeared, select all the text below and copy it/.test(await page.textContent("#sw-m-save")), name + ": download and the text to copy"); await ctx.close(); }
 { const { ctx, page } = await fresh({ init: () => { window.claude = { use: async () => ({ save: () => new Promise(() => {}) }) }; } }); await seed(page, SEED); await page.reload(); await page.waitForTimeout(300); await openSW(page);
   await page.click('[data-sw="save"]'); await page.waitForTimeout(1000); ok(/Getting your file ready/.test(await page.textContent("#sw-m-save")), "while waiting: getting ready");
-  await page.waitForTimeout(8000); ok(/Still waiting\. If no save box appeared, you can use Copy as text/.test(await page.textContent("#sw-m-save")), "after 8 seconds: " + await page.textContent("#sw-m-save")); await ctx.close(); }
+  await page.waitForTimeout(8000); ok(/Still waiting\. If no save box appeared, you can use Copy as text/.test(await page.textContent("#sw-m-save")), "after 8 seconds: " + await page.textContent("#sw-m-save"));
+  await page.click('[data-sw="save"]'); await page.waitForTimeout(200); ok(/Getting your file ready/.test(await page.textContent("#sw-m-save")), "after “Still waiting”, Save to a file can be pressed again"); await ctx.close(); }
 
 console.log("16. Counts agree, the safety copy is flagged, pasted text hint, tap targets");
 { const { ctx, page } = await fresh(); await seed(page, { "lf-seen": "[2,5]", "lf-best": "2" }); await page.reload(); await page.waitForTimeout(300);
@@ -300,6 +305,24 @@ for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
   const hs = await page.$$eval("#dlg-sw .sw-row .small-btn, #dlg-sw .sw-diff summary", els => els.map(e => e.getBoundingClientRect().height));
   await page.click('[data-sw="cancel"]'); hs.push(...await page.$$eval("#dlg-sw .sw-paste summary", els => els.map(e => e.getBoundingClientRect().height)));
   ok(hs.length >= 4 && hs.every(h => h >= 35.9), vp.width + "px: “for everything”, “See what’s different”, “Paste text instead” are at least 36px (" + hs.map(h => Math.round(h)).join(", ") + ")"); await ctx.close(); }
+console.log("17. Review fixes: gaps in Step by step ticks, Undo under a tight quota, summary count");
+{ const a = await fresh({ hash: "#steps" }); const page = a.page; await page.waitForTimeout(500);
+  for (let n = 0; n < 6 && !(await page.$("[data-s7chk]")); n++) { let done = false; for (const b of await page.$$(".s7stone button, .s7go1 [data-s7go]")) { if (await b.isVisible()) { await b.click(); done = true; break; } } if (!done) break; await page.waitForTimeout(300); }
+  let clicked = null; for (const b of await page.$$("[data-s7chk]")) { const v = await b.getAttribute("data-s7chk"); if (/:1$/.test(v) && await b.isVisible()) { await b.click(); clicked = v; break; } }
+  const raw = await page.evaluate(() => localStorage.getItem("lf7-chk")); ok(!!clicked && /^\{"[a-z]+":\[null,true\]\}$/.test(raw || ""), "the real second box leaves a gap: " + raw);
+  const text = await page.evaluate(() => window.__sw.swExportText()); ok(JSON.parse(text).data["lf7-chk"] === raw, "the export keeps that tick");
+  await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForTimeout(400);
+  await openSW(page); await pasteImport(page, text); await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(800);
+  ok((await snap(page))["lf7-chk"] === raw, "imported on a cleared device, the tick is back: " + (await snap(page))["lf7-chk"]); await a.ctx.close(); }
+{ const { ctx, page } = await fresh(); await seed(page, { "lf-1b-m": LONG, "lf-seen": "[1]" }); await page.reload(); await page.waitForTimeout(300);
+  const before = await snap(page); await openSW(page); await pasteImport(page, rollbackFile); await page.check('input[name="sw-r-notes"][value="file"]');
+  await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(800);
+  await installQuota(page, {}); await page.evaluate(() => window.__qcap(window.__qsize() + 200));
+  await openSW(page); await page.click('[data-sw="undo"]'); await Promise.all([page.waitForEvent("load", { timeout: 5000 }).catch(() => null), page.click('[data-sw="undo"]')]); await page.waitForTimeout(800);
+  ok(same(before, await snap(page)), "Undo succeeds with storage nearly full (keys go back in reverse order)"); await ctx.close(); }
+{ const { ctx, page } = await fresh(); await seed(page, { "lf-conf": "oops" }); await page.reload(); await page.waitForTimeout(300);
+  const n = await page.evaluate(() => { const r = window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { "lf-conf": '{"1":3,"2":1,"3":2}' } })); return window.__sw.swPlan(r.F, { ticks: "file" }).things; });
+  ok(n === 1, "a different key taken from the file counts as 1 thing (" + n + ")"); await ctx.close(); }
 await browser.close();
 console.log(failures ? `\n${failures} problem(s) found.` : "\nAll saved-work checks passed.");
 process.exit(failures ? 1 : 0);

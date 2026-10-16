@@ -11196,7 +11196,7 @@ const SW_DEFAULTS={"lf-size":"m","lf-calm":"0","lf-candle":"0","lf-ov":"off","lf
    Looked up by key, then by kind. A file value of the wrong shape is left out (it would stop the page loading). "" (a cleared box) is always fine. */
 const swIsO=v=>!!v&&typeof v==="object"&&!Array.isArray(v),swS=x=>typeof x==="string",swN=x=>typeof x==="number"&&isFinite(x),swB=x=>typeof x==="boolean",swHas=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const SW_SHAPE={
- set:["a",x=>swS(x)||swN(x)],days:["a",swN],obj:["o",swN],objmax:["o",swN],chk:["o",a=>Array.isArray(a)&&a.every(swB)],
+ set:["a",x=>swS(x)||swN(x)],days:["a",swN],obj:["o",swN],objmax:["o",swN],chk:["o",a=>Array.isArray(a)&&a.every(x=>x==null||swB(x))],
  mine:["a",o=>swIsO(o)&&swS(o.t)&&swS(o.sp)&&swS(o.ref)&&swS(o.sc)],
  myx:["a",m=>Array.isArray(m)&&(m.length===3||m.length===4)&&swS(m[0])&&SCI[m[0]]!=null&&Number.isInteger(m[1])&&Number.isInteger(m[2])&&m[1]>=0&&m[1]<=m[2]&&m[2]<PLAY[SCI[m[0]]].r.length&&(m.length<4||swN(m[3]))],
  "lf5-hs":["o",swB],"lf6-rs":["o",swB],"lf9-ko":["o",swB],
@@ -11264,7 +11264,7 @@ function swSave(){if(SWS.saving)return;if(!swHasWork()){swSay("save",SWM.empty);
  swSay("save","Getting your file ready…");let slow;const fin=()=>{clearTimeout(slow);SWS.saving=false};
  Promise.race([SWS.dl,new Promise(r=>setTimeout(()=>r("wait"),2500))]).then(dl=>{
   if(!dl||dl==="wait"||typeof dl.save!=="function"){fin();swBlob(text,name,true);return}   /* a sandboxed frame may drop a download without a word: the text is there too */
-  slow=setTimeout(()=>{if(SWS.saving)swSay("save","Still waiting. If no save box appeared, you can use Copy as text instead.")},8000);
+  slow=setTimeout(()=>{if(SWS.saving){SWS.saving=false;swSay("save","Still waiting. If no save box appeared, you can use Copy as text instead.")}},8000);
   dl.save({filename:name,data:text}).then(()=>{fin();swSay("save","Saved. Look for "+name+" where your downloads usually go.")},e=>{fin();const c=e&&e.code;
    if(c==="declined")swSay("save","Not saved. You can try again, or use Copy as text.");
    else if(c==="rate_limited")swSay("save","A save box is already open. Finish with that one first, then try again.");
@@ -11303,7 +11303,7 @@ function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0,things
   if(h===undefined||h===""||SW_DEFAULTS[k]===h){if(f!==h){const n=Math.max(1,swCount(k,f));P.writes[k]=f;C.new+=n;P.things+=n}else C.same+=swCount(k,f);continue}
   if(h===f){C.same+=swCount(k,h);continue}
   const m=swMerge(kind,h,f,pick);
-  if(m==null){C.differ.push(k);if(pick==="file"){P.writes[k]=f;P.things+=Math.max(1,swCount(k,f))}continue}
+  if(m==null){C.differ.push(k);if(pick==="file"){P.writes[k]=f;P.things+=1}continue}
   if(m===h){C.same+=swCount(k,h);continue}
   const n=Math.max(1,swCount(k,m)-swCount(k,h));P.writes[k]=m;C.joined+=n;P.things+=n}
  for(const k of Object.keys(H))if(!swHas(F,k)||F[k]==="")P.cats[swRule(k)[0]].here+=swCount(k,H[k]);
@@ -11324,12 +11324,12 @@ function swApply(){if(SWS.busy||!SWS.file)return;const P=swPlan(SWS.file.F,SWS.p
  catch(e){let bad=false;   /* put back in the reverse of the order written, so each step fits as it did before */
   for(const k of done.reverse()){try{before[k]==null?L.removeItem(k):L.setItem(k,before[k])}catch(_){bad=true}}
   SWS.busy=false;
-  if(bad){SWS.undoAsk=false;swRender();swSay("in","There wasn’t room for all of it, and not everything could be put back as it was. Use ‘Undo that import’ below to put your work back.",true);return}
+  if(bad){SWS.undoAsk=false;SWS.file=null;SWS.picks={};swRender();swSay("in","There wasn’t room for all of it, and not everything could be put back as it was. Use ‘Undo that import’ below to put your work back.",true);const ub=$("#dlg-sw [data-sw=undo]");if(ub)ub.focus();else{const m=$("#sw-m-in");if(m){m.tabIndex=-1;m.focus()}}return}
   try{prev==null?L.removeItem("lf-sw-undo"):L.setItem("lf-sw-undo",prev)}catch(_){}   /* the last import stays undoable */
   swSay("in","There wasn’t room on this device for all of it, so nothing was changed.",true);return}
  swReload("added",P.things)}
 function swUndo(){const u=swObj(lsGet("lf-sw-undo")||"");if(!u||!u.before||typeof u.before!=="object")return;
- try{const L=localStorage;for(const k of Object.keys(u.before)){if(!swAllowed(k))continue;const v=u.before[k];if(v==null)L.removeItem(k);else L.setItem(k,String(v))}L.removeItem("lf-sw-undo")}
+ try{const L=localStorage;for(const k of Object.keys(u.before).reverse()){if(!swAllowed(k))continue;const v=u.before[k];if(v==null)L.removeItem(k);else L.setItem(k,String(v))}L.removeItem("lf-sw-undo")}
  catch(e){swSay("undo","Sorry, the undo didn’t finish. Try again, or ask your teacher.",true);return}
  swReload("undone",0)}
 /* reload so every part of the page reads the new work; come back to the same place */
