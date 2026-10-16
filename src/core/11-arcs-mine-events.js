@@ -112,5 +112,5 @@ document.addEventListener("change",ev=>{const el=ev.target;
 document.addEventListener("input",ev=>{const el=ev.target;if(el.id==="wh-in2"){QV.word2=el.value;renderHunt(false)}if(el.dataset&&el.dataset.decNote)lsSet(el.dataset.decNote,el.value)});
 document.addEventListener("keydown",ev=>{if(S.view!=="read")return;if(ev.target.closest("input,textarea,select")||document.querySelector("dialog[open]"))return;if(ev.metaKey||ev.ctrlKey||ev.altKey)return;
  if(ev.key==="ArrowRight"){ev.preventDefault();ev.stopImmediatePropagation();setScene(R.si+1)}else if(ev.key==="ArrowLeft"){ev.preventDefault();ev.stopImmediatePropagation();setScene(R.si-1)}else if(ev.key==="Escape"){hideGloss();if(R.sel){R.sel=null;renderRead()}}},true);
-window.addEventListener("scroll",()=>{const p=$("#gpop");if(!p||p.hidden)return;const w=p._gw,r=w&&w.isConnected&&w.getBoundingClientRect();if(!r||r.bottom<0||r.top>window.innerHeight)hideGloss()},{passive:true});
+window.addEventListener("scroll",()=>{const p=$("#gpop");if(!p||p.hidden)return;const w=p._gw,r=w&&w.isConnected&&w.getBoundingClientRect(),b=$(".bar"),t=b?Math.max(0,b.getBoundingClientRect().bottom):0;if(!r||r.bottom<t||r.top>window.innerHeight)hideGloss()},{passive:true});
 
