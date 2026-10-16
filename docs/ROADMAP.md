@@ -34,18 +34,20 @@
    - Remove the old root `hereafter.html`, whose history stays in git.
    - Point `tools/check.mjs` and `tools/from-artifact.py` at `dist/`.
    - Update `CLAUDE.md`, `README.md`, `docs/CONTINUE.md` and `docs/HANDOFF.md`, saying where each feature now lives and "edit `src/`, build, check, publish".
-7. ◐ **Publish once from the build** (no visible change) and record it in the README's Versions table. Published as version 55 on 15 Oct. ☐ Still to do: copy the updated docs to the Macbeth folder and the claude.ai project.
+7. ◐ **Publish once from the build** (no visible change) and record it in the README's Versions table. Published as version 55 on 15 Oct. ☐ Macbeth-folder copy done (it mirrors the repo as of version 55). ☐ Still to do (Daisy): the claude.ai project docs.
 
 **Done when:** the build reproduces the live page exactly, the checks pass on the built file, and a new thread following `CLAUDE.md` would edit `src/` rather than the built file.
 
-## Phase 3: Saved work and the move to the school website (P0) ☐
+## Phase 3: Saved work and the move to the school website (P0) ◐
+*Built 16 Oct on the branch; waiting for Daisy's go-ahead to publish, then a hand-check on the test link.*
+
 *Why it is urgent:* saved work lives in each browser **for one web address**. When Hereafter moves to the school website, pupils lose their ticks, drafts, saved quotations and scores unless they can carry them over.
-- ☐ **Export my work** (one file) and **Import my work**, covering every `lf-…lf9-` key. Never silently overwrite: show what will change first.
-- ☐ A version number on saved data, and a safe message when storage is blocked.
+- ☑ **Export my work** (one file) and **Import my work**, covering every `lf-…lf9-` key. Never silently overwrite: show what will change first.
+- ☑ A version number on saved data, and a safe message when storage is blocked.
 - ☐ Optional: a printable "my notebook" (saved quotations, drafts).
 - ☐ Before going public: confirm with school that the Arden edited text and glosses can be published. Find out how the school website will host the page (an uploaded file or an embed). Decide whether the fonts must work offline.
-- ☐ Build it as its own source file (`src/features/savedwork.js`), not as another stage patch.
-- **Done when:** a pupil can export from the artifact link and import on the school site with nothing lost.
+- ☑ Build it as its own source file (`src/features/savedwork.js`), not as another stage patch.
+- ◐ **Done when:** a pupil can export from the artifact link and import on the school site with nothing lost. Not yet proven: test on the real school site.
 
 ## Phase 4: Safety net (P0) ☐
 - ☐ Extend `tools/check.mjs` with key journeys: open a scene → gloss → quotation → trace → back; quiz feedback; save and restore a paragraph; reload and return; Step by step deep links; keyboard dialogue open and close.

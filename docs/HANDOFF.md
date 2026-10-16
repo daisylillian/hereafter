@@ -1,4 +1,4 @@
-# Hereafter: hand-off (current to version 55, 15 Oct 2026)
+# Hereafter: hand-off (current to version 55, 15 Oct 2026; Phase 3, saved work, is built on the branch and not yet published)
 
 This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bindery" of 11 Oct, and the repository note of 15 Oct). Newest changes come first; the reference sections follow.
 
@@ -9,6 +9,50 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 - Poetry companion (separate project): https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV
 
 **Status:** Hereafter has been trialled with a class (an independent Year 11 cover lesson, mixed attainment, projected grades 4–8). It works well, and the next round is improvement, not a rebuild. It will move to the school website; until then the artifact link is its home. The department, the head of department and the senior team have received it well. The HoD has asked for *An Inspector Calls* and poetry editions.
+
+---
+
+## 16 Oct 2026: saved work (Phase 3, version 56, not yet published)
+
+**Status.** Built on the branch `claude/hereafter-next-roadmap-item-jj2nwz` (commits `f9f4a31` and `176fc0a`). It is version 56 (not yet published). Daisy must approve publishing, then it needs a hand-check on the test link (see the end of this section).
+
+**What pupils see.** A button, **Save or move my work**, in four places: on the title page's bookplate, in the Display panel, in How to use, and by opening a link that ends `#mywork`. It opens a dialogue with:
+- **Save to a file**, and **Copy as text** (always works, even if a download is blocked).
+- **Bring in work**: choose a file (or paste text), then a preview, by group, of what would change. **Add to my work** applies it. Nothing is applied before the pupil presses that button.
+- **Undo the last import**, from a safety copy taken just before the import.
+- A **storage warning** at the top of the page when the browser blocks storage or is full. Before this, lost work was silent. If the browser is blocking storage, the dialogue says so instead of offering save and import.
+Counts in the preview are in "things", not keys. The page reloads after an import, because about 25 keys are read only at start-up. It returns the pupil to the same place with a short message.
+
+**How merging works.** Each key has a rule (group and merge type):
+- Lists are joined (opened pages, secrets found, saved quotations, days visited).
+- Best scores keep the better one (highest, or lowest where fewer is better).
+- Ticks are kept: a tick on either side stays ticked.
+- Text and settings that differ are chosen per group. The default is this device's. The pupil can pick "Use the file's" for a group, or for everything.
+- A value on this device that equals the start-up default counts as not set, so the file's value is used. (A fresh page writes about 11 default keys on its first load.)
+- Empty values in the file are ignored.
+- Items found only on this device are always kept. There is no "Replace everything".
+- The shape of each value in a file is checked (`SW_SHAPE`) before it is accepted. A file that is not from Hereafter, or is from a newer format, is refused with a plain message.
+- Pupil extracts are capped at 30 and saved quotations at 200, as the page does.
+If a write fails part-way, the import is rolled back from the safety copy.
+
+**Files.**
+- `src/features/savedwork-version.js` (joined just after `src/core/01-glyphs-state.js`): `SW_VER`, `swMigrate`, `swMigrateData` and `swFail`.
+- `src/features/savedwork.js` (joined just before `src/init.js`): the rules, export, preview, merge, apply, undo, the dialogue and the warning.
+- `src/styles/14-savedwork.css`: its styles, inside `<style id="swcss">`.
+- `tools/check-savedwork.mjs`: `npm run check:savedwork` builds the page and tests export, import, merge, undo, blocked storage and bad files in a browser.
+- Not stage patches: no existing function is wrapped. The view lists in `setView` and `routeHash` are untouched.
+
+**One-line edits to existing files.** `src/core/01-glyphs-state.js` (`lsSet` calls `swFail(e)` when a write fails), `src/markup/02-header.html` (the Display panel button), `src/markup/03-views.html` (the warning paragraph and the dialogue), `src/stages/stage9.js` (the bookplate and How to use entries), `src/manifest.txt` and `package.json` (the new script).
+
+**Keys.** `lf-ver` holds the saved-data version (1 is the shape as of version 55; missing means 1). Keys starting `lf-sw-` are reserved for this feature (`lf-sw-undo`, `lf-sw-return`, `lf-sw-probe`) and are never exported or imported.
+
+**Adding a new storage key later.** Add it to the rules in `src/features/savedwork.js`, or it is exported as group "other", merged as text. Use `SW_EXACT` for one fixed key, `SW_SETTINGS` for a setting, and `SW_PAT` for a pattern of keys. If its value is JSON, also add a shape to `SW_SHAPE`. Then run `npm run check:savedwork`.
+
+**Changing the shape of saved data.** Raise `SW_VER` in `savedwork-version.js`, then add a step to both `swMigrate` (this device) and `swMigrateData` (an imported file). Files with a newer version than the page are refused.
+
+**The `downloads` capability.** On claude.ai, *Save to a file* needs the artifact to declare it. Publish with `capabilities: {downloads: true}`. Later redeploys must leave `capabilities` out, so the page keeps it. Without it, the dialogue falls back to showing the text to copy.
+
+**Still to check by hand on the test link.** Signed in, and again in a private window: save to a file, copy as text, choose a file, import and return to the same place, undo, and the storage warning. Then export from the artifact and import into a local copy of `dist/hereafter.html`.
 
 ---
 
@@ -68,6 +112,11 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 | `src/stages/stage8.js` | 10387–10879 | Stage 8: Workshop, Hidden fours, Guess who? |
 | `src/stages/stage9.js` | 10880–11084 | Stage 9: the Bindery |
 | `src/init.js` | 11085–11136 | INIT: start-up, routing, the IIFE's closing `})();` |
+| `src/styles/14-savedwork.css` | (new, after the 1.54 numbering) | Saved work styles (Phase 3) |
+| `src/features/savedwork-version.js` | (new) | Saved-data version, migration hooks, `swFail`; joined after `core/01` |
+| `src/features/savedwork.js` | (new) | Saved work: export, import, merge, undo, dialogue, warning; joined before `init.js` |
+
+The three rows above were added in Phase 3, so they have no line numbers in the 1.54 page.
 
 **How the cut was made.** The old script is one IIFE in which data, helper functions and stage patches are interleaved. So the pieces are cut only at line boundaries, where a new section starts. Some core pieces hold both data and functions, as the labels show. `PLAY` has a file of its own. Stages 2 to 9 each have one file. The pieces are fragments of one IIFE, not modules: do not add `import` or `export`.
 
@@ -169,7 +218,7 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 - **Click handling:** Stage 7's capture listener matches `[data-s7…]` with `closest()`, so never put a `data-s7…` attribute on `<html>` or any ancestor element (the root uses `data-sbs`/`data-sbstier`). Avoid the existing class names `.gap`, `.tab` and `.acard`, and the data attributes `data-step`, `data-go`, `data-reveal` and `data-model`.
 - **Glyphs:** `.glyph .r` sets a CSS transform that overrides an SVG `transform` attribute, so wrap the red part in a transformed `<g>`.
 - **Art:** the scene vignettes are `.vig` / `.vig-svg`. An IntersectionObserver pauses animations that are off-screen (`vig-off`), and a ResizeObserver pads tap targets for hidden props (`padProps`).
-- **Saved work** (per browser, per web address): confidence ratings, weave drafts, saved quotations, fulfilled prophecies, quiz and puzzle results, opened resources, Step by step notes, ticks and paragraphs, and Find and fix drafts.
+- **Saved work** (per browser, per web address): confidence ratings, weave drafts, saved quotations, fulfilled prophecies, quiz and puzzle results, opened resources, Step by step notes, ticks and paragraphs, and Find and fix drafts. Export, import and the keys' rules are described in "16 Oct 2026: saved work" above.
 
 ## Known limits
 - Line numbers between the booklet's printed anchors can be one out (2.2 has a duplicate 35). Step by step shows only line ranges on extracts.
@@ -178,7 +227,8 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 - Artifact pages block embedded players (YouTube), so the page links out to them instead.
 - Step by step's "Print this page" depends on the browser allowing printing from the artifact frame.
 - With 16 tabs the masthead wraps at about 1300px (the Bindery groups help).
-- **Before the move to the school website:** saved work will not carry over without export/import (see the roadmap). The Arden edited text and glosses are under copyright, so check with school before the page is public.
+- Saved work can now be exported and imported (Phase 3, not yet published). Bad values already stored in a browser (not from a file) can still break views, because the page trusts what it reads from storage.
+- **Before the move to the school website:** check with school. The Arden edited text and glosses are under copyright, so check with school before the page is public.
 
 ## Ideas not built (from earlier rounds)
 - "Mark my paragraph" / "Ask Claude" (needs the `sample` capability; signed-in viewers only).
