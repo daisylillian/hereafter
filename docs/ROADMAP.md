@@ -34,7 +34,7 @@
    - Remove the old root `hereafter.html`, whose history stays in git.
    - Point `tools/check.mjs` and `tools/from-artifact.py` at `dist/`.
    - Update `CLAUDE.md`, `README.md`, `docs/CONTINUE.md` and `docs/HANDOFF.md`, saying where each feature now lives and "edit `src/`, build, check, publish".
-7. ◐ **Publish once from the build** (no visible change) and record it in the README's Versions table. Published as version 55 on 15 Oct. ☐ Macbeth-folder copy done (it mirrors the repo as of version 55). ☐ Still to do (Daisy): the claude.ai project docs.
+7. ◐ **Publish once from the build** (no visible change) and record it in the README's Versions table. Published as version 55 on 15 Oct. ☑ Macbeth-folder copy done (it mirrors the repo as of version 55). ☐ Still to do (Daisy): the claude.ai project docs.
 
 **Done when:** the build reproduces the live page exactly, the checks pass on the built file, and a new thread following `CLAUDE.md` would edit `src/` rather than the built file.
 
