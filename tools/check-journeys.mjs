@@ -27,7 +27,7 @@ const KNOWN = [];   // known issues that still reproduce: reported, never counte
 let fixed = false;  // a known issue that no longer reproduces
 const T0 = Date.now();
 
-// Smooth scrolling fires scroll events, and a scroll hides the gloss popover: wait until the page stops moving.
+// Smooth scrolling fires scroll events, and the gloss popover closes once its word is out of view or behind the toolbar: wait until the page stops moving.
 const settle = p => p.evaluate(() => new Promise(r => { let l = -1, s = 0, n = 0; const t = () => { if (scrollY === l) { if (++s >= 3) return r(); } else { s = 0; l = scrollY; } if (++n > 120) return r(); requestAnimationFrame(t); }; t(); }));
 const hashIs = async (page, h) => { try { await page.waitForFunction(h => location.hash === h, h, { timeout: 3000 }); return true; } catch { return false; } };
 const until = async (page, fn, arg) => { try { await page.waitForFunction(fn, arg, { timeout: 3000 }); return true; } catch { return false; } };
