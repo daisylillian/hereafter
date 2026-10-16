@@ -29,7 +29,7 @@ function routeHash(){
  if((m=h.match(/^e(\d+)$/))&&byId(+m[1])){S.i=idx(+m[1]);setView("timeline",true)}
  else if((m=h.match(/^people-([a-z]+)$/))&&PEOPLE[m[1]]){S.person=S.mapSel=m[1];setView("people",true)}
  else if((m=h.match(/^trace-(character|theme|motif)-([a-z]+)$/))&&TR[m[1]].some(t=>t.id===m[2])){S.trace={type:m[1],id:m[2]};setView("trace",true)}
- else if((m=h.match(/^read-(\d\.\d)$/))&&SCI[m[1]]!=null){R.si=SCI[m[1]];setView("read",true)}
+ else if((m=h.match(/^read-(\d\.\d)$/))&&SCI[m[1]]!=null){R.si=SCI[m[1]];lsSet("lf-read",m[1]);setView("read",true)}
  else{const last=+lsGet("lf-last");S.i=byId(last)?idx(last):0;
   if(["arcs","prophecies","trace","quotes","quiz","plan","home","people","extract","classroom","read","know","context","aos","resources"].includes(h))setView(h,true);else setView("home",true)}
  requestAnimationFrame(scrollThread);

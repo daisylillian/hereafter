@@ -809,7 +809,7 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;le
  if(d.s7replay!=null){const tg=$("#"+d.s7replay);if(tg){tg.classList.remove("play");void tg.offsetWidth;tg.classList.add("play")}return}
  if(d.s7boom!=null){const tg=$("#s7ex");if(tg){tg.classList.remove("play");void tg.offsetWidth;tg.classList.add("play")}return}
  if(d.s7exit!=null){lsSet("lf7-on","0");try{speechSynthesis.cancel()}catch(e){}setView("home");window.scrollTo({top:0});return}
- if(d.s7read!=null){if(SCI[d.s7read]!=null){R.si=SCI[d.s7read];setView("read");window.scrollTo({top:0})}return}
+ if(d.s7read!=null){if(SCI[d.s7read]!=null){R.si=SCI[d.s7read];lsSet("lf-read",d.s7read);setView("read");window.scrollTo({top:0})}return}
  if(d.s7print!=null){window.print();return}
  if(d.s7gl!=null){const open=el.getAttribute("aria-expanded")==="true";document.querySelectorAll('.s7gl[aria-expanded="true"]').forEach(g=>g.setAttribute("aria-expanded","false"));el.setAttribute("aria-expanded",String(!open));return}
  if(d.s7uncover!=null){const p=el.nextElementSibling;if(p)p.hidden=false;el.remove();return}
