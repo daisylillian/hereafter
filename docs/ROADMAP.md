@@ -64,7 +64,7 @@
 - ☑ Screenshots: `npm run shots` compares all 29 illustrations, still and mid-animation, against the last commit. Baselines are not stored.
 - ☑ GitHub Actions (`.github/workflows/check.yml`) runs verify, check and check:savedwork on pushes to main and on pull requests.
 
-**Found while building it: fixed 16 Oct (version 58, on the test link; live after Daisy's yes):**
+**Found while building it: fixed 16 Oct (version 58, published live 16 Oct):**
 1. ☑ Search reopens itself after pressing Enter when opened with the Search button. Fixed: `ev.preventDefault()` in the search Enter branch, `src/core/08-dialogs-control.js`. The known issue is gone from the journeys.
 2. ☑ On a phone, a gloss near the bottom of the screen opened off-screen, and scrolling to it hid it. Fixed: the gloss now stays open on a small scroll and closes once its word is out of view or behind the sticky toolbar; it flips above only if it clears the toolbar.
 3. ☑ The Play tab forgot a scene reached by link, back/forward or deep link. Fixed: the linked scene is now saved (`lf-read`) when the route changes.
