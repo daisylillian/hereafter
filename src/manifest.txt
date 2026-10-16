@@ -16,6 +16,7 @@
 #   views             3859-3916  src/markup/03-views.html
 #   dialogues         3917-3920  src/markup/04-dialogues.html
 #   script            3922-11136 src/core, src/content, src/stages, src/init.js (one IIFE, in this order)
+#   saved work        src/features/savedwork-version.js (after core/01), src/features/savedwork.js (before init.js), src/styles/14-savedwork.css
 #
 src/markup/00-head.html
 > <style>
@@ -44,6 +45,9 @@ src/styles/12-display-panel.css
 > <style id="s9css">
 src/styles/13-bindery.css
 > </style>
+> <style id="swcss">
+src/styles/14-savedwork.css
+> </style>
 src/markup/02-header.html
 src/markup/03-views.html
 src/markup/04-dialogues.html
@@ -54,6 +58,7 @@ src/content/02-trails.js
 src/content/03-echoes-charts.js
 src/content/04-more-data.js
 src/core/01-glyphs-state.js
+src/features/savedwork-version.js
 src/core/02-thread-views.js
 src/core/03-home-bank-quiz-plan.js
 src/core/04-people.js
@@ -73,6 +78,7 @@ src/stages/stage6.js
 src/stages/stage7.js
 src/stages/stage8.js
 src/stages/stage9.js
+src/features/savedwork.js
 src/init.js
 > </script>
 >

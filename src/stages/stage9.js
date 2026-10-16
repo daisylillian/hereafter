@@ -77,7 +77,7 @@ function bind9(){
   '<p class="s9-yhint">'+S9YH[y]+'</p>'+
   '<div class="s9-mark" id="s9-mark">'+mark9HTML()+'</div><hr></div></div>';
  const plate=bind.querySelector(".s9-plate"),glyph=q(R,".tp-glyph"),prog=q(R,".tp-prog");
- if(glyph)plate.prepend(glyph);if(prog)plate.append(prog);
+ if(glyph)plate.prepend(glyph);if(prog)plate.append(prog);plate.insertAdjacentHTML("beforeend",'<p class="sw-plate"><button type="button" class="btn" data-sw-open>Save or move my work</button></p>');
  const fol=document.createElement("div");fol.className="s9-folio";
  fol.innerHTML='<p class="s9-mr">Mr. William <b>Shakespeares</b></p>';
  [q(L,".tp-kick"),q(L,".tp-title"),q(L,".tp-sub")].forEach(n=>n&&fol.append(n));

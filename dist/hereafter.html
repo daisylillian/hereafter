@@ -3792,6 +3792,63 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .s9-frey figcaption{font-size:.95rem;color:var(--ink-2);max-width:70ch;margin:6px auto 0;text-align:center;font-style:italic}
 
 </style>
+<style id="swcss">
+/* ---------- Saved work: the My work dialogue, the storage warning, the entry points (prefix sw-) ---------- */
+dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
+.sw-dlg h2:focus,.sw-dlg h4:focus{outline:none}
+.sw-dlg h2:focus-visible,.sw-dlg h4:focus-visible{outline:2px solid var(--blood);outline-offset:3px}
+.sw-lede{margin:14px 0 0;max-width:62ch;color:var(--ink-2)}
+.sw-have{margin:12px 0 0;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.8;color:var(--ink-3)}
+.sw-have b{color:var(--ink);font-weight:500}
+.sw-alert{margin:14px 0 0;padding:12px 14px;border:1.5px solid var(--blood);background:var(--blood-wash)}
+.sw-alert b{color:var(--blood)}
+.sw-sec{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule)}
+.sw-sec h3{font-family:var(--f-display);font-weight:400;font-size:1.4rem;line-height:1.1;margin:0 0 6px}
+.sw-sec p{margin:6px 0 0;max-width:62ch}
+.sw-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.sw-pick{cursor:pointer}
+.sw-pick:focus-within{outline:2px solid var(--blood);outline-offset:2px}
+.sw-msg{margin-top:10px;font-size:.95rem;color:var(--verdigris)}
+.sw-msg.bad{color:var(--blood)}
+.sw-msg:empty{display:none}
+.sw-dlg textarea{display:block;width:100%;min-height:7.5em;resize:vertical;font-family:var(--f-mono);font-size:.78rem;line-height:1.45;background:var(--paper);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
+.sw-text{margin-top:12px}
+.sw-text label{display:block;margin-bottom:6px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.sw-paste{margin-top:12px}
+.sw-paste summary{cursor:pointer;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:6px 0}
+.sw-paste .btn{margin-top:8px}
+.sw-prev h4{font-family:var(--f-display);font-weight:400;font-size:1.2rem;margin:0}
+.sw-meta{color:var(--ink-3);font-style:italic}
+.sw-cats{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.sw-cat{border:1px solid var(--rule);background:var(--paper);padding:10px 12px;min-width:0}
+.sw-cn{margin:0!important;font-family:var(--f-display);font-size:1.08rem}
+.sw-ct{margin:2px 0 0!important;font-size:.92rem;color:var(--ink-2)}
+.sw-new{color:var(--verdigris);font-weight:700}
+.sw-dif{color:var(--blood);font-weight:700}
+.sw-r{border:0;padding:0;margin:8px 0 0;min-width:0}
+.sw-r legend{padding:0;font-size:.92rem}
+.sw-r label{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:2px 18px 0 0;cursor:pointer}
+.sw-r input{width:18px;height:18px;accent-color:var(--blood-fill);margin:0}
+.sw-diff{margin-top:4px}
+.sw-diff summary{cursor:pointer;font-size:.88rem;color:var(--ink-2);padding:4px 0}
+.sw-diff ul{margin:6px 0 0;padding-left:1.1rem;display:grid;gap:6px;font-size:.88rem}
+.sw-diff b{font-weight:400;color:var(--ink)}
+.sw-diff span{display:block;color:var(--ink-3);overflow-wrap:anywhere}
+.sw-note{font-size:.9rem;color:var(--ink-3)}
+.sw-sum{margin-top:14px!important;font-weight:700}
+.sw-dlg .btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.sw-dlg .btn:not(.red)[disabled]:hover{background:none;color:inherit}
+.sw-plate{margin:2px 0 0;width:100%;display:flex;justify-content:center}
+.sw-plate .btn{white-space:normal;text-align:center;justify-content:center}
+.sw-disp{padding-top:10px;border-top:1px solid var(--rule)}
+.sw-disp .tog{width:100%}
+.sw-warn{margin:12px 0 0;padding:10px 14px;border:1.5px solid var(--blood);background:var(--blood-wash);color:var(--ink);font-size:.95rem;line-height:1.45;overflow-wrap:anywhere}
+.sw-warn b{color:var(--blood)}
+.sw-warn .small-btn{margin:6px 6px 0 0}
+@media (max-width:520px){.sw-row .btn{flex:1 1 100%;justify-content:center}}
+@media print{.sw-warn,dialog.sw-dlg{display:none!important}}
+
+</style>
 <header class="bar">
   <div class="bar-in">
     <a class="crest" href="https://fishermore.lancs.sch.uk/" target="_blank" rel="noopener" aria-label="Fisher More RC High School website (opens in a new tab)"><i class="crest-img" aria-hidden="true"></i></a>
@@ -3852,6 +3909,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
       <button type="button" class="tog" id="t-candle" aria-pressed="false" title="Darken the page except around the pointer">Candlelight</button>
       <button type="button" class="tog" id="t-ruler" aria-pressed="false" title="A band that follows your pointer to help you keep your place">Reading ruler</button>
       <button type="button" class="tog" id="t-witch" aria-pressed="false" hidden>Witching hour</button>
+      <span class="disp-row sw-disp"><span>Your work</span><button type="button" class="tog plain" data-sw-open>Save or move my work</button></span>
     </span></span>
     <button type="button" class="tog plain" id="t-help" aria-pressed="false">How to use</button>
   </div>
@@ -3859,6 +3917,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 
 <main class="wrap" id="main" tabindex="-1">
   <h1 class="sr-only" id="view-h1">Hereafter</h1>
+  <p class="sw-warn" id="sw-warn" role="status" hidden></p>
   <div class="thread-block" id="thread-block">
     <div class="scale-lab"><span class="mono">Telescope · the whole play</span><span id="tracing-pill"></span></div>
     <div class="thread-scroll" id="thread-scroll"><div class="thread" id="thread"></div></div>
@@ -3904,6 +3963,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 <dialog id="dlg-compare" aria-labelledby="cmp-title"></dialog>
 <dialog id="dlg-help" aria-labelledby="help-title" class="help"></dialog>
 <dialog id="dlg-search" aria-label="Search"><div class="srch-top"><label class="sr-only" for="srch">Search</label><input id="srch" type="search" placeholder="Search scenes, quotations, people, themes, key extract lines…" autocomplete="off"><button type="button" class="x" data-close>Close</button></div><div id="srch-res"></div></dialog>
+<dialog id="dlg-sw" class="sw-dlg" aria-labelledby="sw-title"></dialog>
 <div class="sr-only" aria-live="polite" id="announce"></div>
 <div id="fx" aria-hidden="true"></div>
 <div id="egg" class="egg" hidden role="status" aria-live="polite"></div>
@@ -4932,7 +4992,7 @@ const S={person:"macbeth",mapSel:"macbeth",view:"timeline",i:0,depth:1,recall:fa
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const lsSet=(k,v)=>{try{if(localStorage.getItem(k)!==String(v))VGEN++;localStorage.setItem(k,v)}catch(e){VGEN++}};
+const lsSet=(k,v)=>{try{if(localStorage.getItem(k)!==String(v))VGEN++;localStorage.setItem(k,v)}catch(e){VGEN++;swFail(e)}};
 const byId=id=>EV.find(e=>e.id===id);
 const idx=id=>EV.findIndex(e=>e.id===id);
 function slot(i){return i+(EV[i].act-1)}
@@ -4943,6 +5003,25 @@ function verse(t){return esc(t).replace(/ \/ /g,"<br>")}
 function scLab(i){const p=EV[i].sc.split("–");return i&&p[1]&&EV[i-1].sc.split("–")[0]===p[0]?p[1]:p[0]}
 function traceItem(){if(!S.trace)return null;return TR[S.trace.type].find(t=>t.id===S.trace.id)}
 function announce(t){$("#announce").textContent=t}
+
+/* ================= SAVED WORK · VERSION ================= */
+/* Saved work lives in localStorage under lf-, lf3- … lf9- keys (map: docs/HANDOFF.md, "Saved work").
+   lf-ver records the shape of that data: 1 is the shape as of version 55 (Oct 2026), and a missing lf-ver means 1.
+   When a key changes shape, raise SW_VER and add a step to BOTH swMigrate (this device) and swMigrateData
+   (an imported file). This piece runs early, before any feature reads its keys at start-up.
+   swFail counts storage writes that fail (lsSet calls it); savedwork.js shows the warning. */
+const SW_VER=1;
+function swMigrate(from){
+ /* from < SW_VER. Add steps here, oldest first, e.g. if(from<2){ … }. None yet. */
+}
+function swMigrateData(F,from){
+ /* F: {key: string} from an imported file whose data has shape `from` (< SW_VER). Return it in the current shape. None yet. */
+ return F;
+}
+function swFail(e){swFail.n=(swFail.n||0)+1;if(!swFail.e)swFail.e=(e&&e.name)||"Error";if(swFail.on)try{swFail.on()}catch(_){}}
+{const v=+lsGet("lf-ver")||1;
+ if(v<SW_VER){try{swMigrate(v)}catch(e){console.warn("swMigrate",e)}}
+ if(v<=SW_VER&&lsGet("lf-ver")!==String(SW_VER))lsSet("lf-ver",String(SW_VER))}
 
 /* ================= THREAD ================= */
 function buildThread(){
@@ -10956,7 +11035,7 @@ function bind9(){
   '<p class="s9-yhint">'+S9YH[y]+'</p>'+
   '<div class="s9-mark" id="s9-mark">'+mark9HTML()+'</div><hr></div></div>';
  const plate=bind.querySelector(".s9-plate"),glyph=q(R,".tp-glyph"),prog=q(R,".tp-prog");
- if(glyph)plate.prepend(glyph);if(prog)plate.append(prog);
+ if(glyph)plate.prepend(glyph);if(prog)plate.append(prog);plate.insertAdjacentHTML("beforeend",'<p class="sw-plate"><button type="button" class="btn" data-sw-open>Save or move my work</button></p>');
  const fol=document.createElement("div");fol.className="s9-folio";
  fol.innerHTML='<p class="s9-mr">Mr. William <b>Shakespeares</b></p>';
  [q(L,".tp-kick"),q(L,".tp-title"),q(L,".tp-sub")].forEach(n=>n&&fol.append(n));
@@ -11081,6 +11160,262 @@ document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev
   requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,d.y)))};
  try{H.ready?H.ready(go):go(H.data)}catch(e){}})();
 ribbon9();requestAnimationFrame(tabs9);
+
+/* ================= SAVED WORK · MY WORK ================= */
+/* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
+   preview of what will change, and the last import undone. Its own piece, not a stage patch.
+   Entry points carry data-sw-open: the bookplate (stage9.js, bind9), the Display panel, How to use.
+   Clicks: data-sw="…" and data-sw-open; radios: data-swr. Keys of its own: lf-ver (savedwork-version.js),
+   lf-sw-undo (the safety copy of the last import) and lf-sw-return (read once, after a reload). */
+const SW_FORMAT=1,SW_APP="hereafter",SW_MAXFILE=5e6,SW_MAXKEYS=5000,SW_MAXVAL=2e6;
+const swAllowed=k=>typeof k==="string"&&/^lf[3-9]?-./.test(k)&&!/^lf-(sw-|ver$)/.test(k);
+const SW_CATS=[["notes","Notes and drafts"],["quotes","Saved quotations and extracts"],["ticks","Ticks and progress"],["scores","Scores and best results"],["secrets","Secrets and collections"],["settings","Settings and bookmarks"],["class","Classroom tools (for teachers)"],["other","Other saved items"]];
+/* each key: [category, how two different values are combined]. Kinds: text (the pupil chooses), set, days, mine, myx,
+   obj (sub-keys joined; a clash follows the pupil's choice), chk (ticks: either), objmax, hi, lo, frac, fours, flag ("1" wins) */
+const SW_EXACT={
+ "lf-mine":["quotes","mine"],"lf-myx":["quotes","myx"],
+ "lf-seen":["ticks","set"],"lf-conf":["ticks","obj"],"lf-kc-9":["ticks","obj"],"lf-kc-10":["ticks","obj"],"lf7-chk":["ticks","chk"],
+ "lf5-fulfilled":["ticks","set"],"lf5-days":["ticks","days"],"lf6-seen":["ticks","set"],"lf4-cxseen":["ticks","set"],"lf4-cxconf":["ticks","obj"],
+ "lf-best":["scores","hi"],"lf-bz":["scores","hi"],"lf3-equiv-best":["scores","hi"],"lf3-moreless-best":["scores","hi"],
+ "lf3-layon-best":["scores","lo"],"lf8-gw-best":["scores","lo"],"lf4-cxbest":["scores","objmax"],
+ "lf-eggs":["secrets","set"],"lf-props":["secrets","set"],"lf3-fam":["secrets","set"],"lf-witch":["secrets","flag"],"lf5-cq":["secrets","text"],
+ "lf3-clf":["class","text"],"lf3-clim":["class","text"],"lf3-dnt":["class","text"],"lf3-names":["class","text"]};
+const SW_SETTINGS=new Set(["lf-size","lf-calm","lf-candle","lf-ov","lf-ov-a","lf-spacing","lf-contrast","lf-clear","lf-ruler","lf-witch-on","lf-depth","lf-year","lf-rgl","lf-rcol","lf-kfocus","lf-last","lf-read","lf5-hs","lf6-rs","lf6-lv","lf9-ko","lf9-ribbon","lf4-cxsub","lf4-cxmode","lf4-cxcur","lf4-cxgame","lf8-tool","lf7-on","lf7-last","lf7-aim","lf7-tier","lf7-help","lf7-x","lf7-focus","lf7-round","lf7-plan"]);
+const SW_PAT=[
+ [/^lf-x-.*-ck\d+$/,"ticks","flag"],[/^lf-aock-/,"ticks","flag"],[/^lf8-pb-/,"ticks","flag"],
+ [/^lf-x-/,"notes","text"],[/^lf-plan-/,"notes","text"],[/^lf-dec-/,"notes","text"],[/^lf4-cxw-/,"notes","text"],[/^lf7-n-/,"notes","text"],[/^lf8-fixta-/,"notes","text"],
+ [/^lf-wgbest-/,"scores","hi"],[/^lf3-(diagnose|banquet)-best-/,"scores","hi"],[/^lf3-pairs-best-/,"scores","lo"],[/^lf3-[a-z0-9]+-bs$/,"scores","hi"],
+ [/^lf8-fix-/,"scores","frac"],[/^lf8-fours-/,"scores","fours"],
+ [/^lf3-lv-/,"settings","text"],
+ [/^lf-[0-9a-z]+-(m|i|f|a|l|solo)$/,"notes","text"]];   /* explosion lens notes: lf-<quotation id>-<lens>; keep last */
+/* values the page writes for itself at start-up: on this device they count as "not set", so a file's choice wins */
+const SW_DEFAULTS={"lf-size":"m","lf-calm":"0","lf-candle":"0","lf-ov":"off","lf-ov-a":"45","lf-spacing":"normal","lf-contrast":"0","lf-ruler":"0","lf-depth":"1","lf-year":"10","lf-clear":"0","lf-rcol":"0","lf-witch-on":"0"};
+function swRule(k){if(SW_EXACT[k])return SW_EXACT[k];if(SW_SETTINGS.has(k))return ["settings","text"];for(const [re,c,m] of SW_PAT)if(re.test(k))return [c,m];return ["other","text"]}
+function swJ(s){try{return JSON.parse(s)}catch(e){return undefined}}
+const swArr=s=>{const v=swJ(s);return Array.isArray(v)?v:null};
+const swObj=s=>{const v=swJ(s);return v&&typeof v==="object"&&!Array.isArray(v)?v:null};
+function swNum(s){if(s==null||String(s).trim()==="")return null;const n=+String(s).split("/")[0];return isNaN(n)?null:n}
+/* two different values for one key → the combined value, or null when the pupil must choose */
+function swMerge(kind,h,f,pick){
+ if(kind==="flag")return h==="1"||f==="1"?"1":h;
+ if(kind==="hi"||kind==="lo"||kind==="frac"){const a=swNum(h),b=swNum(f);if(a==null)return b==null?null:f;if(b==null)return h;return (kind==="lo"?b<a:b>a)?f:h}
+ if(kind==="fours"){const a=swNum(h),b=swNum(f);if(b==null)return h;if(a==null)return f;return b<a?f:h}
+ if(kind==="set"||kind==="days"){const A=swArr(h),B=swArr(f);if(!A||!B)return null;const seen=new Set(A.map(x=>JSON.stringify(x))),r=A.slice();
+  B.forEach(x=>{const s=JSON.stringify(x);if(!seen.has(s)){seen.add(s);r.push(x)}});
+  return JSON.stringify(kind==="days"?r.filter(x=>typeof x==="number").sort((x,y)=>x-y).slice(-60):r)}
+ if(kind==="mine"){const A=swArr(h),B=swArr(f);if(!A||!B)return null;const id=o=>o&&typeof o==="object"?o.t+"|"+o.ref:JSON.stringify(o),seen=new Set(A.map(id)),r=A.slice();
+  B.forEach(o=>{const i=id(o);if(!seen.has(i)){seen.add(i);r.push(o)}});return JSON.stringify(r.slice(0,200))}
+ if(kind==="myx"){const A=swArr(h),B=swArr(f);if(!A||!B)return null;const ids=new Set(A.map(m=>Array.isArray(m)?String(m[3]):"")),lines=new Set(A.map(m=>Array.isArray(m)?m.slice(0,3).join(","):"")),r=A.slice();
+  B.forEach(m=>{if(!Array.isArray(m)||m.length<4)return;const L=m.slice(0,3).join(",");if(ids.has(String(m[3]))||lines.has(L))return;ids.add(String(m[3]));lines.add(L);r.push(m)});return JSON.stringify(r)}
+ if(kind==="obj"||kind==="objmax"||kind==="chk"){const A=swObj(h),B=swObj(f);if(!A||!B)return null;const r=Object.assign({},A);
+  for(const k of Object.keys(B)){const a=r[k],b=B[k];if(!(k in r)){r[k]=b;continue}if(JSON.stringify(a)===JSON.stringify(b))continue;
+   if(kind==="objmax"){if(typeof b==="number"&&(typeof a!=="number"||b>a))r[k]=b}
+   else if(kind==="chk"&&Array.isArray(a)&&Array.isArray(b)){r[k]=Array.from({length:Math.max(a.length,b.length)},(_,i)=>!!(a[i]||b[i]))}
+   else if(pick==="file")r[k]=b}
+  return JSON.stringify(r)}
+ return null}
+/* how many things a value holds, for the counts a pupil sees */
+function swCount(k,v){if(v==null||v===""||k==="lf5-days"||SW_DEFAULTS[k]===v)return 0;const kind=swRule(k)[1];
+ if(kind==="set"||kind==="days"||kind==="mine"||kind==="myx"){const a=swArr(v);return a?a.length:1}
+ if(kind==="obj"||kind==="objmax"||kind==="chk"){const o=swObj(v);return o?Object.keys(o).length:1}
+ return 1}
+function swProbe(){try{const L=localStorage;L.setItem("lf-sw-probe","1");L.removeItem("lf-sw-probe");return "ok"}catch(e){return e&&e.name==="QuotaExceededError"?"full":"blocked"}}
+function swCollect(){const o={};try{const L=localStorage;for(let i=0;i<L.length;i++){const k=L.key(i);if(swAllowed(k)){const v=L.getItem(k);if(v!=null)o[k]=v}}}catch(e){}return o}
+const SWS={st:swProbe(),file:null,picks:{},ret:null,dl:null,undoAsk:false,busy:false,warnHidden:false};
+if(SWS.st==="full"&&!Object.keys(swCollect()).length)SWS.st="blocked";
+
+/* ---------- export ---------- */
+function swDoc(){const H=swCollect(),data={};Object.keys(H).sort().forEach(k=>{data[k]=H[k]});
+ return {app:SW_APP,kind:"my-work",format:SW_FORMAT,ver:+lsGet("lf-ver")||SW_VER,exportedAt:new Date().toISOString(),
+  from:location.protocol==="file:"?"file":location.origin,count:Object.keys(data).length,
+  note:"Your saved work from Hereafter. To bring it back, open Hereafter, choose ‘Save or move my work’, then ‘Choose a file’.",data}}
+function swExportText(){return JSON.stringify(swDoc(),null,1)}
+function swFileName(){const d=new Date(),p=n=>String(n).padStart(2,"0");return "hereafter-my-work-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+".json"}
+const SWM={empty:"There’s nothing saved on this device yet. When you tick, write or score something, it is kept here, and then you can save it to a file.",
+ noFiles:"Saving files isn’t allowed here, so your work is shown as text below. Select all of it, copy it, and keep it somewhere safe.",
+ blocked:"Nothing can be brought in, because this browser isn’t letting Hereafter keep work."};
+function swSay(slot,text,bad){const p=$("#sw-m-"+slot);if(!p)return;p.textContent=text||"";p.classList.toggle("bad",!!bad)}
+function swShowText(text,msg){const b=$("#sw-textbox"),o=$("#sw-out");if(!b||!o)return;o.value=text;b.hidden=false;swSay("save",msg);o.focus();o.select()}
+function swBlob(text,name){try{const u=URL.createObjectURL(new Blob([text],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=name;a.rel="noopener";a.hidden=true;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);
+  swSay("save","Your file should now be in your Downloads folder: "+name+". If nothing appeared, use Copy as text.")}
+ catch(e){swShowText(text,SWM.noFiles)}}
+function swHasWork(){const H=swCollect();return Object.keys(H).some(k=>swCount(k,H[k])>0)}
+function swSave(){if(!swHasWork()){swSay("save",SWM.empty);return}
+ const text=swExportText(),name=swFileName();
+ if(!SWS.dl){swBlob(text,name);return}   /* no claude.ai host: download at once, inside the click */
+ swSay("save","Getting your file ready…");
+ Promise.race([SWS.dl,new Promise(r=>setTimeout(()=>r("wait"),2500))]).then(dl=>{
+  if(!dl||dl==="wait"||typeof dl.save!=="function"){swBlob(text,name);return}
+  dl.save({filename:name,data:text}).then(()=>swSay("save","Saved. Look for "+name+" where your downloads usually go."),e=>{const c=e&&e.code;
+   if(c==="declined")swSay("save","Not saved. You can try again, or use Copy as text.");
+   else if(c==="rate_limited")swSay("save","A save box is already open. Finish with that one first, then try again.");
+   else swShowText(text,SWM.noFiles)})})}
+function swCopy(){if(!swHasWork()){swSay("save",SWM.empty);return}
+ const text=swExportText(),ok=()=>swSay("save","Copied. Paste it somewhere safe, such as an email to yourself.");
+ const fb=()=>{let done=false;try{const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";
+   ($("#dlg-sw")||document.body).appendChild(ta);ta.select();done=document.execCommand("copy");ta.remove()}catch(e){}
+  if(done)ok();else swShowText(text,"Your browser wouldn’t copy it for you. Select all the text below (Ctrl+A, or Cmd+A on a Mac), then copy it (Ctrl+C or Cmd+C).")};
+ try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}}
+
+/* ---------- import ---------- */
+function swParse(text){if(typeof text!=="string"||!text.trim())return {err:"empty"};if(text.length>SW_MAXFILE)return {err:"big"};
+ let d=swJ(text.trim());if(d===undefined){const a=text.indexOf("{"),b=text.lastIndexOf("}");if(a>=0&&b>a)d=swJ(text.slice(a,b+1))}
+ if(!d||typeof d!=="object"||Array.isArray(d))return {err:"notjson"};
+ if(d.app!==SW_APP)return {err:"app",app:typeof d.app==="string"?d.app.slice(0,40):""};
+ if(!Number.isInteger(d.format)||d.format<1||!d.data||typeof d.data!=="object"||Array.isArray(d.data))return {err:"notjson"};
+ const ver=Number.isInteger(d.ver)&&d.ver>0?d.ver:1;if(d.format>SW_FORMAT||ver>SW_VER)return {err:"newer"};
+ const ks=Object.keys(d.data);if(ks.length>SW_MAXKEYS)return {err:"big"};
+ let F={},skipped=0;for(const k of ks){const v=d.data[k];if(swAllowed(k)&&k.length<=200&&typeof v==="string"&&v.length<=SW_MAXVAL)F[k]=v;else skipped++}
+ if(ver<SW_VER)F=swMigrateData(F,ver);
+ if(!Object.keys(F).length)return {err:"nothing",skipped};
+ return {F,skipped,at:typeof d.exportedAt==="string"?d.exportedAt:"",from:typeof d.from==="string"?d.from:""}}
+function swErr(r){switch(r.err){
+ case "empty":return "There’s nothing to check yet. Paste all of your saved work first.";
+ case "big":return "That’s too big to be saved work from Hereafter.";
+ case "app":return "This file comes from another app"+(r.app?" (‘"+r.app+"’)":"")+", not Hereafter, so it can’t be brought in here.";
+ case "newer":return "This file was made by a newer version of Hereafter. Open the newest Hereafter and bring it in there.";
+ case "nothing":return "This file has no saved work from Hereafter in it.";
+ default:return "This doesn’t look like saved work from Hereafter. If you copied it, make sure you copied all of it, from the first { to the last }."}}
+/* what an import would do. picks: {category: "here"|"file"} for values that differ */
+function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0};SW_CATS.forEach(([c])=>{P.cats[c]={new:0,joined:0,differ:[],same:0,here:0}});
+ for(const k of Object.keys(F)){const [c,kind]=swRule(k),C=P.cats[c],f=F[k],h=H[k],pick=(picks&&picks[c])||"here";
+  if(h===undefined||(SW_DEFAULTS[k]===h&&f!=="")){if(f!==""&&f!==h){P.writes[k]=f;C.new+=Math.max(1,swCount(k,f))}else C.same+=swCount(k,f);continue}
+  if(h===f){C.same+=swCount(k,h);continue}
+  const m=swMerge(kind,h,f,pick);
+  if(m==null){C.differ.push(k);if(pick==="file")P.writes[k]=f;continue}
+  if(m===h){C.same+=swCount(k,h);continue}
+  P.writes[k]=m;C.joined+=Math.max(1,swCount(k,m)-swCount(k,h))}
+ for(const k of Object.keys(H))if(!(k in F))P.cats[swRule(k)[0]].here+=swCount(k,H[k]);
+ P.total=Object.keys(P.writes).length;return P}
+function swRead(text){if(SWS.st==="blocked"){swSay("in",SWM.blocked,true);return}
+ const r=swParse(text);if(r.err){swSay("in",swErr(r),true);return}
+ SWS.file=r;SWS.picks={};const box=$("#sw-imp");if(box)box.innerHTML=swImpHTML();const h=$("#sw-h-prev");if(h)h.focus()}
+function swReadFile(file){if(file.size>SW_MAXFILE){swSay("in",swErr({err:"big"}),true);return}swSay("in","Reading the file…");
+ (file.text?file.text():new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result));fr.onerror=rej;fr.readAsText(file)}))
+  .then(swRead,()=>swSay("in","That file couldn’t be opened. Try saving it again.",true))}
+function swApply(){if(SWS.busy||!SWS.file)return;const P=swPlan(SWS.file.F,SWS.picks),ks=Object.keys(P.writes);if(!ks.length)return;SWS.busy=true;
+ const before={};ks.forEach(k=>{before[k]=lsGet(k)});   /* null: the key was not here */
+ let L;try{L=localStorage;L.setItem("lf-sw-undo",JSON.stringify({at:new Date().toISOString(),n:ks.length,before}))}
+ catch(e){SWS.busy=false;swSay("in","There isn’t enough room on this device to bring this in safely. Nothing was changed.",true);return}
+ const done=[];
+ try{for(const k of ks){L.setItem(k,P.writes[k]);done.push(k)}}
+ catch(e){for(const k of done){try{before[k]==null?L.removeItem(k):L.setItem(k,before[k])}catch(_){}}try{L.removeItem("lf-sw-undo")}catch(_){}
+  SWS.busy=false;swSay("in","There wasn’t room on this device for all of it, so nothing was changed.",true);return}
+ swReload("added",ks.length)}
+function swUndo(){const u=swObj(lsGet("lf-sw-undo")||"");if(!u||!u.before||typeof u.before!=="object")return;
+ try{const L=localStorage;for(const k of Object.keys(u.before)){if(!swAllowed(k))continue;const v=u.before[k];if(v==null)L.removeItem(k);else L.setItem(k,String(v))}L.removeItem("lf-sw-undo")}
+ catch(e){swSay("undo","Sorry, the undo didn’t finish. Try again, or ask your teacher.",true);return}
+ swReload("undone",0)}
+/* reload so every part of the page reads the new work; come back to the same place */
+function swReload(m,n){try{localStorage.setItem("lf-sw-return",JSON.stringify({at:Date.now(),h:location.hash||"#home",y:Math.round(scrollY),m,n}))}catch(e){}
+ location.reload();
+ setTimeout(()=>{SWS.busy=false;swSay(m==="undone"?"undo":"in","Done. Reload the page to see all of it in place.")},1500)}
+
+/* ---------- the dialogue ---------- */
+const SW_LENS={m:"Meaning",i:"Imagery",f:"Feeling",a:"Writer’s aims",l:"Link",solo:"On your own"};
+const SW_NAMES={"lf-size":"Text size","lf-calm":"Calmer motion","lf-candle":"Candlelight","lf-ov":"Colour overlay","lf-ov-a":"Overlay strength","lf-spacing":"Line and letter spacing","lf-contrast":"High contrast","lf-clear":"Clear reading","lf-ruler":"Reading ruler","lf-witch-on":"Witching hour","lf-depth":"Read at","lf-year":"Class (Year 9 or GCSE)","lf-rgl":"Play: how glosses show","lf-rcol":"Play: speaker colours","lf-kfocus":"Organiser: test focus","lf-last":"Last timeline page","lf-read":"Last scene read","lf9-ribbon":"Your ribbon","lf9-ko":"Organiser: open sections","lf5-hs":"Title page: open sections","lf6-rs":"Resources: open shelves","lf6-lv":"Resources: level","lf4-cxsub":"Context: part","lf4-cxmode":"Context: one card or all","lf4-cxcur":"Context: card","lf4-cxgame":"Context: game","lf8-tool":"Workshop: tool","lf7-on":"Step by step: on or off","lf7-last":"Step by step: where you were","lf7-aim":"Step by step: your target grade","lf7-tier":"Step by step: Show","lf7-help":"Step by step: help","lf7-x":"Step by step: extract","lf7-focus":"Step by step: paragraph focus","lf7-round":"Step by step: round","lf7-plan":"Step by step: plan","lf5-cq":"Which character art thou?","lf3-names":"Classroom: class list","lf3-clf":"Classroom: filters","lf3-clim":"Classroom: read up to","lf3-dnt":"Classroom: Do Now type"};
+function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
+function swLabel(k){if(SW_NAMES[k])return SW_NAMES[k];let m;
+ if((m=k.match(/^lf-x-(\d+)-/))){const x=EXTRACTS.find(e=>String(e.id)===m[1]);const f=/-essay$/.test(k)?"your essay":/-thesis$/.test(k)?"your argument":/-q\d+$/.test(k)?"quotation note":"lens note";return "Extract practice · "+(x?swShort(x.t,40):"extract "+m[1])+" · "+f}
+ if(/^lf-plan-/.test(k))return "Plan · your argument";
+ if(/^lf-dec-/.test(k))return "Decode a line · your note";
+ if((m=k.match(/^lf4-cxw-(.+)$/)))return "Context · your sentence ("+m[1]+")";
+ if(/^lf7-n-/.test(k))return "Step by step · your note";
+ if(/^lf8-fixta-/.test(k))return "Find and fix · your fix";
+ if(/^lf3-lv-/.test(k))return "Games · level";
+ if((m=k.match(/^lf-([0-9a-z]+)-(m|i|f|a|l|solo)$/))){const X=EXPLODE[m[1]];return "Explosion notes · "+(X&&X.q?"‘"+swShort(String(X.q).split(" / ")[0],40)+"’":"your own quotation")+" · "+SW_LENS[m[2]]}
+ return k}
+function swWords(s){const n=String(s).trim()?String(s).trim().split(/\s+/).length:0;return n===1?"1 word":n+" words"}
+function swDiffText(h,f,c){if(c==="notes")return "this device: "+swWords(h)+" · file: "+swWords(f);
+ if(h.length>40||f.length>40)return "different on each";const q=s=>s===""?"(empty)":"“"+swShort(s,30)+"”";return "this device: "+q(h)+" · file: "+q(f)}
+function swWhen(iso){const d=new Date(iso);return iso&&!isNaN(d)?d.toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):""}
+function swFrom(s){if(!s||s==="null")return "";if(s==="file")return "a copy of the page saved on a computer";if(s===location.origin)return "this web address";if(/claude/i.test(s))return "the Hereafter link on claude.ai";return s.replace(/^https?:\/\//,"")}
+function swHaveHTML(){const H=swCollect(),n={};Object.keys(H).forEach(k=>{const c=swRule(k)[0];n[c]=(n[c]||0)+swCount(k,H[k])});
+ const parts=SW_CATS.filter(([c])=>n[c]).map(([c,t])=>esc(t)+": <b>"+n[c]+"</b>");
+ return '<p class="sw-have">'+(parts.length?"On this device: "+parts.join(" · "):"Nothing is saved on this device yet.")+'</p>'}
+function swSumText(P,nd){return P.total?"Adding this will change "+P.total+" saved item"+(P.total===1?"":"s")+" on this device. A safety copy of each is kept first, so you can undo it."
+ :nd?"Nothing will change unless you choose ‘Use the file’s’ above.":"Nothing new: everything in this file is already here."}
+function swPrevHTML(){const R=SWS.file,P=swPlan(R.F,SWS.picks),when=swWhen(R.at),from=swFrom(R.from);let nd=0;
+ const rows=SW_CATS.map(([c,t])=>{const C=P.cats[c],d=C.differ.length;if(!(C.new||C.joined||d||C.same||C.here))return "";if(d)nd++;
+  const bits=[C.new&&'<span class="sw-new">'+C.new+' new</span>',C.joined&&C.joined+' joined together',d&&'<span class="sw-dif">'+d+' different</span>',C.same&&C.same+' already here',C.here&&C.here+' only on this device (kept)'].filter(Boolean);
+  const pick=SWS.picks[c]||"here";
+  return '<li class="sw-cat"><p class="sw-cn">'+esc(t)+'</p><p class="sw-ct">'+bits.join(" · ")+'</p>'+(d?
+   '<fieldset class="sw-r"><legend>'+(d===1?"1 item is":d+" items are")+' different here and in the file. Which do you want?</legend>'+
+   '<label><input type="radio" name="sw-r-'+c+'" value="here" data-swr="'+c+'"'+(pick==="here"?" checked":"")+'> Keep this device’s</label>'+
+   '<label><input type="radio" name="sw-r-'+c+'" value="file" data-swr="'+c+'"'+(pick==="file"?" checked":"")+'> Use the file’s</label></fieldset>'+
+   '<details class="sw-diff"><summary>See what’s different</summary><ul>'+C.differ.slice(0,50).map(k=>'<li><b>'+esc(swLabel(k))+'</b><span>'+esc(swDiffText(lsGet(k)||"",R.F[k],c))+'</span></li>').join("")+(d>50?'<li>and '+(d-50)+' more</li>':'')+'</ul></details>':'')+'</li>'}).join("");
+ return '<div class="sw-prev"><h4 id="sw-h-prev" tabindex="-1">What’s in this file</h4>'+
+  ((when||from)?'<p class="sw-meta">Saved'+(when?" "+esc(when):"")+(from?", from "+esc(from):"")+'.</p>':'')+
+  '<ul class="sw-cats">'+rows+'</ul>'+
+  (nd>1?'<div class="sw-row"><button type="button" class="small-btn" data-sw="allhere">Keep this device’s for everything</button><button type="button" class="small-btn" data-sw="allfile">Use the file’s for everything</button></div>':'')+
+  (R.skipped?'<p class="sw-note">'+(R.skipped===1?"1 item in the file was":R.skipped+" items in the file were")+' left out, because Hereafter doesn’t use them.</p>':'')+
+  '<p class="sw-sum" id="sw-sum">'+swSumText(P,nd)+'</p>'+
+  '<div class="sw-row"><button type="button" class="btn red" data-sw="apply"'+(P.total?"":" disabled")+'>Add to my work</button><button type="button" class="btn" data-sw="cancel">Choose another file</button></div>'+
+  '<p class="sw-msg" id="sw-m-in" role="status"></p></div>'}
+function swImpHTML(){if(SWS.file)return swPrevHTML();
+ return '<p>Choose a file you saved from Hereafter, or paste the text. You will see what will change before anything does. Close any other Hereafter tabs first.</p>'+
+ '<div class="sw-row"><label class="btn sw-pick"><input type="file" id="sw-file" class="sr-only" accept=".json,application/json,text/plain">Choose a file</label></div>'+
+ '<details class="sw-paste"><summary>Paste text instead</summary><label class="sr-only" for="sw-in">Paste your saved work</label><textarea id="sw-in" rows="5" spellcheck="false" placeholder="Paste all of it, from the first { to the last }"></textarea><button type="button" class="btn" data-sw="check">Check this text</button></details>'+
+ '<p class="sw-msg" id="sw-m-in" role="status"></p>'}
+function swUndoHTML(){const u=swObj(lsGet("lf-sw-undo")||"");if(!u||!u.before)return "";const when=swWhen(u.at),n=+u.n||Object.keys(u.before).length;
+ return '<section class="sw-sec" aria-labelledby="sw-h-undo"><h3 id="sw-h-undo">Undo the last import</h3><p>You brought in work'+(when?" on "+esc(when):"")+' ('+n+' item'+(n===1?"":"s")+' changed). Undo puts back what was here before.</p>'+
+ '<div class="sw-row"><button type="button" class="btn" data-sw="undo">Undo that import</button></div><p class="sw-msg" id="sw-m-undo" role="status"></p></section>'}
+function swRender(){const d=$("#dlg-sw");if(!d)return;
+ d.innerHTML='<div class="dlg-top"><div><p class="mono">My work</p><h2 id="sw-title" tabindex="-1">Keep your work safe.</h2></div><button type="button" class="x" data-close>Close</button></div>'+
+ '<p class="sw-lede">Hereafter keeps your ticks, notes, saved quotations and scores in this browser, at this web address only. To use them somewhere else, such as another computer or the school website, save them to a file here, then bring the file in there.</p>'+
+ (SWS.st==="blocked"?'<p class="sw-alert"><b>This browser isn’t letting Hereafter keep your work.</b> Nothing is saved here, so there is nothing to save to a file, and nothing can be brought in. Try a normal window (not a private one), or another browser.</p>':
+ swHaveHTML()+
+ '<section class="sw-sec" aria-labelledby="sw-h-save"><h3 id="sw-h-save">Save my work</h3><p>One file with all of it. Keep it somewhere safe, such as an email to yourself.</p>'+
+ '<div class="sw-row"><button type="button" class="btn red" data-sw="save">Save to a file</button><button type="button" class="btn" data-sw="copy">Copy as text</button></div>'+
+ '<p class="sw-msg" id="sw-m-save" role="status"></p>'+
+ '<div class="sw-text" id="sw-textbox" hidden><label for="sw-out">Your work as text</label><textarea id="sw-out" rows="6" readonly spellcheck="false"></textarea></div></section>'+
+ '<section class="sw-sec" aria-labelledby="sw-h-in"><h3 id="sw-h-in">Bring in work</h3><div id="sw-imp">'+swImpHTML()+'</div></section>'+
+ swUndoHTML())}
+function swOpen(opener){const d=$("#dlg-sw");if(!d)return;
+ const pn=$("#display-panel");if(opener&&pn&&opener.closest("#display-panel")){pn.hidden=true;$("#t-display").setAttribute("aria-expanded","false")}
+ const help=$("#dlg-help");if(opener&&help&&opener.closest("#dlg-help"))closeDlg(help);
+ SWS.ret=!opener?null:opener.closest("#display-panel")?$("#t-display"):opener.closest("#dlg-help")?$("#t-help"):opener;
+ SWS.file=null;SWS.picks={};SWS.undoAsk=false;SWS.busy=false;
+ if(!SWS.dl&&window.claude&&typeof window.claude.use==="function")SWS.dl=Promise.resolve().then(()=>window.claude.use("downloads")).catch(()=>null);
+ swRender();openDlg(d);const h=$("#sw-title");if(h)h.focus()}
+function swClosed(){const r=SWS.ret;SWS.ret=null;const ok=el=>el&&el.isConnected&&el.getClientRects().length;if(ok(r)){r.focus();return}const b=$("#t-display");if(ok(b))b.focus()}
+function swSum(){if(!SWS.file)return;const P=swPlan(SWS.file.F,SWS.picks),nd=SW_CATS.filter(([c])=>P.cats[c].differ.length).length,s=$("#sw-sum"),b=document.querySelector('#dlg-sw [data-sw="apply"]');
+ if(s)s.textContent=swSumText(P,nd);if(b)b.disabled=!P.total}
+/* the warning when work can't be kept: on load if storage is blocked or full, or the first time a save fails */
+function swWarn(){const w=$("#sw-warn");if(!w||SWS.warnHidden||!w.hidden)return;
+ const mode=SWS.st!=="ok"?SWS.st:swFail.n?swProbe():"ok";if(mode==="ok")return;
+ w.innerHTML=mode==="full"?'<b>Hereafter is running out of room on this device.</b> New work may not be kept. <button type="button" class="small-btn" data-sw-open>Save my work to a file</button> <button type="button" class="small-btn" data-sw="hide">Hide this</button>'
+  :'<b>Your work isn’t being saved.</b> This browser isn’t letting Hereafter keep anything, so ticks, notes and scores will be lost when you close the page. Try a normal window (not a private one), or another browser. <button type="button" class="small-btn" data-sw="hide">Hide this</button>';
+ w.hidden=false}
+
+/* ---------- wiring ---------- */
+HOWTO.push(["Keep your work safe.","Your ticks, notes, saved quotations and scores stay in this browser, at this web address only. <em>Save or move my work</em> (on the title page, and under <em>Display</em>) saves them all to one file, so you can bring them back here or onto another computer. <button type=\"button\" class=\"small-btn\" data-sw-open>Save or move my work</button>"]);
+{const g=HT5.find(x=>x[0]==="Start here");if(g)g[1].push("Keep your work safe")}
+document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;
+ const o=t.closest("[data-sw-open]");if(o){ev.preventDefault();swOpen(o);return}
+ const a=t.closest("[data-sw]");if(!a)return;const k=a.dataset.sw;
+ if(k==="hide"){SWS.warnHidden=true;$("#sw-warn").hidden=true;return}
+ if(k==="save"){swSave();return}
+ if(k==="copy"){swCopy();return}
+ if(k==="check"){const i=$("#sw-in");swRead(i?i.value:"");return}
+ if(k==="apply"){swApply();return}
+ if(k==="cancel"){SWS.file=null;SWS.picks={};const b=$("#sw-imp");if(b)b.innerHTML=swImpHTML();const f=$("#sw-file");if(f)f.focus();return}
+ if(k==="allhere"||k==="allfile"){const v=k==="allfile"?"file":"here";SW_CATS.forEach(([c])=>{SWS.picks[c]=v});document.querySelectorAll("#dlg-sw input[data-swr]").forEach(r=>{r.checked=r.value===v});swSum();return}
+ if(k==="undo"){if(!SWS.undoAsk){SWS.undoAsk=true;a.textContent="Yes, undo it";swSay("undo","Anything you changed in those items since then will go back too. Press again to undo.");return}swUndo();return}});
+document.addEventListener("change",ev=>{const t=ev.target;
+ if(t.id==="sw-file"&&t.files&&t.files[0]){const f=t.files[0];t.value="";swReadFile(f);return}
+ if(t.dataset&&t.dataset.swr){SWS.picks[t.dataset.swr]=t.value;swSum()}});
+{const d=$("#dlg-sw");if(d)d.addEventListener("close",swClosed)}
+swFail.on=swWarn;swWarn();
+/* back from an import or an undo: the same place, and a note of what happened */
+{const raw=lsGet("lf-sw-return");if(raw!=null){try{localStorage.removeItem("lf-sw-return")}catch(e){}
+ const r=swObj(raw);if(r&&Date.now()-(+r.at||0)<120000){
+  if(typeof r.h==="string"&&/^#[\w.:-]*$/.test(r.h)&&r.h!==location.hash){try{history.replaceState(null,"",r.h)}catch(e){}}
+  const msg=r.m==="undone"?"Import undone. Your work is back as it was.":"Your work is in: "+(+r.n||0)+" item"+(+r.n===1?"":"s")+" added or updated. To take it back, open ‘Save or move my work’ and choose Undo.";
+  setTimeout(()=>{if(+r.y)window.scrollTo({top:+r.y});s7toast('<p class="mono">My work</p><p>'+esc(msg)+'</p>');announce(msg)},600)}}}
+/* a link ending #mywork opens My work (at start-up) */
+if(location.hash==="#mywork"){try{history.replaceState(null,"","#home")}catch(e){}setTimeout(()=>swOpen(null),400)}
 
 /* ================= INIT ================= */
 $("#logo").innerHTML=G("crown");
