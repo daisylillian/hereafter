@@ -270,6 +270,7 @@
 .s9-qsb{display:flex;flex-direction:column;align-items:center;gap:2px;white-space:normal;text-align:center;min-height:44px;padding:8px 12px}
 .s9-qsb b{font-weight:500;font-size:.78rem}
 .s9-qsb span{font-family:var(--f-body);font-size:.9rem;letter-spacing:0;text-transform:none;color:var(--ink-2);font-style:italic}
+.s9-qsb.red span{color:inherit}
 .s9-dev{display:block;padding:0;border-radius:50%;cursor:pointer}
 .s9-dev:focus-visible{outline:2px solid var(--blood);outline-offset:4px}
 @media (prefers-reduced-motion:no-preference){
