@@ -72,11 +72,13 @@
 3. ☑ The Play tab forgot a scene reached by link, back/forward or deep link. Fixed: the linked scene is now saved (`lf-read`) when the route changes.
 4. ☑ Minor: an unknown Step by step sub-page stayed in the address bar and was saved as the last page. Fixed: a bad address is no longer kept or saved.
 
-## Phase 5: Wayfinding and streamlining (P1) ☐
+## Phase 5: Wayfinding and streamlining (P1) ◐
 *Partly done already: the Bindery groups the tabs into four, and the ribbon keeps your place.*
 - ☐ **Visible search everywhere.** A result opens the exact scene and line or quotation.
 - ☐ **Phone navigation:** a clearly labelled section menu instead of a faded, swipe-only row.
-- ☐ **Title page quick starts:** Continue reading (the ribbon), Begin the play, Revise for a test.
+- ☑ **Title page quick starts:** Continue reading, Begin the play, Revise for a test. *(built 17 Oct: a "Start here" list on the bookplate. Continue reading opens the last scene read in the Play tab; the ribbon keeps its own line below. Revise opens the knowledge organiser. Two catalogue tiles now say "timeline" so they aren't confused with the Play tab. Follow-up the same day, after Daisy's feedback that the opening should lead straight to learning: the first button (Continue, or Begin for a new reader) is filled red as the suggested step; Continue is left out when the last scene is 1.1; at 1280×800 the buttons sit above "Who's reading?" so all three show on the first screen; below 981px a compact copy sits under the title so it shows on a 390×844 phone's first screen. On shorter phones the masthead and toolbar (about 370px) still push it down; that belongs to the phone navigation item above. On the test link; not yet live.)*
+- ☐ **"I have a test soon":** a short, structured revision session (for example 15 minutes: a Do Now, then Cover and recall on the weakest scenes), offered from the quick starts. For now "Revise for a test" opens the knowledge organiser. *(from Daisy's feedback, 17 Oct)*
+- ☐ **Research trail:** a small clickable trail of the pupil's route through one train of thought, e.g. Quotation → Scene 1.4 → Darkness → My paragraph, so they can step back without losing their place. Build on the ribbon and the existing cross-links rather than replacing them. *(from Daisy's feedback, 17 Oct)*
 - ☐ **One "next step" at the end of each scene,** with optional Understand / Think / Remember.
 - ☐ **Spoiler-safe "First reading" mode** for Year 9, hiding later deaths, outcomes and arc endpoints until reached.
 - ☐ **One Reading preferences panel.** Bring together Read at, Year 9/GCSE, Display, Clear, Calm and Present, with simple presets. Keep "how much help" separate from "how hard".

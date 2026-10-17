@@ -196,6 +196,21 @@ async function j4(page) {
   ok(await hashIs(page, "#read-2.1"), "back to #read-2.1");
   ok(await until(page, () => !document.getElementById("view-read").hidden), "Play view shown");
   ok(await until(page, () => document.querySelector(".s9-ribbon")?.getAttribute("aria-pressed") === "true"), "ribbon still laid");
+  // quick starts (on the bookplate on wide screens, under the title below 981px)
+  const qv = () => page.evaluate(() => document.querySelector(".s9-qs-plate")?.offsetParent ? ".s9-qs-plate" : ".s9-qs-mini");
+  await page.click("#home-btn"); await page.waitForSelector(".s9-qs:visible"); let q = await qv();
+  ok((await text(page, q + ' [data-s9qs="2.1"] span')) === "Back to " + label, "quick start (" + q + "): Continue reading " + label);
+  ok(await page.evaluate(q => document.querySelector(q + " .s9-qsb")?.matches('.red[data-s9qs="2.1"]'), q), "Continue reading comes first and is the red one");
+  await page.evaluate(() => scrollTo(0, 0));
+  ok(await page.evaluate(q => document.querySelector(q).getBoundingClientRect().bottom <= innerHeight, q), "all the quick starts are on the first screen");
+  await page.click(q + ' [data-home="view:know"]');
+  ok(await hashIs(page, "#know"), "quick start: Revise for a test opens #know");
+  await page.click("#home-btn"); await page.waitForSelector(".s9-qs:visible"); q = await qv();
+  await page.click(q + ' [data-s9qs="1.1"]');
+  ok(await hashIs(page, "#read-1.1"), "quick start: Begin the play opens #read-1.1");
+  ok(await until(page, () => !document.getElementById("view-read").hidden), "and the Play view shows");
+  await page.click("#home-btn"); await page.waitForSelector(".s9-qs:visible"); q = await qv();
+  ok(await page.isVisible(q + ' [data-s9qs="2.1"]'), "Begin the play keeps Continue reading at 2.1");
 }
 async function j4c(page) {
   ok(await page.evaluate(() => window.__x.S.view) === "steps", "lf7-on opens Step by step");

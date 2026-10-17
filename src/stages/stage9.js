@@ -72,7 +72,7 @@ function bind9(){
  const q=(el,s)=>el.querySelector(s),y=YR.get();
  const bind=document.createElement("div");bind.className="s9-binding";
  bind.innerHTML='<div class="s9-spine" aria-hidden="true"><span>Hereafter</span><i>◆</i><span>Macbeth</span></div>'+
-  '<div class="s9-endpaper"><div class="s9-plate"><p class="s9-exl"><span>Ex libris</span></p><h2 class="s9-who" id="s9-who">Who’s reading?</h2>'+
+  '<div class="s9-endpaper"><div class="s9-plate"><p class="s9-exl"><span>Ex libris</span></p>'+qs9HTML()+'<h2 class="s9-who" id="s9-who">Who’s reading?</h2>'+
   '<span class="seg" role="group" aria-labelledby="s9-who"><button type="button" data-yr="9" aria-pressed="'+(y===9)+'">Year 9</button><button type="button" data-yr="10" aria-pressed="'+(y!==9)+'">GCSE</button></span>'+
   '<p class="s9-yhint">'+S9YH[y]+'</p>'+
   '<div class="s9-mark" id="s9-mark">'+mark9HTML()+'</div><hr></div></div>';
@@ -80,7 +80,9 @@ function bind9(){
  if(glyph)plate.prepend(glyph);if(prog)plate.append(prog);plate.insertAdjacentHTML("beforeend",'<p class="sw-plate"><button type="button" class="btn" data-sw-open>Save or move my work</button></p>');
  const fol=document.createElement("div");fol.className="s9-folio";
  fol.innerHTML='<p class="s9-mr">Mr. William <b>Shakespeares</b></p>';
- [q(L,".tp-kick"),q(L,".tp-title"),q(L,".tp-sub")].forEach(n=>n&&fol.append(n));
+ [q(L,".tp-kick"),q(L,".tp-title")].forEach(n=>n&&fol.append(n));
+ fol.insertAdjacentHTML("beforeend",qs9HTML(true));
+ const sub=q(L,".tp-sub");if(sub)fol.append(sub);
  fol.insertAdjacentHTML("beforeend",'<p class="s9-pub">Published according to the True Originall Copies<button type="button" class="s9-fn" data-s9fn aria-expanded="false" aria-controls="s9-note" aria-label="Footnote">†</button>:&nbsp;every line of it.</p><p class="s9-note" id="s9-note" hidden><b>†</b>Macbeth survives in only one early text: the First Folio of 1623, printed seven years after Shakespeare died. Without it we would have no Macbeth at all. This title page borrows the Folio’s layout.</p><figure class="s9-cut">'+A9.heroSVG()+'</figure>');
  [q(R,".tp-lede"),q(R,".tp-stats")].forEach(n=>n&&fol.append(n));
  fol.insertAdjacentHTML("beforeend",'<p class="s9-imprint"><span>Fisher More</span><em>Printed for Year 9 and GCSE, by the English Department, and for its Readers. 2026.</em></p>');
@@ -150,6 +152,12 @@ function place9(){const v=S.view;try{
  const t=document.querySelector('.tab[aria-selected="true"]');return t?t.textContent.trim():"The title page"}catch(e){return "This page"}}
 const mark9=()=>{try{return JSON.parse(lsGet("lf9-ribbon")||"null")}catch(e){return null}};
 function mark9HTML(){const m=mark9();return m?'<span class="mono">Your ribbon is at</span><button type="button" class="btn" data-s9back>'+esc(m.l)+' →</button>':'<p class="s9-dhint">Click the red ribbon on any page to keep your place.</p>'}
+/* quick starts on the bookplate: continue (the last scene read in the Play tab, past 1.1), begin the play, revise.
+   The first button is the suggested next step, so it is filled red. The bookplate holds them on wide screens;
+   below 981px a compact copy (mini) sits under the title, so they show on a phone's first screen. */
+function qs9HTML(mini){const r=lsGet("lf-read"),c=r&&r!==PLAY[0].id&&SCI[r]!=null,b=(a,t,s,on)=>'<button type="button" class="btn s9-qsb'+(on?' red':'')+'" '+a+'><b>'+t+(on?'<i class="sr-only"> (suggested)</i>':'')+'</b><span>'+esc(s)+'</span></button>';
+ const cont=c?b('data-s9qs="'+r+'"',"Continue reading","Back to "+r+" · "+PLAY[SCI[r]].t,true):"";
+ return '<nav class="s9-qs'+(mini?' s9-qs-mini':' s9-qs-plate')+'" aria-label="Quick starts"><span class="mono">Start here</span>'+cont+b('data-s9qs="'+PLAY[0].id+'"',"Begin the play","The play text from 1.1, with glosses on the hard words",!c)+b('data-home="view:know"',"Revise for a test","Test yourself with the knowledge organiser")+'</nav>'}
 function ribbon9(sway){const b=document.querySelector(".bar");if(!b)return;let r=b.querySelector(".s9-ribbon");
  if(!r){b.insertAdjacentHTML("beforeend",'<button type="button" class="s9-ribbon" aria-pressed="false"></button><span class="s9-kept" aria-hidden="true"></span>');r=b.querySelector(".s9-ribbon")}
  const m=mark9(),here=!!m&&m.h===location.hash&&S.view!=="home";
@@ -188,6 +196,7 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Eleme
  const mo=t.closest("[data-s9more]");if(mo){MORE9ALL[mo.dataset.s9more]=true;qb9();return}
  if(t.closest(".s9-ribbon")){lay9();return}
  if(t.closest("[data-s9back]")){back9();return}
+ const qs=t.closest("[data-s9qs]");if(qs){const id=qs.dataset.s9qs;if(SCI[id]!=null){R.si=SCI[id];setView("read");window.scrollTo({top:0})}return}
  const fn=t.closest("[data-s9fn]");if(fn){const n=$("#s9-note");if(n){n.hidden=!n.hidden;fn.setAttribute("aria-expanded",!n.hidden)}return}
  if(t.closest(".s9-eye")){eye9Click();return}
  const dv=t.closest("[data-s9dev]");if(dv){if(!calm()){dv.classList.remove("undo");void dv.offsetWidth;dv.classList.add("undo")}
