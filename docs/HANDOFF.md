@@ -13,8 +13,8 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 ---
 
 ## 17 Oct 2026: title page quick starts (Phase 5, first item; on the test link, not yet live)
-The bookplate (`bind9` in `src/stages/stage9.js`) now has a **Start here** list from `qs9HTML()`, between the Year 9/GCSE hint and the ribbon line:
-- **Continue reading** opens the Play tab at the last scene read (`lf-read`). It is left out when no scene has been read yet.
+The bookplate (`bind9` in `src/stages/stage9.js`) now has a **Start here** list from `qs9HTML()`, just under "Ex libris" and above "Who's reading?". Below 981px that copy is hidden and a compact one (`qs9HTML(true)`, `.s9-qs-mini`) sits in the folio under the subtitle, so it is on a phone's first screen. The first button is filled red (`.red`, with a hidden "(suggested)" for screen readers) as the suggested step:
+- **Continue reading** opens the Play tab at the last scene opened (`lf-read`), "Back to 3.4 · …". It is left out when there is none or it is 1.1. The quick-start click does not write `lf-read` itself (opening a scene by any route still does).
 - **Begin the play** opens the Play tab at 1.1 (`data-s9qs`, handled in the stage 9 click listener).
 - **Revise for a test** opens the knowledge organiser (`data-home="view:know"`) for both Year 9 and GCSE.
 The ribbon line ("Your ribbon is at … →") is unchanged. To tell the Play tab and the Timeline apart, two catalogue tiles were relabelled: "Begin at the beginning" now reads "The timeline, from 1.1 · Fair is foul", and "Carry on reading" is now "Carry on in the timeline". No new storage keys. Styles: `.s9-qs`, `.s9-qsb` in `src/styles/13-bindery.css`. The ribbon journey (j4) now also clicks all three quick starts.

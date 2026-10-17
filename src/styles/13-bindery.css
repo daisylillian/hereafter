@@ -271,6 +271,16 @@
 .s9-qsb b{font-weight:500;font-size:.78rem}
 .s9-qsb span{font-family:var(--f-body);font-size:.9rem;letter-spacing:0;text-transform:none;color:var(--ink-2);font-style:italic}
 .s9-qsb.red span{color:inherit}
+.s9-qs-plate{margin:2px 0 6px}
+.s9-qs-mini{display:none}
+@media (max-width:980px){
+  .s9-qs-plate{display:none}
+  .s9-qs-mini{display:flex;flex-flow:row wrap;justify-content:center;gap:8px;max-width:440px;margin:16px auto 4px}
+  .s9-qs-mini .mono{flex-basis:100%}
+  .s9-qs-mini .s9-qsb{flex:1 1 40%;min-height:44px;padding:8px}
+  .s9-qs-mini .s9-qsb.red{flex-basis:100%}
+  .s9-qs-mini .s9-qsb:not(.red) span{display:none}
+}
 .s9-dev{display:block;padding:0;border-radius:50%;cursor:pointer}
 .s9-dev:focus-visible{outline:2px solid var(--blood);outline-offset:4px}
 @media (prefers-reduced-motion:no-preference){
