@@ -21,7 +21,7 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 - Left open for Daisy: see "Left for Daisy to decide or check" under Phase 1 in `docs/ROADMAP.md`.
 
 ## 17 Oct 2026: Extract practice model-match guard (in `src/`, not yet published)
-`xqHTML` in `src/core/05-extracts-secrets.js` now requires the chosen line to have more than 8 letters (`const MINL=8`) before offering "Compare with a model explosion", so very short lines ("When?", "Now.", "Ay.", "Hail.", "Macbeth.", "Speak.") no longer match wrongly. Only those 8 lines changed; `MINL` must not exceed 9 (shortest real match is 10 letters). Open: model 9b is unreachable, and pupils' own explosions are not filtered out of the lookup (see ROADMAP).
+`xqHTML` in `src/core/05-extracts-secrets.js` now requires the chosen line to have more than 8 letters (`const MINL=8`) before offering "Compare with a model explosion", so very short lines ("When?", "Now.", "Ay.", "Hail.", "Macbeth.", "Speak.") no longer match wrongly. Only those 8 lines changed; `MINL` must not exceed 9 (shortest real match is 10 letters), because raising it would move 10 to 12-letter models onto whole-q matching. Model 9b is now reachable: when a model's first segment is 8 letters or fewer, `xqHTML` matches against the model's whole q, so "Stuck in my throat." (2.2) offers 9b. EXPLODE keys starting with "u" (pupils' own explosions) are now skipped in the lookup. Not yet live (awaiting Daisy's yes, to go out with the line guard).
 
 ## 16 Oct 2026: Phase 4 bug fixes (version 58, published live 16 Oct)
 Four bugs found while building the journeys, fixed one by one. Journeys now 12 of 12 (203 checks), no known issue.
