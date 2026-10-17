@@ -63,6 +63,7 @@
 - ☐ **A plain "saved on this device" note** where pupils save work, with "Export a copy" beside it, saying simply that a shared school computer may not keep it. (U09) *from the idea files, 17 Oct*
 - ☐ **A short "What's changed" note for teachers** when the page moves, so lessons built on old routes still work. (Q06) *from the idea files, 17 Oct*
 - ☐ **Check speed on school machines** before the move: load time and animation smoothness on a typical school laptop or Chromebook (the page is about 1.85 MB with 22 animated scenes). Fix only what is measurably slow. *suggested by Claude, 17 Oct*
+- ☐ **A short privacy note** for the school site, for pupils, parents and staff: no accounts, nothing is sent anywhere, saved work stays in this browser until you export it. *suggested by Claude, 17 Oct*
 - ☑ Build it as its own source file (`src/features/savedwork.js`), not as another stage patch.
 - ◐ **Done when:** a pupil can export from the artifact link and import on the school site with nothing lost. Not yet proven: test on the real school site.
 
@@ -83,6 +84,7 @@
 - ☐ **Search results in context:** each result shows the speaker, act and scene, and the line before and after, so pupils can pick two uses of a word such as *sleep* and cite both. Exact word first; a helpful message when nothing is found. Extends the search above. (N19, U04) *from the idea files, 17 Oct*
 - ☐ **A place marker in the play reader:** the current act, scene and speaker stay visible while reading a long scene, without covering the text or the vignette. (U02) *from the idea files, 17 Oct*
 - ☐ **Act for what you select:** selecting a passage offers Gloss / Save / Compare / Open in play, without leaving the page; normal copying still works. (U03) *from the idea files, 17 Oct*
+- ☐ **Copy with reference:** any line or quotation can be copied with its act and scene, for example "Stars, hide your fires" (1.4), ready to paste into notes. Act and scene only, as line numbers can be one out. *suggested by Claude, 17 Oct*
 - ☐ **Undo** after deleting a note, clearing a draft or reordering a plan. (U07) *from the idea files, 17 Oct*
 - ☐ **Scene index with the art:** small thumbnails of the existing illustrations as a visual way to pick a scene. (V06) *from the idea files, 17 Oct*
 - ☐ **Test the labels with pupils** (Trace, Arcs, Explode, AO guide, Organiser) and add a short subtitle where they stumble, keeping the names. (U12) *from the idea files, 17 Oct*
@@ -116,6 +118,7 @@
 - ☐ **Does the plan hold together?** In Plan, show only the thesis and each paragraph's claim, so pupils can see whether the argument reads without the evidence, and reorder it. (G09) *from the idea files, 17 Oct*
 - ☐ **False friends:** words that look modern but mislead (for example *weird*, *success*, *present*): first guess, the line, then the sense in context, linked to the glosses. (K06) *from the idea files, 17 Oct*
 - ☐ **Set the question:** pupils write an exam-style question on a short extract, check that it is arguable and answerable from the extract and the whole play, and pick two moments to answer it. Never presented as a real AQA question. (N16) *from the idea files, 17 Oct*
+- ☐ **Try before the reveal:** go through the model answers and reveals and, where it makes sense, ask for a quick try first (a word, a choice or a sentence), with a visible "just show me" for anyone stuck. The brief's "notice, predict, reveal, challenge" rule. *suggested by Claude, 17 Oct*
 - ☐ **Teachers: a note per major scene** (folded, on the Teachers side): the usual confusion, a good prompt, and a complication worth raising. (T07) *from the idea files, 17 Oct*
 - ☐ **Teachers: lesson links.** Choose a scene, a task and a support level, and get a link pupils open straight into it, plus a printable sheet; two fixed templates first. Includes a cover-lesson route (read → check the plot → find evidence → write) that needs no teacher to run it. (T08, N23, T04) *from the idea files, 17 Oct*
 - ☐ **Printable sheets:** scene at a glance, a rehearsal script with wide margins, and a debate sheet with a blank counter-argument, using small vignettes from the existing art. Print styles, not a PDF tool. (N21, V11) *from the idea files, 17 Oct*
@@ -126,6 +129,7 @@
 - ☐ Return focus after re-rendering, closing dialogues and checking quizzes. `Escape` closes everything.
 - ☐ A faster keyboard route through the full play text (it currently has many focusable lines).
 - ☐ "Hear it" reads whole speeches, not single verse lines.
+- ☐ "Hear it" highlights the line being spoken, so pupils can follow the words as they listen. *suggested by Claude, 17 Oct*
 - ☐ Quieter screen-reader announcements; keyboard equivalents for hover-only effects.
 - ☐ A real test with a keyboard and a screen reader (NVDA/VoiceOver), done by a person.
 
@@ -147,6 +151,9 @@
 - ☐ **New and adjusted art:** small additions in the same woodcut style where they help, for example vignettes for the timeline moments or printable sheets, and a quick ink transition between scenes if it helps orientation without slowing anything. Keep the current illustrations as the base. (V09) *from the idea files, 17 Oct*
 - ☐ **Puzzles that need the text:** a scene mystery card (what does the audience actually see of Duncan's murder?), a suspicious statement to disprove ("The witches made Macbeth kill Duncan"), and a line out of place to return to its scene. (F03, F04, F12) *from the idea files, 17 Oct*
 - ☐ **More secrets:** new Porter's-list secrets that reward close reading (an odd image, a word whose meaning has shifted, a structural echo), each tied to a real line; and an illustrated bestiary (owl, serpent, scorpions, horses) as a hidden index with two possible effects per entry. (F02, F15) *from the idea files, 17 Oct*
+- ☐ **Animation that teaches:** motion that shows the idea, not decoration. Clauses slide into order in "Untangle a sentence"; Lady Macbeth's moves appear one at a time in "Persuasion in 1.7"; the red thread draws itself between scenes when tracing a motif or following the research trail; a model answer inks in when revealed. Short, never in the way of reading, and Calm shows the end state at once. *suggested by Claude, 17 Oct*
+- ☐ **A candle that burns down:** a small candle on the title page shortens as the pupil reads more scenes, showing progress in the art itself ("Out, out, brief candle", 5.5). Still shown in Calm, just without the flicker. *suggested by Claude, 17 Oct*
+- ☐ **An animated secret:** once every scene has been read, Birnam Wood edges across the masthead (or something similar), with an entry in the Porter's list. *suggested by Claude, 17 Oct*
 
 ## Parked (P3) ✕
 The Museum of Macbeth, the Trial of Macbeth, a rhythm lab and a sound score. (Extra illustrations moved to Phase 9, 17 Oct.) Sound is impractical in a computer room of 30. Revisit only after phases 2–8.
@@ -158,7 +165,7 @@ The Museum of Macbeth, the Trial of Macbeth, a rhythm lab and a sound score. (Ex
 - ☐ Cut the remaining data sets out of the mixed pieces into `src/content/`. `docs/HANDOFF.md` ("Pieces that still mix data and code") lists which can be cut now with the page unchanged, and which need the Phase 4 checks first.
 - ☑ Follow-up to the dead-data clean-up (done 17 Oct): the Plan view in `03-home-bank-quiz-plan.js` now reads `CTX`; `CONTEXT` and its refill in `stage2.js` are gone; the dead `HOWTO` pushes in stages 3 to 8 (which `stage8.js` splices away) are removed. `HOWTO` itself stays, as the live list is built in `stage8.js` and `savedwork.js`. Nothing pupils see changed (How to use and all 624 Plan states compared identical), so no publish is needed.
 - ☐ Later and optional: turn the big data sets (`PLAY`, `EXTRACTS`) into JSON files that the build inlines, so content can be edited without touching code.
-- ☐ **A "ready for pupils" checklist** for every new activity: accurate prompt with a line reference, works by keyboard and on a phone, thinking before the reveal, no sound needed, a print or no-device fallback, tried by two readers. Add it to `CLAUDE.md`'s workflow. (Q05) *from the idea files, 17 Oct*
+- ☐ **A "ready for pupils" checklist** for every new activity: accurate prompt with a line reference, works by keyboard and on a phone, thinking before the reveal, no sound needed, a print or no-device fallback, tried by two readers. Any new animation pauses off-screen like the vignettes, respects Calm and reduced motion, and shows up in `npm run shots`. Add it to `CLAUDE.md`'s workflow. (Q05) *from the idea files, 17 Oct*
 - ☐ **Check saved data on read:** the page trusts what it reads from storage, so a bad stored value can break a view (see Known limits in `docs/HANDOFF.md`). Fall back to the default for any value that fails a simple check. *suggested by Claude, 17 Oct*
 - ☐ **Make two checks reliable:** the keyboard journey "Escape closes it and focus returns to Display" failed once in CI, and `npm run shots` differed on 2.3, 2.4 and 3.1 even against HEAD. Both should give the same answer every run. *suggested by Claude, 17 Oct*
 
