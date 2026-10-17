@@ -265,6 +265,11 @@
 .s9-mark .mono{color:var(--ink-3)}
 .s9-mark .btn{white-space:normal;text-align:center;justify-content:center}
 .s9-mark .btn::before{content:"";width:7px;height:14px;background:var(--blood-fill);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);flex:none}
+.s9-qs{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;max-width:300px}
+.s9-qs .mono{color:var(--ink-3);text-align:center}
+.s9-qsb{display:flex;flex-direction:column;align-items:center;gap:2px;white-space:normal;text-align:center;min-height:44px;padding:8px 12px}
+.s9-qsb b{font-weight:500;font-size:.78rem}
+.s9-qsb span{font-family:var(--f-body);font-size:.9rem;letter-spacing:0;text-transform:none;color:var(--ink-2);font-style:italic}
 .s9-dev{display:block;padding:0;border-radius:50%;cursor:pointer}
 .s9-dev:focus-visible{outline:2px solid var(--blood);outline-offset:4px}
 @media (prefers-reduced-motion:no-preference){

@@ -75,7 +75,7 @@ function bind9(){
   '<div class="s9-endpaper"><div class="s9-plate"><p class="s9-exl"><span>Ex libris</span></p><h2 class="s9-who" id="s9-who">Who’s reading?</h2>'+
   '<span class="seg" role="group" aria-labelledby="s9-who"><button type="button" data-yr="9" aria-pressed="'+(y===9)+'">Year 9</button><button type="button" data-yr="10" aria-pressed="'+(y!==9)+'">GCSE</button></span>'+
   '<p class="s9-yhint">'+S9YH[y]+'</p>'+
-  '<div class="s9-mark" id="s9-mark">'+mark9HTML()+'</div><hr></div></div>';
+  qs9HTML()+'<div class="s9-mark" id="s9-mark">'+mark9HTML()+'</div><hr></div></div>';
  const plate=bind.querySelector(".s9-plate"),glyph=q(R,".tp-glyph"),prog=q(R,".tp-prog");
  if(glyph)plate.prepend(glyph);if(prog)plate.append(prog);plate.insertAdjacentHTML("beforeend",'<p class="sw-plate"><button type="button" class="btn" data-sw-open>Save or move my work</button></p>');
  const fol=document.createElement("div");fol.className="s9-folio";
@@ -149,7 +149,11 @@ function place9(){const v=S.view;try{
  if(v==="steps")return "Step by step";
  const t=document.querySelector('.tab[aria-selected="true"]');return t?t.textContent.trim():"The title page"}catch(e){return "This page"}}
 const mark9=()=>{try{return JSON.parse(lsGet("lf9-ribbon")||"null")}catch(e){return null}};
-function mark9HTML(){const m=mark9();return m?'<span class="mono">Your ribbon is at</span><button type="button" class="btn" data-s9back>'+esc(m.l)+' →</button>':'<p class="s9-dhint">Click the red ribbon on any page to keep your place.</p>'}
+function mark9HTML(){const m=mark9();return m?'':'<p class="s9-dhint">Click the red ribbon on any page to keep your place.</p>'}
+/* quick starts on the bookplate: continue (the ribbon, else the last scene read), begin the play, revise */
+function qs9HTML(){const m=mark9(),r=lsGet("lf-read"),b=(a,t,s)=>'<button type="button" class="btn s9-qsb" '+a+'><b>'+t+'</b><span>'+esc(s)+'</span></button>';
+ const cont=m?b("data-s9back","Continue reading","Your ribbon: "+m.l):(r&&r!==PLAY[0].id&&SCI[r]!=null)?b('data-s9qs="'+r+'"',"Continue reading",r+" · "+PLAY[SCI[r]].t):"";
+ return '<nav class="s9-qs" aria-label="Quick starts"><span class="mono">Start here</span>'+cont+b('data-s9qs="'+PLAY[0].id+'"',"Begin the play",PLAY[0].id+" · "+PLAY[0].t)+b('data-home="view:know"',"Revise for a test","The knowledge organiser, with Cover and recall")+'</nav>'}
 function ribbon9(sway){const b=document.querySelector(".bar");if(!b)return;let r=b.querySelector(".s9-ribbon");
  if(!r){b.insertAdjacentHTML("beforeend",'<button type="button" class="s9-ribbon" aria-pressed="false"></button><span class="s9-kept" aria-hidden="true"></span>');r=b.querySelector(".s9-ribbon")}
  const m=mark9(),here=!!m&&m.h===location.hash&&S.view!=="home";
@@ -188,6 +192,7 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Eleme
  const mo=t.closest("[data-s9more]");if(mo){MORE9ALL[mo.dataset.s9more]=true;qb9();return}
  if(t.closest(".s9-ribbon")){lay9();return}
  if(t.closest("[data-s9back]")){back9();return}
+ const qs=t.closest("[data-s9qs]");if(qs){const id=qs.dataset.s9qs;if(SCI[id]!=null){R.si=SCI[id];lsSet("lf-read",id);setView("read");window.scrollTo({top:0})}return}
  const fn=t.closest("[data-s9fn]");if(fn){const n=$("#s9-note");if(n){n.hidden=!n.hidden;fn.setAttribute("aria-expanded",!n.hidden)}return}
  if(t.closest(".s9-eye")){eye9Click();return}
  const dv=t.closest("[data-s9dev]");if(dv){if(!calm()){dv.classList.remove("undo");void dv.offsetWidth;dv.classList.add("undo")}

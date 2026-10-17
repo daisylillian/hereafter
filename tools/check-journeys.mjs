@@ -191,7 +191,7 @@ async function j4(page) {
   ok(rb.h === "#read-2.1" && rb.l === label, "lf9-ribbon holds the place: " + rb.l);
   ok(await page.isVisible("#egg"), "first-time note shown"); await page.click("#egg [data-eggclose]");
   await page.click("#home-btn"); await page.reload(); await page.waitForSelector("[data-s9back]");
-  ok((await text(page, "[data-s9back]")) === label + " →", "home offers: " + await text(page, "[data-s9back]"));
+  ok((await text(page, "[data-s9back] span")) === "Your ribbon: " + label, "home offers: " + await text(page, "[data-s9back] span"));
   await page.click("[data-s9back]");
   ok(await hashIs(page, "#read-2.1"), "back to #read-2.1");
   ok(await until(page, () => !document.getElementById("view-read").hidden), "Play view shown");
