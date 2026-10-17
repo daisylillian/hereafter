@@ -1,4 +1,4 @@
-# Hereafter: hand-off (current to version 58, 16 Oct 2026; 58 is on the test link, 57 is live)
+# Hereafter: hand-off (current to version 58, 16 Oct 2026; 58 is live)
 
 This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bindery" of 11 Oct, and the repository note of 15 Oct). Newest changes come first; the reference sections follow.
 
@@ -20,7 +20,7 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 - Readings are labelled as readings.
 - Left open for Daisy: see "Left for Daisy to decide or check" under Phase 1 in `docs/ROADMAP.md`.
 
-## 16 Oct 2026: Phase 4 bug fixes (version 58, on the test link; live after Daisy's yes)
+## 16 Oct 2026: Phase 4 bug fixes (version 58, published live 16 Oct)
 Four bugs found while building the journeys, fixed one by one. Journeys now 12 of 12 (203 checks), no known issue.
 - Search: Enter no longer reopens the dialogue (`ev.preventDefault()`, `src/core/08-dialogs-control.js`).
 - Phone glosses: the popover stays open on a small scroll, closes once its word is out of view or behind the sticky toolbar, and flips above only if it clears the toolbar.
