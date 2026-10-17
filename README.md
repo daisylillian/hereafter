@@ -66,3 +66,4 @@ Each published version is a commit. Add a row here whenever the live artifact is
 | 58 | 16 Oct 2026 | `5971251` | Phase 4 bug fixes: search Enter, phone glosses, Play tab remembers linked scene, bad Step by step addresses. Published live 16 Oct |
 | 59 | 17 Oct 2026 | `3a7f65c` | Extract practice no longer offers a model explosion for very short lines ("When?", "Now.", "Ay."); also carries the invisible clean-ups from PRs #11 and #12. Published live 17 Oct |
 | 60 | 17 Oct 2026 | `ec03d54` | Extract practice: "Stuck in my throat." (2.2) now offers model 9b, and pupils' own explosions are no longer offered as a model. Published live 17 Oct |
+| 61 | 17 Oct 2026 | `0baf832` | Title page quick starts (Phase 5): a Start here list with Continue reading, Begin the play and Revise for a test, the suggested one filled red, on the first screen on laptops and phones. Published live 17 Oct |
