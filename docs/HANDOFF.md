@@ -20,6 +20,9 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 - Readings are labelled as readings.
 - Left open for Daisy: see "Left for Daisy to decide or check" under Phase 1 in `docs/ROADMAP.md`.
 
+## 17 Oct 2026: Extract practice model-match guard (in `src/`, not yet published)
+`xqHTML` in `src/core/05-extracts-secrets.js` now requires the chosen line to have more than 8 letters (`const MINL=8`) before offering "Compare with a model explosion", so very short lines ("When?", "Now.", "Ay.", "Hail.", "Macbeth.", "Speak.") no longer match wrongly. Only those 8 lines changed; `MINL` must not exceed 9 (shortest real match is 10 letters). Open: model 9b is unreachable, and pupils' own explosions are not filtered out of the lookup (see ROADMAP).
+
 ## 16 Oct 2026: Phase 4 bug fixes (version 58, published live 16 Oct)
 Four bugs found while building the journeys, fixed one by one. Journeys now 12 of 12 (203 checks), no known issue.
 - Search: Enter no longer reopens the dialogue (`ev.preventDefault()`, `src/core/08-dialogs-control.js`).
