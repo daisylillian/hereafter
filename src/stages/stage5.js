@@ -166,13 +166,6 @@ function cqClick(v){const box=$("#h5-cq");
  if(box){box.innerHTML=cqHTML();const f=box.querySelector(".cq5-o,.btn.red");if(f&&v!=="quit")try{f.focus({preventScroll:true})}catch(e){}}}
 
 /* ---------- the title page: collapsible sections, a contents strip, grouped help ---------- */
-HOWTO.push(
- ["Save any quotation.","Tap <em>Save</em> on any key quotation: on a scene page, in the quotation bank, in an explosion or on a flashcard. In <em>Play</em>, tap a line (or two) and choose <em>Save to my quotations</em>. Everything you keep is in <em>Quotes → My quotations</em>, where you can copy them all or test yourself on them."],
- ["Ask the weïrd sisters.","On the title page each sister keeps her own counsel: the First Witch sends you to scenes, the Second to quotations and words, the Third to people, threads and games. Fulfil a prophecy by following it."],
- ["The day’s line.","A new line from the play every morning on the title page. Guess who speaks it before you reveal it."],
- ["Which character art thou?","Eight quick questions on the title page match you to a character, with a line to learn."],
- ["Hunt for secrets.","The Porter’s list on the title page has a riddle for each secret hidden in these pages. Some are typed, some are tapped, and some take patience."]
-);
 const HT5=[["Start here",["Read the whole play","Move through the play","Choose your depth","Watch it all","Track your revision"]],
  ["Quotations",["Explode the quote","Explode every quotation","Learn the words","Save any quotation","The day’s line"]],
  ["People, threads and context",["Meet the characters","Trace a thread","See the shape","Explore the world of 1606","Direct it"]],

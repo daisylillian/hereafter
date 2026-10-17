@@ -17,8 +17,6 @@ const PERSONAE=[
  ["Servants and witnesses",[[null,"The Porter","Keeps the gate of Macbeth’s castle at Inverness."],[null,"A Captain; an Old Man","Witnesses of the battle (1.2) and of the unnatural night (2.4)."],[null,"A Doctor; a Gentlewoman","Watch Lady Macbeth walk in her sleep (5.1)."],[null,"The Murderers","Hired to kill Banquo, Fleance and Macduff’s family."],[null,"Seyton","Macbeth’s servant at Dunsinane."]]]
 ];
 
-const CONTEXT=[];
-
 const TERMS={
  "soliloquy":"A speech made alone on stage, letting the audience hear a character’s private thoughts.",
  "aside":"A line the audience hears but the other characters on stage do not.",

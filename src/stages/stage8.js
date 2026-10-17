@@ -452,8 +452,6 @@ NEWG.add("fours");NEWG.add("guess");
 GGROUPS.push(["Puzzles","Think in groups; ask good questions",["fours","guess"]]);
 GBLURB.fours="Sixteen tiles, four hidden groups";GBLURB.guess="Ask yes-or-no questions to find the character";
 
-HOWTO.push(["Use the workshop.","<em>Workshop</em> turns knowledge into writing. <em>Paragraph builder</em>: drag sentence stems, quotations and analysis into order, then compare with the model. <em>Grades 4, 6 and 8</em>: one question answered three ways, side by side, with the differences highlighted. <em>Find and fix</em>: essays with deliberate mistakes (a misused quotation, a retelling, context tacked on) to find and put right. <em>Word explorer</em>: tier 2 and tier 3 words with their roots, families and examples from the play and the models. <button type=\"button\" class=\"linkish\" data-sgo=\"wk:build\">Open the workshop →</button>"],
- ["Puzzle it out.","Two puzzles in <em>Games</em>: <em>Hidden fours</em> (sixteen tiles, four hidden groups of quotations, characters, themes and methods, with traps) and <em>Guess who?</em> (ask yes-or-no questions to find the character, or let the page guess yours)."]);
 {const g=HT5.find(x=>x[0]==="Revision and exams");if(g)g[1].push("Use the workshop");const f=HT5.find(x=>/^Finding your way/.test(x[0]));if(f)f[1].push("Puzzle it out")}
 PRO5[0].push(["Ask by yes, and ask by no, / till only one is left to show.","game:guess"]);
 PRO5[1].push(["Sixteen words, in fours they hide: / find the thread that ties each side.","game:fours"],["Every word has roots below: / dig, and watch the branches grow.","wk:words"]);

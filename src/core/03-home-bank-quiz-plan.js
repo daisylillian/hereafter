@@ -167,7 +167,7 @@ function renderPlanOut(){
  const before=t.steps.filter(s=>s.e<ev.id),after=t.steps.filter(s=>s.e>ev.id);
  const pickB=before.length>2?[before[0],before[before.length-1]]:before,pickA=after.length>2?[after[0],after[after.length-1]]:after;
  const mom=s=>{const e=byId(s.e);return '<div class="pmom"><p class="mono">'+(s.r||e.sc)+' · '+esc(e.title)+'</p><blockquote>‘'+verse(s.q)+'’</blockquote><p>'+esc(s.n)+'</p></div>'};
- const ctxs=CONTEXT.filter(c=>c.ev.includes(ev.id)||t.steps.some(s=>c.ev.includes(s.e))).slice(0,2);
+ const ctxs=CTX.filter(c=>c.ev.includes(ev.id)||t.steps.some(s=>c.ev.includes(s.e))).slice(0,2);
  const frames=ty==="character"?["At the start of the play, "+t.name+" ___; by the end, ___.","In the extract, Shakespeare presents "+t.name+" as ___, which matters because ___.","This reading is complicated by ___, where ___."]:["Shakespeare presents "+nm+" as ___, but ___.","In the extract, "+nm+" ___; across the whole play it becomes ___.","The more obvious reading is ___; it is complicated by ___."];
  const key="lf-plan-"+P.e+"-"+P.f;
  const checks=["The extract","The whole play","The question answered in every paragraph","Short, precise references","Accurate spelling and punctuation (AO4)"];

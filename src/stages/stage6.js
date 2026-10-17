@@ -113,7 +113,6 @@ function rs6Mark(id,re){const s=rs6Seen();if(s.has(id))return;s.add(id);sj5("lf6
  const st=document.querySelector(".rs6-stats div:last-child dt");if(st)st.textContent=RS6ALL.filter(i=>s.has(i.id)).length}
 
 /* ---------- the title page, the how-to and the sisters point here ---------- */
-HOWTO.push(["Find more resources.","<em>Resources</em> gathers the best of everything outside these pages: video explainers and revision playlists, BBC Bitesize and study guides, podcasts, and six full productions of the play. Begin with <em>Start here</em>, set <em>For</em> to <em>Story</em> or <em>Stretch</em> to see what suits you, and tap a video to watch it on YouTube. The National Theatre recordings use the school login printed beside them; for the ERA recordings, ask your teacher for the link. <button type=\"button\" class=\"linkish\" data-sgo=\"view:resources\">Open Resources →</button>"]);
 {const g=HT5.find(x=>x[0]==="Revision and exams");if(g)g[1].push("Find more resources")}
 PRO5[0].push(
  ["A stage, a cast, a crown, a knife: / watch the play, and see it come to life.","res:stage"],
