@@ -2,6 +2,8 @@
 
 *Agreed 15 Oct 2026, after the first classroom trial. Source: the five-file improvement brief in `docs/brief/`, checked against the live page.*
 
+*Added 17 Oct 2026: a short selection from two further idea files, `docs/brief/05-FURTHER-IDEAS.md` and `docs/brief/06-NEW-IDEAS-KS3-GCSE-DESIGN.md`, marked "from the idea files" below. The rest of those files is a menu to come back to, not a commitment. Codes such as N09 or G05 point to the idea in those files.*
+
 **Aim:** improve Hereafter as much as we can while keeping everything that already works. That means preserving, adding, changing, streamlining and improving, not rebuilding. Every phase keeps all 29 scene illustrations, their animations, the folio look and the existing tools.
 
 **Status key:** ☐ to do · ◐ in progress · ☑ done · ✕ decided against or parked
@@ -58,6 +60,8 @@
 - ☑ Before going public: the school has confirmed the Arden edited text can be published. The glosses are Daisy's own (Daisy, 16 Oct).
 - ☑ The fonts do not need to work offline (Daisy, 16 Oct).
 - ☐ Find out how the school website will host the page (an uploaded file or an embed).
+- ☐ **A plain "saved on this device" note** where pupils save work, with "Export a copy" beside it, saying simply that a shared school computer may not keep it. (U09) *from the idea files, 17 Oct*
+- ☐ **A short "What's changed" note for teachers** when the page moves, so lessons built on old routes still work. (Q06) *from the idea files, 17 Oct*
 - ☑ Build it as its own source file (`src/features/savedwork.js`), not as another stage patch.
 - ◐ **Done when:** a pupil can export from the artifact link and import on the school site with nothing lost. Not yet proven: test on the real school site.
 
@@ -75,12 +79,15 @@
 ## Phase 5: Wayfinding and streamlining (P1) ◐
 *Partly done already: the Bindery groups the tabs into four, and the ribbon keeps your place.*
 - ☐ **Visible search everywhere.** A result opens the exact scene and line or quotation.
+- ☐ **Search results in context:** each result shows the speaker, act and scene, and the line before and after, so pupils can pick two uses of a word such as *sleep* and cite both. Exact word first; a helpful message when nothing is found. Extends the search above. (N19, U04) *from the idea files, 17 Oct*
+- ☐ **A place marker in the play reader:** the current act, scene and speaker stay visible while reading a long scene, without covering the text or the vignette. (U02) *from the idea files, 17 Oct*
 - ☐ **Phone navigation:** a clearly labelled section menu instead of a faded, swipe-only row.
 - ☑ **Title page quick starts:** Continue reading, Begin the play, Revise for a test. *(built 17 Oct: a "Start here" list on the bookplate. Continue reading opens the last scene read in the Play tab; the ribbon keeps its own line below. Revise opens the knowledge organiser. Two catalogue tiles now say "timeline" so they aren't confused with the Play tab. Follow-up the same day, after Daisy's feedback that the opening should lead straight to learning: the first button (Continue, or Begin for a new reader) is filled red as the suggested step; Continue is left out when the last scene is 1.1; at 1280×800 the buttons sit above "Who's reading?" so all three show on the first screen; below 981px a compact copy sits under the title so it shows on a 390×844 phone's first screen. On shorter phones the masthead and toolbar (about 370px) still push it down; that belongs to the phone navigation item above. Live as version 61, 17 Oct.)*
 - ☐ **"I have a test soon":** a short, structured revision session (for example 15 minutes: a Do Now, then Cover and recall on the weakest scenes), offered from the quick starts. For now "Revise for a test" opens the knowledge organiser. *(from Daisy's feedback, 17 Oct)*
 - ☐ **Research trail:** a small clickable trail of the pupil's route through one train of thought, e.g. Quotation → Scene 1.4 → Darkness → My paragraph, so they can step back without losing their place. Build on the ribbon and the existing cross-links rather than replacing them. *(from Daisy's feedback, 17 Oct)*
 - ☐ **One "next step" at the end of each scene,** with optional Understand / Think / Remember.
 - ☐ **Spoiler-safe "First reading" mode** for Year 9, hiding later deaths, outcomes and arc endpoints until reached.
+- ☐ **Optional content notes** for the most distressing scenes (for example 4.2), shown only when asked for and worded without spoilers. (U17) *from the idea files, 17 Oct*
 - ☐ **One Reading preferences panel.** Bring together Read at, Year 9/GCSE, Display, Clear, Calm and Present, with simple presets. Keep "how much help" separate from "how hard".
 - ☐ Distinguish the 24 timeline "moments" from the 29 play "scenes" in labels.
 - ☐ Bigger essential labels and tap targets (the 10–12px mono labels).
@@ -93,6 +100,13 @@
 - ☐ **Interpretation clinic:** repair an over-confident claim ("Lady Macbeth controls Macbeth") with evidence for and against it.
 - ☐ **Draft → one revision task → compare** in Workshop/Plan.
 - ☐ Small game fixes: Diagnose the line asks for the effect of the exact words; Hidden fours accepts a defended alternative group; timed games keep an equally visible untimed option.
+- ☐ **What the paraphrase loses** (1.3): a careful paraphrase beside one that sounds fluent but adds certainty, for example one that has the witches order Duncan's murder; pupils find what it smuggles in and fix it. (N09) *from the idea files, 17 Oct*
+- ☐ **Persuasion in 1.7:** reveal Lady Macbeth's moves in order, choose the word or question where Macbeth's resolve turns, and notice which of his reasons she never answers. Hand-tagged, one speech first. (N04, L03, L04) *from the idea files, 17 Oct*
+- ☐ **Scene hinges** for six major scenes (start with 2.3): how it starts, what turns it, how it ends, and the question it leaves for the next scene. Pupils try first, then see a suggested account. (N15) *from the idea files, 17 Oct*
+- ☐ **Extract and whole play together** (GCSE): from one detail in an extract (start with 3.4), find an earlier or later moment that develops or contradicts it, then write one joined-up point rather than two halves. (G01) *from the idea files, 17 Oct*
+- ☐ **Closed-book precision** (GCSE): with the text hidden, recall an exact quotation, close wording or an accurate scene reference, and learn that an accurate reference beats an invented quotation. The text comes back to check. Builds on Cover and recall. (G05, G06) *from the idea files, 17 Oct*
+- ☐ **Year 9 way in:** "Who wants what, right now?" (character, desire, obstacle) and "Untangle a sentence" (who does what, to whom), piloted on 1.5 and 1.7. Comprehension before technique, without giving away an interpretation. (K03, K08) *from the idea files, 17 Oct*
+- ☐ **Classroom:** a four-role group discussion card (reader, director, sceptic, editor) for 3.4 or 1.7, printable; and a teacher-controlled reveal in Present (passage → question → readings → counter-example). (N18, T03) *from the idea files, 17 Oct*
 - ✕ *Kept as they are:* the Grade 4/6/8 labels (shown as guides) and Step by step's 3→4 / 4→5 purpose.
 
 ## Phase 7: Accessibility (P1) ☐
@@ -107,11 +121,14 @@
 - ☐ **1.3 as the template:** Enter (the existing vignette) → read a short passage → decide what the witches predict and what Macbeth adds → compare two readings → find the exact words → connect forward (spoiler-aware) → two-sentence argument → revisit later.
 - ☐ **Revisit queue:** "three things to revisit", spaced over days, in a different format each time.
 - ☐ **Evidence notebook:** turn My quotations into saved thinking (claim, lines, counter-evidence, revised claim), usable in Plan and Workshop.
+- ☐ **The question I want to come back to:** one optional note when leaving a passage, shown beside Continue reading next time and linked to the line. In First reading mode, an optional prediction slip that is offered again at the scene that answers it. (N20, N17) *from the idea files, 17 Oct*
 
 ## Phase 9: Signature features (P2) ☐
 - ☐ **Director's Table, 3.4:** two ghost-staging choices plus a short director's note on the audience's knowledge. It builds on the existing "director's choice" block. Trial it in a lesson before extending to 2.1 and 5.5.
 - ☐ **"Who knows what?":** four moments (1.6, 2.2, 3.4, 5.1), each showing public claims, private knowledge and the audience's knowledge.
 - ☐ **Motif evolution:** blood, sleep, darkness and others, showing changes of use with counter-evidence. Replace the pseudo-precise numbers in Arcs with qualitative markers.
+- ☐ **Words passed between characters:** genuine verbal echoes side by side, starting with "what’s done, is done" (3.2) and "What’s done, cannot be undone" (5.1): what do the changed words do? Could sit with Motif evolution. (N06) *from the idea files, 17 Oct*
+- ☐ **Illustration details:** a few details in the existing vignettes (a crown, a candle, a letter) open a line reference when tapped or focused. An overlay only: the drawings and their animations stay exactly as they are, and it must not get in the way of scene navigation. Trial on one scene. (V04) *from the idea files, 17 Oct*
 
 ## Parked (P3) ✕
 The Museum of Macbeth, the Trial of Macbeth, a rhythm lab, extra set-piece illustrations, and a sound score. Sound is impractical in a computer room of 30. Revisit only after phases 2–8.
@@ -123,6 +140,7 @@ The Museum of Macbeth, the Trial of Macbeth, a rhythm lab, extra set-piece illus
 - ☐ Cut the remaining data sets out of the mixed pieces into `src/content/`. `docs/HANDOFF.md` ("Pieces that still mix data and code") lists which can be cut now with the page unchanged, and which need the Phase 4 checks first.
 - ☑ Follow-up to the dead-data clean-up (done 17 Oct): the Plan view in `03-home-bank-quiz-plan.js` now reads `CTX`; `CONTEXT` and its refill in `stage2.js` are gone; the dead `HOWTO` pushes in stages 3 to 8 (which `stage8.js` splices away) are removed. `HOWTO` itself stays, as the live list is built in `stage8.js` and `savedwork.js`. Nothing pupils see changed (How to use and all 624 Plan states compared identical), so no publish is needed.
 - ☐ Later and optional: turn the big data sets (`PLAY`, `EXTRACTS`) into JSON files that the build inlines, so content can be edited without touching code.
+- ☐ **A "ready for pupils" checklist** for every new activity: accurate prompt with a line reference, works by keyboard and on a phone, thinking before the reveal, no sound needed, a print or no-device fallback, tried by two readers. Add it to `CLAUDE.md`'s workflow. (Q05) *from the idea files, 17 Oct*
 
 ---
 
