@@ -64,3 +64,4 @@ Each published version is a commit. Add a row here whenever the live artifact is
 | 56 | 16 Oct 2026 | `e31df2b` | Saved work (Phase 3): save or move my work to a file or as text, import with preview and undo, and a storage-blocked warning. Declares the `downloads` capability |
 | 57 | 16 Oct 2026 | `9fd4375` | Editorial pass (Phase 1 follow-up): over-confident claims hedged or attributed, AO guide separates AQA wording from classroom advice, Macbeth's courage acknowledged in the graces, Holinshed and Basilikon Doron wording corrected. Wording only |
 | 58 | 16 Oct 2026 | `5971251` | Phase 4 bug fixes: search Enter, phone glosses, Play tab remembers linked scene, bad Step by step addresses. Published live 16 Oct |
+| 59 | 17 Oct 2026 | `3a7f65c` | Extract practice no longer offers a model explosion for very short lines ("When?", "Now.", "Ay."); also carries the invisible clean-ups from PRs #11 and #12. Published live 17 Oct |
