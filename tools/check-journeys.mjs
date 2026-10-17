@@ -201,6 +201,8 @@ async function j4(page) {
   await page.click("#home-btn"); await page.waitForSelector(".s9-qs:visible"); let q = await qv();
   ok((await text(page, q + ' [data-s9qs="2.1"] span')) === "Back to " + label, "quick start (" + q + "): Continue reading " + label);
   ok(await page.evaluate(q => document.querySelector(q + " .s9-qsb")?.matches('.red[data-s9qs="2.1"]'), q), "Continue reading comes first and is the red one");
+  await page.evaluate(() => scrollTo(0, 0));
+  ok(await page.evaluate(q => document.querySelector(q).getBoundingClientRect().bottom <= innerHeight, q), "all the quick starts are on the first screen");
   await page.click(q + ' [data-home="view:know"]');
   ok(await hashIs(page, "#know"), "quick start: Revise for a test opens #know");
   await page.click("#home-btn"); await page.waitForSelector(".s9-qs:visible"); q = await qv();

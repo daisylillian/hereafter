@@ -80,8 +80,9 @@ function bind9(){
  if(glyph)plate.prepend(glyph);if(prog)plate.append(prog);plate.insertAdjacentHTML("beforeend",'<p class="sw-plate"><button type="button" class="btn" data-sw-open>Save or move my work</button></p>');
  const fol=document.createElement("div");fol.className="s9-folio";
  fol.innerHTML='<p class="s9-mr">Mr. William <b>Shakespeares</b></p>';
- [q(L,".tp-kick"),q(L,".tp-title"),q(L,".tp-sub")].forEach(n=>n&&fol.append(n));
+ [q(L,".tp-kick"),q(L,".tp-title")].forEach(n=>n&&fol.append(n));
  fol.insertAdjacentHTML("beforeend",qs9HTML(true));
+ const sub=q(L,".tp-sub");if(sub)fol.append(sub);
  fol.insertAdjacentHTML("beforeend",'<p class="s9-pub">Published according to the True Originall Copies<button type="button" class="s9-fn" data-s9fn aria-expanded="false" aria-controls="s9-note" aria-label="Footnote">†</button>:&nbsp;every line of it.</p><p class="s9-note" id="s9-note" hidden><b>†</b>Macbeth survives in only one early text: the First Folio of 1623, printed seven years after Shakespeare died. Without it we would have no Macbeth at all. This title page borrows the Folio’s layout.</p><figure class="s9-cut">'+A9.heroSVG()+'</figure>');
  [q(R,".tp-lede"),q(R,".tp-stats")].forEach(n=>n&&fol.append(n));
  fol.insertAdjacentHTML("beforeend",'<p class="s9-imprint"><span>Fisher More</span><em>Printed for Year 9 and GCSE, by the English Department, and for its Readers. 2026.</em></p>');

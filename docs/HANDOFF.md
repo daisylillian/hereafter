@@ -13,7 +13,7 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 ---
 
 ## 17 Oct 2026: title page quick starts (Phase 5, first item; on the test link, not yet live)
-The bookplate (`bind9` in `src/stages/stage9.js`) now has a **Start here** list from `qs9HTML()`, just under "Ex libris" and above "Who's reading?". Below 981px that copy is hidden and a compact one (`qs9HTML(true)`, `.s9-qs-mini`) sits in the folio under the subtitle, so it is on a phone's first screen. The first button is filled red (`.red`, with a hidden "(suggested)" for screen readers) as the suggested step:
+The bookplate (`bind9` in `src/stages/stage9.js`) now has a **Start here** list from `qs9HTML()`, just under "Ex libris" and above "Who's reading?". Below 981px that copy is hidden and a compact one (`qs9HTML(true)`, `.s9-qs-mini`) sits in the folio just under the title (above the subtitle), so it is on the first screen of a 390×844 phone; on shorter phones (375×667) the tall masthead and toolbar still push it below. Neither copy prints. The first button is filled red (`.red`, with a hidden "(suggested)" for screen readers) as the suggested step:
 - **Continue reading** opens the Play tab at the last scene opened (`lf-read`), "Back to 3.4 · …". It is left out when there is none or it is 1.1. The quick-start click does not write `lf-read` itself (opening a scene by any route still does).
 - **Begin the play** opens the Play tab at 1.1 (`data-s9qs`, handled in the stage 9 click listener).
 - **Revise for a test** opens the knowledge organiser (`data-home="view:know"`) for both Year 9 and GCSE.
