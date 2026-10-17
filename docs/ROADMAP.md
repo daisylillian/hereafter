@@ -72,11 +72,11 @@
 3. ☑ The Play tab forgot a scene reached by link, back/forward or deep link. Fixed: the linked scene is now saved (`lf-read`) when the route changes.
 4. ☑ Minor: an unknown Step by step sub-page stayed in the address bar and was saved as the last page. Fixed: a bad address is no longer kept or saved.
 
-## Phase 5: Wayfinding and streamlining (P1) ☐
+## Phase 5: Wayfinding and streamlining (P1) ◐
 *Partly done already: the Bindery groups the tabs into four, and the ribbon keeps your place.*
 - ☐ **Visible search everywhere.** A result opens the exact scene and line or quotation.
 - ☐ **Phone navigation:** a clearly labelled section menu instead of a faded, swipe-only row.
-- ☐ **Title page quick starts:** Continue reading (the ribbon), Begin the play, Revise for a test.
+- ☑ **Title page quick starts:** Continue reading, Begin the play, Revise for a test. *(built 17 Oct: a "Start here" list on the bookplate. Continue reading opens the last scene read in the Play tab; the ribbon keeps its own line below. Revise opens the knowledge organiser. Two catalogue tiles now say "timeline" so they aren't confused with the Play tab. On the test link; not yet live.)*
 - ☐ **One "next step" at the end of each scene,** with optional Understand / Think / Remember.
 - ☐ **Spoiler-safe "First reading" mode** for Year 9, hiding later deaths, outcomes and arc endpoints until reached.
 - ☐ **One Reading preferences panel.** Bring together Read at, Year 9/GCSE, Display, Clear, Calm and Present, with simple presets. Keep "how much help" separate from "how hard".

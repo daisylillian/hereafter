@@ -149,10 +149,10 @@ function place9(){const v=S.view;try{
  if(v==="steps")return "Step by step";
  const t=document.querySelector('.tab[aria-selected="true"]');return t?t.textContent.trim():"The title page"}catch(e){return "This page"}}
 const mark9=()=>{try{return JSON.parse(lsGet("lf9-ribbon")||"null")}catch(e){return null}};
-function mark9HTML(){const m=mark9();return m?'':'<p class="s9-dhint">Click the red ribbon on any page to keep your place.</p>'}
-/* quick starts on the bookplate: continue (the ribbon, else the last scene read), begin the play, revise */
-function qs9HTML(){const m=mark9(),r=lsGet("lf-read"),b=(a,t,s)=>'<button type="button" class="btn s9-qsb" '+a+'><b>'+t+'</b><span>'+esc(s)+'</span></button>';
- const cont=m?b("data-s9back","Continue reading","Your ribbon: "+m.l):(r&&r!==PLAY[0].id&&SCI[r]!=null)?b('data-s9qs="'+r+'"',"Continue reading",r+" · "+PLAY[SCI[r]].t):"";
+function mark9HTML(){const m=mark9();return m?'<span class="mono">Your ribbon is at</span><button type="button" class="btn" data-s9back>'+esc(m.l)+' →</button>':'<p class="s9-dhint">Click the red ribbon on any page to keep your place.</p>'}
+/* quick starts on the bookplate: continue (the last scene read in the Play tab), begin the play, revise */
+function qs9HTML(){const r=lsGet("lf-read"),b=(a,t,s)=>'<button type="button" class="btn s9-qsb" '+a+'><b>'+t+'</b><span>'+esc(s)+'</span></button>';
+ const cont=(r&&SCI[r]!=null)?b('data-s9qs="'+r+'"',"Continue reading",r+" · "+PLAY[SCI[r]].t):"";
  return '<nav class="s9-qs" aria-label="Quick starts"><span class="mono">Start here</span>'+cont+b('data-s9qs="'+PLAY[0].id+'"',"Begin the play",PLAY[0].id+" · "+PLAY[0].t)+b('data-home="view:know"',"Revise for a test","The knowledge organiser, with Cover and recall")+'</nav>'}
 function ribbon9(sway){const b=document.querySelector(".bar");if(!b)return;let r=b.querySelector(".s9-ribbon");
  if(!r){b.insertAdjacentHTML("beforeend",'<button type="button" class="s9-ribbon" aria-pressed="false"></button><span class="s9-kept" aria-hidden="true"></span>');r=b.querySelector(".s9-ribbon")}

@@ -12,6 +12,13 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
+## 17 Oct 2026: title page quick starts (Phase 5, first item; on the test link, not yet live)
+The bookplate (`bind9` in `src/stages/stage9.js`) now has a **Start here** list from `qs9HTML()`, between the Year 9/GCSE hint and the ribbon line:
+- **Continue reading** opens the Play tab at the last scene read (`lf-read`). It is left out when no scene has been read yet.
+- **Begin the play** opens the Play tab at 1.1 (`data-s9qs`, handled in the stage 9 click listener).
+- **Revise for a test** opens the knowledge organiser (`data-home="view:know"`) for both Year 9 and GCSE.
+The ribbon line ("Your ribbon is at … →") is unchanged. To tell the Play tab and the Timeline apart, two catalogue tiles were relabelled: "Begin at the beginning" now reads "The timeline, from 1.1 · Fair is foul", and "Carry on reading" is now "Carry on in the timeline". No new storage keys. Styles: `.s9-qs`, `.s9-qsb` in `src/styles/13-bindery.css`. The ribbon journey (j4) now also clicks all three quick starts.
+
 ## 16 Oct 2026: editorial pass (Phase 1 follow-up, wording only, published as version 57)
 30 findings, 65 wording edits in `src/`. No code, art or motion changed.
 - Claims about James I watching, or the play being written for him, are hedged.
@@ -202,7 +209,7 @@ The three rows above were added in Phase 3, so they have no line numbers in the 
 
 - **Masthead:** an oxblood leather band with a gilt wordmark. The tabs are in four groups (the play, revise, write, teach) split by thin gilt rules, and each tab has a hover description. On phones the tabs are one swipeable row. The leather grain is a 5 KB PNG tile.
 - **Toolbar:** "Read at" (Story / Study / Stretch), formerly "Depth", shows on the title page, Timeline, Context and Quotes. Its hint reads "What happens." / "Why it matters." / "Argue about it."
-- **Ribbon bookmark:** a button. On any page it keeps your place, and the bookplate then offers "Your ribbon is at … →". On desktop it hangs from the sticky masthead in the right gutter; on phones it hangs from the top of the leather band.
+- **Ribbon bookmark:** a button. On any page it keeps your place, and the bookplate then offers "Your ribbon is at … →" (below the Start here quick starts, added 17 Oct). On desktop it hangs from the sticky masthead in the right gutter; on phones it hangs from the top of the leather band.
 - **Title page:** the spine, the endpaper and a sticky bookplate (Who's reading? Year 9 / GCSE; the ribbon; progress) beside the First Folio title leaf. The subtitle is "Every scene, line, quotation and thread of the play." The leaf also has a † footnote (the Folio is Macbeth's only early text), a woodcut (the thread, a blinking eye, the full stop dripping into the cauldron) and the imprint.
 - **Catalogue** headpiece above the ways in. On phones the ways are compact two-column tiles. **Colophon:** Finis., the printer's device and "What's done, cannot be undone".
 - **Print conventions:** chain lines, the running head, printer's flowers, ¶ rubrics, and one woodcut initial per page title.

@@ -191,11 +191,20 @@ async function j4(page) {
   ok(rb.h === "#read-2.1" && rb.l === label, "lf9-ribbon holds the place: " + rb.l);
   ok(await page.isVisible("#egg"), "first-time note shown"); await page.click("#egg [data-eggclose]");
   await page.click("#home-btn"); await page.reload(); await page.waitForSelector("[data-s9back]");
-  ok((await text(page, "[data-s9back] span")) === "Your ribbon: " + label, "home offers: " + await text(page, "[data-s9back] span"));
+  ok((await text(page, "[data-s9back]")) === label + " →", "home offers: " + await text(page, "[data-s9back]"));
   await page.click("[data-s9back]");
   ok(await hashIs(page, "#read-2.1"), "back to #read-2.1");
   ok(await until(page, () => !document.getElementById("view-read").hidden), "Play view shown");
   ok(await until(page, () => document.querySelector(".s9-ribbon")?.getAttribute("aria-pressed") === "true"), "ribbon still laid");
+  // quick starts on the bookplate
+  await page.click("#home-btn"); await page.waitForSelector(".s9-qs");
+  ok((await text(page, '.s9-qs [data-s9qs="2.1"] span')) === label, "quick start: Continue reading " + label);
+  await page.click('.s9-qs [data-home="view:know"]');
+  ok(await hashIs(page, "#know"), "quick start: Revise for a test opens #know");
+  await page.click("#home-btn"); await page.waitForSelector(".s9-qs");
+  await page.click('.s9-qs [data-s9qs="1.1"]');
+  ok(await hashIs(page, "#read-1.1"), "quick start: Begin the play opens #read-1.1");
+  ok(await until(page, () => !document.getElementById("view-read").hidden), "and the Play view shows");
 }
 async function j4c(page) {
   ok(await page.evaluate(() => window.__x.S.view) === "steps", "lf7-on opens Step by step");
