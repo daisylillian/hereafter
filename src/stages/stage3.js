@@ -952,7 +952,6 @@ EGGS.push(
  ["curtain","Curtain call","Find the prop in every scene, / and take your bow where the players have been."]
 );
 GL.snail=()=>'<path d="M10 80 Q30 70 60 74 L90 80 Q92 86 84 86 L14 86Z"/><circle cx="50" cy="56" r="22"/><path class="sp" stroke-width="3" d="M50 56 m-12 0 a12 12 0 1 0 12 -12 a7 7 0 1 0 6 7"/><path class="s" stroke-width="3" d="M80 74 l6 -18 M86 76 l10 -14"/><circle class="r" cx="86" cy="55" r="3"/><circle class="r" cx="96" cy="61" r="3"/>';
-HOWTO.push(["Props.","Every scene picture hides one object from the play. Tap it to put it on the props table, with its line and why it matters."],["Teachers.","Classroom → Run a lesson builds a six-stage lesson for any scene. Filter every tool by scene, character and theme as well as how far you have read."]);
 /* prop clicks, by pointer or keyboard */
 document.addEventListener("click",ev=>{const t=ev.target;let el;
  if((el=t.closest&&t.closest(".vg-prop"))){ev.stopImmediatePropagation();findProp(el.dataset.prop,el);return}

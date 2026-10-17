@@ -4689,8 +4689,6 @@ const PERSONAE=[
  ["Servants and witnesses",[[null,"The Porter","Keeps the gate of Macbeth’s castle at Inverness."],[null,"A Captain; an Old Man","Witnesses of the battle (1.2) and of the unnatural night (2.4)."],[null,"A Doctor; a Gentlewoman","Watch Lady Macbeth walk in her sleep (5.1)."],[null,"The Murderers","Hired to kill Banquo, Fleance and Macduff’s family."],[null,"Seyton","Macbeth’s servant at Dunsinane."]]]
 ];
 
-const CONTEXT=[];
-
 const TERMS={
  "soliloquy":"A speech made alone on stage, letting the audience hear a character’s private thoughts.",
  "aside":"A line the audience hears but the other characters on stage do not.",
@@ -5206,7 +5204,7 @@ function renderPlanOut(){
  const before=t.steps.filter(s=>s.e<ev.id),after=t.steps.filter(s=>s.e>ev.id);
  const pickB=before.length>2?[before[0],before[before.length-1]]:before,pickA=after.length>2?[after[0],after[after.length-1]]:after;
  const mom=s=>{const e=byId(s.e);return '<div class="pmom"><p class="mono">'+(s.r||e.sc)+' · '+esc(e.title)+'</p><blockquote>‘'+verse(s.q)+'’</blockquote><p>'+esc(s.n)+'</p></div>'};
- const ctxs=CONTEXT.filter(c=>c.ev.includes(ev.id)||t.steps.some(s=>c.ev.includes(s.e))).slice(0,2);
+ const ctxs=CTX.filter(c=>c.ev.includes(ev.id)||t.steps.some(s=>c.ev.includes(s.e))).slice(0,2);
  const frames=ty==="character"?["At the start of the play, "+t.name+" ___; by the end, ___.","In the extract, Shakespeare presents "+t.name+" as ___, which matters because ___.","This reading is complicated by ___, where ___."]:["Shakespeare presents "+nm+" as ___, but ___.","In the extract, "+nm+" ___; across the whole play it becomes ___.","The more obvious reading is ___; it is complicated by ___."];
  const key="lf-plan-"+P.e+"-"+P.f;
  const checks=["The extract","The whole play","The question answered in every paragraph","Short, precise references","Accurate spelling and punctuation (AO4)"];
@@ -7645,7 +7643,6 @@ const XKEYS=()=>Object.keys(EXPLODE).filter(k=>!String(k).startsWith("u")).sort(
 /* extra quotations join the bank */
 Object.keys(XNEW).filter(k=>k.startsWith("x")).forEach(k=>{const X=EXPLODE[k],sp=X.s.split(" · ")[0];QB.push({e:X.ev,key:k,q:{t:X.q,s:sp},sp:speakerKey(sp),flex:false,prime:false,extra:true})});
 /* richer context replaces the six original cards (same fields kept: t, x, ev) */
-CONTEXT.length=0;CTX.forEach(c=>CONTEXT.push(c));
 const ctxById=id=>CTX.find(c=>c.id===id);
 const isY9=()=>YR.get()===9;
 const AOC={AO1:"woad",AO2:"murrey",AO3:"verdigris",AO4:"madder"};
@@ -8728,7 +8725,6 @@ EGGS.push(
  ["curtain","Curtain call","Find the prop in every scene, / and take your bow where the players have been."]
 );
 GL.snail=()=>'<path d="M10 80 Q30 70 60 74 L90 80 Q92 86 84 86 L14 86Z"/><circle cx="50" cy="56" r="22"/><path class="sp" stroke-width="3" d="M50 56 m-12 0 a12 12 0 1 0 12 -12 a7 7 0 1 0 6 7"/><path class="s" stroke-width="3" d="M80 74 l6 -18 M86 76 l10 -14"/><circle class="r" cx="86" cy="55" r="3"/><circle class="r" cx="96" cy="61" r="3"/>';
-HOWTO.push(["Props.","Every scene picture hides one object from the play. Tap it to put it on the props table, with its line and why it matters."],["Teachers.","Classroom → Run a lesson builds a six-stage lesson for any scene. Filter every tool by scene, character and theme as well as how far you have read."]);
 /* prop clicks, by pointer or keyboard */
 document.addEventListener("click",ev=>{const t=ev.target;let el;
  if((el=t.closest&&t.closest(".vg-prop"))){ev.stopImmediatePropagation();findProp(el.dataset.prop,el);return}
@@ -9041,7 +9037,6 @@ document.addEventListener("keydown",ev=>{if(S.view!=="context"||ev.metaKey||ev.c
  if(CX4.sub==="explore"&&CX4.mode==="one"&&(ev.key==="ArrowRight"||ev.key==="ArrowLeft")){ev.preventDefault();cx4Step(ev.key==="ArrowRight"?1:-1)}});
 
 /* ---------- help and the how-to ---------- */
-HOWTO.push(["Explore the world of 1606.","<em>Context</em> now has four parts. <em>Cards</em> shows one card at a time beside an index (search, filter by kind or theme, or switch to all cards); each card lets you weave your own sentence before you see the model, rate how well you know it, and listen. <em>Timeline</em> runs from the real Macbeth to today. <em>How to use it</em> builds a woven sentence step by step. <em>Practise</em> has three games."]);
 
 /* ---------- small things, everywhere ---------- */
 /* the masthead's height, for sticky things and jump targets */
@@ -9222,13 +9217,6 @@ function cqClick(v){const box=$("#h5-cq");
  if(box){box.innerHTML=cqHTML();const f=box.querySelector(".cq5-o,.btn.red");if(f&&v!=="quit")try{f.focus({preventScroll:true})}catch(e){}}}
 
 /* ---------- the title page: collapsible sections, a contents strip, grouped help ---------- */
-HOWTO.push(
- ["Save any quotation.","Tap <em>Save</em> on any key quotation: on a scene page, in the quotation bank, in an explosion or on a flashcard. In <em>Play</em>, tap a line (or two) and choose <em>Save to my quotations</em>. Everything you keep is in <em>Quotes → My quotations</em>, where you can copy them all or test yourself on them."],
- ["Ask the weïrd sisters.","On the title page each sister keeps her own counsel: the First Witch sends you to scenes, the Second to quotations and words, the Third to people, threads and games. Fulfil a prophecy by following it."],
- ["The day’s line.","A new line from the play every morning on the title page. Guess who speaks it before you reveal it."],
- ["Which character art thou?","Eight quick questions on the title page match you to a character, with a line to learn."],
- ["Hunt for secrets.","The Porter’s list on the title page has a riddle for each secret hidden in these pages. Some are typed, some are tapped, and some take patience."]
-);
 const HT5=[["Start here",["Read the whole play","Move through the play","Choose your depth","Watch it all","Track your revision"]],
  ["Quotations",["Explode the quote","Explode every quotation","Learn the words","Save any quotation","The day’s line"]],
  ["People, threads and context",["Meet the characters","Trace a thread","See the shape","Explore the world of 1606","Direct it"]],
@@ -9421,7 +9409,6 @@ function rs6Mark(id,re){const s=rs6Seen();if(s.has(id))return;s.add(id);sj5("lf6
  const st=document.querySelector(".rs6-stats div:last-child dt");if(st)st.textContent=RS6ALL.filter(i=>s.has(i.id)).length}
 
 /* ---------- the title page, the how-to and the sisters point here ---------- */
-HOWTO.push(["Find more resources.","<em>Resources</em> gathers the best of everything outside these pages: video explainers and revision playlists, BBC Bitesize and study guides, podcasts, and six full productions of the play. Begin with <em>Start here</em>, set <em>For</em> to <em>Story</em> or <em>Stretch</em> to see what suits you, and tap a video to watch it on YouTube. The National Theatre recordings use the school login printed beside them; for the ERA recordings, ask your teacher for the link. <button type=\"button\" class=\"linkish\" data-sgo=\"view:resources\">Open Resources →</button>"]);
 {const g=HT5.find(x=>x[0]==="Revision and exams");if(g)g[1].push("Find more resources")}
 PRO5[0].push(
  ["A stage, a cast, a crown, a knife: / watch the play, and see it come to life.","res:stage"],
@@ -10274,7 +10261,6 @@ document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target&&ev.targ
 
 /* ---------- wiring into the site ---------- */
 function s7pill(){const p=$("#s7pill");if(p)p.hidden=!(S.view!=="steps"&&lsGet("lf7-on")==="1")}
-HOWTO.push(["Go step by step.","<em>Step by step</em> is a calmer route through the play for pupils working towards a 4 or a 5. It has five steps (Story, Quotes, Extract, Write, Exam), each marked <em>Must know</em>, <em>Useful</em> or <em>Stretch</em>, with plain English, sentence starters and read-aloud throughout. Use <em>Show</em> to choose how much you see, and <em>Full site</em> to come back. <button type=\"button\" class=\"linkish\" data-s7go=\"start\">Open Step by step →</button>"]);
 {const g=HT5.find(x=>x[0]==="Start here");if(g)g[1].push("Go step by step")}
 PRO5[0].push(["Step by step the thane shall climb: / ten scenes first, and one at a time.","s7:story"]);
 PRO5[1].push(["Six small lines, well learned, outweigh / forty half-remembered on the day.","s7:quotes"]);
@@ -10734,8 +10720,6 @@ NEWG.add("fours");NEWG.add("guess");
 GGROUPS.push(["Puzzles","Think in groups; ask good questions",["fours","guess"]]);
 GBLURB.fours="Sixteen tiles, four hidden groups";GBLURB.guess="Ask yes-or-no questions to find the character";
 
-HOWTO.push(["Use the workshop.","<em>Workshop</em> turns knowledge into writing. <em>Paragraph builder</em>: drag sentence stems, quotations and analysis into order, then compare with the model. <em>Grades 4, 6 and 8</em>: one question answered three ways, side by side, with the differences highlighted. <em>Find and fix</em>: essays with deliberate mistakes (a misused quotation, a retelling, context tacked on) to find and put right. <em>Word explorer</em>: tier 2 and tier 3 words with their roots, families and examples from the play and the models. <button type=\"button\" class=\"linkish\" data-sgo=\"wk:build\">Open the workshop →</button>"],
- ["Puzzle it out.","Two puzzles in <em>Games</em>: <em>Hidden fours</em> (sixteen tiles, four hidden groups of quotations, characters, themes and methods, with traps) and <em>Guess who?</em> (ask yes-or-no questions to find the character, or let the page guess yours)."]);
 {const g=HT5.find(x=>x[0]==="Revision and exams");if(g)g[1].push("Use the workshop");const f=HT5.find(x=>/^Finding your way/.test(x[0]));if(f)f[1].push("Puzzle it out")}
 PRO5[0].push(["Ask by yes, and ask by no, / till only one is left to show.","game:guess"]);
 PRO5[1].push(["Sixteen words, in fours they hide: / find the thread that ties each side.","game:fours"],["Every word has roots below: / dig, and watch the branches grow.","wk:words"]);

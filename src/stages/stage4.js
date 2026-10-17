@@ -280,7 +280,6 @@ document.addEventListener("keydown",ev=>{if(S.view!=="context"||ev.metaKey||ev.c
  if(CX4.sub==="explore"&&CX4.mode==="one"&&(ev.key==="ArrowRight"||ev.key==="ArrowLeft")){ev.preventDefault();cx4Step(ev.key==="ArrowRight"?1:-1)}});
 
 /* ---------- help and the how-to ---------- */
-HOWTO.push(["Explore the world of 1606.","<em>Context</em> now has four parts. <em>Cards</em> shows one card at a time beside an index (search, filter by kind or theme, or switch to all cards); each card lets you weave your own sentence before you see the model, rate how well you know it, and listen. <em>Timeline</em> runs from the real Macbeth to today. <em>How to use it</em> builds a woven sentence step by step. <em>Practise</em> has three games."]);
 
 /* ---------- small things, everywhere ---------- */
 /* the masthead's height, for sticky things and jump targets */

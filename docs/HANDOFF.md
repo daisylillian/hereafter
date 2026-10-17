@@ -114,7 +114,7 @@ If a write fails part-way, the import is rolled back from the safety copy.
 | `src/content/01-timeline.js` | 3933–4286 | DATA: acts, chapters, the 24 timeline events (`ACTS`, `CH`, `EV`) |
 | `src/content/02-trails.js` | 4287–4498 | Trails: characters, themes, motifs (`TR`) |
 | `src/content/03-echoes-charts.js` | 4499–4611 | `ECHOES`, `EXPLODE`, `PROPH`, `CHARTS` |
-| `src/content/04-more-data.js` | 4612–4882 | MORE DATA: act summaries, people, terms, quotation bank (`QB`), glyph data, and empty `CONTEXT` and `HOWTO` arrays that the stages fill |
+| `src/content/04-more-data.js` | 4612–4882 | MORE DATA: act summaries, people, terms, quotation bank (`QB`), glyph data, and an empty `HOWTO` array that the stages fill |
 | `src/core/01-glyphs-state.js` | 4883–4946 | Cut-paper glyphs, state helpers |
 | `src/core/02-thread-views.js` | 4947–5143 | Thread, Timeline, Trace, Arcs, Prophecies views; leaf helpers |
 | `src/core/03-home-bank-quiz-plan.js` | 5144–5325 | Title page, quotation bank, quiz, Plan |
@@ -160,7 +160,7 @@ The three rows above were added in Phase 3, so they have no line numbers in the 
 - `src/core/03-home-bank-quiz-plan.js` (`GEN`, `QZ`) and `src/core/09-whole-play.js` (`MOT`, `OLDW`): small data sets between functions.
 - `src/stages/stage3.js`: the scene pictures `VIG` (29 KB) are data mixed with drawing helpers, and `PROPS` sits among the props functions.
 - `src/stages/stage9.js`: the Bindery art `A9` (8 KB) is functions, not plain data.
-- `src/content/04-more-data.js` holds several unrelated sets (act summaries, people, terms, `QB`, glyph data, and empty `CONTEXT` and `HOWTO` arrays that stages fill). These could be split into one file each by cutting alone.
+- `src/content/04-more-data.js` holds several unrelated sets (act summaries, people, terms, `QB`, glyph data, and an empty `HOWTO` array that stages fill). These could be split into one file each by cutting alone.
 
 **Changing the page.** Find the piece with `grep -rn "text" src/`, edit it, then `npm run check`. Publishing is a separate step; see the roadmap.
 

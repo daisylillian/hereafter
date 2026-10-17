@@ -1078,7 +1078,6 @@ const XKEYS=()=>Object.keys(EXPLODE).filter(k=>!String(k).startsWith("u")).sort(
 /* extra quotations join the bank */
 Object.keys(XNEW).filter(k=>k.startsWith("x")).forEach(k=>{const X=EXPLODE[k],sp=X.s.split(" · ")[0];QB.push({e:X.ev,key:k,q:{t:X.q,s:sp},sp:speakerKey(sp),flex:false,prime:false,extra:true})});
 /* richer context replaces the six original cards (same fields kept: t, x, ev) */
-CONTEXT.length=0;CTX.forEach(c=>CONTEXT.push(c));
 const ctxById=id=>CTX.find(c=>c.id===id);
 const isY9=()=>YR.get()===9;
 const AOC={AO1:"woad",AO2:"murrey",AO3:"verdigris",AO4:"madder"};

@@ -829,7 +829,6 @@ document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target&&ev.targ
 
 /* ---------- wiring into the site ---------- */
 function s7pill(){const p=$("#s7pill");if(p)p.hidden=!(S.view!=="steps"&&lsGet("lf7-on")==="1")}
-HOWTO.push(["Go step by step.","<em>Step by step</em> is a calmer route through the play for pupils working towards a 4 or a 5. It has five steps (Story, Quotes, Extract, Write, Exam), each marked <em>Must know</em>, <em>Useful</em> or <em>Stretch</em>, with plain English, sentence starters and read-aloud throughout. Use <em>Show</em> to choose how much you see, and <em>Full site</em> to come back. <button type=\"button\" class=\"linkish\" data-s7go=\"start\">Open Step by step →</button>"]);
 {const g=HT5.find(x=>x[0]==="Start here");if(g)g[1].push("Go step by step")}
 PRO5[0].push(["Step by step the thane shall climb: / ten scenes first, and one at a time.","s7:story"]);
 PRO5[1].push(["Six small lines, well learned, outweigh / forty half-remembered on the day.","s7:quotes"]);
