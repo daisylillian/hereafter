@@ -14,6 +14,7 @@ Hereafter is Daisy's interactive *Macbeth* companion for Year 9 and AQA GCSE (Ye
 ## Rules
 1. **Write in standard British English.** This applies to copy on the site and to messages to Daisy.
 2. **Keep what works.** That means all 29 scene illustrations, their animations, the folio/woodcut look, the marginalia, the secrets and every existing tool. Daisy likes the current art: don't replace or remove it, or freeze its motion, but adjustments and additions are welcome (Daisy, 17 Oct). Calm and reduced-motion settings must keep working.
+2a. **New art follows Daisy's visual references** (`docs/brief/07-VISUAL-REFERENCES.md`): ink black, one blood red as the only accent, cream paper; flat silhouettes or red-and-black woodcut; one motif per image; use the existing colour tokens. The images in the PDF are other people's work: steer by them, never copy or embed them.
 3. **Literary accuracy comes first.** Every quotation must match the embedded Arden text (`PLAY`). Label readings as readings, not facts. Do not invent AQA rules: official AOs and marks are facts, and paragraph shapes are teaching heuristics.
 4. **One change at a time.** Don't mix a refactor with a redesign.
 5. Pupil-facing pages must not advertise anything as "for SEND/EAL pupils". The Teachers page is practical, with no lectures and no sources list.
