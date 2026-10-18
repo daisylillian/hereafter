@@ -428,7 +428,8 @@ async function j8(page) {
   // accents are folded, and the result still shows the exact text of the play
   await search("weird");
   const wd = await page.evaluate(() => { const r = [...document.querySelectorAll("#srch-res .srch-line")]; return { n: r.length, ok: r.every(e => /we[iï]rd/i.test(e.querySelector("b").textContent)), acc: r.some(e => e.querySelector("b").textContent.includes("weïrd")), mark: r.some(e => /^we[iï]rd/i.test(e.querySelector("b mark")?.textContent || "")) }; });
-  ok(wd.n > 0 && wd.ok && wd.acc, `weird: Line results for weïrd, shown with the play’s own spelling (${wd.n} found)`);
+  const wdDiag = wd.n > 0 ? "" : await page.evaluate(() => JSON.stringify({ q: document.getElementById("srch").value, open: document.getElementById("dlg-search").open, res: document.getElementById("srch-res").textContent.slice(0, 160) }));
+  ok(wd.n > 0 && wd.ok && wd.acc, `weird: Line results for weïrd, shown with the play’s own spelling (${wd.n} found)${wdDiag}`);
   ok(wd.mark, "weird: the accented word is marked in the line");
   await search("weïrd");
   ok(await page.evaluate(() => document.querySelectorAll("#srch-res .srch-line").length > 0), "weïrd typed with its accent finds the same lines");
