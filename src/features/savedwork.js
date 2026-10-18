@@ -1,7 +1,7 @@
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
-   Entry points carry data-sw-open: the bookplate (stage9.js, bind9), the Display panel, How to use.
+   Entry points carry data-sw-open: the bookplate (stage9.js, bind9), the Settings panel (Reading preferences), How to use.
    Clicks: data-sw="…" and data-sw-open; radios: data-swr. Keys of its own: lf-ver (savedwork-version.js),
    lf-sw-undo (the safety copy of the last import) and lf-sw-return (read once, after a reload). */
 const SW_FORMAT=1,SW_APP="hereafter",SW_MAXFILE=5e6,SW_MAXKEYS=5000,SW_MAXVAL=2e6;
@@ -251,7 +251,7 @@ function swWarn(){const w=$("#sw-warn");if(!w||SWS.warnHidden||!w.hidden)return;
  w.hidden=false}
 
 /* ---------- wiring ---------- */
-HOWTO.push(["Keep your work safe.","Your ticks, notes, saved quotations and scores stay in this browser, at this web address only. <em>Save or move my work</em> (on the title page, and under <em>Display</em>) saves them all to one file, so you can bring them back here or onto another computer. <button type=\"button\" class=\"small-btn\" data-sw-open>Save or move my work</button>"]);
+HOWTO.push(["Keep your work safe.","Your ticks, notes, saved quotations and scores stay in this browser, at this web address only. <em>Save or move my work</em> (on the title page, and under <em>Settings</em>) saves them all to one file, so you can bring them back here or onto another computer. <button type=\"button\" class=\"small-btn\" data-sw-open>Save or move my work</button>"]);
 {const g=HT5.find(x=>x[0]==="Start here");if(g)g[1].push("Keep your work safe")}
 document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;
  const o=t.closest("[data-sw-open]");if(o){ev.preventDefault();swOpen(o);return}

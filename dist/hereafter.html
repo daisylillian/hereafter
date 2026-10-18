@@ -3942,6 +3942,24 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
 .s9-soon-in .mono{display:block;color:var(--ink-3)}
 .s9-soon-in input{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--rule);border-radius:2px;padding:10px 12px;min-height:44px;width:100%;box-sizing:border-box}
 .s9-soon-in input:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+/* Reading preferences: the Settings panel (src/features/prefs.js) */
+.disp-panel .rp9-g{grid-column:1/-1;gap:8px}
+.disp-panel .rp9-g + .rp9-g,.disp-panel .rp9-h5{border-top:1px solid var(--rule);padding-top:10px}
+.disp-panel > .rp9-top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-16px;z-index:1;margin:-16px -16px 0;padding:12px 16px 8px;background:var(--leaf)}
+.rp9-top .mono{font-size:.8rem}
+.rp9-top .small-btn{min-height:32px}
+.disp-row > .rp9-h{color:var(--ink)}
+.rp9-presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rp9-presets .small-btn{min-height:40px;text-align:left;line-height:1.25}
+.disp-row > .rp9-note{font-family:var(--f-display);font-style:italic;font-size:.92rem;letter-spacing:0;text-transform:none;line-height:1.35;color:var(--ink-2)}
+.rp9-g .tog{justify-self:start}
+@media (pointer:coarse){.rp9-top .small-btn,.rp9-presets .small-btn,.rp9-g .seg button,.rp9-g .tog{min-height:44px}}
+@media (max-width:360px){.rp9-presets{grid-template-columns:1fr}}
+/* Step by step has its own controls: the class, Read at and help groups stay out of it */
+:root[data-sbs] .disp-panel .rp9-g:not(.sw-disp){display:none}
+:root[data-sbs] .disp-panel .rp9-g + .rp9-g,:root[data-sbs] .disp-panel .rp9-h5{border-top:0;padding-top:0}
+/* "Settings" is a letter longer than "Display" was: from 1345px to 1399px, where the toolbar fits on one row with little to spare, the gaps give that letter back */
+@media (min-width:1345px) and (max-width:1399px){.tools{column-gap:11px}}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -3993,8 +4011,13 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
     <button type="button" class="tog" id="t-recall" aria-pressed="false" title="Hide answers so you can test yourself">Recall</button>
     <button type="button" class="tog plain srch-pill" id="t-search" aria-haspopup="dialog" aria-keyshortcuts="/"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.8 12.8 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><span class="srch-hint"> a word, line or scene</span><kbd aria-hidden="true">/</kbd></button>
     <button type="button" class="tog plain" id="t-full" data-s7exit title="Leave Step by step and open the full site">Full site</button>
-    <span class="disp-wrap"><button type="button" class="tog plain" id="t-display" aria-expanded="false" aria-controls="display-panel">Display</button>
-    <span class="disp-panel" id="display-panel" hidden><span class="mono">Display</span>
+    <span class="disp-wrap"><button type="button" class="tog plain" id="t-display" aria-expanded="false" aria-controls="display-panel" title="Reading preferences: class, Read at, help and display">Settings</button>
+    <span class="disp-panel" id="display-panel" role="group" hidden aria-label="Reading preferences"><span class="rp9-top"><span class="mono rp9-title">Reading preferences</span><button type="button" class="small-btn" data-rp9-close>Done</button></span>
+      <span class="disp-row rp9-g rp9-g1" role="group" aria-labelledby="rp9-h1"><span class="rp9-h" id="rp9-h1">Quick set-ups</span><span class="rp9-presets"><button type="button" class="small-btn" data-rp9="first" title="Year 9, Read at Story">First time through</button><button type="button" class="small-btn" data-rp9="gcse" title="GCSE, Read at Study">Revising for GCSE</button><button type="button" class="small-btn" data-rp9="plain" title="Clear reading, calmer motion, wide spacing">Plain and steady</button><button type="button" class="small-btn" data-rp9="board" title="Present on, calmer motion">On the board</button></span><span class="rp9-note">Each one changes only what it names. You can change anything afterwards.</span></span>
+      <span class="disp-row rp9-g rp9-g2" role="group" aria-labelledby="rp9-h2"><span class="rp9-h" id="rp9-h2">Who’s reading</span><span class="seg"><button type="button" data-yr="9" aria-pressed="false">Year 9</button><button type="button" data-yr="10" aria-pressed="true">GCSE</button></span></span>
+      <span class="disp-row rp9-g rp9-g3 rp9-hard" role="group" aria-labelledby="rp9-h3"><span class="rp9-h" id="rp9-h3">How hard: Read at</span><span class="seg"><button type="button" data-depth="1" aria-pressed="true">Story</button><button type="button" data-depth="2" aria-pressed="false">Study</button><button type="button" data-depth="3" aria-pressed="false">Stretch</button></span><span class="rp9-note">Changes the notes on the title page, Timeline, Context and Quotes.</span></span>
+      <span class="disp-row rp9-g rp9-g4 rp9-help" role="group" aria-labelledby="rp9-h4"><span class="rp9-h" id="rp9-h4">How much help</span><button type="button" class="tog" data-rp9t="t-recall" aria-pressed="false" title="Hide answers so you can test yourself">Recall</button></span>
+      <span class="mono rp9-h5">How it looks</span>
       <span class="disp-row"><span>Text size</span><span class="seg" role="group" aria-label="Text size"><button type="button" data-size="s" aria-pressed="false">A−</button><button type="button" data-size="m" aria-pressed="true">A</button><button type="button" data-size="l" aria-pressed="false">A+</button><button type="button" data-size="xl" aria-pressed="false">A++</button></span></span>
       <span class="disp-row"><span id="ov-lab">Colour overlay</span><span class="ov-sw" role="group" aria-labelledby="ov-lab"><button type="button" data-ov="off" aria-pressed="true" aria-label="Off overlay" title="Off" style="--sw:transparent"></button><button type="button" data-ov="cream" aria-pressed="false" aria-label="Cream overlay" title="Cream" style="--sw:#FFF1BF"></button><button type="button" data-ov="peach" aria-pressed="false" aria-label="Peach overlay" title="Peach" style="--sw:#FFD2AE"></button><button type="button" data-ov="rose" aria-pressed="false" aria-label="Rose overlay" title="Rose" style="--sw:#FFC3D0"></button><button type="button" data-ov="mint" aria-pressed="false" aria-label="Mint overlay" title="Mint" style="--sw:#C4EFD2"></button><button type="button" data-ov="blue" aria-pressed="false" aria-label="Blue overlay" title="Blue" style="--sw:#BCDDF7"></button><button type="button" data-ov="lavender" aria-pressed="false" aria-label="Lavender overlay" title="Lavender" style="--sw:#DCCAF5"></button><button type="button" data-ov="grey" aria-pressed="false" aria-label="Grey overlay" title="Grey" style="--sw:#CFCFCF"></button></span><label class="ov-str" for="ov-str"><span>Strength</span><input type="range" id="ov-str" min="10" max="100" step="5" value="45" disabled><output id="ov-out" for="ov-str">45%</output></label></span>
       <span class="disp-row"><span id="sp-lab">Line and letter spacing</span><span class="seg" role="group" aria-labelledby="sp-lab"><button type="button" data-spacing="normal" aria-pressed="true">Normal</button><button type="button" data-spacing="wide" aria-pressed="false">Wide</button><button type="button" data-spacing="wider" aria-pressed="false">Wider</button></span></span>
@@ -4002,6 +4025,7 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
       <button type="button" class="tog" id="t-clear" aria-pressed="false" title="Plainer font, larger text, no paper texture">Clear reading</button>
       <button type="button" class="tog" id="t-night" aria-pressed="false" title="Switch between light and dark">Thick night</button>
       <button type="button" class="tog" id="t-calm" aria-pressed="false" title="Turn off animations">Calmer motion</button>
+      <button type="button" class="tog" data-rp9t="t-present" aria-pressed="false" title="Larger text for the board">Present</button>
       <button type="button" class="tog" id="t-candle" aria-pressed="false" title="Darken the page except around the pointer">Candlelight</button>
       <button type="button" class="tog" id="t-ruler" aria-pressed="false" title="A band that follows your pointer to help you keep your place">Reading ruler</button>
       <button type="button" class="tog" id="t-witch" aria-pressed="false" hidden>Witching hour</button>
@@ -5982,7 +6006,7 @@ function renderHelp(){
  const rest=HOWTO.filter(h=>!used.has(h));if(rest.length)groups.push(["And more",rest]);
  const K=[["← →","Previous or next scene (Timeline and Play), or card (Context)"],["1 2 3","Story, Study or Stretch depth"],["/","Search everything"],["Enter","Open the top search result"],["?","Open this guide"],["Esc","Close a window or panel"]];
  $("#dlg-help").innerHTML='<div class="dlg-top"><div><p class="mono">How to use Hereafter</p><h2 id="help-title">Follow the red thread.</h2></div><button type="button" class="x" data-close>Close</button></div>'+
- '<ol class="hp-quick"><li><b>Choose your class.</b> <em>Year 9</em> or <em>GCSE</em>, in the header. It changes what you see.</li><li><b>Pick a way in.</b> Each tile on the title page opens one part; the tabs along the top do the same.</li><li><b>Make it comfortable.</b> <em>Display</em> sets text size, a colour overlay, spacing and contrast.</li></ol>'+
+ '<ol class="hp-quick"><li><b>Choose your class.</b> <em>Year 9</em> or <em>GCSE</em>, in the header. It changes what you see.</li><li><b>Pick a way in.</b> Each tile on the title page opens one part; the tabs along the top do the same.</li><li><b>Make it comfortable.</b> <em>Settings</em> has quick set-ups, text size, a colour overlay, spacing and contrast.</li></ol>'+
  '<label class="hp-search" for="hp-q"><span class="sr-only">Search this guide</span><input type="search" id="hp-q" placeholder="Search this guide: quotations, games, overlay…" autocomplete="off"></label><p class="hp-none" hidden>Nothing matches. Try a shorter word.</p>'+
  groups.map(([g,items],i)=>'<details class="hp-g"'+(i===0?" open":"")+'><summary>'+esc(g)+' <span class="mono">'+items.length+'</span></summary><ol>'+items.map(h=>'<li><b>'+h[0]+'</b> '+h[1]+'</li>').join("")+'</ol></details>').join("")+
  '<details class="hp-g"><summary>Keyboard shortcuts</summary><dl class="hp-keys">'+K.map(([k,v])=>'<div><dt>'+k.split(" ").map(x=>'<kbd>'+x+'</kbd>').join(" ")+'</dt><dd>'+v+'</dd></div>').join("")+'</dl><p class="hp-note">Click the crown, top left, to return to the title page.</p></details>'+
@@ -10349,7 +10373,7 @@ function s7Teach(){const tbl=(head,rows)=>'<div class="s7tbl"><table><thead><tr>
   ["6","Timed mini-response","Full response, compared with week 1","Focus, evidence, explanation, whole-play links"]].map(r=>'<tr>'+r.map((c,i)=>'<td>'+(i?c:'<b>'+c+'</b>')+'</td>').join("")+'</tr>')))+
  T("prompts","When a pupil is stuck","Prompts and feedback",'<ol class="s7prompt">'+[["Self","‘What is your next step?’"],["General","‘Look at the question focus.’"],["Narrowed","‘Which of these two lines is about guilt?’"],["Partial","‘“Murdered sleep” suggests Macbeth has lost his…’"],["Model","‘It suggests he has lost his peace. Now explain why.’"]].map((p,i)=>'<li style="--i:'+i+'"><b>'+p[0]+'</b><span>'+p[1]+'</span></li>').join("")+'</ol><p class="s7p">Note how far down the ladder a pupil needed to go, and start one step higher next time.</p>'+
   '<div class="s7two"><div class="s7box"><p class="lab">TA prompt card</p><ul class="s7tl"><li>Wait before helping.</li><li>Ask the pupil to find the question word.</li><li>Ask them to say it before they write it.</li><li>Cue the routine, not the answer.</li><li>Step back once they have started.</li></ul></div><div class="s7box"><p class="lab">Feedback codes</p><ul class="s7codes">'+[["Q","question focus"],["E","evidence"],["X","explanation"],["M","writer’s method"],["W","whole-play link"],["C","context or idea"],["S","sentence clarity"]].map(c=>'<li><b>'+c[0]+'</b>'+c[1]+'</li>').join("")+'</ul></div></div>')+
- T("eal","Features","EAL and SEND: what to use",'<div class="s7two"><div class="s7box"><p class="lab">EAL</p><ul class="s7tl"><li><b>Hear it</b> on every quotation, summary and extract chunk.</li><li><b>Pass 1</b> puts plain English beside Shakespeare’s lines.</li><li>Tap any dotted word for its meaning; key words are in pink.</li><li>'+go("write:ladder","Climb the ladder")+', swap one word, and '+go("write:builder","build a sentence")+' (Step 4, Useful).</li><li>Sentence starters in every writing box.</li><li>People cards and drawings for new-to-English pupils.</li></ul></div><div class="s7box"><p class="lab">SEND</p><ul class="s7tl"><li><b>Show: Must know</b> keeps each page short.</li><li>The extract opens one pass at a time.</li><li>The order game works with or without pictures.</li><li>Paragraph rounds 1 to 4 fade the model.</li><li>Three-item checks on every step.</li><li>Under <b>Display</b>: Clear reading, larger text, Calmer motion, Reading ruler.</li></ul></div></div>')+
+ T("eal","Features","EAL and SEND: what to use",'<div class="s7two"><div class="s7box"><p class="lab">EAL</p><ul class="s7tl"><li><b>Hear it</b> on every quotation, summary and extract chunk.</li><li><b>Pass 1</b> puts plain English beside Shakespeare’s lines.</li><li>Tap any dotted word for its meaning; key words are in pink.</li><li>'+go("write:ladder","Climb the ladder")+', swap one word, and '+go("write:builder","build a sentence")+' (Step 4, Useful).</li><li>Sentence starters in every writing box.</li><li>People cards and drawings for new-to-English pupils.</li></ul></div><div class="s7box"><p class="lab">SEND</p><ul class="s7tl"><li><b>Show: Must know</b> keeps each page short.</li><li>The extract opens one pass at a time.</li><li>The order game works with or without pictures.</li><li>Paragraph rounds 1 to 4 fade the model.</li><li>Three-item checks on every step.</li><li>Under <b>Settings</b>: Clear reading, larger text, Calmer motion, Reading ruler.</li></ul></div></div>')+
  T("access","Exams","Access arrangements, 2026/27",'<ul class="s7tl"><li>A <b>reader or computer reader</b> is permitted in GCSE English Literature for eligible candidates.</li><li>A <b>scribe or speech recognition</b> may be permitted; spelling, punctuation and grammar marks only reward what the candidate shows independently.</li><li><b>Extra time</b> is not automatic, and EAL alone does not bring extra time.</li><li><b>Bilingual dictionaries are not permitted</b> in GCSE English Literature.</li><li>Arrangements must reflect the pupil’s normal way of working, so practise the Macbeth task with them.</li><li>Confirm eligibility with the SENCo or exams officer, against the current JCQ documents.</li></ul>')+
  T("track","Track","Tracking",'<div class="s7two"><div class="s7box"><p class="lab">The Friday check</p><p>Without support, the pupil:</p><ol class="s7mini"><li>explains one scene;</li><li>recalls one quotation;</li><li>explains one quotation;</li><li>answers one question in a paragraph.</li></ol><p class="s7hint">Next week starts at the step that failed.</p></div><div class="s7box"><p class="lab">Scaffold fading</p>'+tbl(["Scaffold","Next reduction"],[["Show","Must know → + Useful → + Stretch"],["Quotation page","With help → Icons only → On my own"],["Paragraph builder","Round 1 → Round 4, then Develop"],["Extract","Plain English shown → hidden"],["Teacher prompt","Wait ten seconds longer"]].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'))+'</div></div><p class="s7hint">Record each skill as not yet · with support · independent · on a new task.</p>')+
  '<nav class="s7nav"><button type="button" data-s7go="start"><span class="mono">Back</span>The start</button><button type="button" class="s7next" data-s7go="story"><span class="mono">Pupil steps</span>Step 1: Story</button></nav>'}
@@ -10913,7 +10937,7 @@ HOWTO.splice(0,HOWTO.length,
  ["Find more resources.","Videos, study guides, podcasts and full productions of the play. "+'<button type="button" class="linkish" data-sgo="view:resources">Open Resources →</button>'],
  ["Teach with it.","<em>Classroom</em> has a Do Now, exit tickets, discussion starters, a timer and <em>Run a lesson</em>. Set how far the class has read and nothing later appears; <em>Present</em> enlarges a scene for the board."],
  ["Find anything.","<em>Search</em> (or <kbd>/</kbd>) finds any scene, person, quotation, term or line. Press <kbd>Enter</kbd> to open the top result."],
- ["Make it comfortable.","<em>Display</em> sets the text size, a colour overlay and its strength, line and letter spacing, high contrast, a plainer font, dark mode (<em>Thick night</em>), calmer motion and a reading ruler. Your choices are remembered on this device."],
+ ["Make it comfortable.","<em>Settings</em> holds quick set-ups, your class, Read at, and the display choices: text size, a colour overlay and its strength, line and letter spacing, high contrast, a plainer font, dark mode (<em>Thick night</em>), calmer motion and a reading ruler. Your choices are remembered on this device."],
  ["Look for hidden things.","The title page has the sisters’ prophecies, the day’s line, <em>Which character art thou?</em> and the Porter’s riddles. Every scene picture hides a prop to collect."]);
 HT5.splice(0,HT5.length,
  ["Start here",["Read the play","Choose your depth","Go step by step","Find anything","Make it comfortable"]],
@@ -11336,10 +11360,34 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Eleme
 /* an empty line removes the key rather than storing "" */
 function soonKeep(v){if(v)return lsSet("lf9-soon",v);try{if(localStorage.getItem("lf9-soon")!=null)VGEN++;localStorage.removeItem("lf9-soon")}catch(e){VGEN++;swFail(e)}}
 document.addEventListener("input",ev=>{const el=ev.target;if(el&&el.id==="s9-soon-in"&&KR.soon){KR.soon.note=el.value;soonKeep(el.value.trim())}});
+/* ================= READING PREFERENCES ================= */
+/* The Settings panel (#display-panel): quick set-ups, plus proxies for Present and Recall. Not a stage patch: no existing function is wrapped.
+   The real buttons (#t-present, #t-recall, #t-clear) keep their ids and handlers; the panel's copies call those handlers directly
+   (calling .click() on #t-present would reach the core "click outside closes the panel" rule, because #t-present sits outside the panel).
+   Class (data-yr) and Read at (data-depth) are duplicated buttons that applyYear and setDepth already keep in step. */
+function rp9Sync(){document.querySelectorAll("[data-rp9t]").forEach(b=>{const t=document.getElementById(b.dataset.rp9t);if(t)b.setAttribute("aria-pressed",t.getAttribute("aria-pressed")==="true"?"true":"false")})}
+function rp9Tog(id,on){const t=document.getElementById(id);if(t&&(t.getAttribute("aria-pressed")==="true")!==on&&t.onclick)t.onclick.call(t)}
+function rp9Preset(k){let m="";
+ if(k==="first"){applyYear(9,true);setDepth(1);m="Quick set-up: first time through. Year 9, Read at Story."}
+ else if(k==="gcse"){applyYear(10,true);setDepth(2);m="Quick set-up: revising for GCSE. GCSE, Read at Study."}
+ else if(k==="plain"){rp9Tog("t-clear",true);applyCalm(true);applySpacing("wide");m="Quick set-up: plain and steady. Clear reading and Calmer motion are on, and spacing is Wide."}
+ else if(k==="board"){rp9Tog("t-present",true);applyCalm(true);m="Quick set-up: on the board. Present and Calmer motion are on."}
+ else return;
+ rp9Sync();try{menuCur9()}catch(e){}requestAnimationFrame(fitDisp);announce(m)}
+document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;
+ if(t.closest("[data-rp9-close]")){const pn=document.getElementById("display-panel"),b=document.getElementById("t-display");pn.hidden=true;b.setAttribute("aria-expanded","false");b.focus();return}
+ const p=t.closest("[data-rp9]");if(p){rp9Preset(p.dataset.rp9);return}
+ const x=t.closest("[data-rp9t]");if(x){const r=document.getElementById(x.dataset.rp9t);if(r&&r.onclick)r.onclick.call(r);rp9Sync();try{menuCur9()}catch(e){}requestAnimationFrame(fitDisp);return}
+ if(t.closest("#t-display"))rp9Sync()});
+/* Escape closes the panel and puts focus back on its button, also from a control inside the panel */
+document.addEventListener("keydown",ev=>{if(ev.key!=="Escape")return;const pn=document.getElementById("display-panel"),b=document.getElementById("t-display");
+ if(!pn||pn.hidden||document.querySelector("dialog[open]"))return;
+ const a=document.activeElement;if(!(pn.contains(a)||a===b))return;
+ pn.hidden=true;b.setAttribute("aria-expanded","false");b.focus();ev.stopPropagation()},true);
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
-   Entry points carry data-sw-open: the bookplate (stage9.js, bind9), the Display panel, How to use.
+   Entry points carry data-sw-open: the bookplate (stage9.js, bind9), the Settings panel (Reading preferences), How to use.
    Clicks: data-sw="…" and data-sw-open; radios: data-swr. Keys of its own: lf-ver (savedwork-version.js),
    lf-sw-undo (the safety copy of the last import) and lf-sw-return (read once, after a reload). */
 const SW_FORMAT=1,SW_APP="hereafter",SW_MAXFILE=5e6,SW_MAXKEYS=5000,SW_MAXVAL=2e6;
@@ -11589,7 +11637,7 @@ function swWarn(){const w=$("#sw-warn");if(!w||SWS.warnHidden||!w.hidden)return;
  w.hidden=false}
 
 /* ---------- wiring ---------- */
-HOWTO.push(["Keep your work safe.","Your ticks, notes, saved quotations and scores stay in this browser, at this web address only. <em>Save or move my work</em> (on the title page, and under <em>Display</em>) saves them all to one file, so you can bring them back here or onto another computer. <button type=\"button\" class=\"small-btn\" data-sw-open>Save or move my work</button>"]);
+HOWTO.push(["Keep your work safe.","Your ticks, notes, saved quotations and scores stay in this browser, at this web address only. <em>Save or move my work</em> (on the title page, and under <em>Settings</em>) saves them all to one file, so you can bring them back here or onto another computer. <button type=\"button\" class=\"small-btn\" data-sw-open>Save or move my work</button>"]);
 {const g=HT5.find(x=>x[0]==="Start here");if(g)g[1].push("Keep your work safe")}
 document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;
  const o=t.closest("[data-sw-open]");if(o){ev.preventDefault();swOpen(o);return}
