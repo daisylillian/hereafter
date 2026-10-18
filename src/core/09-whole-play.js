@@ -120,7 +120,7 @@ function renderRead(){
  if(R.decode)markOld();
  selBar();
  requestAnimationFrame(rdWhere);
- if(R.flash!=null){const el=document.querySelector('.rl[data-r="'+R.flash+'"]');R.flash=null;if(el){el.classList.add("flash");setTimeout(()=>{const top=el.getBoundingClientRect().top+window.scrollY-160;window.scrollTo({top,behavior:calm()?"auto":"smooth"})},30)}}
+ if(R.flash!=null){const el=document.querySelector('.rl[data-r="'+R.flash+'"]');R.flash=null;if(el){el.classList.add("flash");setTimeout(()=>{el.scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"})},30)}}
 }
 /* the place marker: act, scene and speaker, once the scene's text has scrolled under the toolbar. It shows labels only, never line text */
 function rdWhere(){
@@ -211,7 +211,7 @@ function startListen(a,b){stopListen();const s=PLAY[R.si];if(!("speechSynthesis"
  const q=[];let sp="all";for(let i=0;i<s.r.length;i++){const r=s.r[i];if(r[0]==="s")sp=spKey(r[1],s.id);if(i<a||i>b)continue;if(r[0]==="v"||r[0]==="p")q.push([i,plain(r[1]),sp])}
  LQ={q,k:0,si:R.si};R.listen=true;const t=document.querySelector("[data-rlisten]");if(t){t.setAttribute("aria-pressed","true");t.textContent="Stop"}speakNext()}
 function speakNext(){if(!LQ||LQ.si!==R.si||S.view!=="read"){stopListen();return}if(LQ.k>=LQ.q.length){stopListen();return}
- const [ri,t,sp]=LQ.q[LQ.k];document.querySelectorAll(".rl.speaking").forEach(e=>e.classList.remove("speaking"));const el=document.querySelector('.rl[data-r="'+ri+'"]');if(el){el.classList.add("speaking");const r=el.getBoundingClientRect();if(r.top<120||r.bottom>window.innerHeight-90)window.scrollTo({top:r.top+window.scrollY-window.innerHeight/3,behavior:calm()?"auto":"smooth"})}
+ const [ri,t,sp]=LQ.q[LQ.k];document.querySelectorAll(".rl.speaking").forEach(e=>e.classList.remove("speaking"));const el=document.querySelector('.rl[data-r="'+ri+'"]');if(el){el.classList.add("speaking");const r=el.getBoundingClientRect();if(r.top<(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barh"))||120)+44||r.bottom>window.innerHeight-90)window.scrollTo({top:r.top+window.scrollY-window.innerHeight/3,behavior:calm()?"auto":"smooth"})}
  const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v)u.voice=v;u.lang="en-GB";const pv=VOICE[sp]||[1,1];u.pitch=pv[0];u.rate=.92*pv[1];
  u.onend=()=>{if(!LQ)return;LQ.k++;speakNext()};u.onerror=()=>stopListen();try{speechSynthesis.speak(u)}catch(e){stopListen()}}
 function stopListen(){if(LQ){LQ=null}try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}R.listen=false;document.querySelectorAll(".rl.speaking").forEach(e=>e.classList.remove("speaking"));const t=document.querySelector("[data-rlisten]");if(t){t.setAttribute("aria-pressed","false");t.textContent="Listen"}}
