@@ -1129,6 +1129,9 @@ mark{background:var(--blood-wash);color:var(--blood);padding:0 2px;border-bottom
 .rd-glyph{width:96px;height:96px}
 .rd-page{position:relative}.rd-top>.leafglyph{width:96px}.rd-page .spot{top:12px;right:20px}.rs[data-remember],.rs[data-seyton]{cursor:pointer}
 .rd-tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:20px 0 6px;padding:12px 0;border-block:1px solid var(--rule)}
+.rd-where{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--barh,0px));z-index:30;height:0;visibility:hidden;opacity:0;transition:opacity .15s}
+.rd-where.on{visibility:visible;opacity:1}
+.rd-where p{margin:0 calc(-1*clamp(20px,3.4vw,44px));padding:5px clamp(20px,3.4vw,44px);height:30px;box-sizing:border-box;background:var(--leaf,var(--paper));color:var(--ink);border-bottom:1px solid var(--rule);font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s}
 .rt-g{display:inline-flex;align-items:center;gap:8px}
 .rd-tools select{padding:6px 8px;font-size:.95rem}
 .cue-bar{margin:12px 0 4px;padding:12px 14px;background:var(--paper-2);border-left:3px solid var(--blood)}
@@ -1443,8 +1446,9 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .ruler{position:fixed;left:0;right:0;top:0;height:44px;z-index:85;pointer-events:none;background:color-mix(in srgb,var(--gilt) 14%,transparent);border-block:1.5px solid color-mix(in srgb,var(--gilt) 55%,transparent);box-shadow:0 -100vh 0 100vh color-mix(in srgb,var(--ink) 10%,transparent)}
 .yearbox{display:inline-flex;align-items:center;gap:8px}
 @media (max-width:1080px){.rd-wrap{grid-template-columns:minmax(0,1fr)}.rd-side{position:static;max-height:none;overflow:visible}}
-@media (max-width:640px){.rd-top{grid-template-columns:minmax(0,1fr) 64px}.rd-glyph{width:64px;height:64px}.rd-top>.leafglyph{width:64px}.rd-text{font-size:1.06rem}.rl.cont .rt{padding-left:3ch}.rs,.rd-d{margin-left:3.6ch}.wh-grid{grid-template-columns:1fr}.cold-body{grid-template-columns:1fr}.ko-lang div{grid-template-columns:1fr}.rb-hint{display:block;margin-left:0}}
-@media (prefers-reduced-motion:reduce){.rl.flash,.rl.cue-now,.kq.hit,.rd-gl div.hit{animation:none}}
+@media (max-width:640px){.rd-top{grid-template-columns:minmax(0,1fr) 64px}.rd-glyph{width:64px;height:64px}.rd-top>.leafglyph{width:64px}.rd-text{font-size:1.06rem}.rl.cont .rt{padding-left:3ch}.rs,.rd-d{margin-left:3.6ch}.rd-where .t{display:none}.wh-grid{grid-template-columns:1fr}.cold-body{grid-template-columns:1fr}.ko-lang div{grid-template-columns:1fr}.rb-hint{display:block;margin-left:0}}
+@media (prefers-reduced-motion:reduce){.rl.flash,.rl.cue-now,.kq.hit,.rd-gl div.hit{animation:none}.rd-where,.rd-where p{transition:none}}
+@media print{.rd-where{display:none!important}}
 :root[data-calm="1"] .rl.flash,:root[data-calm="1"] .rl.cue-now{animation:none}
 
 .ko-exp .lens{grid-area:auto!important}
