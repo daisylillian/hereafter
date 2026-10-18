@@ -58,9 +58,10 @@ function renderSearch(){if(!SINDEX)SINDEX=buildIndex();const raw=$("#srch").valu
  const order=["Page","AO guide","Scene","Play scene","Character","Theme","Motif","Context","Workshop","Game","Quotation","Explosion","Term","Word","Resource","Gloss","Key extract","Key extract line","Line"],ord=k=>{const i=order.indexOf(k);return i<0?order.length:i};
  /* best match first: exact title, whole words in the title, title starts with it, title contains it, then anywhere; category breaks ties */
  const rank=it=>{const t=it.tn||(it.tn=snorm(it.t).replace(/\s+/g," ").trim());return t===qq?0:wq.test(t)?1:t.startsWith(qq)?2:t.includes(qq)?3:words.every(w=>t.includes(w))?4:it.n.includes(qq)?5:6};res.forEach(it=>it.rk=rank(it));res.sort((a,b)=>a.rk-b.rk||ord(a.k)-ord(b.k));
+ const frAll=frOn()&&!fr9S().all.search;let frHid=0,frFoot="";if(frAll){const k=res.length;res=res.filter(frItemOk);frHid=k-res.length;res.forEach(it=>{if(it.k==="Character"||it.k==="Theme"||it.k==="Motif")it.fs=1});if(frHid)frFoot='<p class="fr9-more">'+frHid+' more result'+(frHid===1?' is':'s are')+' from scenes you have not read yet. <button type="button" class="small-btn" data-fr9all="search">Show them</button></p>'}
  const n=res.length;res=res.slice(0,CAP);
  if(!n){const none="Nothing found for ‘"+raw+"’. Check the spelling, or try part of the word: sleep also finds sleeping, asleep and sleepy. For a scene, type its number, such as 2.2.",more=q.length<3?"Type at least three letters to search the lines of the play.":"";
-  box.innerHTML='<p class="srch-empty">'+esc(none)+'</p>'+(more?'<p class="srch-empty">'+esc(more)+'</p>':"");say(none+(more?" "+more:""));return}
+  box.innerHTML='<p class="srch-empty">'+esc(none)+'</p>'+(more?'<p class="srch-empty">'+esc(more)+'</p>':"")+frFoot;say(none+(more?" "+more:"")+(frHid?" "+frHid+" more are from scenes you have not read yet.":""));return}
  /* short words (under three letters, or the whole search under four) are marked as whole words only: "a" does not mark the letters inside "air-drawn" */
  const hre=new RegExp("(?:"+words.map(w=>{const e=w.replace(/\./g,"\\.");return w.length<3||q.length<4?"\\b"+e+"\\b":e}).join("|")+")","gi");
  /* a neighbouring line in the same scene; its speaker is named only when it changes */
@@ -70,9 +71,9 @@ function renderSearch(){if(!SINDEX)SINDEX=buildIndex();const raw=$("#srch").valu
   if(it.L){const hit=it.t.length>120?it.t.slice(0,120).replace(/\s+\S*$/,"")+"…":it.t;
    /* the name a screen reader hears: who, where, then the line itself (not the lines either side) */
    return '<button type="button" class="srch-it srch-line" data-sgo="'+esc(it.a)+'" aria-label="'+esc("Line, "+it.s.replace(" · ",", ").replace(/ \(.*$/,"")+": "+hit)+'"><span class="mono">'+esc(it.k)+'</span><b>'+hl(it.t,hre,1)+'</b><span class="srch-s">'+esc(it.s)+'</span>'+ctx(it,-1,"srch-before","Before")+ctx(it,1,"srch-after","After")+'</button>';}
-  const inner='<span class="mono">'+esc(it.k)+'</span><b>'+esc(it.t)+'</b>'+(it.s?'<span class="srch-s">'+esc(it.s)+'</span>':"");return it.a==="none"?'<div class="srch-it srch-def">'+inner+'</div>':'<button type="button" class="srch-it" data-sgo="'+esc(it.a)+'">'+inner+'</button>'}).join("");
- say(n+" result"+(n===1?"":"s"))}
-function openSearch(q){const d=$("#dlg-search");openDlg(d);const i=$("#srch");i.value=typeof q==="string"?q:"";renderSearch();setTimeout(()=>{i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}},30)}
+  const inner='<span class="mono">'+esc(it.k)+'</span><b>'+esc(it.t)+'</b>'+(it.s&&!(frAll&&it.fs)?'<span class="srch-s">'+esc(it.s)+'</span>':"");return it.a==="none"?'<div class="srch-it srch-def">'+inner+'</div>':'<button type="button" class="srch-it" data-sgo="'+esc(it.a)+'">'+inner+'</button>'}).join("")+frFoot;
+ say(n+" result"+(n===1?"":"s")+(frHid?", and "+frHid+" more from scenes you have not read yet":""))}
+function openSearch(q){const d=$("#dlg-search");if(frOn())fr9S().all.search=false;openDlg(d);const i=$("#srch");i.value=typeof q==="string"?q:"";renderSearch();setTimeout(()=>{i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}},30)}
 function sGo(a){const [k,v,w]=String(a).split(":");const ds=$("#dlg-search"),shut=()=>{if(ds.open||ds.hasAttribute("open"))closeDlg(ds)},top=()=>window.scrollTo({top:0});
  if(k==="wk"){shut();w8setTool(W8TOOLS.some(t=>t[0]===v)?v:W8.tool,false);return}
  if(k==="s7"){shut();if(v==="q")s7go("quotes",{sub:w});else if(v==="x"){S7.x=w;S7.pass=1;S7.xp={picked:[],checked:false};s7go("extract:work",{sub:w})}else s7go(v+(w?":"+w:""));return}

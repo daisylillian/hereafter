@@ -59,6 +59,6 @@ function xPct(i){return 3+(slot(i)+.5)*(94/SLOTS)}
 function verse(t){return esc(t).replace(/ \/ /g,"<br>")}
 /* short scene label for a timeline page; a page spanning two scenes shows the second when the first is already labelled */
 function scLab(i){const p=EV[i].sc.split("–");return i&&p[1]&&EV[i-1].sc.split("–")[0]===p[0]?p[1]:p[0]}
-function traceItem(){if(!S.trace)return null;return TR[S.trace.type].find(t=>t.id===S.trace.id)}
+function traceItem(){if(!S.trace)return null;const t=TR[S.trace.type].find(t=>t.id===S.trace.id);return t&&frOn()&&!fr9S().all.trace?frTrace(t):t}
 function announce(t){$("#announce").textContent=t}
 
