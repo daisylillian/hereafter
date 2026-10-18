@@ -231,7 +231,7 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;le
  if((el=t.closest("[data-ht5]"))){ev.stopImmediatePropagation();const on=el.dataset.ht5==="open";document.querySelectorAll("#home-body .ht5-g").forEach(d=>d.open=on);return}
  if((el=t.closest("[data-owl5]"))){ev.stopImmediatePropagation();ev.preventDefault();owlEgg(el);return}
  if((el=t.closest("[data-mine5]"))){ev.stopImmediatePropagation();const a=el.dataset.mine5,M=getMine();
-  if(a==="copy"){copyText(M.map(x=>"‘"+x.t.replace(/ \/ /g," / ")+"’ ("+tc5(x.sp)+", "+x.ref+")").join("\n"),el);return}
+  if(a==="copy"){copyText(M.map(x=>refCopy(x.t,tc5(x.sp),x.ref.split(".").slice(0,2).join("."))).join("\n"),el);return}
   if(a==="test"||a==="again"){MT5.ord=null;MT5.k=0;MT5.show=false;mineTest();const b=$("#mine5-test");if(b)b.scrollIntoView({block:"nearest"});return}
   if(a==="show"){MT5.show=true;mineTest();return}if(a==="next"){MT5.k++;MT5.show=false;mineTest();return}
   if(a==="stop"){const b=$("#mine5-test");if(b)b.innerHTML="";return}}

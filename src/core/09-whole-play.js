@@ -164,11 +164,13 @@ function selInfo(){const s=PLAY[R.si],rows=selRows().filter(([ri,r])=>r[0]==="v"
  let sp="",sps=new Set();for(let i=0;i<=rows[rows.length-1][0];i++){const r=s.r[i];if(r[0]==="s")sp=r[1].replace(/\s*[\[(].*$/,"");if(i>=rows[0][0]&&(r[0]==="v"||r[0]==="p"))sps.add(sp)}
  const lns=rows.map(([,r])=>r[2]).filter(Boolean);const ref=s.id+(lns.length?"."+lns[0]+(lns.length>1&&lns[lns.length-1]!==lns[0]?"–"+lns[lns.length-1]:""):"");
  return {rows,ref,sps:[...sps],text:rows.map(([,r])=>plain(r[1])).join(" / "),n:rows.length}}
+/* a copied quotation: the words, the speaker and the scene (no line numbers), as on the quotation bank cards */
+function refCopy(t,sp,sc){return "‘"+t+"’ ("+(sp?sp+", ":"")+sc+")"}
 function selBar(){let bar=$("#rd-bar");if(!bar){bar=document.createElement("div");bar.id="rd-bar";bar.className="rd-bar";bar.setAttribute("role","region");bar.setAttribute("aria-label","Selected lines");document.body.appendChild(bar)}
  const I=S.view==="read"?selInfo():null;if(!I){bar.hidden=true;document.documentElement.classList.remove("has-sel");return}
  document.documentElement.classList.add("has-sel");bar.hidden=false;
  bar.innerHTML='<div class="rb-in"><p><b>'+esc(I.ref)+'</b> · '+I.n+' line'+(I.n===1?"":"s")+' · '+esc(I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", "))+'<span class="rb-hint">Tap another line to extend.</span></p><div class="rb-acts">'+
- '<button type="button" class="small-btn" data-rb="copy">Copy</button>'+
+ '<button type="button" class="small-btn" data-rb="copy">Copy with reference</button>'+
  ("speechSynthesis" in window?'<button type="button" class="small-btn" data-rb="listen">Listen</button>':'')+
  (I.n<=6?'<button type="button" class="small-btn" data-rb="explode">Explode it</button>':'')+
  (I.n<=6?'<button type="button" class="small-btn" data-rb="save">Save to my quotations</button>':'')+
@@ -176,7 +178,7 @@ function selBar(){let bar=$("#rd-bar");if(!bar){bar=document.createElement("div"
  '<button type="button" class="small-btn" data-rb="clear" aria-label="Clear selection">×</button></div></div>'}
 function rbAction(a,btn){const I=selInfo();if(!I)return;const s=PLAY[R.si];
  if(a==="clear"){R.sel=null;renderRead();return}
- if(a==="copy"){copyText("‘"+I.text+"’ ("+I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", ")+", "+I.ref+")",btn);return}
+ if(a==="copy"){copyText(refCopy(I.text,I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", "),s.id),btn);return}
  if(a==="listen"){startListen(Math.min(R.sel.a,R.sel.b),Math.max(R.sel.a,R.sel.b));return}
  if(a==="save"){const M=getMine();if(!M.some(m=>m.t===I.text&&m.ref===I.ref)){M.unshift({t:I.text,sp:I.sps.join(", "),ref:I.ref,sc:s.id});setMine(M)}btn.textContent="Saved";setTimeout(()=>{if(btn.isConnected)btn.textContent="Save to my quotations"},1400);return}
  if(a==="explode"){explodeOwn(I.text,I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", ")+" · "+I.ref);return}
