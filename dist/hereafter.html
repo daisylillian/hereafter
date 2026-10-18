@@ -3613,6 +3613,8 @@ ol.s7mini{padding:12px 16px 12px 36px}
   /* a shorter bar: the strapline, the depth hint and the tools that live in the menu are hidden */
   .bar .mark small,.depth-hint,.yearbox,#t-present,#t-recall,#t-help{display:none}
   .bar-in{column-gap:12px;padding-block:8px 6px}
+  /* the crest is pulled under the wordmark by a negative margin sized for the 28px gap; with the 12px gap the divider would cut across the crest */
+  .bar .crest{margin-right:-2px}
   .bar .tools{padding-top:17px;gap:6px 8px}
 }
 @media (min-width:360px) and (max-width:640px){.s9-menu ul{grid-template-columns:1fr 1fr}}
