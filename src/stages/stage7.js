@@ -208,7 +208,7 @@ const S7Q=[
  gap:"The repetition of ‘blood’ suggests that one murder leads to [[another]], so he feels [[trapped]].",
  fx:[["Violence","Killing leads to more killing."],["Guilt","He cannot escape what he has done."],["Consequences","His violence comes back to him."]]}
 ];
-const S7LENS=[["m","Meaning","What does it mean?","This means…"],["i","Imagery","What do you picture?","The image of ___ makes me picture…"],["f","Feeling","What feeling does it create?","This makes the audience feel ___ because…"],["a","Writer’s aims","Why did Shakespeare write it?","Shakespeare wants to show…"],["l","Link","Where else in the play?","This links to ___ when…"]];
+const S7LENS=[["m","Meaning","What does it mean?","This means…"],["i","Imagery","What do you picture?","The image of ___ makes me picture…"],["f","Feeling","What feelings or tone does it create?","The feeling or tone is ___ because…"],["a","Writer’s aims","Why might Shakespeare have written it this way?","Shakespeare may be showing…"],["l","Link","Where else in the play?","This links to ___ when…"]];
 
 /* ---------- six exam-style extracts, read in three passes ---------- */
 /* c: chunks {l: line refs, r:[[speaker,text]], p: plain English, h: 2 strong / 1 useful / 0 less, why} */
@@ -378,7 +378,7 @@ const S7PLAN={
  king:{n:"Kingship",th:"Across the play, Shakespeare contrasts good kings with a tyrant. Duncan and Malcolm rule fairly, but Macbeth rules through fear.",r:[[0,"brave"],[7,"graces"],[9,"butcher"]]},
  rel:{n:"The Macbeths’ marriage",th:"Across the play, Shakespeare shows the Macbeths moving from close partners to strangers. At first they plan together, but later Macbeth shuts his wife out.",r:[[3,"man"],[5,"scorpions"],[8,"spot"]]}
 };
-const S7SHAPE=[["Plan","5 min","Read the question. Underline the focus. Plan beginning, middle, end."],["Opening","2 sentences","Answer the question straight away."],["Paragraph 1","the extract","Four jobs, using the extract."],["Paragraph 2","earlier or later","Four jobs, using another moment."],["Paragraph 3","another moment","Show how things change."],["Ending","1 sentence","Answer the question for the whole play."],["Check","3 min","Focus word? Evidence? Explained?"]];
+const S7SHAPE=[["Plan","8 min","Read the question. Underline the focus. Plan beginning, middle, end."],["Opening","2 sentences","Answer the question straight away."],["Paragraph 1","the extract","Four jobs, using the extract."],["Paragraph 2","earlier or later","Four jobs, using another moment."],["Paragraph 3","another moment","Show how things change."],["Ending","1 sentence","Answer the question for the whole play."],["Check","5 min","Focus word? Evidence? Explained?"]];
 const S7STUCK=[["I can’t remember a quotation.","Describe the moment instead: ‘At the feast, Macbeth sees Banquo’s ghost.’ Then explain it."],["I can’t name the technique.","Write ‘the word…’, ‘the image…’ or ‘the contrast…’. Then explain what it suggests."],["I don’t understand a line.","Read the whole sentence around it. Say it in your own words first."],["I’ve lost the question.","Write: ‘Shakespeare presents [the focus] as…’ and carry on."],["I have too many ideas.","Pick the idea with the best evidence. Leave the rest."]];
 const S7LEVELS=[
  ["Level 1","Simple comments","Macbeth feels guilty after killing Duncan. He hears voices and is scared.","+ add a quotation"],
@@ -414,7 +414,7 @@ const S7PAGES=[
   rhyme:"Four jobs done, in steady ink: / answer, evidence, explain, link."},
  {id:"exam",n:5,t:"Exam",h:"Answer the question",g:"swords",goal:"You know what to do in the exam, minute by minute.",ao:["AO1","AO2","AO3","AO4"],
   short:["You get one question on Macbeth, with an extract.","Write about the extract and the whole play.","Spend about 50 minutes on it."],
-  chk:["I can find the focus word in a question.","I can plan in three minutes: beginning, middle and end.","I know what to do if I get stuck."],
+  chk:["I can find the focus word in a question.","I can plan in eight minutes: beginning, middle and end.","I know what to do if I get stuck."],
   rhyme:"The question read, the answer planned: / go, thane, with the play in hand."}
 ];
 const S7AOS=[
@@ -716,7 +716,7 @@ function s7planHTML(){const f=S7.plan,P=S7PLAN[f];
 S7R.exam=()=>{const tot=S7SHAPE.length;
  return s7sec("m","glance","The question at a glance","What you will see on the day.",'<div class="s7glance"><div><span class="s7big">1</span><span>question on Macbeth</span></div><div><span class="s7big">30</span><span>marks for your ideas: AO1, AO2, AO3</span></div><div><span class="s7big">+4</span><span>marks for spelling, punctuation and grammar: AO4</span></div><div><span class="s7big">50</span><span>minutes or so, out of 1 hour 45</span></div></div><p class="s7p">It is in <b>Paper 1, Section A</b>. You get an extract from the play. You write about the extract <b>and</b> the whole play. The examiner marks your whole answer together.</p>')+
  s7sec("m","decode","Read the question","Before you plan, work out exactly what it asks.",'<div id="s7decbox">'+s7decHTML()+'</div>')+
- s7sec("m","plan","Plan in three minutes","Beginning, middle, end. That gives your answer a direction.",'<div id="s7planbox">'+s7planHTML()+'</div>')+
+ s7sec("m","plan","Plan in eight minutes","Beginning, middle, end. That gives your answer a direction.",'<div id="s7planbox">'+s7planHTML()+'</div>')+
  s7sec("m","shape","One shape for your answer","Short and clear beats long and lost.",'<ol class="s7shape">'+S7SHAPE.map((s,i)=>'<li style="--i:'+i+'"><b>'+s[0]+'</b><span class="mono">'+s[1]+'</span><span>'+esc(s[2])+'</span></li>').join("")+'</ol><div class="s7two"><div class="s7box"><p class="lab">A good opening</p><p>Across the play, Shakespeare presents Macbeth’s guilt as a punishment he cannot escape. At first it stops him sleeping, but later it turns into fear and more violence.</p></div><div class="s7box"><p class="lab">A good ending</p><p>Ultimately, Shakespeare shows that guilt punishes Macbeth from the inside, long before Macduff kills him.</p></div></div>')+
  s7sec("m","stuck","If you get stuck","Every one of these has happened to someone. Here is what to do.",'<ul class="s7stuck">'+S7STUCK.map(s=>'<li><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></li>').join("")+'</ul>')+
  s7sec("m","checkit","Check your answer","Three questions. If the answer is ‘no’, fix that first.",'<ol class="s7mini big"><li>Did I answer the question, using the focus word?</li><li>Did I explain my evidence, with ‘because’?</li><li>Did I connect to other parts of the play?</li></ol><p class="s7lab2">Working towards a 5? Also ask:</p><ol class="s7mini" start="4"><li>Did I explain one of Shakespeare’s choices?</li><li>Did I link to a bigger idea?</li></ol>')+
