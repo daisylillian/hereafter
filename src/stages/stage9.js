@@ -172,8 +172,26 @@ function lay9(){const m=mark9();
 function back9(){const m=mark9();if(!m)return;if(location.hash===m.h)return;location.hash=m.h;setTimeout(()=>scrollTo({top:m.y||0,behavior:"auto"}),350)}
 
 const _setView9=setView;
-function tabs9(){const t=$(".bar .tabs"),s=t&&t.querySelector('.tab[aria-selected="true"]');if(s&&t.scrollWidth>t.clientWidth)t.scrollLeft=s.offsetLeft-t.offsetLeft-(t.clientWidth-s.offsetWidth)/2}
-setView=function(v){const before=S.view;const r=_setView9.apply(this,arguments);if(S.view!==before){ribbon9();tabs9()}else ribbon9(false);return r};
+/* the phone menu: below 641px the masthead tabs fold into a Menu button. The panel is built once from the tabs, so the two cannot drift apart. */
+let MENU9=false,MENU9T=false;
+function menu9(){const m=$("#s9-menu"),tabs=$(".bar .tabs");if(!m||!tabs||MENU9)return;MENU9=true;
+ const gs=[[]];[...tabs.children].forEach(c=>{if(c.classList.contains("s9-sep"))gs.push([]);else if(c.matches(".tab[data-view]"))gs[gs.length-1].push(c)});
+ const nm=["The play","Revise","Write","Teach"],it=t=>'<li'+(t.hidden?' hidden':'')+'><button type="button" data-s9nav="'+t.dataset.view+'"><b>'+esc(t.textContent.trim())+'</b><span>'+esc(t.title||"")+'</span></button></li>';
+ let h='<button type="button" class="s9-top" data-s9nav="home"><b>Title page</b></button>';
+ gs.forEach((g,i)=>{if(g.length)h+='<div class="s9-mg"><p class="s9-mh" id="s9-mh-'+i+'">'+(nm[i]||"More")+'</p><ul aria-labelledby="s9-mh-'+i+'">'+g.map(it).join("")+'</ul></div>'});
+ h+='<div class="s9-mg"><p class="s9-mh" id="s9-mh-t">Tools</p><div class="s9-tl" role="group" aria-labelledby="s9-mh-t"><span class="seg" role="group" aria-label="Class"><button type="button" data-yr="9" aria-pressed="false">Year 9</button><button type="button" data-yr="10" aria-pressed="true">GCSE</button></span>'+
+  [["t-present","Present"],["t-recall","Recall"],["t-help","How to use"]].map(a=>'<button type="button" class="s9-tb" data-s9tool="'+a[0]+'" aria-pressed="false">'+a[1]+'</button>').join("")+'</div></div>';
+ m.innerHTML=h}
+function menuCur9(){const m=$("#s9-menu"),b=$("#s9-mb");if(!m||!b)return;
+ m.querySelectorAll("[data-s9nav]").forEach(x=>{const v=x.dataset.s9nav,t=v==="home"?null:$("#tab-"+v);if(t&&x.parentElement.tagName==="LI")x.parentElement.hidden=t.hidden;
+  if(v===S.view)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
+ m.querySelectorAll("[data-s9tool]").forEach(x=>{const t=$("#"+x.dataset.s9tool);if(t)x.setAttribute("aria-pressed",t.getAttribute("aria-pressed")||"false")});
+ m.querySelectorAll("[data-yr]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.yr===YR.get()));
+ const c=b.querySelector(".s9-mbc"),tab=$('.tab[data-view="'+S.view+'"]'),n=S.view==="home"?"Title page":S.view==="steps"?"Step by step":tab?tab.textContent.trim():"This page";
+ if(c&&c.lastChild)c.lastChild.textContent=n}
+function menuOpen9(on){const m=$("#s9-menu"),b=$("#s9-mb");if(!m||!b)return;if(on)menuCur9();m.hidden=!on;b.setAttribute("aria-expanded",on)}
+{const _ay9=applyYear;applyYear=function(){const r=_ay9.apply(this,arguments);menuCur9();return r}}
+setView=function(v){const before=S.view;const r=_setView9.apply(this,arguments);if(S.view!==before){ribbon9();menuOpen9(false)}else ribbon9(false);menuCur9();return r};
 
 /* the colophon */
 (function(){const f=document.querySelector("footer.colophon");if(!f)return;const crest=f.querySelector(".col-crest"),p=f.querySelector("p");
@@ -191,6 +209,10 @@ function eye9Click(){const l=$(".s9-live");if(l&&!calm()){l.classList.remove("bo
  if(++eye9<3)return;eye9=0;
  egg("eye","cauldron","Eye of newt","<blockquote>Eye of newt and toe of frog</blockquote><p>4.1. The witches chant in lines of four beats that start on the stress: <i>EYE of NEWT and TOE of FROG</i>. Macbeth and Duncan speak in five beats that start off the stress (da-DUM). The rhythm alone tells you who is not human.</p>")}
 document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;
+ if(t.closest("#s9-mb")){const m=$("#s9-menu");menuOpen9(!!m&&m.hidden);return}
+ const mn=t.closest("[data-s9nav]");if(mn){setView(mn.dataset.s9nav);window.scrollTo({top:0});menuOpen9(false);$("#s9-mb").focus();return}
+ const mt=t.closest("[data-s9tool]");if(mt){const o=$("#"+mt.dataset.s9tool);if(o){if(o.id==="t-help"){menuOpen9(false);$("#s9-mb").focus()}MENU9T=true;try{o.click()}finally{MENU9T=false}menuCur9()}return}
+ {const m=$("#s9-menu");if(m&&!m.hidden&&!MENU9T&&!t.closest("#s9-menu"))menuOpen9(false)}
  const kb=t.closest(".s9-kob");if(kb){const sec=kb.closest(".ko-sec");ko9open(sec,sec.classList.contains("s9-shut"));return}
  const ka=t.closest("[data-s9ko]");if(ka){document.querySelectorAll("#know-body .ko-sec").forEach(x=>ko9open(x,ka.dataset.s9ko==="1"));return}
  const mo=t.closest("[data-s9more]");if(mo){MORE9ALL[mo.dataset.s9more]=true;qb9();return}
@@ -201,6 +223,7 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Eleme
  if(t.closest(".s9-eye")){eye9Click();return}
  const dv=t.closest("[data-s9dev]");if(dv){if(!calm()){dv.classList.remove("undo");void dv.offsetWidth;dv.classList.add("undo")}
   egg("undone","hands","Undone","<blockquote>what’s done, is done.</blockquote><p>Lady Macbeth, 3.2: forget it, it is finished.</p><blockquote>What’s done, cannot be undone.</blockquote><p>Lady Macbeth, 5.1, asleep: the same words, but now they are a sentence she cannot escape, not a comfort.</p>")}});
+window.addEventListener("keydown",ev=>{const m=$("#s9-menu");if(ev.key==="Escape"&&m&&!m.hidden&&!document.querySelector("dialog[open]")){menuOpen9(false);$("#s9-mb").focus()}},true);
 document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target instanceof Element&&ev.target.closest(".s9-eye")){ev.preventDefault();eye9Click()}});
 
 /* keep the reader's place when a new version of the page arrives */
@@ -210,5 +233,5 @@ document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev
   if(d.h&&d.h!==location.hash){try{history.replaceState(null,"",d.h);dispatchEvent(new HashChangeEvent("hashchange"))}catch(e){}}
   requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,d.y)))};
  try{H.ready?H.ready(go):go(H.data)}catch(e){}})();
-ribbon9();requestAnimationFrame(tabs9);
+ribbon9();menu9();menuCur9();
 

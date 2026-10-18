@@ -94,7 +94,7 @@ Four bugs found while building the journeys, fixed one by one. Journeys now 12 o
 
 ## 16 Oct 2026: the safety net (Phase 4, tooling only, not published)
 Nothing pupils see changed. Playwright is pinned to 1.56.1.
-- `tools/check-journeys.mjs` (`npm run check:journeys`, also the last step of `npm run check`): 14 journey runs, 285 checks, using real clicks and key presses. It can also test any built page: `node tools/check-journeys.mjs <page.html>`. `window.__x` is used only to read state. Expected last line: `Journeys: 14 of 14 passed (… checks)`, with no known issue.
+- `tools/check-journeys.mjs` (`npm run check:journeys`, also the last step of `npm run check`): 24 journey runs, 643 checks, using real clicks and key presses. It can also test any built page: `node tools/check-journeys.mjs <page.html>`. `window.__x` is used only to read state. Expected last line: `Journeys: 24 of 24 passed (… checks)`, with no known issue.
 - **Known issues:** the `KNOWN` array in that file holds issues that still reproduce. They are reported with `!` and never counted as failures. When one is fixed, the run says so: remove its entry.
 - `tools/shots.mjs` (`npm run shots`) renders all 29 illustrations, still (reduced motion) and frame (animations paused at 1.5 s), and compares them with `dist/hereafter.html` at HEAD, rendered in the same browser. Options: `--ref <rev>` (another revision), `--file <page.html>` (any built page), `--out <dir>` (where images go). Changed scenes get `<id>-<mode>-before|after|diff.png`. Exit codes: 0 no change, 1 changed, 2 error. `tools/png.mjs` is its PNG reader and differ. Baselines are not stored.
 - `.github/workflows/check.yml` runs `npm run verify`, `npm run check` and `npm run check:savedwork` on pushes to main and on pull requests.

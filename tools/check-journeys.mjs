@@ -37,6 +37,20 @@ const open = page => page.evaluate(() => [...document.querySelectorAll("dialog[o
 const activeId = page => page.evaluate(() => document.activeElement?.id || null);
 const page_ = page => page.evaluate(() => { const e = document.querySelector("#s7-body .s7page"); return e ? e.dataset.page : null; });
 
+// Below 641px the tabs fold into a Menu button: nav() clicks the tab where it shows, and otherwise goes through the Menu. year() does the same for the Year 9 / GCSE switch.
+const menuOpen = page => page.getAttribute("#s9-mb", "aria-expanded").then(v => v === "true");
+const nav = async (page, v) => {
+  if (await page.isVisible("#tab-" + v)) { await page.click("#tab-" + v); return; }
+  if (!(await menuOpen(page))) await page.click("#s9-mb");
+  await page.click(`[data-s9nav="${v}"]`);
+};
+const year = async (page, y) => {
+  const sel = `.yearbox [data-yr="${y}"]`;
+  if (await page.isVisible(sel)) { await page.click(sel); return; }
+  if (!(await menuOpen(page))) await page.click("#s9-mb");
+  await page.click(`.s9-menu [data-yr="${y}"]`);
+};
+
 // One fresh context per journey run, so no saved work leaks between them.
 async function run(name, opts, fn) {
   runs++; const before = failures;
@@ -65,7 +79,7 @@ async function j1(page, calm) {
     await page.click("#t-display"); await page.click("#t-calm"); await page.click("#t-display");
     ok(await page.evaluate(() => document.documentElement.dataset.calm) === "1", "Calm is on (<html data-calm=\"1\">)");
   }
-  await page.click("#tab-read"); await page.click('.rd-sc[data-rsc="2"]'); await settle(page);
+  await nav(page, "read"); await page.click('.rd-sc[data-rsc="2"]'); await settle(page);
   ok(await hashIs(page, "#read-1.3"), "scene index opens #read-1.3");
   ok(await text(page, "#rd-title") === "The witches greet Macbeth and Banquo", "scene title: " + await text(page, "#rd-title"));
   ok(await store(page, "lf-read") === "1.3", "lf-read remembers 1.3");
@@ -109,7 +123,7 @@ async function j1(page, calm) {
   await page.goBack(); await settle(page); ok(await hashIs(page, "#read-1.3") && await until(page, () => document.getElementById("rd-title")?.textContent.trim() === "The witches greet Macbeth and Banquo"), "back again: the scene, right title");
   await page.goForward(); ok(await hashIs(page, "#e3"), "forward: #e3");
   // my quotations
-  await page.click("#tab-quotes"); await page.click('[data-qv="mine"]');
+  await nav(page, "quotes"); await page.click('[data-qv="mine"]');
   ok((await text(page, '[data-qv="mine"]')).endsWith(" 1"), "My quotations tab counts 1");
   const q = await text(page, "#qv-main");
   ok(q.includes("Where hast thou been, sister?") && q.includes("1.3.1"), "saved line listed with its reference");
@@ -314,8 +328,8 @@ async function j6(page) {
 // ---------- J7: a deep-linked scene is remembered; a gloss near the bottom of a phone screen ----------
 async function j7(page) {
   ok(await store(page, "lf-read") === "2.2", "a deep link to #read-2.2 sets lf-read");
-  await page.click("#home-btn"); await page.reload(); await page.waitForSelector("#tab-read");
-  await page.click("#tab-read");
+  await page.click("#home-btn"); await page.reload(); await page.waitForSelector("#tab-read", { state: "attached" });
+  await nav(page, "read");
   const T22 = await page.evaluate(() => window.__x.PLAY[window.__x.SCI["2.2"]].t);
   ok(await hashIs(page, "#read-2.2") && await until(page, t => document.getElementById("rd-title")?.textContent.trim() === t, T22), "after a reload the Play tab reopens 2.2");
   // tap mode: put a glossed word 40px above the bottom edge, then click it
@@ -337,12 +351,13 @@ async function j7(page) {
 }
 
 // ---------- J8: the visible Search control, and search results in context ----------
-// Baseline .bar heights (origin/main, version 61, fonts blocked as in this run, height 900): 196.6 px at 1360 and above, 237 at 1355 down to 1280, 279.5 at 1200 down to 981, 368 at 390. The control may not make the bar taller.
+// Baseline .bar heights (origin/main, version 61, fonts blocked as in this run, height 900): 196.6 px at 1360 and above, 237 at 1355 down to 1280, 279.5 at 1200 down to 981, 368 at 390 (before the phone Menu; with it 215 at 390, fonts blocked). The control may not make the bar taller.
 const BAR_BASE = [[1440, 196.6], [1400, 196.6], [1380, 196.6], [1366, 196.6], [1360, 196.6], [1355, 237], [1345, 237], [1280, 237], [1200, 279.5], [1100, 279.5], [981, 279.5]];
 async function j8(page) {
-  const w = page.viewportSize().width, base = w >= 1000 ? 237 : 368;
+  const w = page.viewportSize().width, base = w >= 1000 ? 237 : 215;
   const bh = await page.evaluate(() => document.querySelector(".bar").getBoundingClientRect().height);
   ok(bh <= base + 2, `the toolbar is no taller than before at ${w}px (${bh.toFixed(1)} px, baseline ${base})`);
+  if (w < 641) ok(bh <= 368 - 100, `on a phone the toolbar is at least 100px lower than the old 368px (${bh.toFixed(1)} px)`);
   const b = await page.evaluate(() => { const e = document.getElementById("t-search"); return { pill: e.classList.contains("srch-pill"), pop: e.getAttribute("aria-haspopup"), keys: e.getAttribute("aria-keyshortcuts"), name: e.textContent.replace(/\s+/g, " ").trim(), hint: getComputedStyle(e.querySelector(".srch-hint")).display, kbd: getComputedStyle(e.querySelector("kbd")).display, svg: getComputedStyle(e.querySelector("svg")).display }; });
   ok(b.pill && b.pop === "dialog" && b.keys === "/", "the Search button is a pill that announces a dialogue and the / shortcut");
   ok(w >= 1200 && w <= 1344 ? b.hint !== "none" && b.kbd !== "none" : b.hint === "none" && b.kbd === "none", `the hint and the / key show only from 1200 to 1344px, where they fit on the same row (${w}px)`);
@@ -450,7 +465,7 @@ async function j8(page) {
   await page.click(".srch-more");
   ok(await until(page, () => document.getElementById("wh-in")?.value === "that") && !(await open(page)).length, "it opens the Word hunt with “that” in the box, and search has closed");
   // Year 9: the lines of the play are still searchable, but not the GCSE extracts
-  await page.click('[data-yr="9"]');
+  await year(page, 9);
   await search("extract");
   ok(await page.evaluate(() => ![...document.querySelectorAll("#srch-res [data-sgo]")].some(e => /^extract:|^view:extract$/.test(e.dataset.sgo))), "Year 9: “extract” offers no extract results");
   await search("sleep");
@@ -692,6 +707,95 @@ async function j10(page, calm) {
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at the end");
 }
 
+// ---------- J11: the phone menu (below 641px the tabs fold into a Menu button) ----------
+async function j11(page, o) {
+  const w = page.viewportSize().width, h = page.viewportSize().height, phone = w < 641;
+  const shut = async () => (await page.isHidden("#s9-menu")) && await page.getAttribute("#s9-mb", "aria-expanded") === "false";
+  if (o.calm) {
+    await page.click("#t-display"); await page.click("#t-calm"); await page.click("#t-display");
+    ok(await page.evaluate(() => document.documentElement.dataset.calm) === "1", "Calm is on");
+  }
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${w}px`);
+  if (!phone) {   // wide screens are untouched: the tab row stays, and there is no Menu
+    ok(await page.isHidden("#s9-mb") && await page.isHidden("#s9-menu"), "1280px: no Menu button and no menu panel");
+    ok(await page.evaluate(() => getComputedStyle(document.querySelector(".bar .tabs")).display !== "none" && [...document.querySelectorAll(".bar .tab")].every(t => t.offsetParent)), "1280px: the whole tab row shows");
+    ok(await page.isVisible(".yearbox") && await page.isVisible("#t-recall") && await page.isVisible("#t-present") && await page.isVisible("#t-help"), "1280px: Class, Present, Recall and How to use stay in the toolbar");
+    ok(await page.evaluate(() => document.querySelector(".bar").getBoundingClientRect().height) <= 239, "1280px: the bar is no taller than before");
+    return;
+  }
+  // 1. closed: the tab row is gone, the button says where you are
+  ok(await page.evaluate(() => getComputedStyle(document.querySelector(".bar .tabs")).display) === "none", "the tab row is hidden");
+  ok(await page.isVisible("#s9-mb") && await page.evaluate(() => document.getElementById("s9-mb").getBoundingClientRect().height >= 44), "the Menu button shows and is at least 44px tall");
+  ok(await page.evaluate(() => document.getElementById("s9-mb").textContent.replace(/\s+/g, " ").trim()) === "Menu, now on Title page", "its name says Menu and where you are: " + await text(page, "#s9-mb"));
+  ok(await page.getAttribute("#s9-mb", "aria-controls") === "s9-menu" && await shut(), "closed: aria-expanded is false and the panel is hidden");
+  ok(await page.evaluate(() => document.querySelector(".s9-qs-mini").getBoundingClientRect().bottom <= innerHeight), `Start here shows on the first screen at ${w}x${h}`);
+  ok(await page.evaluate(() => document.querySelector(".bar").getBoundingClientRect().height) <= 260, "the bar is about 215px tall, not 368px");
+  // 2. open
+  await page.click("#s9-mb");
+  ok(await page.getAttribute("#s9-mb", "aria-expanded") === "true" && await page.isVisible("#s9-menu"), "Menu opens the panel and says aria-expanded true");
+  ok(await activeId(page) === "s9-mb", "focus stays on the Menu button");
+  const g = await page.evaluate(() => [...document.querySelectorAll("#s9-menu .s9-mh")].map(e => { const u = e.parentElement.querySelector("ul,[role=group]"); return [e.textContent, u.getAttribute("aria-labelledby") === e.id]; }));
+  ok(JSON.stringify(g.map(x => x[0])) === JSON.stringify(["The play", "Revise", "Write", "Teach", "Tools"]) && g.every(x => x[1]), "groups: " + g.map(x => x[0]).join(", ") + ", each list labelled by its heading");
+  const items = await page.evaluate(() => ({ menu: [...document.querySelectorAll("#s9-menu [data-s9nav]")].map(e => e.dataset.s9nav).filter(v => v !== "home"), tabs: [...document.querySelectorAll(".bar .tab[data-view]")].map(e => e.dataset.view), first: document.querySelector("#s9-menu").firstElementChild.dataset.s9nav }));
+  ok(items.menu.length === items.tabs.length && items.tabs.every(v => items.menu.filter(m => m === v).length === 1), "every tab appears once in the menu (" + items.menu.length + ")");
+  ok(items.first === "home" && await page.evaluate(() => document.querySelector('#s9-menu [data-s9nav="home"]').getAttribute("aria-current")) === "page", "Title page comes first and is the current page");
+  ok(await page.evaluate(() => [...document.querySelectorAll("#s9-menu [data-s9nav]")].every(e => e.getBoundingClientRect().height >= 44)), "every menu item is at least 44px tall");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "open: no sideways scroll");
+  // 3. keyboard
+  await page.keyboard.press("Tab");
+  ok(await page.evaluate(() => document.activeElement?.dataset.s9nav) === "home", "Tab from Menu reaches the first item");
+  await page.keyboard.press("Tab");
+  ok(await page.evaluate(() => document.activeElement?.dataset.s9nav) === "timeline", "and the next Tab the one after");
+  // 4. choose
+  await page.click('#s9-menu [data-s9nav="read"]');
+  ok(await hashIs(page, "#read-1.1") || (await page.evaluate(() => location.hash)).startsWith("#read-"), "choosing Play opens the Play view: " + await page.evaluate(() => location.hash));
+  ok(await until(page, () => !document.getElementById("view-read").hidden), "the Play view shows");
+  ok(await shut(), "choosing closes the panel");
+  ok(await activeId(page) === "s9-mb", "and focus returns to the Menu button");
+  ok(await page.evaluate(() => scrollY) === 0, "and the page is at the top");
+  ok(await page.evaluate(() => document.getElementById("s9-mb").textContent.replace(/\s+/g, " ").trim()) === "Menu, now on Play", "the button now says: " + await text(page, "#s9-mb"));
+  await page.click("#s9-mb");
+  ok(await page.evaluate(() => [...document.querySelectorAll('#s9-menu [aria-current="page"]')].map(e => e.dataset.s9nav).join()) === "read", "only Play is marked as the current page");
+  // 5. Escape, and a click outside
+  await page.keyboard.press("Escape");
+  ok(await shut() && await activeId(page) === "s9-mb", "Escape closes the panel and focus is on the Menu button");
+  await page.click("#s9-mb"); await page.click("#t-display");
+  ok(await shut(), "a click outside closes the panel");
+  await page.click("#t-display");
+  // 6. the tools: Year, Recall, How to use
+  await page.click("#s9-mb");
+  await page.click('#s9-menu [data-yr="9"]');
+  ok(await store(page, "lf-year") === "9" && await page.evaluate(() => document.documentElement.dataset.year) === "9", "Year 9 in the menu sets the class");
+  ok(await page.getAttribute('#s9-menu [data-yr="9"]', "aria-pressed") === "true" && await page.getAttribute('#s9-menu [data-yr="10"]', "aria-pressed") === "false", "the menu's Year buttons show Year 9 as pressed");
+  ok(await page.isHidden('#s9-menu [data-s9nav="extract"]') && await page.isHidden('#s9-menu [data-s9nav="plan"]'), "Year 9: Extract and Plan are left out of the menu, as they are from the tabs");
+  ok(await page.isVisible("#s9-menu"), "the panel stays open while you set the class");
+  await page.click('#s9-menu [data-yr="10"]');
+  ok(await page.isVisible('#s9-menu [data-s9nav="extract"]'), "GCSE brings Extract back");
+  await page.click('#s9-menu [data-s9tool="t-recall"]');
+  ok(await page.getAttribute("#t-recall", "aria-pressed") === "true" && await page.getAttribute('#s9-menu [data-s9tool="t-recall"]', "aria-pressed") === "true", "Recall works from the menu and shows as pressed");
+  await page.click('#s9-menu [data-s9tool="t-recall"]');
+  ok(await page.getAttribute("#t-recall", "aria-pressed") === "false", "and switches off again");
+  await page.click('#s9-menu [data-s9tool="t-help"]');
+  ok((await open(page)).length === 1 && await shut(), "How to use opens its dialogue and the panel closes");
+  await page.keyboard.press("Escape");
+  ok(!(await open(page)).length, "Escape closes the dialogue");
+  // 7. no data-s7 on any ancestor; no animation or transition
+  ok(await page.evaluate(() => { for (let e = document.getElementById("s9-menu"); e; e = e.parentElement) if ([...e.attributes].some(a => a.name.startsWith("data-s7"))) return false; return true; }), "no data-s7… attribute on the menu or any ancestor");
+  await page.click("#s9-mb");
+  const mo = await page.evaluate(() => { const all = [document.getElementById("s9-mb"), document.getElementById("s9-menu"), ...document.querySelectorAll("#s9-menu *")]; const bad = all.filter(e => { const c = getComputedStyle(e); return c.animationName !== "none" || c.transitionDuration.split(",").some(d => parseFloat(d) > 0); }); return { n: all.length, bad: bad.length, anim: document.getElementById("s9-menu").getAnimations({ subtree: true }).length }; });
+  ok(mo.bad === 0 && mo.anim === 0, `no animation or transition on the menu (${mo.n} parts checked)`);
+  // 8. Step by step has its own navigation: the Menu is not shown
+  await page.evaluate(() => { location.hash = "#steps"; });
+  ok(await until(page, () => document.documentElement.dataset.sbs === "1") && await page.isHidden("#s9-mb") && await page.isHidden("#s9-menu"), "in Step by step the Menu button and panel are hidden");
+  // 9. home again: Start here still on the first screen
+  await page.evaluate(() => { location.hash = "#home"; });
+  ok(await until(page, () => !document.getElementById("view-home").hidden && !document.documentElement.dataset.sbs), "home opens");
+  await page.evaluate(() => scrollTo(0, 0)); await settle(page);
+  const qb = await page.evaluate(() => document.querySelector(".s9-qs-mini").getBoundingClientRect().bottom);
+  ok(qb <= h, `Start here still fits on the first screen at ${w}x${h} (bottom ${Math.round(qb)})`);
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at the end");
+}
+
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
@@ -715,6 +819,11 @@ await run("J9 place marker (1280px, reduced motion and Calm)", { hash: "#read-1.
 await run("J10 select words in the play (1280px)", { hash: "#read-1.4", permissions: ["clipboard-read", "clipboard-write"] }, p => j10(p, false));
 await run("J10 select words in the play (390px)", { hash: "#read-1.4", viewport: { width: 390, height: 844 }, permissions: ["clipboard-read", "clipboard-write"] }, p => j10(p, false));
 await run("J10 select words in the play (1280px, reduced motion and Calm)", { hash: "#read-1.4", rm: "reduce", permissions: ["clipboard-read", "clipboard-write"] }, p => j10(p, true));
+
+await run("J11 phone menu (390px)", { hash: "#home", viewport: { width: 390, height: 844 } }, p => j11(p, {}));
+await run("J11 phone menu (360x640)", { hash: "#home", viewport: { width: 360, height: 640 } }, p => j11(p, {}));
+await run("J11 phone menu (390px, reduced motion and Calm)", { hash: "#home", viewport: { width: 390, height: 844 }, rm: "reduce" }, p => j11(p, { calm: true }));
+await run("J11 wide screens keep the tab row (1280px)", { hash: "#home" }, p => j11(p, {}));
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));
