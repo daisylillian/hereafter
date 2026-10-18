@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI,LINES,LBS};\n" + MARK);
+html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
 const FILE = join(dir, "test.html");
@@ -219,6 +219,10 @@ async function j4(page) {
   ok(await page.evaluate(q => document.querySelector(q).getBoundingClientRect().bottom <= innerHeight, q), "all the quick starts are on the first screen");
   await page.click(q + ' [data-home="view:know"]');
   ok(await hashIs(page, "#know"), "quick start: Revise for a test opens #know");
+  await page.click("#home-btn"); await page.waitForSelector(".s9-qs:visible"); q = await qv();
+  ok(await page.isVisible(q + " [data-s9soon]") && (await text(page, q + " [data-s9soon] b")) === "I have a test soon", "quick start: I have a test soon is offered after Revise for a test");
+  await page.click(q + " [data-s9soon]");
+  ok(await hashIs(page, "#know") && await page.evaluate(() => window.__x.KR.mode === "soon") && await until(page, () => !!document.querySelector("#kr-main .s9-soon")), "quick start: I have a test soon opens the Organiser with the Test soon session");
   await page.click("#home-btn"); await page.waitForSelector(".s9-qs:visible"); q = await qv();
   await page.click(q + ' [data-s9qs="1.1"]');
   ok(await hashIs(page, "#read-1.1"), "quick start: Begin the play opens #read-1.1");
@@ -796,6 +800,91 @@ async function j11(page, o) {
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at the end");
 }
 
+// ---------- J12: I have a test soon ----------
+async function j12(page) {
+  const w = page.viewportSize().width;
+  // seed: 3.1 and 2.4 and 4.1 Not yet, 4.2 and 4.3 Shaky, 1.1 to 1.3 unmarked, every other event Confident; organiser marks break the ties
+  const X = await page.evaluate(() => {
+    const x = window.__x, ev = sc => x.evForScene(sc).id, conf = {};
+    x.EV.forEach(e => { conf[e.id] = 3; });
+    [1, 2, 3].forEach(i => delete conf[i]);
+    [ev("3.1"), ev("2.4"), ev("4.1")].forEach(i => { conf[i] = 1; }); [ev("4.2"), ev("4.3")].forEach(i => { conf[i] = 2; });
+    const kc = {}; x.KOQ[10].forEach(q => { if (q.sc === "3.1" || q.sc === "4.3") kc[q.n] = 1; else if (q.sc === "4.1") kc[q.n] = 3; });
+    localStorage.setItem("lf-conf", JSON.stringify(conf)); localStorage.setItem("lf-kc-10", JSON.stringify(kc)); localStorage.setItem("lf9-soon", "Redo 4.1 from memory");
+    return { ev31: ev("3.1"), ev24: ev("2.4"), exp: ["3.1", "2.4", "4.1", "4.3", "4.2"], t24: x.PLAY[x.SCI["2.4"]].t, idx24: x.EV.indexOf(x.evForScene("2.4")), unmarked: ["1.1", "1.2", "1.3"] };
+  });
+  await page.reload(); await page.waitForSelector("#t-help", { state: "attached" });
+  await page.evaluate(() => { location.hash = "#home"; }); await page.waitForSelector(".s9-qs:visible");
+  const qs = await page.evaluate(() => document.querySelector(".s9-qs-plate")?.offsetParent ? ".s9-qs-plate" : ".s9-qs-mini");
+  ok(await text(page, qs + " [data-s9soon] span") === "15 minutes: a Do Now, cover and recall, one next step" || w < 981, "the entry is I have a test soon, with its subtitle on the bookplate");
+  await page.click(qs + " [data-s9soon]");
+  ok(await hashIs(page, "#know") && await until(page, () => !!document.querySelector("#kr-main .s9-soon")), "the entry opens the Organiser with the session");
+  ok(await page.getAttribute('.kr-mode[data-krmode="soon"]', "aria-pressed") === "true", "the hub's Test soon button is pressed");
+  ok(await activeId(page) === "s9-soon-h" && (await text(page, "#s9-soon-h")).startsWith("1. Do Now"), "focus is on the step heading: " + await text(page, "#s9-soon-h"));
+  ok(await page.getAttribute('.s9-sdots [aria-current="step"]', "data-s9t") === "go:0", "the stage dots mark step 1");
+  // ranking
+  const R0 = await page.evaluate(() => { const z = window.__x.KR.soon, pos = id => z.rank.indexOf(id); return { top: z.rank.slice(0, 5), n: z.rank.length, unmarkedBeforeConfident: ["1.1", "1.2", "1.3"].every(u => pos(u) >= 5 && pos(u) < 8), dn: z.dn.map(d => d.sc) }; });
+  ok(JSON.stringify(R0.top) === JSON.stringify(X.exp), "ranking: Not yet first (tie broken by organiser marks), then Shaky: " + R0.top.join(", "));
+  ok(R0.n === 29 && R0.unmarkedBeforeConfident, "unmarked scenes come after Shaky and before every Confident one");
+  ok(JSON.stringify(R0.dn) === JSON.stringify(X.exp), "Do Now: one question from each of the five weakest scenes");
+  const q1 = await page.evaluate(() => [...document.querySelectorAll("#kr-main .dn-list > li")].map(li => [li.querySelector(".qz-kind").textContent.split(" · ")[1], li.querySelector(".qz-ask").textContent]));
+  ok(q1.length === 5 && await page.evaluate(q => q.every(([sc, t]) => window.__x.TQ[sc].dn.some(d => d[0] === t)), q1), "the five questions are Do Now questions for those scenes");
+  ok(await page.evaluate(() => !document.querySelector("#kr-main .dn-fb") && !document.querySelector("#kr-main .conf")), "answers and marks are hidden at first");
+  ok((await text(page, ".s9-soon-last")).includes("Redo 4.1 from memory"), "last session's line is shown at the top: " + await text(page, ".s9-soon-last"));
+  // reveal, then re-mark a scene
+  await page.click('[data-s9t="reveal"]');
+  ok(await page.evaluate(() => document.querySelectorAll("#kr-main .dn-fb").length) === 5 && await activeId(page) !== "s9-soon-h" && await page.evaluate(() => document.activeElement?.dataset.s9t) === "reveal", "Reveal shows five answers and focus stays on the button");
+  ok(await page.evaluate(() => document.querySelectorAll("#kr-main .conf").length) === 5 && await page.evaluate(() => getComputedStyle(document.querySelector("#kr-main .conf-note")).display) === "none", "each question offers the scene mark, without the note");
+  await page.click("#kr-main .dn-list > li:first-child .cf3");
+  ok(JSON.parse(await store(page, "lf-conf"))[X.ev31] === 3, "marking Confident writes lf-conf for 3.1");
+  // step 2
+  await page.click('[data-s9t="next"]');
+  ok(await activeId(page) === "s9-soon-h" && (await text(page, "#s9-soon-h")).startsWith("2. Cover and recall"), "Next: focus on the heading " + await text(page, "#s9-soon-h"));
+  const Q2 = await page.evaluate(() => window.__x.KR.soon.qs.map(n => { const q = window.__x.KOQ[10].find(x => x.n === n); return { n, sc: q.sc, t: q.q.replace(/ \/ /g, " ").replace(/\s+/g, "") }; }));
+  ok(Q2.length === 3 && JSON.stringify(Q2.map(q => q.sc)) === JSON.stringify(["3.1", "4.1", "4.3"]), "three quotations, one each from the weakest scenes that have them: " + Q2.map(q => q.sc).join(", "));
+  ok(await page.evaluate(() => [...document.querySelectorAll("#kr-main .kq")].every(k => k.querySelector(".cover[data-cover]") && k.querySelector("blockquote span[hidden]"))), "each quotation is behind the cover button");
+  const cov = await page.locator("#kr-main .kq .cover").count();
+  for (let i = 0; i < cov; i++) await page.click("#kr-main .kq .cover");
+  const shown = await page.evaluate(() => [...document.querySelectorAll("#kr-main .kq blockquote")].map(b => b.textContent.replace(/\s+/g, "").replace(/[‘’]/g, "")));
+  ok(await page.evaluate(([a, b]) => a.every((t, i) => t === b[i].t.replace(/[‘’]/g, "")), [shown, Q2]), "uncovered, they are the organiser quotations");
+  ok((await page.evaluate(() => [...document.querySelectorAll("#kr-main .kq .mono")].map(e => e.textContent))).every((t, i) => t.endsWith(Q2[i].sc)), "each shows its speaker and scene");
+  await page.click(`#kr-main [data-kc="${Q2[0].n}:2"]`);
+  ok(JSON.parse(await store(page, "lf-kc-10"))[Q2[0].n] === 2, "the organiser mark writes lf-kc-10");
+  // memorise, then come back to the session
+  await page.click(`[data-s9t="mem:${Q2[1].n}"]`);
+  ok(await page.evaluate(() => window.__x.KR.mode === "mem" && !!document.querySelector("#kr-main .mem")) && (await text(page, "#kr-main .mem .qz-kind")).includes("Q" + Q2[1].n), "Memorise it opens Memorise on Q" + Q2[1].n);
+  await page.click('.kr-mode[data-krmode="soon"]');
+  ok(await until(page, () => !!document.querySelector("#kr-main .s9-soon")) && (await text(page, "#s9-soon-h")).startsWith("2. Cover and recall"), "the Test soon button returns to the session, still at step 2");
+  // step 3
+  await page.click('[data-s9t="next"]');
+  ok(await activeId(page) === "s9-soon-h" && (await text(page, "#s9-soon-h")).startsWith("3. Next step"), "Next: focus on the heading " + await text(page, "#s9-soon-h"));
+  const nx = await text(page, ".s9-soon-next");
+  ok(nx.includes("2.4 · " + X.t24) && nx.includes("Not yet"), "the next step names the first scene still Not yet or Shaky: " + nx.slice(0, 90));
+  ok(await page.getAttribute('.s9-soon [data-home^="go:"]', "data-home") === "go:" + X.idx24 && await page.getAttribute('.s9-soon [data-s9qs]', "data-s9qs") === "2.4", "with Open it on the timeline and Read it for 2.4");
+  ok(await page.getAttribute("#s9-soon-in", "maxlength") === "140" && await page.evaluate(() => !!document.querySelector('label[for="s9-soon-in"]')), "a labelled one-line box, 140 characters at most");
+  await page.fill("#s9-soon-in", "Learn the 2.4 omens");
+  ok(await store(page, "lf9-soon") === "Learn the 2.4 omens", "the line is kept in lf9-soon");
+  await page.click('[data-s9t="prev"]');
+  ok(await activeId(page) === "s9-soon-h" && (await text(page, "#s9-soon-h")).startsWith("2."), "Back: focus on the heading");
+  await page.click('[data-s9t="next"]'); await page.click('.s9-soon [data-s9qs="2.4"]');
+  ok(await hashIs(page, "#read-2.4"), "Read it opens 2.4 in the Play");
+  // next time
+  await page.reload(); await page.waitForSelector("#t-help", { state: "attached" });
+  await page.evaluate(() => { location.hash = "#home"; }); await page.waitForSelector(".s9-qs:visible");
+  await page.click(qs + " [data-s9soon]");
+  ok((await text(page, ".s9-soon-last")).includes("Learn the 2.4 omens"), "next time the line is shown at the top");
+  // nothing weak: Blurt is offered
+  await page.evaluate(() => { const c = {}; window.__x.EV.forEach(e => { c[e.id] = 3; }); localStorage.setItem("lf-conf", JSON.stringify(c)); });
+  await page.evaluate(() => { location.hash = "#home"; }); await page.waitForSelector(".s9-qs:visible");
+  await page.click(qs + " [data-s9soon]"); await page.click('[data-s9t="next"]'); await page.click('[data-s9t="next"]');
+  ok(await page.isVisible('.s9-soon [data-krmode="blurt"]') && !(await page.locator(".s9-soon [data-s9qs]").count()), "with every scene Confident, a Blurt is offered instead");
+  // the class changes: the session is rebuilt for it
+  await year(page, 9);
+  await page.click('[data-s9t="go:0"]');
+  ok(await page.evaluate(() => window.__x.KR.soon.y === 9 && window.__x.KR.soon.step === 0), "changing class rebuilds the session for Year 9");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll");
+}
+
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
@@ -824,6 +913,9 @@ await run("J11 phone menu (390px)", { hash: "#home", viewport: { width: 390, hei
 await run("J11 phone menu (360x640)", { hash: "#home", viewport: { width: 360, height: 640 } }, p => j11(p, {}));
 await run("J11 phone menu (390px, reduced motion and Calm)", { hash: "#home", viewport: { width: 390, height: 844 }, rm: "reduce" }, p => j11(p, { calm: true }));
 await run("J11 wide screens keep the tab row (1280px)", { hash: "#home" }, p => j11(p, {}));
+
+await run("J12 I have a test soon (1280px)", { hash: "#home" }, j12);
+await run("J12 I have a test soon (390px)", { hash: "#home", viewport: { width: 390, height: 844 } }, j12);
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));

@@ -300,7 +300,7 @@
   .s9-qs-plate{display:none}
   .s9-qs-mini{display:flex;flex-flow:row wrap;justify-content:center;gap:8px;max-width:440px;margin:8px auto 4px}
   .s9-qs-mini .mono{flex-basis:100%}
-  .s9-qs-mini .s9-qsb{flex:1 1 40%;min-height:44px;padding:8px}
+  .s9-qs-mini .s9-qsb{flex:1 1 28%;min-height:44px;padding:8px}
   .s9-qs-mini .s9-qsb.red{flex-basis:100%}
   .s9-qs-mini .s9-qsb:not(.red) span{display:none}
 }

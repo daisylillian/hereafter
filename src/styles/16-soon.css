@@ -1,0 +1,17 @@
+/* Test soon: a fifteen-minute session in the Organiser (src/features/testsoon.js) */
+#kr-main,.s9-sh{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--barh,120px) + 12px)}
+.s9-soon .cl-title{margin:6px 0 0;font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1.2}
+.s9-soon .cl-title small{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-left:6px}
+.s9-soon .cl-title:focus-visible{outline:2px solid var(--blood);outline-offset:3px}
+.s9-soon .conf-note{display:none}
+.s9-soon .conf{margin-top:10px}
+.s9-soon .ls-body{margin-top:8px}
+.s9-soon .kqs{margin-top:12px}
+.s9-soon-last{margin:10px 0 0;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
+.s9-soon-last .mono{display:block;font-style:normal;color:var(--ink-3)}
+.s9-soon-next{margin:14px 0 0;font-size:1.05rem;line-height:1.5}
+.s9-soon-in{margin:18px 0 0;display:flex;flex-direction:column;gap:6px}
+.s9-soon-in label{font-family:var(--f-display);font-size:1.05rem}
+.s9-soon-in .mono{display:block;color:var(--ink-3)}
+.s9-soon-in input{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--rule);border-radius:2px;padding:10px 12px;min-height:44px;width:100%;box-sizing:border-box}
+.s9-soon-in input:focus-visible{outline:2px solid var(--blood);outline-offset:2px}

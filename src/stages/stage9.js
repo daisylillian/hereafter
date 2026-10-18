@@ -157,7 +157,7 @@ function mark9HTML(){const m=mark9();return m?'<span class="mono">Your ribbon is
    below 981px a compact copy (mini) sits under the title, so they show on a phone's first screen. */
 function qs9HTML(mini){const r=lsGet("lf-read"),c=r&&r!==PLAY[0].id&&SCI[r]!=null,b=(a,t,s,on)=>'<button type="button" class="btn s9-qsb'+(on?' red':'')+'" '+a+'><b>'+t+(on?'<i class="sr-only"> (suggested)</i>':'')+'</b><span>'+esc(s)+'</span></button>';
  const cont=c?b('data-s9qs="'+r+'"',"Continue reading","Back to "+r+" · "+PLAY[SCI[r]].t,true):"";
- return '<nav class="s9-qs'+(mini?' s9-qs-mini':' s9-qs-plate')+'" aria-label="Quick starts"><span class="mono">Start here</span>'+cont+b('data-s9qs="'+PLAY[0].id+'"',"Begin the play","The play text from 1.1, with glosses on the hard words",!c)+b('data-home="view:know"',"Revise for a test","Test yourself with the knowledge organiser")+'</nav>'}
+ return '<nav class="s9-qs'+(mini?' s9-qs-mini':' s9-qs-plate')+'" aria-label="Quick starts"><span class="mono">Start here</span>'+cont+b('data-s9qs="'+PLAY[0].id+'"',"Begin the play","The play text from 1.1, with glosses on the hard words",!c)+b('data-home="view:know"',"Revise for a test","Test yourself with the knowledge organiser")+b('data-s9soon',"I have a test soon","15 minutes: a Do Now, cover and recall, one next step")+'</nav>'}
 function ribbon9(sway){const b=document.querySelector(".bar");if(!b)return;let r=b.querySelector(".s9-ribbon");
  if(!r){b.insertAdjacentHTML("beforeend",'<button type="button" class="s9-ribbon" aria-pressed="false"></button><span class="s9-kept" aria-hidden="true"></span>');r=b.querySelector(".s9-ribbon")}
  const m=mark9(),here=!!m&&m.h===location.hash&&S.view!=="home";
