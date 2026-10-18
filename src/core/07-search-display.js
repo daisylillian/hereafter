@@ -37,7 +37,7 @@ function renderSearch(){if(!SINDEX)SINDEX=buildIndex();const q=snorm($("#srch").
  const wq=new RegExp("(^| )"+qq.replace(/[.]/g,"\\.")+"( |$)"),rank=it=>{const t=it.tn||(it.tn=snorm(it.t).replace(/\s+/g," ").trim());return t===qq?0:wq.test(t)?1:t.startsWith(qq)?2:t.includes(qq)?3:words.every(w=>t.includes(w))?4:it.n.includes(qq)?5:6};res.forEach(it=>it.rk=rank(it));res.sort((a,b)=>a.rk-b.rk||ord(a.k)-ord(b.k));
  const n=res.length;res=res.slice(0,40);
  box.innerHTML=n?'<p class="mono srch-n">'+n+' result'+(n===1?"":"s")+(n>40?" · showing 40":"")+'</p>'+res.map(it=>{const inner='<span class="mono">'+esc(it.k)+'</span><b>'+esc(it.t)+'</b>'+(it.s?'<span class="srch-s">'+esc(it.s)+'</span>':"");return it.a==="none"?'<div class="srch-it srch-def">'+inner+'</div>':'<button type="button" class="srch-it" data-sgo="'+esc(it.a)+'">'+inner+'</button>'}).join(""):'<p class="srch-empty">Nothing found. Try a shorter word, or check the spelling.</p>'}
-function openSearch(){const d=$("#dlg-search");openDlg(d);const i=$("#srch");i.value="";renderSearch();setTimeout(()=>i.focus(),30)}
+function openSearch(q){const d=$("#dlg-search");openDlg(d);const i=$("#srch");i.value=typeof q==="string"?q:"";renderSearch();setTimeout(()=>{i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}},30)}
 function sGo(a){const [k,v,w]=String(a).split(":");const ds=$("#dlg-search"),shut=()=>{if(ds.open||ds.hasAttribute("open"))closeDlg(ds)},top=()=>window.scrollTo({top:0});
  if(k==="wk"){shut();w8setTool(W8TOOLS.some(t=>t[0]===v)?v:W8.tool,false);return}
  if(k==="s7"){shut();if(v==="q")s7go("quotes",{sub:w});else if(v==="x"){S7.x=w;S7.pass=1;S7.xp={picked:[],checked:false};s7go("extract:work",{sub:w})}else s7go(v+(w?":"+w:""));return}

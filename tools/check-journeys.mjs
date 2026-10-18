@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI};\n" + MARK);
+html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI,LINES,LBS};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
 const FILE = join(dir, "test.html");
@@ -336,6 +336,28 @@ async function j7(page) {
   ok(await page.evaluate(y => Math.abs(scrollY - y) < 4 && !document.getElementById("gpop").hidden, y0), "margin mode at 390px: the page stays put and the popover shows");
 }
 
+// ---------- J8: the visible Search control ----------
+// Baseline .bar heights (origin/main, version 61, fonts blocked as in this run): 237 px at 1280x900 and 368 px at 390x844. The control may not make the bar taller.
+async function j8(page) {
+  const w = page.viewportSize().width, base = w >= 1000 ? 237 : 368;
+  const bh = await page.evaluate(() => document.querySelector(".bar").getBoundingClientRect().height);
+  ok(bh <= base + 2, `the toolbar is no taller than before at ${w}px (${bh.toFixed(1)} px, baseline ${base})`);
+  const b = await page.evaluate(() => { const e = document.getElementById("t-search"); return { pill: e.classList.contains("srch-pill"), pop: e.getAttribute("aria-haspopup"), keys: e.getAttribute("aria-keyshortcuts"), name: e.textContent.replace(/\s+/g, " ").trim(), hint: getComputedStyle(e.querySelector(".srch-hint")).display, kbd: getComputedStyle(e.querySelector("kbd")).display, svg: getComputedStyle(e.querySelector("svg")).display }; });
+  ok(b.pill && b.pop === "dialog" && b.keys === "/", "the Search button is a pill that announces a dialogue and the / shortcut");
+  ok(w >= 1200 ? b.hint !== "none" && b.kbd !== "none" : b.hint === "none" && b.kbd === "none", `the hint and the / key show only on wide screens (${w}px)`);
+  ok(w > 640 ? b.svg !== "none" : b.svg === "none" && b.name.startsWith("Search"), w > 640 ? "the magnifier shows above 640px" : "on a phone the button keeps its plain footprint (no magnifier)");
+  // type-through: a character typed on the focused button opens search with it
+  await page.focus("#t-search"); await page.keyboard.press("b");
+  ok(await until(page, () => document.getElementById("dlg-search").open && document.activeElement.id === "srch"), "typing b on the Search button opens search with focus in the box");
+  ok(await page.inputValue("#srch") === "b", "the box holds exactly the typed character");
+  await page.keyboard.type("lood");
+  ok(await page.inputValue("#srch") === "blood", "typing carries on after it");
+  await page.keyboard.press("Escape"); await page.keyboard.press("Escape");
+  ok(!(await open(page)).length && await until(page, () => document.activeElement.id === "t-search"), "Escape closes search and focus returns to the Search button");
+  await page.focus("#t-search"); await page.keyboard.press("/");
+  ok(await until(page, () => document.getElementById("dlg-search").open) && await page.inputValue("#srch") === "", "/ on the button opens an empty box");
+}
+
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
@@ -348,6 +370,9 @@ await run("J4 reopens on Step by step", { init: () => { try { if (!localStorage.
 await run("J5 Step by step deep links", { hash: "#steps" }, j5);
 await run("J6 keyboard dialogues", { hash: "#home" }, j6);
 await run("J7 deep link and a gloss near the bottom (390px)", { hash: "#read-2.2", viewport: { width: 390, height: 844 } }, j7);
+
+await run("J8 search in context (1280px)", { hash: "#home" }, j8);
+await run("J8 search in context (390px)", { hash: "#home", viewport: { width: 390, height: 844 } }, j8);
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));

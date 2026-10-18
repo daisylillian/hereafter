@@ -216,6 +216,8 @@ document.addEventListener("keydown",ev=>{if($("#tour").hidden)return;ev.stopImme
  if(ev.key==="Escape")closeTour();else if(ev.key==="ArrowRight"){TOUR.i=Math.min(EV.length-1,TOUR.i+1);renderTour();tourTimer()}else if(ev.key==="ArrowLeft"){TOUR.i=Math.max(0,TOUR.i-1);renderTour();tourTimer()}else return;ev.preventDefault()},true);
 document.addEventListener("keydown",ev=>{
  if(ev.key==="Enter"&&ev.target.id==="srch"){const f=document.querySelector("#srch-res button.srch-it");if(f){ev.preventDefault();f.click()}return}
+ /* typing a character while the Search button has focus opens search with it ("/" and "?" keep their own shortcuts) */
+ if(ev.target.id==="t-search"&&ev.key.length===1&&ev.key!==" "&&ev.key!=="/"&&ev.key!=="?"&&!ev.isComposing&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey){ev.preventDefault();openSearch(ev.key);return}
  if(ev.target.closest("input,textarea,select")||document.querySelector("dialog[open]"))return;
  if(ev.key==="/"){ev.preventDefault();openSearch();return}
  if(ev.key==="?"){ev.preventDefault();renderHelp();return}

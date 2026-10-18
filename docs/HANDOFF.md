@@ -12,6 +12,14 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
+## 18 Oct 2026: visible Search control (Phase 5, in `src/`, not yet published)
+`#t-search` (`src/markup/02-header.html`) is now a pill that looks like a search box (`.srch-pill`, `src/styles/01-base.css`): magnifier and "Search" from 641px, plus the italic hint "a word, line or scene" and a `/` key cap from 1200px (the key cap is hidden on touch screens, `(hover:none)`). On phones it keeps its old plain footprint, so the first screen is unchanged; it stays hidden in Step by step (the `data-sbs` rule). It carries `aria-haspopup="dialog"` and `aria-keyshortcuts="/"`.
+- **Type-through:** with the Search button focused, one printable character (not space, `/` or `?`, which keep their own shortcuts, and not with Ctrl, Alt or Meta) opens search with that character in the box: `openSearch(q)` in `src/core/07-search-display.js`, keydown branch in `src/core/08-dialogs-control.js`.
+- **Toolbar height:** at 1280px and 390px the bar is exactly as tall as before (237 px and 368 px with fonts blocked). From about 1345px up the hint no longer fits on the first row, so the toolbar there takes two rows (about 40 px more; at 1280px and below it already did). If that matters, show `.srch-hint` only between 1200px and 1344px.
+- Journey J8 (`tools/check-journeys.mjs`, run at 1280px and 390px) covers the control; `window.__x` now also holds `LINES` and `LBS`.
+
+---
+
 ## 17 Oct 2026: title page quick starts (Phase 5, first item; published live as version 61, 17 Oct)
 The bookplate (`bind9` in `src/stages/stage9.js`) now has a **Start here** list from `qs9HTML()`, just under "Ex libris" and above "Who's reading?". Below 981px that copy is hidden and a compact one (`qs9HTML(true)`, `.s9-qs-mini`) sits in the folio just under the title (above the subtitle), so it is on the first screen of a 390×844 phone; on shorter phones (375×667) the tall masthead and toolbar still push it below. Neither copy prints. The first button is filled red (`.red`, with a hidden "(suggested)" for screen readers) as the suggested step:
 - **Continue reading** opens the Play tab at the last scene opened (`lf-read`), "Back to 3.4 · …". It is left out when there is none or it is 1.1. The quick-start click does not write `lf-read` itself (opening a scene by any route still does).
@@ -41,7 +49,7 @@ Four bugs found while building the journeys, fixed one by one. Journeys now 12 o
 
 ## 16 Oct 2026: the safety net (Phase 4, tooling only, not published)
 Nothing pupils see changed. Playwright is pinned to 1.56.1.
-- `tools/check-journeys.mjs` (`npm run check:journeys`, also the last step of `npm run check`): 12 journey runs, 203 checks, using real clicks and key presses. It can also test any built page: `node tools/check-journeys.mjs <page.html>`. `window.__x` is used only to read state. Expected last line: `Journeys: 12 of 12 passed (… checks)`, with no known issue.
+- `tools/check-journeys.mjs` (`npm run check:journeys`, also the last step of `npm run check`): 14 journey runs, 237 checks, using real clicks and key presses. It can also test any built page: `node tools/check-journeys.mjs <page.html>`. `window.__x` is used only to read state. Expected last line: `Journeys: 14 of 14 passed (… checks)`, with no known issue.
 - **Known issues:** the `KNOWN` array in that file holds issues that still reproduce. They are reported with `!` and never counted as failures. When one is fixed, the run says so: remove its entry.
 - `tools/shots.mjs` (`npm run shots`) renders all 29 illustrations, still (reduced motion) and frame (animations paused at 1.5 s), and compares them with `dist/hereafter.html` at HEAD, rendered in the same browser. Options: `--ref <rev>` (another revision), `--file <page.html>` (any built page), `--out <dir>` (where images go). Changed scenes get `<id>-<mode>-before|after|diff.png`. Exit codes: 0 no change, 1 changed, 2 error. `tools/png.mjs` is its PNG reader and differ. Baselines are not stored.
 - `.github/workflows/check.yml` runs `npm run verify`, `npm run check` and `npm run check:savedwork` on pushes to main and on pull requests.

@@ -944,6 +944,15 @@ html.foul{filter:invert(1) hue-rotate(180deg)}
 
 /* ---------- search, display, speech ---------- */
 .tog.plain::before{display:none}
+/* the Search control: looks like a search box, so pupils can find it. Phones keep the plain button, so the first screen is unchanged. */
+.srch-pill{background:var(--leaf);border-color:var(--ink-3)}
+.srch-pill svg{display:none;width:14px;height:14px;flex:none}
+.srch-pill .srch-hint,.srch-pill kbd{display:none}
+.srch-pill .srch-hint{font-family:var(--f-display);font-style:italic;font-size:.88rem;line-height:1;letter-spacing:0;text-transform:none;color:var(--ink-3)}
+.srch-pill kbd{font-family:var(--f-mono);font-size:.68rem;line-height:1.3;padding:0 6px;border:1px solid var(--ink-3);border-radius:3px;color:var(--ink-2);background:var(--paper)}
+@media (min-width:641px){.srch-pill svg{display:block}}
+@media (min-width:1200px){.srch-pill .srch-hint{display:inline}.srch-pill kbd{display:inline-block}}
+@media (hover:none){.srch-pill kbd{display:none!important}}
 .disp-wrap{position:relative;display:inline-flex}
 .disp-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:60;background:var(--leaf);color:var(--ink);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-5px;padding:16px;display:grid;gap:10px;width:280px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
 .disp-panel .mono{color:var(--ink-3)}
@@ -3912,7 +3921,7 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
     <span class="yearbox"><span class="seg-lab" id="yr-lab">Class</span><span class="seg" role="group" aria-labelledby="yr-lab"><button type="button" data-yr="9" aria-pressed="false">Year 9</button><button type="button" data-yr="10" aria-pressed="true">GCSE</button></span></span>
     <button type="button" class="tog" id="t-present" aria-pressed="false" title="Larger text for the board">Present</button>
     <button type="button" class="tog" id="t-recall" aria-pressed="false" title="Hide answers so you can test yourself">Recall</button>
-    <button type="button" class="tog plain" id="t-search" title="Search everything (press /)">Search</button>
+    <button type="button" class="tog plain srch-pill" id="t-search" aria-haspopup="dialog" aria-keyshortcuts="/"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.8 12.8 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><span class="srch-hint"> a word, line or scene</span><kbd aria-hidden="true">/</kbd></button>
     <button type="button" class="tog plain" id="t-full" data-s7exit title="Leave Step by step and open the full site">Full site</button>
     <span class="disp-wrap"><button type="button" class="tog plain" id="t-display" aria-expanded="false" aria-controls="display-panel">Display</button>
     <span class="disp-panel" id="display-panel" hidden><span class="mono">Display</span>
@@ -5696,7 +5705,7 @@ function renderSearch(){if(!SINDEX)SINDEX=buildIndex();const q=snorm($("#srch").
  const wq=new RegExp("(^| )"+qq.replace(/[.]/g,"\\.")+"( |$)"),rank=it=>{const t=it.tn||(it.tn=snorm(it.t).replace(/\s+/g," ").trim());return t===qq?0:wq.test(t)?1:t.startsWith(qq)?2:t.includes(qq)?3:words.every(w=>t.includes(w))?4:it.n.includes(qq)?5:6};res.forEach(it=>it.rk=rank(it));res.sort((a,b)=>a.rk-b.rk||ord(a.k)-ord(b.k));
  const n=res.length;res=res.slice(0,40);
  box.innerHTML=n?'<p class="mono srch-n">'+n+' result'+(n===1?"":"s")+(n>40?" · showing 40":"")+'</p>'+res.map(it=>{const inner='<span class="mono">'+esc(it.k)+'</span><b>'+esc(it.t)+'</b>'+(it.s?'<span class="srch-s">'+esc(it.s)+'</span>':"");return it.a==="none"?'<div class="srch-it srch-def">'+inner+'</div>':'<button type="button" class="srch-it" data-sgo="'+esc(it.a)+'">'+inner+'</button>'}).join(""):'<p class="srch-empty">Nothing found. Try a shorter word, or check the spelling.</p>'}
-function openSearch(){const d=$("#dlg-search");openDlg(d);const i=$("#srch");i.value="";renderSearch();setTimeout(()=>i.focus(),30)}
+function openSearch(q){const d=$("#dlg-search");openDlg(d);const i=$("#srch");i.value=typeof q==="string"?q:"";renderSearch();setTimeout(()=>{i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}},30)}
 function sGo(a){const [k,v,w]=String(a).split(":");const ds=$("#dlg-search"),shut=()=>{if(ds.open||ds.hasAttribute("open"))closeDlg(ds)},top=()=>window.scrollTo({top:0});
  if(k==="wk"){shut();w8setTool(W8TOOLS.some(t=>t[0]===v)?v:W8.tool,false);return}
  if(k==="s7"){shut();if(v==="q")s7go("quotes",{sub:w});else if(v==="x"){S7.x=w;S7.pass=1;S7.xp={picked:[],checked:false};s7go("extract:work",{sub:w})}else s7go(v+(w?":"+w:""));return}
@@ -6044,6 +6053,8 @@ document.addEventListener("keydown",ev=>{if($("#tour").hidden)return;ev.stopImme
  if(ev.key==="Escape")closeTour();else if(ev.key==="ArrowRight"){TOUR.i=Math.min(EV.length-1,TOUR.i+1);renderTour();tourTimer()}else if(ev.key==="ArrowLeft"){TOUR.i=Math.max(0,TOUR.i-1);renderTour();tourTimer()}else return;ev.preventDefault()},true);
 document.addEventListener("keydown",ev=>{
  if(ev.key==="Enter"&&ev.target.id==="srch"){const f=document.querySelector("#srch-res button.srch-it");if(f){ev.preventDefault();f.click()}return}
+ /* typing a character while the Search button has focus opens search with it ("/" and "?" keep their own shortcuts) */
+ if(ev.target.id==="t-search"&&ev.key.length===1&&ev.key!==" "&&ev.key!=="/"&&ev.key!=="?"&&!ev.isComposing&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey){ev.preventDefault();openSearch(ev.key);return}
  if(ev.target.closest("input,textarea,select")||document.querySelector("dialog[open]"))return;
  if(ev.key==="/"){ev.preventDefault();openSearch();return}
  if(ev.key==="?"){ev.preventDefault();renderHelp();return}
