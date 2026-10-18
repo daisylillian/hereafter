@@ -507,6 +507,189 @@ async function j9(page, calm) {
   await page.emulateMedia({ media: "print" });
   ok(await page.evaluate(() => getComputedStyle(document.querySelector(".rd-where")).display) === "none", "in print the marker is not shown");
   await page.emulateMedia({ media: "screen" });
+  // a line reached by Shift+Tab, or by a search, stays clear of the toolbar and the place marker (and of the whole-line bar)
+  await page.evaluate(() => { location.hash = "#read-1.3"; }); await page.waitForSelector("#rd-text .rl"); await settle(page);
+  const clear = () => page.evaluate(() => { const barh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barh")) || 0, a = document.activeElement, r = a.getBoundingClientRect(), rb = document.querySelector("#rd-bar"); return { barh, top: r.top, bottom: r.bottom, h: innerHeight, rbTop: rb && !rb.hidden ? rb.getBoundingClientRect().top : null, isRl: a.classList.contains("rl"), r: a.dataset.r }; });
+  const rowsN = await page.evaluate(() => document.querySelectorAll("#rd-text .rl").length);
+  await page.evaluate(() => document.querySelectorAll("#rd-text .rl")[80].focus());
+  await page.evaluate(() => { const r = document.querySelectorAll("#rd-text .rl")[79].getBoundingClientRect(); const bh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barh")) || 0; scrollTo({ top: scrollY + r.top - bh - 4, behavior: "instant" }); }); await settle(page);
+  await page.keyboard.press("Shift+Tab"); await settle(page); await page.waitForTimeout(150);
+  let c = await clear();
+  ok(rowsN > 100 && c.isRl && c.r !== undefined, "Shift+Tab lands on a line mid-1.3 (" + rowsN + " lines, data-r " + c.r + ")");
+  ok(c.top >= c.barh + 30 - 1, `the line reached by Shift+Tab is clear of the toolbar and place marker (top ${Math.round(c.top)}, needs ${Math.round(c.barh + 30)})`);
+  // select a line (opens the whole-line bar), put the next line under the bar, and Tab onto it
+  await page.evaluate(() => { const e = document.querySelectorAll("#rd-text .rl")[80]; e.focus(); }); await page.keyboard.press("Enter"); await until(page, () => document.documentElement.classList.contains("has-sel"));
+  await page.evaluate(() => { const r = document.querySelectorAll("#rd-text .rl")[81].getBoundingClientRect(); scrollTo({ top: scrollY + r.bottom - innerHeight + 4, behavior: "instant" }); }); await settle(page);
+  await page.evaluate(() => document.querySelectorAll("#rd-text .rl")[80].focus({ preventScroll: true })); await page.keyboard.press("Tab"); await settle(page); await page.waitForTimeout(150);
+  c = await clear();
+  ok(c.isRl && c.rbTop != null && c.bottom <= c.rbTop + 1, `a line reached by Tab stays above the whole-line bar (bottom ${Math.round(c.bottom)}, bar top ${Math.round(c.rbTop)})`);
+  await page.keyboard.press("Escape"); await page.evaluate(() => document.activeElement && document.activeElement.blur());
+  // a search jump to a line in the middle of the scene
+  const tgt = await page.evaluate(() => { const B = window.__x.LBS[window.__x.PLAY.findIndex(s => s.id === "1.3")], L = B[Math.floor(B.length * 0.6)]; return { ri: L.ri, q: L.p.split(" ").slice(0, 6).join(" ") }; });
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await settle(page);
+  await page.click("#t-search"); await page.fill("#srch", tgt.q);
+  await until(page, () => !!document.querySelector("#srch-res .srch-line"));
+  const hitSel = `#srch-res .srch-line[data-sgo$=":${tgt.ri}"]`;
+  const has = await page.$(hitSel);
+  if (has) await page.click(hitSel); else await page.click("#srch-res .srch-line");
+  await until(page, () => !document.getElementById("dlg-search").open);
+  await until(page, ri => { const e = document.querySelector('#rd-text .rl[data-r="' + ri + '"]'); return !!e && e.getBoundingClientRect().top < innerHeight; }, tgt.ri);   // the jump scrolls a moment after the scene draws
+  await settle(page); await page.waitForTimeout(300);
+  const j = await page.evaluate(([ri]) => { const e = document.querySelector('#rd-text .rl[data-r="' + ri + '"]'), barh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barh")) || 0, rb = document.querySelector("#rd-bar"); return { top: e.getBoundingClientRect().top, barh, h: innerHeight, flash: e.classList.contains("flash"), inView: e.getBoundingClientRect().bottom <= innerHeight }; }, [tgt.ri]);
+  ok(has != null && j.top >= j.barh + 30 - 1 && j.inView, `a search jump puts the line clear of the toolbar and place marker (top ${Math.round(j.top)}, needs ${Math.round(j.barh + 30)}${has ? "" : "; target line not first result"})`);
+}
+
+// ---------- J10: select words in the play (#rd-pick) ----------
+async function j10(page, calm) {
+  const w = page.viewportSize().width, narrow = w <= 640;
+  if (calm) {
+    await page.click("#t-display"); await page.click("#t-calm"); await page.click("#t-display");
+    ok(await page.evaluate(() => document.documentElement.dataset.calm) === "1", "Calm is on");
+  }
+  await page.waitForSelector("#rd-text .rl");
+  const pickState = () => page.evaluate(() => {
+    const e = document.querySelector("#rd-pick"), bar = document.querySelector(".bar").getBoundingClientRect();
+    if (!e) return { shown: false, nsel: document.querySelectorAll("#rd-text .rl.sel").length, rbHidden: !document.querySelector("#rd-bar") || document.querySelector("#rd-bar").hidden };
+    const r = e.getBoundingClientRect(), cs = getComputedStyle(e), shown = !e.hidden && cs.visibility !== "hidden" && cs.display !== "none" && r.width > 0;
+    const g = getSelection(), sr = g.rangeCount && !g.isCollapsed ? [...g.getRangeAt(0).getClientRects()].filter(x => x.width > 0) : [];
+    return { shown, top: r.top, bottom: r.bottom, left: r.left, right: r.right, barBottom: bar.bottom, vw: innerWidth, vh: innerHeight, hs: document.documentElement.scrollWidth > innerWidth,
+      selTop: sr.length ? sr[0].top : null, selBottom: sr.length ? sr[sr.length - 1].bottom : null, nsel: document.querySelectorAll("#rd-text .rl.sel").length,
+      rbHidden: !document.querySelector("#rd-bar") || document.querySelector("#rd-bar").hidden, role: e.getAttribute("role"), label: e.getAttribute("aria-label"),
+      btns: [...e.querySelectorAll("button[data-rdp]")].map(b => b.dataset.rdp + ":" + b.textContent.trim()), z: cs.zIndex, pos: cs.position, trans: cs.transitionDuration };
+  });
+  // select the exact words in a line of the scene, through a Range over its text nodes
+  const selectWords = (phrase, nth, ds, de) => page.evaluate(([phrase, nth, ds, de]) => {
+    const rows = [...document.querySelectorAll("#rd-text .rl .rt")].filter(rt => rt.textContent.includes(phrase)), rt = rows[nth || 0];
+    if (!rt) return false;
+    rt.scrollIntoView({ block: "center", behavior: "instant" });
+    const tw = document.createTreeWalker(rt, NodeFilter.SHOW_TEXT), nodes = []; let n, full = "";
+    while ((n = tw.nextNode())) { nodes.push([n, full.length]); full += n.nodeValue; }
+    const i = full.indexOf(phrase), j = i + phrase.length, find = (o, end) => nodes.find(([nd, s]) => end ? o > s && o <= s + nd.nodeValue.length : o >= s && o < s + nd.nodeValue.length);
+    const a = find(i, false), b = find(j, true), r = document.createRange();
+    r.setStart(a[0], i - a[1] + (ds || 0)); r.setEnd(b[0], j - b[1] + (de || 0));
+    const g = getSelection(); g.removeAllRanges(); g.addRange(r); return true;
+  }, [phrase, nth, ds, de]);
+  const collapse = async () => { await page.evaluate(() => getSelection().removeAllRanges()); await page.waitForTimeout(350); };
+  await page.evaluate(() => { location.hash = "#read-1.4"; }); await page.waitForSelector("#rd-text .rl"); await settle(page);
+  // 1. words in one line
+  ok(await selectWords("Stars, hide your fires"), "a Range is built over “Stars, hide your fires” in 1.4");
+  await page.waitForTimeout(300);
+  let p = await pickState();
+  ok(p.shown && p.role === "toolbar" && /Act 1 Scene 4/.test(p.label || ""), "the selection toolbar shows, role=toolbar, labelled with act and scene (" + p.label + ")");
+  ok(p.top >= p.barBottom + 30 - 0.5, `it sits at least 30px under the toolbar (top ${Math.round(p.top)}, bar ends ${Math.round(p.barBottom)})`);
+  ok(p.left >= 0 && p.right <= p.vw && p.top >= 0 && p.bottom <= p.vh && !p.hs, "it is fully inside the viewport and there is no sideways scroll");
+  ok(p.pos === "absolute" && p.z === "75" && p.trans.split(",").every(x => parseFloat(x) === 0), `it is absolute, z-index ${p.z}, with no transition`);
+  const coarse = await page.evaluate(() => matchMedia("(pointer:coarse)").matches);
+  ok(coarse ? p.top >= p.selBottom : p.bottom <= p.selTop + 1 || p.top >= p.selBottom, `placed ${p.bottom <= p.selTop + 1 ? "above" : "below"} the selection (${coarse ? "coarse pointer: below expected" : "fine pointer: above expected when there is room"}; selection ${Math.round(p.selTop)}–${Math.round(p.selBottom)}, toolbar ${Math.round(p.top)}–${Math.round(p.bottom)})`);
+  ok(!coarse ? p.bottom <= p.selTop + 1 : true, "with a fine pointer it is above the selection");
+  ok(p.nsel === 0 && p.rbHidden, "no whole line is selected and the whole-line bar is hidden");
+  ok(["copy", "save"].every(k => p.btns.some(b => b.startsWith(k + ":"))) && !p.btns.some(b => b.startsWith("find")), "buttons for several words: Copy with reference, Save (no Find): " + p.btns.join(" | "));
+  // Copy
+  await page.click('#rd-pick [data-rdp="copy"]');
+  ok(await until(page, () => /Copied/.test(document.querySelector('#rd-pick [data-rdp="copy"]').textContent)), "Copy with reference reads Copied");
+  const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => null);
+  ok(clip === "‘Stars, hide your fires’ (Macbeth, 1.4)", "clipboard holds ‘Stars, hide your fires’ (Macbeth, 1.4): " + clip);
+  p = await pickState(); ok(p.shown && p.nsel === 0, "the toolbar and the words stay selected after Copy (selection survives a button press)");
+  // Save
+  await page.click('#rd-pick [data-rdp="save"]');
+  ok(await until(page, () => document.querySelector('#rd-pick [data-rdp="save"]').textContent.trim() === "Saved"), "Save reads Saved");
+  let mine = JSON.parse(await store(page, "lf-mine") || "[]");
+  ok(mine.length === 1 && mine[0].t === "Stars, hide your fires" && mine[0].ref === "1.4" && mine[0].sc === "1.4" && /macbeth/i.test(mine[0].sp), "lf-mine[0] is { t: Stars, hide your fires, ref 1.4 } " + JSON.stringify(mine[0]));
+  await page.click('#rd-pick [data-rdp="save"]'); await page.waitForTimeout(100);
+  ok(JSON.parse(await store(page, "lf-mine") || "[]").length === 1, "saving the same words again does not add a duplicate");
+  // Collapse
+  await collapse(); p = await pickState();
+  ok(!p.shown && p.rbHidden, "collapsing the selection hides the toolbar");
+  // Escape
+  await selectWords("Stars, hide your fires"); await page.waitForTimeout(300);
+  ok((await pickState()).shown, "selected again, the toolbar is back");
+  await page.evaluate(() => [...document.querySelectorAll("#rd-text .rl")].find(x => x.textContent.includes("Stars, hide your fires")).focus({ preventScroll: true }));
+  await page.keyboard.press("Escape"); await page.waitForTimeout(100);
+  ok(!(await pickState()).shown, "Escape hides it");
+  await collapse();
+  // 1b. a drag that starts and ends inside words gives whole words, never part-words
+  ok(await selectWords("Stars, hide", 0, 2, -2), "a Range from inside “Stars” to inside “hide”"); await page.waitForTimeout(300);
+  await page.click('#rd-pick [data-rdp="copy"]');
+  const clipW = await page.evaluate(() => navigator.clipboard.readText()).catch(() => null);
+  ok(clipW === "‘Stars, hide’ (Macbeth, 1.4)", "a drag from inside “Stars” to inside “hide” copies whole words: " + clipW);
+  await collapse();
+  // 1c. Learn lines: no toolbar when the selection touches a hidden row
+  await page.selectOption("#rd-cue", "macbeth"); await settle(page);
+  const hid = await page.evaluate(() => { const h = document.querySelector("#rd-text .rl.cue-hide"); if (!h) return false; const rows = [...document.querySelectorAll("#rd-text .rl")], i = rows.indexOf(h), a = rows.slice(0, i).reverse().find(x => !x.classList.contains("cue-hide") && x.querySelector(".rt") && x.querySelector(".rt").textContent.trim().length > 4) || h;
+    h.scrollIntoView({ block: "center", behavior: "instant" }); const r = document.createRange(); r.setStart(a.querySelector(".rt"), 0); r.setEnd(h.querySelector(".rt"), h.querySelector(".rt").childNodes.length); const g = getSelection(); g.removeAllRanges(); g.addRange(r); return a !== h ? "across" : "inside"; });
+  ok(!!hid, "Learn lines as Macbeth hides some of his lines in 1.4, and a Range touches one (" + hid + ")");
+  await page.waitForTimeout(400);
+  ok(!(await pickState()).shown, "with Learn lines on, a selection that touches a hidden line shows no toolbar");
+  await collapse(); await page.selectOption("#rd-cue", ""); await settle(page);
+  // 2. one word: Find
+  ok(await selectWords("fires"), "a Range over the word “fires”"); await page.waitForTimeout(300);
+  p = await pickState();
+  ok(p.shown && p.btns.some(b => b.startsWith("find:") && /fires/.test(b)), "one word of 3+ letters offers Find: " + p.btns.join(" | "));
+  await page.click('#rd-pick [data-rdp="find"]');
+  ok(await until(page, () => window.__x.S.view === "quotes" && !!document.querySelector("#wh-in")), "Find opens the quotations view (Word hunt)");
+  ok(await until(page, () => { const i = document.querySelector("#wh-in"); return i && i.value === "fires"; }), "the Word hunt box holds “fires”");
+  ok(!(await pickState()).shown, "the toolbar is gone with the view");
+  await page.evaluate(() => { location.hash = "#read-1.4"; }); await page.waitForSelector("#rd-text .rl"); await settle(page);
+  // 3. a glossed word
+  const gl = await page.evaluate(() => { const g = [...document.querySelectorAll("#rd-text .rl .gw")].find(x => x.getBoundingClientRect().height < 40); return g ? g.textContent.trim() : null; });
+  ok(!!gl, "the scene has a glossed word: " + gl);
+  if (gl) {
+    await page.evaluate(g => { const b = [...document.querySelectorAll("#rd-text .rl .gw")].find(x => x.textContent.trim() === g); b.scrollIntoView({ block: "center", behavior: "instant" }); const r = document.createRange(); r.selectNodeContents(b); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }, gl);
+    await page.waitForTimeout(300); p = await pickState();
+    const gb = p.btns.find(b => b.startsWith("gloss:"));
+    ok(p.shown && !!gb && gb.includes("‘" + gl + "’"), "a glossed word offers “Gloss: ‘" + gl + "’”: " + p.btns.join(" | "));
+    if (gb) { await page.click('#rd-pick [data-rdp="gloss"]'); ok(await until(page, () => { const g = document.querySelector("#gpop"); return g && !g.hidden; }), "pressing it shows the gloss popover"); await page.keyboard.press("Escape"); }
+    await collapse();
+  }
+  // 4. mouse drag and double-click do not start whole-line selection
+  await page.evaluate(() => { const rts = [...document.querySelectorAll("#rd-text .rl .rt")].filter(x => x.textContent.trim().length > 30 && !x.querySelector(".gw")); rts[2].scrollIntoView({ block: "center", behavior: "instant" }); rts[2].closest(".rl").dataset.dragme = "1"; });
+  await settle(page);
+  const rect = await page.evaluate(() => { const rt = document.querySelector("[data-dragme] .rt"), r = document.createRange(); r.selectNodeContents(rt); const rs = r.getClientRects(), a = rs[0];
+    const tn = rt.firstChild, m = /[A-Za-z]{5,}/.exec(tn.nodeValue), wr = document.createRange(); wr.setStart(tn, m.index); wr.setEnd(tn, m.index + m[0].length); const wb = wr.getBoundingClientRect();
+    return { x1: a.left + 2, x2: a.left + Math.min(a.width - 2, 160), y: a.top + a.height / 2, wx: wb.left + wb.width / 2, wy: wb.top + wb.height / 2 }; });
+  await page.mouse.move(rect.x1, rect.y); await page.mouse.down(); await page.mouse.move((rect.x1 + rect.x2) / 2, rect.y, { steps: 4 }); await page.mouse.move(rect.x2, rect.y, { steps: 4 }); await page.mouse.up();
+  await page.waitForTimeout(350); p = await pickState();
+  ok(p.shown && p.nsel === 0 && p.rbHidden, "a mouse drag across a line shows the toolbar and does not select the whole line or open the bar");
+  await collapse();
+  await page.mouse.click(rect.x1 + 1, rect.y); await page.waitForTimeout(150);
+  ok((await pickState()).nsel === 1, "a plain click on a line still selects the whole line (bar opens)");
+  await page.keyboard.press("Escape"); await collapse();
+  await page.mouse.dblclick(rect.wx, rect.wy); await page.waitForTimeout(400); p = await pickState();
+  ok(p.nsel === 0 && p.rbHidden, "double-clicking a word does not select the whole line");
+  ok(p.shown, "double-clicking a word shows the toolbar");
+  await collapse(); await page.evaluate(() => { getSelection().removeAllRanges(); document.querySelector("[data-dragme]")?.removeAttribute("data-dragme"); });
+  // 5. keyboard: Tab to the toolbar, Escape back
+  await selectWords("Stars, hide your fires"); await page.waitForTimeout(300);
+  await page.evaluate(() => { const rt = [...document.querySelectorAll("#rd-text .rl")].find(x => x.textContent.includes("Stars, hide your fires")); rt.focus({ preventScroll: true }); });
+  await page.keyboard.press("Tab");
+  ok(await page.evaluate(() => document.activeElement.closest("#rd-pick") && document.activeElement.matches("[data-rdp]")), "Tab from the line moves focus to the first toolbar button");
+  await page.keyboard.press("ArrowRight");
+  ok(await page.evaluate(() => document.activeElement.dataset.rdp === "save" || document.activeElement.dataset.rdp === "copy"), "arrow keys move between buttons");
+  await page.keyboard.press("Shift+Tab");
+  ok(await page.evaluate(() => document.activeElement.classList.contains("rl") && document.activeElement.textContent.includes("Stars, hide your fires")), "Shift+Tab returns focus to the line where the selection starts");
+  await page.keyboard.press("Tab"); await page.keyboard.press("Tab");
+  ok(await page.evaluate(() => !!document.activeElement.closest("#rd-text")), "a second Tab from the toolbar keeps focus in the reader, not the page or skip link");
+  await page.keyboard.press("Tab"); await page.keyboard.press("Escape"); await page.waitForTimeout(100);
+  ok(!(await pickState()).shown && await page.evaluate(() => document.activeElement.classList.contains("rl")), "Escape hides the toolbar and focus returns to the line");
+  await collapse();
+  // 6. whole-line route: Enter on a line, then Copy with reference
+  await page.evaluate(() => { const rl = [...document.querySelectorAll("#rd-text .rl")].find(x => x.textContent.includes("Stars, hide your fires")); rl.scrollIntoView({ block: "center", behavior: "instant" }); rl.focus({ preventScroll: true }); });
+  await page.keyboard.press("Enter"); await until(page, () => document.documentElement.classList.contains("has-sel"));
+  ok(await page.evaluate(() => /Copy with reference/.test(document.querySelector('#rd-bar [data-rb="copy"]').textContent)), "the whole-line bar's button reads “Copy with reference”");
+  await page.click('#rd-bar [data-rb="copy"]'); await page.waitForTimeout(200);
+  const clip2 = await page.evaluate(() => navigator.clipboard.readText()).catch(() => null);
+  ok(/^‘.+’ \([A-Za-z ,]+, 1\.4\)$/.test(clip2 || "") && !/\d\.\d+\.\d/.test(clip2 || ""), "whole-line copy is ‘…’ (Speaker, 1.4) with no line numbers: " + clip2);
+  ok(!(await pickState()).shown, "the selection toolbar is not shown for whole-line selection");
+  // 7. a whole-line save, then the same words from the toolbar, are one saved quotation
+  await page.evaluate(() => localStorage.removeItem("lf-mine"));
+  await page.click('#rd-bar [data-rb="save"]'); await page.waitForTimeout(100);
+  ok(JSON.parse(await store(page, "lf-mine") || "[]").length === 1, "the whole-line bar saved one quotation");
+  await page.evaluate(() => { const rt = [...document.querySelectorAll("#rd-text .rl")].find(x => x.textContent.includes("Stars, hide your fires")).querySelector(".rt"), r = document.createRange(); r.selectNodeContents(rt); const g = getSelection(); g.removeAllRanges(); g.addRange(r); });
+  await page.waitForTimeout(350);
+  await page.click('#rd-pick [data-rdp="save"]'); await page.waitForTimeout(150);
+  mine = JSON.parse(await store(page, "lf-mine") || "[]");
+  ok(mine.length === 1, "saving the same line from the toolbar after the whole-line bar does not add a duplicate (" + mine.length + ": " + mine.map(m => m.t + "|" + m.ref).join(" ; ") + ")");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at the end");
 }
 
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
@@ -528,6 +711,10 @@ await run("J8 search in context (390px)", { hash: "#home", viewport: { width: 39
 await run("J9 place marker (1280px)", { hash: "#read-1.3" }, p => j9(p, false));
 await run("J9 place marker (390px)", { hash: "#read-1.3", viewport: { width: 390, height: 844 } }, p => j9(p, false));
 await run("J9 place marker (1280px, reduced motion and Calm)", { hash: "#read-1.3", rm: "reduce" }, p => j9(p, true));
+
+await run("J10 select words in the play (1280px)", { hash: "#read-1.4", permissions: ["clipboard-read", "clipboard-write"] }, p => j10(p, false));
+await run("J10 select words in the play (390px)", { hash: "#read-1.4", viewport: { width: 390, height: 844 }, permissions: ["clipboard-read", "clipboard-write"] }, p => j10(p, false));
+await run("J10 select words in the play (1280px, reduced motion and Calm)", { hash: "#read-1.4", rm: "reduce", permissions: ["clipboard-read", "clipboard-write"] }, p => j10(p, true));
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));

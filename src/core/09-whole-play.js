@@ -120,7 +120,7 @@ function renderRead(){
  if(R.decode)markOld();
  selBar();
  requestAnimationFrame(rdWhere);
- if(R.flash!=null){const el=document.querySelector('.rl[data-r="'+R.flash+'"]');R.flash=null;if(el){el.classList.add("flash");setTimeout(()=>{const top=el.getBoundingClientRect().top+window.scrollY-160;window.scrollTo({top,behavior:calm()?"auto":"smooth"})},30)}}
+ if(R.flash!=null){const el=document.querySelector('.rl[data-r="'+R.flash+'"]');R.flash=null;if(el){el.classList.add("flash");setTimeout(()=>{el.scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"})},30)}}
 }
 /* the place marker: act, scene and speaker, once the scene's text has scrolled under the toolbar. It shows labels only, never line text */
 function rdWhere(){
@@ -164,19 +164,23 @@ function selInfo(){const s=PLAY[R.si],rows=selRows().filter(([ri,r])=>r[0]==="v"
  let sp="",sps=new Set();for(let i=0;i<=rows[rows.length-1][0];i++){const r=s.r[i];if(r[0]==="s")sp=r[1].replace(/\s*[\[(].*$/,"");if(i>=rows[0][0]&&(r[0]==="v"||r[0]==="p"))sps.add(sp)}
  const lns=rows.map(([,r])=>r[2]).filter(Boolean);const ref=s.id+(lns.length?"."+lns[0]+(lns.length>1&&lns[lns.length-1]!==lns[0]?"–"+lns[lns.length-1]:""):"");
  return {rows,ref,sps:[...sps],text:rows.map(([,r])=>plain(r[1])).join(" / "),n:rows.length}}
+/* a copied quotation: the words, the speaker and the scene (no line numbers), as on the quotation bank cards */
+function refCopy(t,sp,sc){return "‘"+t+"’ ("+(sp?sp+", ":"")+sc+")"}
 function selBar(){let bar=$("#rd-bar");if(!bar){bar=document.createElement("div");bar.id="rd-bar";bar.className="rd-bar";bar.setAttribute("role","region");bar.setAttribute("aria-label","Selected lines");document.body.appendChild(bar)}
  const I=S.view==="read"?selInfo():null;if(!I){bar.hidden=true;document.documentElement.classList.remove("has-sel");return}
  document.documentElement.classList.add("has-sel");bar.hidden=false;
  bar.innerHTML='<div class="rb-in"><p><b>'+esc(I.ref)+'</b> · '+I.n+' line'+(I.n===1?"":"s")+' · '+esc(I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", "))+'<span class="rb-hint">Tap another line to extend.</span></p><div class="rb-acts">'+
- '<button type="button" class="small-btn" data-rb="copy">Copy</button>'+
+ '<button type="button" class="small-btn" data-rb="copy">Copy with reference</button>'+
+ (R.gloss!=="off"&&document.querySelector("#rd-text .rl.sel .gw")?'<button type="button" class="small-btn" data-rb="gloss">Gloss</button>':'')+
  ("speechSynthesis" in window?'<button type="button" class="small-btn" data-rb="listen">Listen</button>':'')+
  (I.n<=6?'<button type="button" class="small-btn" data-rb="explode">Explode it</button>':'')+
  (I.n<=6?'<button type="button" class="small-btn" data-rb="save">Save to my quotations</button>':'')+
  (I.n>=4?'<button type="button" class="small-btn red" data-rb="extract">Make it an exam extract</button>':'<span class="rb-tip mono">Select 4+ lines to make an extract</span>')+
  '<button type="button" class="small-btn" data-rb="clear" aria-label="Clear selection">×</button></div></div>'}
 function rbAction(a,btn){const I=selInfo();if(!I)return;const s=PLAY[R.si];
+ if(a==="gloss"){const ws=[...document.querySelectorAll("#rd-text .rl.sel .gw")];if(!ws.length)return;const i=(+btn.dataset.gi||0)%ws.length;btn.dataset.gi=i+1;ws[i].scrollIntoView({block:"center",behavior:"auto"});showGloss(ws[i]);return}
  if(a==="clear"){R.sel=null;renderRead();return}
- if(a==="copy"){copyText("‘"+I.text+"’ ("+I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", ")+", "+I.ref+")",btn);return}
+ if(a==="copy"){copyText(refCopy(I.text,I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", "),s.id),btn);return}
  if(a==="listen"){startListen(Math.min(R.sel.a,R.sel.b),Math.max(R.sel.a,R.sel.b));return}
  if(a==="save"){const M=getMine();if(!M.some(m=>m.t===I.text&&m.ref===I.ref)){M.unshift({t:I.text,sp:I.sps.join(", "),ref:I.ref,sc:s.id});setMine(M)}btn.textContent="Saved";setTimeout(()=>{if(btn.isConnected)btn.textContent="Save to my quotations"},1400);return}
  if(a==="explode"){explodeOwn(I.text,I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", ")+" · "+I.ref);return}
@@ -211,7 +215,7 @@ function startListen(a,b){stopListen();const s=PLAY[R.si];if(!("speechSynthesis"
  const q=[];let sp="all";for(let i=0;i<s.r.length;i++){const r=s.r[i];if(r[0]==="s")sp=spKey(r[1],s.id);if(i<a||i>b)continue;if(r[0]==="v"||r[0]==="p")q.push([i,plain(r[1]),sp])}
  LQ={q,k:0,si:R.si};R.listen=true;const t=document.querySelector("[data-rlisten]");if(t){t.setAttribute("aria-pressed","true");t.textContent="Stop"}speakNext()}
 function speakNext(){if(!LQ||LQ.si!==R.si||S.view!=="read"){stopListen();return}if(LQ.k>=LQ.q.length){stopListen();return}
- const [ri,t,sp]=LQ.q[LQ.k];document.querySelectorAll(".rl.speaking").forEach(e=>e.classList.remove("speaking"));const el=document.querySelector('.rl[data-r="'+ri+'"]');if(el){el.classList.add("speaking");const r=el.getBoundingClientRect();if(r.top<120||r.bottom>window.innerHeight-90)window.scrollTo({top:r.top+window.scrollY-window.innerHeight/3,behavior:calm()?"auto":"smooth"})}
+ const [ri,t,sp]=LQ.q[LQ.k];document.querySelectorAll(".rl.speaking").forEach(e=>e.classList.remove("speaking"));const el=document.querySelector('.rl[data-r="'+ri+'"]');if(el){el.classList.add("speaking");const r=el.getBoundingClientRect();if(r.top<(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barh"))||120)+44||r.bottom>window.innerHeight-90)window.scrollTo({top:r.top+window.scrollY-window.innerHeight/3,behavior:calm()?"auto":"smooth"})}
  const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v)u.voice=v;u.lang="en-GB";const pv=VOICE[sp]||[1,1];u.pitch=pv[0];u.rate=.92*pv[1];
  u.onend=()=>{if(!LQ)return;LQ.k++;speakNext()};u.onerror=()=>stopListen();try{speechSynthesis.speak(u)}catch(e){stopListen()}}
 function stopListen(){if(LQ){LQ=null}try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}R.listen=false;document.querySelectorAll(".rl.speaking").forEach(e=>e.classList.remove("speaking"));const t=document.querySelector("[data-rlisten]");if(t){t.setAttribute("aria-pressed","false");t.textContent="Listen"}}

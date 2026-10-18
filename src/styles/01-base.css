@@ -1131,6 +1131,8 @@ mark{background:var(--blood-wash);color:var(--blood);padding:0 2px;border-bottom
 .rd-tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:20px 0 6px;padding:12px 0;border-block:1px solid var(--rule)}
 .rd-where{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--barh,0px));z-index:30;height:0;visibility:hidden;opacity:0;transition:opacity .15s}
 .rd-where.on{visibility:visible;opacity:1}
+.rd-text .rl,.rd-text .gw{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--barh,120px) + 44px);scroll-margin-bottom:24px}
+html.has-sel .rd-text .rl,html.has-sel .rd-text .gw{scroll-margin-bottom:120px}
 .rd-where p{margin:0 calc(-1*clamp(20px,3.4vw,44px));padding:5px clamp(20px,3.4vw,44px);height:30px;box-sizing:border-box;background:var(--leaf,var(--paper));color:var(--ink);border-bottom:1px solid var(--rule);font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s}
 .rt-g{display:inline-flex;align-items:center;gap:8px}
 .rd-tools select{padding:6px 8px;font-size:.95rem}

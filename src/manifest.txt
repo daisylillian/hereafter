@@ -47,6 +47,7 @@ src/styles/13-bindery.css
 > </style>
 > <style id="swcss">
 src/styles/14-savedwork.css
+src/styles/15-pick.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -78,6 +79,7 @@ src/stages/stage6.js
 src/stages/stage7.js
 src/stages/stage8.js
 src/stages/stage9.js
+src/stages/stage10.js
 src/features/savedwork.js
 src/init.js
 > </script>
