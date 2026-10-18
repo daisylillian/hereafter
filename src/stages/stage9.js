@@ -212,7 +212,6 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Eleme
  if(t.closest("#s9-mb")){const m=$("#s9-menu");menuOpen9(!!m&&m.hidden);return}
  const mn=t.closest("[data-s9nav]");if(mn){setView(mn.dataset.s9nav);window.scrollTo({top:0});menuOpen9(false);$("#s9-mb").focus();return}
  const mt=t.closest("[data-s9tool]");if(mt){const o=$("#"+mt.dataset.s9tool);if(o){if(o.id==="t-help"){menuOpen9(false);$("#s9-mb").focus()}MENU9T=true;try{o.click()}finally{MENU9T=false}menuCur9()}return}
- {const m=$("#s9-menu");if(m&&!m.hidden&&!MENU9T&&!t.closest("#s9-menu"))menuOpen9(false)}
  const kb=t.closest(".s9-kob");if(kb){const sec=kb.closest(".ko-sec");ko9open(sec,sec.classList.contains("s9-shut"));return}
  const ka=t.closest("[data-s9ko]");if(ka){document.querySelectorAll("#know-body .ko-sec").forEach(x=>ko9open(x,ka.dataset.s9ko==="1"));return}
  const mo=t.closest("[data-s9more]");if(mo){MORE9ALL[mo.dataset.s9more]=true;qb9();return}
@@ -223,7 +222,12 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Eleme
  if(t.closest(".s9-eye")){eye9Click();return}
  const dv=t.closest("[data-s9dev]");if(dv){if(!calm()){dv.classList.remove("undo");void dv.offsetWidth;dv.classList.add("undo")}
   egg("undone","hands","Undone","<blockquote>what’s done, is done.</blockquote><p>Lady Macbeth, 3.2: forget it, it is finished.</p><blockquote>What’s done, cannot be undone.</blockquote><p>Lady Macbeth, 5.1, asleep: the same words, but now they are a sentence she cannot escape, not a comfort.</p>")}});
-window.addEventListener("keydown",ev=>{const m=$("#s9-menu");if(ev.key==="Escape"&&m&&!m.hidden&&!document.querySelector("dialog[open]")){menuOpen9(false);$("#s9-mb").focus()}},true);
+/* a click outside the Menu closes it. Capture phase on window, so it also runs before the handlers that stop the click (reading ruler, gloss words, covers, organiser modes) */
+window.addEventListener("click",ev=>{const t=ev.target,m=$("#s9-menu");if(!(t instanceof Element)||!m||m.hidden||MENU9T)return;if(!t.closest("#s9-menu")&&!t.closest("#s9-mb"))menuOpen9(false)},true);
+window.addEventListener("keydown",ev=>{const m=$("#s9-menu");if(ev.key==="Escape"&&m&&!m.hidden&&!document.querySelector("dialog[open]")){const inside=m.contains(document.activeElement);menuOpen9(false);if(inside)$("#s9-mb").focus()}},true);
+/* the Menu also closes when the window passes the phone width, and when the address changes */
+window.addEventListener("hashchange",()=>menuOpen9(false));
+{const mq=matchMedia("(max-width:640px)"),f=()=>menuOpen9(false);if(mq.addEventListener)mq.addEventListener("change",f);else if(mq.addListener)mq.addListener(f)}
 document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target instanceof Element&&ev.target.closest(".s9-eye")){ev.preventDefault();eye9Click()}});
 
 /* keep the reader's place when a new version of the page arrives */
