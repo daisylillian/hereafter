@@ -80,8 +80,8 @@
 
 ## Phase 5: Wayfinding and streamlining (P1) ◐
 *Partly done already: the Bindery groups the tabs into four, and the ribbon keeps your place.*
-- ☐ **Visible search everywhere.** A result opens the exact scene and line or quotation.
-- ☐ **Search results in context:** each result shows the speaker, act and scene, and the line before and after, so pupils can pick two uses of a word such as *sleep* and cite both. Exact word first; a helpful message when nothing is found. Extends the search above. (N19, U04) *from the idea files, 17 Oct*
+- ☑ **Visible search everywhere.** The toolbar's Search button is now a search-box pill (hint and `/` key cap on wide screens), typing on it opens search with that character, and a result opens the exact scene and line or quotation (bank quotations open the Play tab at the line they start in). Built 18 Oct, in `src/`, not yet published.
+- ☑ **Search results in context:** each result shows the speaker, act and scene, and the line before and after, so pupils can pick two uses of a word such as *sleep* and cite both. Exact word first; a helpful message when nothing is found. Extends the search above. (N19, U04) *from the idea files, 17 Oct*. Built 18 Oct (see `docs/HANDOFF.md`).
 - ☐ **A place marker in the play reader:** the current act, scene and speaker stay visible while reading a long scene, without covering the text or the vignette. (U02) *from the idea files, 17 Oct*
 - ☐ **Act for what you select:** selecting a passage offers Gloss / Save / Compare / Open in play, without leaving the page; normal copying still works. (U03) *from the idea files, 17 Oct*
 - ☐ **Copy with reference:** any line or quotation can be copied with its act and scene, for example "Stars, hide your fires" (1.4), ready to paste into notes. Act and scene only, as line numbers can be one out. *suggested by Claude, 17 Oct*
