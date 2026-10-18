@@ -24,7 +24,7 @@ function frTrace(t){return Object.assign({},t,{steps:t.steps.filter(s=>frIdOk(s.
 function frCited(label){let m=/Takes the crown/.test(label)?PLAY.length-1:-1;(String(label).match(/\b[1-5]\.[1-9]\b/g)||[]).forEach(x=>{if(SCI[x]!=null&&SCI[x]>m)m=SCI[x]});return m}
 function frSet(si){si=Math.max(0,Math.min(PLAY.length-1,si));lsSet("lf9-reach",PLAY[si].id);fr9S().all={}}
 /* opening the scene straight after the last one reached moves the reach on; a bigger jump does not (frJumpBar asks) */
-function frRead(si){if(frOn()&&si===frAt()+1)frSet(si)}
+function frRead(si){if(frRead.last===si)return;frRead.last=si;if(frOn()&&si===frAt()+1)frSet(si)}
 function frReadOn(){const n=frAt()+1;return n<PLAY.length?'<button type="button" class="btn red" data-sgo="readsc:'+PLAY[n].id+'">Read on: '+PLAY[n].id+'</button>':""}
 /* text and a Show it anyway button over content that is in the page but hidden (hidden, never blurred: blurred text still reaches screen readers) */
 function frCover(html,label,key,extra,attr){if(fr9S().show[key])return html;
@@ -48,7 +48,7 @@ function fr9Sync(){const b=document.querySelector("[data-fr9=toggle]"),w=documen
  if(!s.options.length)s.innerHTML=PLAY.map(p=>'<option value="'+p.id+'">Act '+p.a+', Scene '+p.s+'</option>').join("");
  s.value=PLAY[frAt()].id}
 function frRefresh(){fr9S().all={};renderAll(false);fr9Sync();try{menuCur9()}catch(e){}requestAnimationFrame(fitDisp)}
-function fr9Set(on){if(on===frOn())return;if(on){lsSet("lf9-first","1");lsSet("lf9-reach",PLAY[frAt()].id)}else lsSet("lf9-first","0");frRefresh()}
+function fr9Set(on){if(on===frOn())return;fr9S.s=null;if(on){lsSet("lf9-first","1");lsSet("lf9-reach",PLAY[frAt()].id)}else lsSet("lf9-first","0");frRefresh()}
 document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;let b;
  if((b=t.closest("[data-fr9show]"))){const cv=b.closest(".fr9-cv"),c=cv&&cv.querySelector(":scope > .fr9-in");if(!c)return;
   fr9S().show[b.dataset.fr9show]=1;cv.querySelector(":scope > .fr9-top").hidden=true;c.hidden=false;

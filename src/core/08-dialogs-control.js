@@ -85,7 +85,7 @@ function go(i,fromUser){
  else{renderAct();renderLeaf(true);updateThread(false);setHash()}
  scrollThread();
  announce("Scene "+EV[i].sc+": "+(frEvOk(EV[i])?EV[i].title:"not read yet"));
- if(fromUser){const h=$("#leaf .fr9-top > p")||$("#leaf-title");if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}}}
+ if(fromUser){const h=$("#leaf > .fr9-cv > .fr9-top > p")||$("#leaf-title");if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}}}
  if(fromUser){const lf=$("#leaf");const r=lf.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.7){const top=lf.getBoundingClientRect().top+window.scrollY-$(".bar").offsetHeight-12;window.scrollTo({top,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
 }
 function setTrace(type,id,toView){
