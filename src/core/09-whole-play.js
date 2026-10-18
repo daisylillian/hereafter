@@ -82,7 +82,7 @@ function readTools(s){const sps=[...new Set(LBS[R.si].filter(x=>x.sp!=="all").ma
  (tts?'<button type="button" class="tog" data-rlisten aria-pressed="'+R.listen+'" title="Read the scene aloud">'+(R.listen?"Stop":"Listen")+'</button>':'')+
  '</div>'}
 function renderRead(){
- try{document.documentElement.style.setProperty("--barh",($(".bar").getBoundingClientRect().height|0)+"px")}catch(e){}
+ try{syncBarH()}catch(e){}
  const s=PLAY[R.si];markScene(s.id);if(GSI!==R.si){GSC=glossSpans(s);GSI=R.si}
  const show=numShow(s),st=sceneStats(R.si),evs=evsForScene(s.id),xs=EXTRACTS.filter(x=>x.sc===s.id&&x.id<900);
  let sp="all",html="";const cueRows=new Set(),cueCues=new Set();
@@ -104,6 +104,7 @@ function renderRead(){
   '<header class="rd-top"><div><p class="lat">'+esc("Act "+ACTS[s.a-1].r+" · Scene "+s.s)+'</p><h3 id="rd-title" tabindex="-1">'+esc(s.t)+'</h3><p class="rd-sum">'+esc(s.sum)+'</p></div><div class="leafglyph" data-egg="'+scGlyph(s.id)+'">'+G(scGlyph(s.id))+'</div></header>'+vigHTML(s.id,"read")+(s.id==="5.1"?'<button type="button" class="spot" data-spot aria-label="A spot of blood on the page. Rub it out."></button>':"")+
   readTools(s)+
   (R.cue?'<div class="cue-bar"><p><b>'+esc(SPNAME[R.cue]||R.cue)+'</b>: '+cueDone+' of '+cueN+' lines revealed. Say each line aloud from its cue, then check.</p><div class="q-actions"><button type="button" class="btn red" data-cue-next>Reveal the next line</button><button type="button" class="btn" data-cue-all>Show all</button><button type="button" class="btn" data-cue-reset>Hide all again</button></div></div>':'')+
+  '<div class="rd-where" aria-hidden="true"><p></p></div>'+
   '<div class="rd-text'+(R.colour?" colour":"")+(R.gloss==="off"?" nogl":"")+'" id="rd-text">'+html+'</div>'+
   '<nav class="rd-turn" aria-label="Previous and next scene">'+(pv?'<button type="button" class="btn" data-rsc="'+(R.si-1)+'">← '+pv.id+' · '+esc(pv.t)+'</button>':'<span></span>')+(nx?'<button type="button" class="btn red" data-rsc="'+(R.si+1)+'">'+nx.id+' · '+esc(nx.t)+' →</button>':'<button type="button" class="btn" data-view-go="home">The end. Back to the title page</button>')+'</nav>'+
  '</article><aside class="rd-side">'+
@@ -118,7 +119,25 @@ function renderRead(){
  if(R.motif)markMotif();
  if(R.decode)markOld();
  selBar();
+ rdWhere();
  if(R.flash!=null){const el=document.querySelector('.rl[data-r="'+R.flash+'"]');R.flash=null;if(el){el.classList.add("flash");setTimeout(()=>{const top=el.getBoundingClientRect().top+window.scrollY-160;window.scrollTo({top,behavior:calm()?"auto":"smooth"})},30)}}
+}
+/* the place marker: act, scene and speaker, once the scene's text has scrolled under the toolbar. It shows labels only, never line text */
+function rdWhere(){
+ if(S.view!=="read")return;
+ const w=document.querySelector(".rd-where"),box=$("#rd-text");if(!w||!box)return;
+ const p=w.firstElementChild;if(!p)return;
+ const top=parseFloat(getComputedStyle(w).top),probe=(isNaN(top)?0:top)+(p.getBoundingClientRect().height||30);
+ const turn=document.querySelector(".rd-turn");
+ const on=box.getBoundingClientRect().top<probe&&!(turn&&turn.getBoundingClientRect().top<probe);
+ let sp="";
+ if(on){const rs=box.querySelectorAll(".rs");let lo=0,hi=rs.length-1,f=-1;
+  while(lo<=hi){const m=(lo+hi)>>1;if(rs[m].getBoundingClientRect().top<=probe){f=m;lo=m+1}else hi=m-1}
+  if(f>=0){let t="";for(const n of rs[f].childNodes){if(n.nodeName==="EM")break;t+=n.nodeType===3?n.nodeValue:(n.firstChild?n.firstChild.nodeValue:"")}sp=t.trim()}}
+ const key=R.si+"|"+sp;
+ if(w._k!==key){w._k=key;const s=PLAY[R.si];
+  p.innerHTML='<span class="l">'+esc("Act "+ACTS[s.a-1].r+" · Scene "+s.s)+'</span><span class="t"> · '+esc(s.t)+'</span>'+(sp?'<span class="w"> · '+esc(sp)+'</span>':"")}
+ if(w.classList.contains("on")!==on)w.classList.toggle("on",on);
 }
 function walkText(root,rx,wrap){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest(".rn,.sd,rt,ruby,mark")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
  nodes.forEach(n=>{const t=n.nodeValue;rx.lastIndex=0;let m,last=0,frag=null;while((m=rx.exec(t))){const pre=m[1]||"",w=m[2];const st=m.index+pre.length;if(!frag)frag=document.createDocumentFragment();frag.appendChild(document.createTextNode(t.slice(last,st)));frag.appendChild(wrap(w));last=st+w.length;if(!w.length)rx.lastIndex++}

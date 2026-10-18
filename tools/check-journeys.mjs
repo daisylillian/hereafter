@@ -456,6 +456,58 @@ async function j8(page) {
   ok(await page.evaluate(() => document.querySelectorAll("#srch-res .srch-line").length > 10), "Year 9: “sleep” still gives Line results");
 }
 
+// ---------- J9: the place marker in the play reader ----------
+async function j9(page, calm) {
+  const narrow = await page.evaluate(() => innerWidth <= 640);
+  if (calm) {
+    await page.click("#t-display"); await page.click("#t-calm"); await page.click("#t-display");
+    ok(await page.evaluate(() => document.documentElement.dataset.calm) === "1", "Calm is on");
+  }
+  await page.waitForSelector("#rd-text .rl");
+  const to = async (sel, off) => { await page.evaluate(([sel, off]) => { const r = document.querySelector(sel).getBoundingClientRect(); scrollTo({ top: r.top + scrollY - (off == null ? innerHeight / 2 : off), behavior: "instant" }); }, [sel, off]); await settle(page); await page.waitForTimeout(250); };
+  const mk = () => page.evaluate(() => {
+    const w = document.querySelector(".rd-where"), p = w.firstElementChild, r = p.getBoundingClientRect(), bar = document.querySelector(".bar").getBoundingClientRect();
+    const rss = [...document.querySelectorAll("#rd-text .rs")].filter(e => e.getBoundingClientRect().top <= r.bottom), last = rss[rss.length - 1];
+    const vig = [...document.querySelectorAll(".view:not([hidden]) .vig-svg")][0];
+    return { on: w.classList.contains("on"), vis: getComputedStyle(w).visibility, op: getComputedStyle(w).opacity, txt: p.textContent, w: p.querySelector(".w") ? p.querySelector(".w").textContent.replace(/^ · /, "") : "",
+      want: last ? last.firstChild.nodeValue.trim() : "", top: r.top, bottom: r.bottom, barBottom: bar.bottom, vigBottom: vig ? vig.getBoundingClientRect().bottom : null,
+      tVis: getComputedStyle(p.querySelector(".t")).display, hs: document.documentElement.scrollWidth > innerWidth, aria: w.getAttribute("aria-hidden"), z: getComputedStyle(w).zIndex };
+  });
+  ok(await page.evaluate(() => !!document.querySelector(".rd-page > .rd-where + #rd-text")), "the marker sits directly before the text, inside the leaf");
+  let m = await mk();
+  ok(m.aria === "true" && !m.on && m.vis === "hidden", "at the top of the scene the marker is hidden from view and from screen readers");
+  await to('#rd-text .rl[data-r="60"]'); m = await mk();
+  ok(m.on && m.vis === "visible" && m.op === "1", "scrolled into the scene, the marker shows");
+  ok(m.txt.includes("Act I · Scene 3"), "it names the act and scene: " + m.txt);
+  ok(m.w !== "" && m.w === m.want, `it names the speaker the text has reached: ${m.w}`);
+  ok(narrow ? Math.abs(m.top) < 2 : m.top >= m.barBottom - 1, `it sits ${narrow ? "at the top of the screen" : "under the toolbar"} (${Math.round(m.top)}, toolbar ends ${Math.round(m.barBottom)})`);
+  ok(m.vigBottom == null || m.vigBottom <= m.top + 1, "the illustration is not under it");
+  ok(narrow ? m.tVis === "none" : m.tVis !== "none", narrow ? "the scene title is dropped on a phone" : "the scene title is shown");
+  ok(!m.hs && Number(m.z) < 40, "no sideways scroll, and it stays below the toolbar (z-index " + m.z + ")");
+  // learn lines as Macbeth: the marker never shows hidden line text
+  await page.selectOption("#rd-cue", "macbeth"); await settle(page);
+  await to('#rd-text .rl:nth-of-type(40)'); await to('#rd-text .rl:nth-of-type(80)'); m = await mk();
+  const hidden = await page.evaluate(() => [...document.querySelectorAll("#rd-text .rl.cue-hide .rt")].map(e => e.textContent.trim()).filter(t => t.length > 3));
+  ok(hidden.length > 0, "learn-lines mode hides some lines");
+  ok(m.on && m.txt.includes("Act I · Scene 3") && m.w === m.want, "with Learn lines on, the marker still updates: " + m.txt);
+  ok(hidden.every(t => !m.txt.includes(t)), "and shows none of the hidden line text");
+  await page.selectOption("#rd-cue", ""); await settle(page);
+  // the next scene
+  await to('#rd-text .rl:nth-of-type(20)'); await to(".rd-turn", 10);
+  m = await mk(); const tt = await page.evaluate(() => document.querySelector(".rd-turn").getBoundingClientRect().top);
+  // on a tall window the page ends before the buttons can pass the marker: then it must at least stay clear of them
+  ok(tt < m.bottom ? !m.on : m.on && m.bottom <= tt + 1, `at the foot the marker is gone or clear of the Next scene buttons (buttons ${Math.round(tt)}, marker ends ${Math.round(m.bottom)}, ${m.on ? "on" : "off"})`);
+  await page.click(".rd-turn .btn.red"); await settle(page);
+  ok(await hashIs(page, "#read-1.4"), "the Next scene button opens #read-1.4");
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await settle(page); await page.waitForTimeout(150); m = await mk();
+  ok(!m.on && m.vis === "hidden", "back at the top of the new scene the marker is off");
+  await to('#rd-text .rl:nth-of-type(30)'); m = await mk();
+  ok(m.on && m.txt.includes("Scene 4") && !m.txt.includes("Scene 3"), "reading on, it says Scene 4: " + m.txt);
+  await page.emulateMedia({ media: "print" });
+  ok(await page.evaluate(() => getComputedStyle(document.querySelector(".rd-where")).display) === "none", "in print the marker is not shown");
+  await page.emulateMedia({ media: "screen" });
+}
+
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
@@ -471,6 +523,10 @@ await run("J7 deep link and a gloss near the bottom (390px)", { hash: "#read-2.2
 
 await run("J8 search in context (1280px)", { hash: "#home" }, j8);
 await run("J8 search in context (390px)", { hash: "#home", viewport: { width: 390, height: 844 } }, j8);
+
+await run("J9 place marker (1280px)", { hash: "#read-1.3" }, p => j9(p, false));
+await run("J9 place marker (390px)", { hash: "#read-1.3", viewport: { width: 390, height: 844 } }, p => j9(p, false));
+await run("J9 place marker (1280px, reduced motion and Calm)", { hash: "#read-1.3", rm: "reduce" }, p => j9(p, true));
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));
