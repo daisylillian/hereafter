@@ -558,7 +558,7 @@ async function j10(page, calm) {
       btns: [...e.querySelectorAll("button[data-rdp]")].map(b => b.dataset.rdp + ":" + b.textContent.trim()), z: cs.zIndex, pos: cs.position, trans: cs.transitionDuration };
   });
   // select the exact words in a line of the scene, through a Range over its text nodes
-  const selectWords = (phrase, nth) => page.evaluate(([phrase, nth]) => {
+  const selectWords = (phrase, nth, ds, de) => page.evaluate(([phrase, nth, ds, de]) => {
     const rows = [...document.querySelectorAll("#rd-text .rl .rt")].filter(rt => rt.textContent.includes(phrase)), rt = rows[nth || 0];
     if (!rt) return false;
     rt.scrollIntoView({ block: "center", behavior: "instant" });
@@ -566,9 +566,9 @@ async function j10(page, calm) {
     while ((n = tw.nextNode())) { nodes.push([n, full.length]); full += n.nodeValue; }
     const i = full.indexOf(phrase), j = i + phrase.length, find = (o, end) => nodes.find(([nd, s]) => end ? o > s && o <= s + nd.nodeValue.length : o >= s && o < s + nd.nodeValue.length);
     const a = find(i, false), b = find(j, true), r = document.createRange();
-    r.setStart(a[0], i - a[1]); r.setEnd(b[0], j - b[1]);
+    r.setStart(a[0], i - a[1] + (ds || 0)); r.setEnd(b[0], j - b[1] + (de || 0));
     const g = getSelection(); g.removeAllRanges(); g.addRange(r); return true;
-  }, [phrase, nth]);
+  }, [phrase, nth, ds, de]);
   const collapse = async () => { await page.evaluate(() => getSelection().removeAllRanges()); await page.waitForTimeout(350); };
   await page.evaluate(() => { location.hash = "#read-1.4"; }); await page.waitForSelector("#rd-text .rl"); await settle(page);
   // 1. words in one line
@@ -607,6 +607,20 @@ async function j10(page, calm) {
   await page.keyboard.press("Escape"); await page.waitForTimeout(100);
   ok(!(await pickState()).shown, "Escape hides it");
   await collapse();
+  // 1b. a drag that starts and ends inside words gives whole words, never part-words
+  ok(await selectWords("Stars, hide", 0, 2, -2), "a Range from inside “Stars” to inside “hide”"); await page.waitForTimeout(300);
+  await page.click('#rd-pick [data-rdp="copy"]');
+  const clipW = await page.evaluate(() => navigator.clipboard.readText()).catch(() => null);
+  ok(clipW === "‘Stars, hide’ (Macbeth, 1.4)", "a drag from inside “Stars” to inside “hide” copies whole words: " + clipW);
+  await collapse();
+  // 1c. Learn lines: no toolbar when the selection touches a hidden row
+  await page.selectOption("#rd-cue", "macbeth"); await settle(page);
+  const hid = await page.evaluate(() => { const h = document.querySelector("#rd-text .rl.cue-hide"); if (!h) return false; const rows = [...document.querySelectorAll("#rd-text .rl")], i = rows.indexOf(h), a = rows.slice(0, i).reverse().find(x => !x.classList.contains("cue-hide") && x.querySelector(".rt") && x.querySelector(".rt").textContent.trim().length > 4) || h;
+    h.scrollIntoView({ block: "center", behavior: "instant" }); const r = document.createRange(); r.setStart(a.querySelector(".rt"), 0); r.setEnd(h.querySelector(".rt"), h.querySelector(".rt").childNodes.length); const g = getSelection(); g.removeAllRanges(); g.addRange(r); return a !== h ? "across" : "inside"; });
+  ok(!!hid, "Learn lines as Macbeth hides some of his lines in 1.4, and a Range touches one (" + hid + ")");
+  await page.waitForTimeout(400);
+  ok(!(await pickState()).shown, "with Learn lines on, a selection that touches a hidden line shows no toolbar");
+  await collapse(); await page.selectOption("#rd-cue", ""); await settle(page);
   // 2. one word: Find
   ok(await selectWords("fires"), "a Range over the word “fires”"); await page.waitForTimeout(300);
   p = await pickState();
@@ -653,6 +667,8 @@ async function j10(page, calm) {
   ok(await page.evaluate(() => document.activeElement.dataset.rdp === "save" || document.activeElement.dataset.rdp === "copy"), "arrow keys move between buttons");
   await page.keyboard.press("Shift+Tab");
   ok(await page.evaluate(() => document.activeElement.classList.contains("rl") && document.activeElement.textContent.includes("Stars, hide your fires")), "Shift+Tab returns focus to the line where the selection starts");
+  await page.keyboard.press("Tab"); await page.keyboard.press("Tab");
+  ok(await page.evaluate(() => !!document.activeElement.closest("#rd-text")), "a second Tab from the toolbar keeps focus in the reader, not the page or skip link");
   await page.keyboard.press("Tab"); await page.keyboard.press("Escape"); await page.waitForTimeout(100);
   ok(!(await pickState()).shown && await page.evaluate(() => document.activeElement.classList.contains("rl")), "Escape hides the toolbar and focus returns to the line");
   await collapse();
@@ -664,6 +680,15 @@ async function j10(page, calm) {
   const clip2 = await page.evaluate(() => navigator.clipboard.readText()).catch(() => null);
   ok(/^‘.+’ \([A-Za-z ,]+, 1\.4\)$/.test(clip2 || "") && !/\d\.\d+\.\d/.test(clip2 || ""), "whole-line copy is ‘…’ (Speaker, 1.4) with no line numbers: " + clip2);
   ok(!(await pickState()).shown, "the selection toolbar is not shown for whole-line selection");
+  // 7. a whole-line save, then the same words from the toolbar, are one saved quotation
+  await page.evaluate(() => localStorage.removeItem("lf-mine"));
+  await page.click('#rd-bar [data-rb="save"]'); await page.waitForTimeout(100);
+  ok(JSON.parse(await store(page, "lf-mine") || "[]").length === 1, "the whole-line bar saved one quotation");
+  await page.evaluate(() => { const rt = [...document.querySelectorAll("#rd-text .rl")].find(x => x.textContent.includes("Stars, hide your fires")).querySelector(".rt"), r = document.createRange(); r.selectNodeContents(rt); const g = getSelection(); g.removeAllRanges(); g.addRange(r); });
+  await page.waitForTimeout(350);
+  await page.click('#rd-pick [data-rdp="save"]'); await page.waitForTimeout(150);
+  mine = JSON.parse(await store(page, "lf-mine") || "[]");
+  ok(mine.length === 1, "saving the same line from the toolbar after the whole-line bar does not add a duplicate (" + mine.length + ": " + mine.map(m => m.t + "|" + m.ref).join(" ; ") + ")");
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at the end");
 }
 

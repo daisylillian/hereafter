@@ -9,14 +9,20 @@ function rdpEl(make){let e=$("#rd-pick");if(!e&&make){e=document.createElement("
   document.body.appendChild(e)}return e}
 const rdpNF=x=>fold(x).replace(/\s*\/\s*/g," / ").replace(/\s+/g," ").trim();
 const rdpTitle=x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+/* a copy of the range moved out to whole words (letters and apostrophes), so a drag from inside one word to inside another never gives part-words */
+function rdpWiden(r){const g=r.cloneRange(),wc=/[\p{L}'’]/u;
+ let n=g.startContainer,o=g.startOffset;if(n.nodeType===3){while(o>0&&wc.test(n.data[o-1]))o--;g.setStart(n,o)}
+ n=g.endContainer;o=g.endOffset;if(n.nodeType===3){while(o<n.data.length&&wc.test(n.data[o]))o++;g.setEnd(n,o)}
+ return g}
 /* what is selected now, or null: only inside the scene text, 2+ characters, at most six lines */
 function rdpSnap(){
  if(S.view!=="read")return null;
  const sel=window.getSelection(),box=$("#rd-text");
  if(!sel||!box||sel.rangeCount===0||sel.isCollapsed||!box.contains(sel.anchorNode)||!box.contains(sel.focusNode))return null;
- const rg=sel.getRangeAt(0),s=PLAY[R.si],parts=[];
+ const rg=rdpWiden(sel.getRangeAt(0)),s=PLAY[R.si],parts=[];
  for(const e of box.querySelectorAll(".rl")){
-  if(!rg.intersectsNode(e)||e.classList.contains("cue-hide"))continue;
+  if(!rg.intersectsNode(e))continue;
+  if(e.classList.contains("cue-hide"))return null;
   const rt=e.querySelector(".rt");if(!rt)continue;
   const r2=document.createRange();r2.selectNodeContents(rt);
   if(rg.compareBoundaryPoints(Range.START_TO_START,r2)>0)r2.setStart(rg.startContainer,rg.startOffset);
@@ -33,7 +39,7 @@ function rdpSnap(){
  const first=parts[0].ri,last=parts[parts.length-1].ri;let sp="";const sps=new Set();
  for(let i=0;i<=last;i++){const r=s.r[i];if(r[0]==="s")sp=r[1].replace(/\s*[\[(].*$/,"");if(i>=first&&(r[0]==="v"||r[0]==="p"))sps.add(sp)}
  const gw=[],seen=new Set();
- if(R.gloss!=="off")box.querySelectorAll(".gw").forEach(b=>{if(gw.length<2&&rg.intersectsNode(b)&&!seen.has(b.dataset.gw)){seen.add(b.dataset.gw);gw.push({gi:b.dataset.gw,w:b.textContent.trim()})}});
+ if(R.gloss!=="off")box.querySelectorAll(".gw").forEach(b=>{if(gw.length<2&&rg.intersectsNode(b)&&!(b.closest(".rl")||b).classList.contains("cue-hide")&&!seen.has(b.dataset.gw)){seen.add(b.dataset.gw);gw.push({gi:b.dataset.gw,w:b.textContent.trim()})}});
  const w=text.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,"");
  const find=parts.length===1&&!/\s/.test(text)&&w.length>=3&&/^[A-Za-z]+(?:['’-][A-Za-z]+)*$/.test(w)?w:"";
  return {text,first,last,n:parts.length,sps:[...sps],spt:[...sps].map(rdpTitle).join(", "),sc:s.id,a:ACTS[s.a-1].n,sn:s.s,gw,find,key:s.id+"|"+first+"|"+last+"|"+text,range:rg.cloneRange()}}
@@ -75,7 +81,7 @@ function rdpPlace(){const e=$("#rd-pick");if(!e||e.hidden)return false;
 function rdpAct(b){const sn=RDP.snap;if(!sn)return;const k=b.dataset.rdp;
  if(k==="gloss"){const w=document.querySelector('#rd-text .gw[data-gw="'+b.dataset.rdpGi+'"]');if(w)showGloss(w);return}
  if(k==="copy"){copyText(refCopy(sn.text,sn.spt,sn.sc),b);return}
- if(k==="save"){const M=getMine();if(!M.some(m=>m.t===sn.text&&m.ref===sn.sc)){M.unshift({t:sn.text,sp:sn.sps.join(", "),ref:sn.sc,sc:sn.sc});setMine(M)}
+ if(k==="save"){const M=getMine();if(!M.some(m=>m.t===sn.text&&m.sc===sn.sc)){M.unshift({t:sn.text,sp:sn.sps.join(", "),ref:sn.sc,sc:sn.sc});setMine(M)}
   b.textContent="Saved";setTimeout(()=>{if(b.isConnected)b.textContent="Save to my quotations"},1400);return}
  if(k==="find"){const w=sn.find.toLowerCase();try{getSelection().removeAllRanges()}catch(x){}rdpHide();RDP.snap=null;RDP.key="";
   QV.mode="word";QV.word=w;QV.scope="play";window.scrollTo({top:0});S.view==="quotes"?renderQuotes():setView("quotes")}}
@@ -86,7 +92,7 @@ window.addEventListener("keydown",ev=>{const e=$("#rd-pick");if(!e||e.hidden||e.
  if(ev.key==="Escape"){if(inPick||inText){RDP.gone=RDP.key;rdpHide()}return}
  if(ev.key==="Tab"&&!ev.ctrlKey&&!ev.altKey&&!ev.metaKey){
   if(inText&&!ev.shiftKey&&btns.length){ev.preventDefault();ev.stopImmediatePropagation();const f=btns.find(x=>x.tabIndex===0)||btns[0];f.focus({preventScroll:true});return}
-  if(inPick&&ev.shiftKey){ev.preventDefault();ev.stopImmediatePropagation();rdpBack()}
+  if(inPick){ev.preventDefault();ev.stopImmediatePropagation();rdpBack()}
   return}
  if(inPick&&!ev.ctrlKey&&!ev.altKey&&!ev.metaKey&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"].includes(ev.key)){
   ev.preventDefault();ev.stopImmediatePropagation();let i=btns.indexOf(a);
