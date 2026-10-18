@@ -1085,7 +1085,7 @@ function aoChip(a,label){return '<button type="button" class="aochip" data-aogo=
 function aoVisible(a){return !isY9()||a==="AO1"||a==="AO3"}
 
 /* ---------- explode dialog: support, links, context, stretch ---------- */
-const LENSAO={m:["AO1"],i:["AO2"],f:["AO2"],a:["AO2","AO1"],l:["AO1","AO3"]};
+const LENSAO={m:["AO1","AO2"],i:["AO2"],f:["AO1","AO2"],a:["AO2","AO1"],l:["AO1","AO3"]};
 
 /* ---------- Quotes view: the explosions library ---------- */
 const XF={act:0,th:"all",s:""};
