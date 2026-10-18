@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI};\n" + MARK);
+html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI,LINES,LBS};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
 const FILE = join(dir, "test.html");
@@ -336,6 +336,126 @@ async function j7(page) {
   ok(await page.evaluate(y => Math.abs(scrollY - y) < 4 && !document.getElementById("gpop").hidden, y0), "margin mode at 390px: the page stays put and the popover shows");
 }
 
+// ---------- J8: the visible Search control, and search results in context ----------
+// Baseline .bar heights (origin/main, version 61, fonts blocked as in this run, height 900): 196.6 px at 1360 and above, 237 at 1355 down to 1280, 279.5 at 1200 down to 981, 368 at 390. The control may not make the bar taller.
+const BAR_BASE = [[1440, 196.6], [1400, 196.6], [1380, 196.6], [1366, 196.6], [1360, 196.6], [1355, 237], [1345, 237], [1280, 237], [1200, 279.5], [1100, 279.5], [981, 279.5]];
+async function j8(page) {
+  const w = page.viewportSize().width, base = w >= 1000 ? 237 : 368;
+  const bh = await page.evaluate(() => document.querySelector(".bar").getBoundingClientRect().height);
+  ok(bh <= base + 2, `the toolbar is no taller than before at ${w}px (${bh.toFixed(1)} px, baseline ${base})`);
+  const b = await page.evaluate(() => { const e = document.getElementById("t-search"); return { pill: e.classList.contains("srch-pill"), pop: e.getAttribute("aria-haspopup"), keys: e.getAttribute("aria-keyshortcuts"), name: e.textContent.replace(/\s+/g, " ").trim(), hint: getComputedStyle(e.querySelector(".srch-hint")).display, kbd: getComputedStyle(e.querySelector("kbd")).display, svg: getComputedStyle(e.querySelector("svg")).display }; });
+  ok(b.pill && b.pop === "dialog" && b.keys === "/", "the Search button is a pill that announces a dialogue and the / shortcut");
+  ok(w >= 1200 && w <= 1344 ? b.hint !== "none" && b.kbd !== "none" : b.hint === "none" && b.kbd === "none", `the hint and the / key show only from 1200 to 1344px, where they fit on the same row (${w}px)`);
+  if (w >= 1000) {   // the bar is as tall as on main at every width in between, not only at 1280
+    const hs = [];
+    for (const [vw, bb] of BAR_BASE) { await page.setViewportSize({ width: vw, height: 900 }); const h = await page.evaluate(() => new Promise(r => requestAnimationFrame(() => r(document.querySelector(".bar").getBoundingClientRect().height)))); if (h > bb + 2) hs.push(`${vw}px: ${h.toFixed(1)} > ${bb}`); }
+    await page.setViewportSize({ width: w, height: 900 });
+    ok(!hs.length, "the toolbar is no taller than main at 1440, 1400, 1380, 1366, 1360, 1355, 1345, 1280, 1200, 1100 and 981px" + (hs.length ? " (" + hs.join("; ") + ")" : ""));
+  }
+  ok(w > 640 ? b.svg !== "none" : b.svg === "none" && b.name.startsWith("Search"), w > 640 ? "the magnifier shows above 640px" : "on a phone the button keeps its plain footprint (no magnifier)");
+  // type-through: a character typed on the focused button opens search with it
+  await page.focus("#t-search"); await page.keyboard.press("b");
+  ok(await until(page, () => document.getElementById("dlg-search").open && document.activeElement.id === "srch"), "typing b on the Search button opens search with focus in the box");
+  ok(await page.inputValue("#srch") === "b", "the box holds exactly the typed character");
+  await page.keyboard.type("lood");
+  ok(await page.inputValue("#srch") === "blood", "typing carries on after it");
+  await page.keyboard.press("Escape"); await page.keyboard.press("Escape");
+  ok(!(await open(page)).length && await until(page, () => document.activeElement.id === "t-search"), "Escape closes search and focus returns to the Search button");
+  await page.focus("#t-search"); await page.keyboard.press("/");
+  ok(await until(page, () => document.getElementById("dlg-search").open) && await page.inputValue("#srch") === "", "/ on the button opens an empty box");
+  await page.keyboard.press("Escape");
+  // results in context
+  const search = async q => {   // open search if needed, put q in the box, wait for the results
+    if (!(await open(page)).length) await page.click("#t-search");
+    await page.fill("#srch", q);
+    await until(page, () => !!document.querySelector("#srch-res .srch-n, #srch-res .srch-empty"));
+  };
+  const lineResults = () => page.evaluate(() => [...document.querySelectorAll("#srch-res .srch-line")].map(e => ({ t: e.querySelector("b").textContent, s: e.querySelector(".srch-s").textContent, a: e.dataset.sgo, before: e.querySelector(".srch-before")?.textContent ?? null, after: e.querySelector(".srch-after")?.textContent ?? null })));
+  await search("sleep");
+  let L = await lineResults();
+  const whole = L.map(r => /\bsleep\b/i.test(r.t)), lastWhole = whole.lastIndexOf(true), firstOther = whole.indexOf(false);
+  ok(L.length > 20 && lastWhole >= 0 && firstOther > lastWhole, `sleep: every whole-word Line result comes before sleepy, asleep or sleeping (${whole.filter(Boolean).length} whole, ${L.length} in all)`);
+  ok(L.slice(0, lastWhole + 1).some(r => r.t.startsWith("And yet I would not sleep.") && r.s.endsWith("(2.1)")), "sleep: the 2.1 line “And yet I would not sleep.” is in the first group");
+  ok(L.every(r => !/\d\.\d+\.\d/.test(r.s)) && L.every(r => /^[^·]+ · Act \d, Scene \d \(\d\.\d+\)$/.test(r.s)), "sleep: no Line result shows a line number, only speaker, act and scene");
+  ok(await page.evaluate(() => !!document.querySelector("#srch-res .srch-line mark")), "sleep: the word is marked in the line");
+  await search("Macbeth does murder sleep");
+  L = await lineResults();
+  const hit = L.find(r => r.t.startsWith("Macbeth does murder sleep"));
+  ok(!!hit && hit.s === "Macbeth · Act 2, Scene 2 (2.2)", "“Macbeth does murder sleep” gives its line with “Macbeth · Act 2, Scene 2 (2.2)”" + (hit ? "" : " (no Line result)"));
+  if (hit) {
+    const [, si, ri] = hit.a.split(":").map(Number);
+    const nb = await page.evaluate(([si, ri]) => { const B = window.__x.LBS[si], j = B.findIndex(l => l.ri === ri); return { b: B[j - 1]?.p, a: B[j + 1]?.p, t: B[j].p, sp: [B[j - 1]?.lab, B[j].lab, B[j + 1]?.lab] }; }, [si, ri]);
+    ok(hit.t === nb.t && hit.before === "Before: " + nb.b && hit.after === "After: " + nb.a, "its before and after are the neighbouring lines of the play, word for word");
+    const o = await page.evaluate(() => { const e = document.querySelector("#srch-res .srch-line"), r = n => e.querySelector(n).getBoundingClientRect().top, kids = [...e.children].map(c => c.tagName + "." + c.className); return { dom: kids, order: [r(".srch-s"), r(".srch-before"), r("b"), r(".srch-after")] }; });
+    ok(o.dom.join() === "SPAN.mono,B.,SPAN.srch-s,SPAN.srch-ctx srch-before,SPAN.srch-ctx srch-after", "in the page order a screen reader gets the line first, then who and where, then the lines either side");
+    ok(o.order.every((v, i, a) => !i || v > a[i - 1]), "on screen it reads: who and where, the line before, the line, the line after");
+    await page.click("#srch-res .srch-line");
+    ok(await hashIs(page, "#read-2.2"), "clicking it opens the Play tab at 2.2");
+    ok(await until(page, ri => !!document.querySelector('#rd-text .rl.flash[data-r="' + ri + '"]'), ri), "the line is flashed in the scene");
+    ok(await until(page, ri => document.activeElement?.dataset?.r === String(ri) && document.activeElement.classList.contains("rl"), ri), "and keyboard focus is on that line");
+    ok(!(await open(page)).length, "the search dialogue has closed");
+  }
+  // a bank quotation opens the line it starts in, not just the scene
+  await search("stars hide your fires");
+  const q1 = await page.evaluate(() => { const e = [...document.querySelectorAll("#srch-res .srch-it")].find(x => x.querySelector(".mono").textContent === "Quotation"); const a = e && e.dataset.sgo, [, si, ri] = a ? a.split(":").map(Number) : []; return e ? { a, si, row: window.__x.PLAY[si]?.r[ri]?.[1], sc: window.__x.SCI["1.4"], t: e.querySelector("b").textContent } : null; });
+  ok(!!q1 && q1.a.startsWith("read:" + q1.sc + ":") && q1.row.includes("Stars, hide your fires") && q1.t.startsWith("‘Stars, hide your fires"), "stars hide your fires: the Quotation result opens the line in 1.4 that holds it");
+  await page.click("#srch-res .srch-it:has(.mono:text-is('Quotation'))");
+  ok(await hashIs(page, "#read-1.4") && await until(page, () => document.activeElement?.classList.contains("rl") && /Stars, hide your fires/.test(document.activeElement.textContent)), "clicking it opens #read-1.4 with focus on that line");
+  // several lines hold the quotation: the one its speaker says is opened, not the first
+  await search("Hail, King of Scotland");
+  const q2 = await page.evaluate(() => { const e = [...document.querySelectorAll("#srch-res .srch-it")].find(x => x.querySelector(".mono").textContent === "Quotation" && x.querySelector("b").textContent.startsWith("‘Hail, King of Scotland")); const a = e && e.dataset.sgo, [, si, ri] = a ? a.split(":").map(Number) : []; const L = a ? window.__x.LBS[si].find(l => l.ri === ri) : null; return e ? { si, sc: window.__x.SCI["5.9"], lab: L && L.lab, p: L && L.p } : null; });
+  ok(!!q2 && q2.si === q2.sc && /^all\b/i.test(q2.lab) && /Hail, King of Scotland/.test(q2.p), "Hail, King of Scotland (All): the Quotation result opens the line spoken by All in 5.9, not Macduff’s earlier one" + (q2 ? " (" + q2.lab + ")" : ""));
+  // accents are folded, and the result still shows the exact text of the play
+  await search("weird");
+  const wd = await page.evaluate(() => { const r = [...document.querySelectorAll("#srch-res .srch-line")]; return { n: r.length, ok: r.every(e => /we[iï]rd/i.test(e.querySelector("b").textContent)), acc: r.some(e => e.querySelector("b").textContent.includes("weïrd")), mark: r.some(e => /^we[iï]rd/i.test(e.querySelector("b mark")?.textContent || "")) }; });
+  ok(wd.n > 0 && wd.ok && wd.acc, `weird: Line results for weïrd, shown with the play’s own spelling (${wd.n} found)`);
+  ok(wd.mark, "weird: the accented word is marked in the line");
+  await search("weïrd");
+  ok(await page.evaluate(() => document.querySelectorAll("#srch-res .srch-line").length > 0), "weïrd typed with its accent finds the same lines");
+  await search("blessèd");
+  ok(await page.evaluate(() => [...document.querySelectorAll("#srch-res .srch-line b")].some(e => /blessed/i.test(e.textContent))), "blessèd typed with its accent finds the play’s “blessed” line");
+  // short words are marked as whole words only
+  await search("a dagger");
+  ok(await page.evaluate(() => { const ms = [...document.querySelectorAll("#srch-res .srch-line b mark")].filter(m => m.textContent.toLowerCase() === "a"); return ms.length > 0 && ms.every(m => !/[A-Za-z]$/.test(m.previousSibling?.textContent || "") && !/^[A-Za-z]/.test(m.nextSibling?.textContent || "")); }), "a dagger: the word a is marked only as a whole word, not inside air-drawn or other words");
+  // a very long prose line: clamped on screen, a short name for a screen reader, and clicking still opens the exact line
+  await search("porter of Hell Gate");
+  const pl = await page.evaluate(() => { const e = [...document.querySelectorAll("#srch-res .srch-line")].find(x => x.querySelector("b").textContent.startsWith("Here’s a knocking indeed")); if (!e) return null; const b = e.querySelector("b"), lh = parseFloat(getComputedStyle(b).lineHeight); return { clamp: getComputedStyle(b).webkitLineClamp, h: b.getBoundingClientRect().height, lh, full: b.textContent.length, label: e.getAttribute("aria-label"), a: e.dataset.sgo }; });
+  ok(!!pl && pl.clamp === "4" && pl.h <= pl.lh * 4.5 && pl.full > 900, "porter: the 1,000-character prose line is clamped to about four lines" + (pl ? ` (${pl.h.toFixed(0)} px, line ${pl.lh.toFixed(0)} px)` : ""));
+  ok(!!pl && /^Line, Porter, Act 2, Scene 3: Here’s a knocking indeed/.test(pl.label) && pl.label.length <= 150 && pl.label.endsWith("…"), "porter: the Line button’s name is speaker, act and scene, then the line cut at about 120 characters" + (pl ? ` (${pl.label.length} characters)` : ""));
+  if (pl) {
+    await page.click("#srch-res .srch-line:has(b:text-matches('^Here’s a knocking'))");
+    const [, si, ri] = pl.a.split(":").map(Number);
+    ok(await until(page, ([si, ri]) => document.activeElement?.dataset?.r === String(ri) && document.activeElement.classList.contains("rl") && /Here’s a knocking indeed/.test(document.activeElement.textContent), [si, ri]), "porter: clicking it opens the exact line in the scene and focuses it");
+  }
+  await search("sleep");
+  ok(await page.evaluate(() => { const e = document.querySelector("#srch-res .srch-line"); return e.getAttribute("aria-label").startsWith("Line, ") && !e.getAttribute("aria-label").includes(e.querySelector(".srch-before")?.textContent.replace(/^Before: /, "") || "\u0000"); }), "the name leaves out the lines either side");
+  // a key extract line that is simply a line of the play is not listed twice
+  await search("is this a dagger");
+  const dg = await page.evaluate(() => { const rows = [...document.querySelectorAll("#srch-res .srch-it")].map(e => ({ k: e.querySelector(".mono").textContent, t: e.querySelector("b").textContent })); const lines = rows.filter(r => r.k === "Line").map(r => r.t); return { lines: lines.length, dup: rows.filter(r => r.k === "Key extract line" && lines.includes(r.t)).length }; });
+  ok(dg.lines > 0 && dg.dup === 0, "is this a dagger: a Line result, and no Key extract line repeating it");
+  // nothing found: a helpful message, spoken too
+  await search("zzqx");
+  ok(await text(page, "#srch-res .srch-empty") === "Nothing found for ‘zzqx’. Check the spelling, or try part of the word: sleep also finds sleeping, asleep and sleepy. For a scene, type its number, such as 2.2.", "zzqx: the nothing-found message names the search and says what to try");
+  ok(await until(page, () => /^Nothing found for ‘zzqx’/.test(document.getElementById("srch-live").textContent)), "zzqx: the live region says it too");
+  await search("so");
+  ok(await page.evaluate(() => !document.querySelector("#srch-res .srch-line")), "a two-letter search does not search the lines of the play");
+  await search("zq");
+  ok(/Type at least three letters to search the lines of the play\./.test(await page.evaluate(() => document.getElementById("srch-res").textContent)), "zq: nothing found, and it says three letters are needed for the lines");
+  await search("sea");
+  ok(await page.evaluate(() => { const l = [...document.querySelectorAll("#srch-res .srch-line b")].map(e => e.textContent); return l.length > 0 && l.every(t => /\bsea\b/i.test(t)); }), "sea: a three-letter search finds the whole word only (no season, seat or search)");
+  // a very common word: the Word hunt is offered
+  await search("that");
+  ok(await page.isVisible(".srch-more") && await page.evaluate(() => !document.querySelector(".srch-more").classList.contains("srch-it")), "that: more results than are shown, so the Word hunt is offered");
+  await page.click(".srch-more");
+  ok(await until(page, () => document.getElementById("wh-in")?.value === "that") && !(await open(page)).length, "it opens the Word hunt with “that” in the box, and search has closed");
+  // Year 9: the lines of the play are still searchable, but not the GCSE extracts
+  await page.click('[data-yr="9"]');
+  await search("extract");
+  ok(await page.evaluate(() => ![...document.querySelectorAll("#srch-res [data-sgo]")].some(e => /^extract:|^view:extract$/.test(e.dataset.sgo))), "Year 9: “extract” offers no extract results");
+  await search("sleep");
+  ok(await page.evaluate(() => document.querySelectorAll("#srch-res .srch-line").length > 10), "Year 9: “sleep” still gives Line results");
+}
+
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
@@ -348,6 +468,9 @@ await run("J4 reopens on Step by step", { init: () => { try { if (!localStorage.
 await run("J5 Step by step deep links", { hash: "#steps" }, j5);
 await run("J6 keyboard dialogues", { hash: "#home" }, j6);
 await run("J7 deep link and a gloss near the bottom (390px)", { hash: "#read-2.2", viewport: { width: 390, height: 844 } }, j7);
+
+await run("J8 search in context (1280px)", { hash: "#home" }, j8);
+await run("J8 search in context (390px)", { hash: "#home", viewport: { width: 390, height: 844 } }, j8);
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));

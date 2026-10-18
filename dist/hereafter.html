@@ -944,6 +944,17 @@ html.foul{filter:invert(1) hue-rotate(180deg)}
 
 /* ---------- search, display, speech ---------- */
 .tog.plain::before{display:none}
+/* the Search control: looks like a search box, so pupils can find it. Phones keep the plain button, so the first screen is unchanged. */
+.srch-pill{background:var(--leaf);border-color:var(--ink-3)}
+.srch-pill svg{display:none;width:14px;height:14px;flex:none}
+.srch-pill .srch-hint,.srch-pill kbd{display:none}
+.srch-pill .srch-hint{font-family:var(--f-display);font-style:italic;font-size:.88rem;line-height:1;letter-spacing:0;text-transform:none;color:var(--ink-3)}
+.srch-pill kbd{font-family:var(--f-mono);font-size:.68rem;line-height:1.3;padding:0 6px;border:1px solid var(--ink-3);border-radius:3px;color:var(--ink-2);background:var(--paper)}
+/* the magnifier is left out between 1345px and 1399px, where its 21px would push the toolbar onto a second row */
+@media (min-width:641px) and (max-width:1344px),(min-width:1400px){.srch-pill svg{display:block}}
+/* the hint and the / key show only from 1200px to 1344px: from 1345px the toolbar is one row shorter on its own, and they would make it a row taller */
+@media (min-width:1200px) and (max-width:1344px){.srch-pill .srch-hint{display:inline}.srch-pill kbd{display:inline-block}}
+@media (hover:none){.srch-pill kbd{display:none!important}}
 .disp-wrap{position:relative;display:inline-flex}
 .disp-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:60;background:var(--leaf);color:var(--ink);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-5px;padding:16px;display:grid;gap:10px;width:280px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
 .disp-panel .mono{color:var(--ink-3)}
@@ -966,6 +977,17 @@ html.foul{filter:invert(1) hue-rotate(180deg)}
 .srch-it .mono{color:var(--blood);padding-top:4px;grid-row:1/3}
 .srch-it b{font-family:var(--f-display);font-weight:400;font-size:1.12rem;line-height:1.25}
 .srch-s{font-size:.88rem;color:var(--ink-2);grid-column:2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* a Line result: who and where first, then the line before, the line itself, the line after (visual order is set here; the page order is the line, then the rest) */
+.srch-line .mono{grid-column:1;grid-row:1/5}
+.srch-line .srch-s{grid-row:1}
+.srch-line .srch-before{grid-row:2}
+.srch-line b{grid-column:2;grid-row:3}
+/* a long prose line stops at about four lines on screen; the whole line opens when it is chosen */
+.srch-line b{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.srch-line .srch-after{grid-row:4}
+.srch-ctx{grid-column:2;font-size:.86rem;line-height:1.35;color:var(--ink-3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.srch-ctx i{font-style:italic;color:var(--ink-2)}
+.srch-more{margin:10px 0 4px}
 .sp-built{margin:14px 0 0;padding-left:1.5rem;display:grid;gap:4px;font-family:var(--f-display);font-size:1.25rem;line-height:1.35}
 .sp-built li.given{color:var(--ink-3)}
 .sp-built li.ok{color:var(--verdigris)}
@@ -978,7 +1000,7 @@ html.foul{filter:invert(1) hue-rotate(180deg)}
 .letter-text{font-family:var(--f-display);font-style:italic;font-size:1rem;line-height:1.4;padding:10px 12px;background:var(--paper);border:1px solid var(--rule);margin-bottom:8px}
 .kingwalk{animation-duration:9s}
 button.lensglyph{display:block}
-@media (max-width:640px){.disp-panel{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto}.srch-it{grid-template-columns:1fr}.srch-it .mono{grid-row:auto}.srch-s{grid-column:1}}
+@media (max-width:640px){.disp-panel{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto}.srch-it{grid-template-columns:1fr}.srch-it .mono{grid-row:auto}.srch-s{grid-column:1}.srch-line .mono{grid-column:1;grid-row:1}.srch-line .srch-s{grid-column:1;grid-row:2}.srch-line .srch-before{grid-column:1;grid-row:3}.srch-line b{grid-column:1;grid-row:4}.srch-line .srch-after{grid-column:1;grid-row:5}.srch-ctx{grid-column:1}}
 
 
 /* ---------- confidence ---------- */
@@ -3912,7 +3934,7 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
     <span class="yearbox"><span class="seg-lab" id="yr-lab">Class</span><span class="seg" role="group" aria-labelledby="yr-lab"><button type="button" data-yr="9" aria-pressed="false">Year 9</button><button type="button" data-yr="10" aria-pressed="true">GCSE</button></span></span>
     <button type="button" class="tog" id="t-present" aria-pressed="false" title="Larger text for the board">Present</button>
     <button type="button" class="tog" id="t-recall" aria-pressed="false" title="Hide answers so you can test yourself">Recall</button>
-    <button type="button" class="tog plain" id="t-search" title="Search everything (press /)">Search</button>
+    <button type="button" class="tog plain srch-pill" id="t-search" aria-haspopup="dialog" aria-keyshortcuts="/"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.8 12.8 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><span class="srch-hint"> a word, line or scene</span><kbd aria-hidden="true">/</kbd></button>
     <button type="button" class="tog plain" id="t-full" data-s7exit title="Leave Step by step and open the full site">Full site</button>
     <span class="disp-wrap"><button type="button" class="tog plain" id="t-display" aria-expanded="false" aria-controls="display-panel">Display</button>
     <span class="disp-panel" id="display-panel" hidden><span class="mono">Display</span>
@@ -3979,7 +4001,7 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
 <dialog id="dlg-explode" aria-labelledby="ex-title"></dialog>
 <dialog id="dlg-compare" aria-labelledby="cmp-title"></dialog>
 <dialog id="dlg-help" aria-labelledby="help-title" class="help"></dialog>
-<dialog id="dlg-search" aria-label="Search"><div class="srch-top"><label class="sr-only" for="srch">Search</label><input id="srch" type="search" placeholder="Search scenes, quotations, people, themes, key extract lines…" autocomplete="off"><button type="button" class="x" data-close>Close</button></div><div id="srch-res"></div></dialog>
+<dialog id="dlg-search" aria-label="Search"><div class="srch-top"><label class="sr-only" for="srch">Search</label><input id="srch" type="search" placeholder="Search a word, a line, a scene, a person…" autocomplete="off"><button type="button" class="x" data-close>Close</button></div><div id="srch-res"></div><p id="srch-live" class="sr-only" aria-live="polite" aria-atomic="true"></p></dialog>
 <dialog id="dlg-sw" class="sw-dlg" aria-labelledby="sw-title"></dialog>
 <div class="sr-only" aria-live="polite" id="announce"></div>
 <div id="fx" aria-hidden="true"></div>
@@ -5667,12 +5689,13 @@ function buildIndex(){const I=[],nq=s=>s.replace(/ \/ /g," / ");
  EV.forEach(e=>I.push({k:"Scene",t:e.sc+" · "+e.title,s:e.plot,h:e.sc+" "+e.title+" "+e.plot+" "+e.place,a:"go:"+idx(e.id)}));
  Object.keys(PEOPLE).forEach(id=>{const T=TR.character.find(c=>c.id===id);I.push({k:"Character",t:T.name,s:T.thesis,h:T.name+" "+T.role+" "+T.thesis,a:"person:"+id})});
  ["theme","motif"].forEach(ty=>TR[ty].forEach(t=>I.push({k:ty==="theme"?"Theme":"Motif",t:t.name,s:t.thesis,h:t.name+" "+t.thesis+" "+(t.gloss||""),a:"trace:"+ty+":"+t.id})));
- const seen=new Set();const addQ=(q,sp,e)=>{if(seen.has(q))return;seen.add(q);I.push({k:"Quotation",t:"‘"+nq(q)+"’",s:(sp?sp+" · ":"")+byId(e).sc+" · "+byId(e).title,h:q+" "+(sp||""),a:"go:"+idx(e)})};
+ const seen=new Set();const addQ=(q,sp,e)=>{if(seen.has(q))return;seen.add(q);const ev=byId(e),r=qLine(q,evScenes(ev),sp);I.push({k:"Quotation",t:"‘"+nq(q)+"’",s:(sp?sp+" · ":"")+ev.sc+" · "+ev.title,h:q+" "+(sp||""),a:r?"read:"+r.si+":"+r.ri:"go:"+idx(e)})};
  QB.forEach(x=>addQ(x.q.t,x.q.s,x.e));["character","theme","motif"].forEach(ty=>TR[ty].forEach(t=>t.steps.forEach(st=>addQ(st.q,"",st.e))));
- EXTRACTS.forEach(x=>{I.push({k:"Key extract",t:x.sc+" · "+x.t,s:x.s,h:x.sc+" "+x.t+" "+x.s,a:"extract:"+x.id});x.r.forEach(r=>{if(r[0]==="t"||r[0]==="i")I.push({k:"Key extract line",t:r[1],s:x.sc+" · "+x.t,h:r[1],a:"extract:"+x.id,line:1})})});
+ EXTRACTS.forEach(x=>{I.push({k:"Key extract",t:x.sc+" · "+x.t,s:x.s,h:x.sc+" "+x.t+" "+x.s,a:"extract:"+x.id});const inPlay=new Set((LBS[SCI[x.sc]]||[]).map(L=>L.p));x.r.forEach(r=>{if((r[0]==="t"||r[0]==="i")&&!inPlay.has(plain(r[1])))I.push({k:"Key extract line",t:r[1],s:x.sc+" · "+x.t,h:r[1],a:"extract:"+x.id,line:1})})});
  Object.entries(TERMS).forEach(([k,v])=>I.push({k:"Term",t:k,s:v,h:k+" "+v,a:"none"}));
  PLAY.forEach((p,si)=>I.push({k:"Play scene",t:p.id+" · "+p.t,s:p.sum,h:p.id+" "+p.t+" "+p.sum,a:"read:"+si+":-1"}));
- LINES.forEach(L=>I.push({k:"Line",t:L.p,s:(SPNAME[L.sp]||"")+" · "+lineRef(L),h:L.p,a:"read:"+L.si+":"+L.ri,line:1}));
+ /* a Line result shows who speaks it, the act and scene, and the lines either side. No line numbers: they can be one out. */
+ LBS.forEach((B,si)=>B.forEach((L,j)=>I.push({k:"Line",t:L.p,s:spk(L)+" · Act "+L.a+", Scene "+PLAY[si].s+" ("+L.sc+")",h:L.p,a:"read:"+si+":"+L.ri,line:1,L,j})));
  PLAY.forEach((p,si)=>p.g.forEach(g=>I.push({k:"Gloss",t:g[0],s:g[1]+" · "+p.id,h:g[0],a:"read:"+si+":-1",line:1})));
  I.push({k:"Page",t:"Resources",s:"Videos, revision guides, podcasts and full productions",h:"Resources videos youtube podcasts revision guides bitesize productions further reading links",a:"view:resources"});
  RS6ALL.forEach(it=>I.push({k:"Resource",t:it.t,s:it.src+(it.lv!=="a"?" · "+RS6LV[it.lv]:""),h:it.t+" "+it.src+" "+(it.d||"")+" "+(it.cast||"")+" "+(it.dir||"")+" resource",a:"res:item:"+it.id}));
@@ -5686,17 +5709,51 @@ function buildIndex(){const I=[],nq=s=>s.replace(/ \/ /g," / ");
  I.push({k:"Game",t:"Hidden fours",s:"Sixteen tiles, four hidden groups: quotations, characters, themes, methods",h:"hidden fours connections groups puzzle sixteen game",a:"game:fours"});
  I.push({k:"Game",t:"Guess who?",s:"Find the character with yes-or-no questions, or let the page guess yours",h:"guess who character yes no questions game",a:"game:guess"});
  I.forEach(it=>it.n=snorm(it.h));return I}
-const snorm=s=>s.toLowerCase().replace(/[’‘'“”]/g,"").replace(/[^a-z0-9. ]/g," ");
+/* accents are folded ("weird" finds weïrd, "blessed" finds blessèd); full stops that end a sentence become spaces, so "sleep." is the whole word sleep; 3.4 and 1.3.1 keep theirs */
+const snorm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘'“”]/g,"").replace(/[^a-z0-9. ]/g," ").replace(/(^|[^0-9])\.|\.(?![0-9])/g,"$1 ");
+/* the speaker of a line, from its label: brackets dropped, title case ("MACBETH [aside]" gives "Macbeth") */
+const spk=L=>L.lab.replace(/\s*[\[(].*$/,"").trim().toLowerCase().replace(/(^|[\s,’'-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+/* the play scenes an event covers: "1.3–1.4" is two scenes */
+function evScenes(ev){const [a,b]=ev.sc.split("–"),o=[];if(SCI[a]==null)return o;for(let i=SCI[a];i<=(SCI[b||a]==null?SCI[a]:SCI[b||a]);i++)o.push(i);return o}
+/* find where a bank quotation really sits in the play: the line it starts in, as [scene, row]. The event's own scenes first, then any single match in the whole play; null if unsure. */
+const sKey=t=>fold(t).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+let LKEY=null;
+/* sp is the speaker the bank gives: when several lines hold the words (“Hail, King of Scotland.” is said by Macduff and then by All), the one that speaker says wins; otherwise the first */
+function qLine(text,sis,sp){if(!LKEY)LKEY=LBS.map(B=>B.map(L=>sKey(L.p)));
+ const t=text.split("…")[0],k=sKey(plain(t));if(k.length<6)return null;const n=t.split(" / ").length+1;
+ const inScene=(si,many)=>{const K=LKEY[si],hits=[];for(let i=0;i<K.length;i++){let s=K[i];for(let m=1;m<=n&&i+m<K.length;m++)s+=" "+K[i+m];const at=s.indexOf(k);if(at>=0&&at<K[i].length){hits.push({si,ri:LBS[si][i].ri,who:spk(LBS[si][i]).toLowerCase()});if(!many)break}}return hits};
+ const who=String(sp||"").split(/[·,]/)[0].trim().toLowerCase(),mine=[];for(const si of sis)mine.push(...inScene(si,1));
+ if(mine.length){const r=(who&&mine.find(h=>h.who===who))||mine[0];return {si:r.si,ri:r.ri}}
+ const all=[];for(let si=0;si<PLAY.length;si++){if(sis.includes(si))continue;const r=inScene(si)[0];if(r){all.push(r);if(all.length>1)return null}}
+ return all.length===1?all[0]:null}
 function y9Blocked(a){return a==="view:extract"||a==="view:plan"||a==="ao:AO2"||a==="ao:AO4"||/^extract:/.test(a)}
-function renderSearch(){if(!SINDEX)SINDEX=buildIndex();const q=snorm($("#srch").value).trim(),box=$("#srch-res");
- if(!q){box.innerHTML='<p class="srch-empty">Try <b>blood</b>, <b>Banquo</b>, <b>3.4</b>, <b>equivocation</b> or any line you half-remember. Every line of the play is searchable.</p>';return}
- const words=q.split(/\s+/).filter(Boolean);const y9=YR.get()===9;let res=SINDEX.filter(it=>(!it.line||q.length>=4)&&!(y9&&y9Blocked(it.a))&&words.every(w=>it.n.includes(w)));
- const order=["Page","AO guide","Scene","Play scene","Character","Theme","Motif","Context","Workshop","Game","Quotation","Explosion","Term","Word","Resource","Gloss","Key extract","Key extract line","Line"],ord=k=>{const i=order.indexOf(k);return i<0?order.length:i},qq=q.replace(/\s+/g," ");
+let SLT=0;
+function renderSearch(){if(!SINDEX)SINDEX=buildIndex();const raw=$("#srch").value.trim(),q=snorm(raw).trim(),box=$("#srch-res");
+ /* the live region follows 600 ms after typing stops, so a screen reader hears the outcome once */
+ const say=m=>{clearTimeout(SLT);SLT=setTimeout(()=>{const l=$("#srch-live");if(l)l.textContent=m},600)};
+ if(!q){box.innerHTML='<p class="srch-empty">Try <b>blood</b>, <b>Banquo</b>, <b>3.4</b>, <b>equivocation</b> or any line you half-remember. Each line of the play shows who says it, the act and scene, and the lines either side.</p>';say("");return}
+ const words=q.split(/\s+/).filter(Boolean),qq=q.replace(/\s+/g," "),CAP=60;const y9=YR.get()===9;
+ /* lines are searched from three letters, but three-letter searches match whole words only (so "sea" does not find every "season") */
+ const wq=new RegExp("(^| )"+qq.replace(/[.]/g,"\\.")+"( |$)");
+ let res=SINDEX.filter(it=>(!it.line||(q.length>=3&&(q.length>=4||wq.test(it.n))))&&!(y9&&y9Blocked(it.a))&&words.every(w=>it.n.includes(w)));
+ const order=["Page","AO guide","Scene","Play scene","Character","Theme","Motif","Context","Workshop","Game","Quotation","Explosion","Term","Word","Resource","Gloss","Key extract","Key extract line","Line"],ord=k=>{const i=order.indexOf(k);return i<0?order.length:i};
  /* best match first: exact title, whole words in the title, title starts with it, title contains it, then anywhere; category breaks ties */
- const wq=new RegExp("(^| )"+qq.replace(/[.]/g,"\\.")+"( |$)"),rank=it=>{const t=it.tn||(it.tn=snorm(it.t).replace(/\s+/g," ").trim());return t===qq?0:wq.test(t)?1:t.startsWith(qq)?2:t.includes(qq)?3:words.every(w=>t.includes(w))?4:it.n.includes(qq)?5:6};res.forEach(it=>it.rk=rank(it));res.sort((a,b)=>a.rk-b.rk||ord(a.k)-ord(b.k));
- const n=res.length;res=res.slice(0,40);
- box.innerHTML=n?'<p class="mono srch-n">'+n+' result'+(n===1?"":"s")+(n>40?" · showing 40":"")+'</p>'+res.map(it=>{const inner='<span class="mono">'+esc(it.k)+'</span><b>'+esc(it.t)+'</b>'+(it.s?'<span class="srch-s">'+esc(it.s)+'</span>':"");return it.a==="none"?'<div class="srch-it srch-def">'+inner+'</div>':'<button type="button" class="srch-it" data-sgo="'+esc(it.a)+'">'+inner+'</button>'}).join(""):'<p class="srch-empty">Nothing found. Try a shorter word, or check the spelling.</p>'}
-function openSearch(){const d=$("#dlg-search");openDlg(d);const i=$("#srch");i.value="";renderSearch();setTimeout(()=>i.focus(),30)}
+ const rank=it=>{const t=it.tn||(it.tn=snorm(it.t).replace(/\s+/g," ").trim());return t===qq?0:wq.test(t)?1:t.startsWith(qq)?2:t.includes(qq)?3:words.every(w=>t.includes(w))?4:it.n.includes(qq)?5:6};res.forEach(it=>it.rk=rank(it));res.sort((a,b)=>a.rk-b.rk||ord(a.k)-ord(b.k));
+ const n=res.length;res=res.slice(0,CAP);
+ if(!n){const none="Nothing found for ‘"+raw+"’. Check the spelling, or try part of the word: sleep also finds sleeping, asleep and sleepy. For a scene, type its number, such as 2.2.",more=q.length<3?"Type at least three letters to search the lines of the play.":"";
+  box.innerHTML='<p class="srch-empty">'+esc(none)+'</p>'+(more?'<p class="srch-empty">'+esc(more)+'</p>':"");say(none+(more?" "+more:""));return}
+ /* short words (under three letters, or the whole search under four) are marked as whole words only: "a" does not mark the letters inside "air-drawn" */
+ const hre=new RegExp("(?:"+words.map(w=>{const e=w.replace(/\./g,"\\.");return w.length<3||q.length<4?"\\b"+e+"\\b":e}).join("|")+")","gi");
+ /* a neighbouring line in the same scene; its speaker is named only when it changes */
+ const ctx=(it,d,cls,lab)=>{const M=LBS[it.L.si][it.j+d];return M?'<span class="srch-ctx '+cls+'"><span class="sr-only">'+lab+': </span>'+(spk(M)!==spk(it.L)?'<i>'+esc(spk(M))+':</i> ':"")+esc(M.p)+'</span>':""};
+ const more=n>CAP&&/^[a-z]{3,}$/.test(q)?'<button type="button" class="btn srch-more" data-sgo="hunt:'+q+'">Every use of ‘'+q+'’, scene by scene, in the Word hunt</button>':"";
+ box.innerHTML='<p class="mono srch-n">'+n+' result'+(n===1?"":"s")+(n>CAP?" · showing "+CAP:"")+'</p>'+more+res.map(it=>{
+  if(it.L){const hit=it.t.length>120?it.t.slice(0,120).replace(/\s+\S*$/,"")+"…":it.t;
+   /* the name a screen reader hears: who, where, then the line itself (not the lines either side) */
+   return '<button type="button" class="srch-it srch-line" data-sgo="'+esc(it.a)+'" aria-label="'+esc("Line, "+it.s.replace(" · ",", ").replace(/ \(.*$/,"")+": "+hit)+'"><span class="mono">'+esc(it.k)+'</span><b>'+hl(it.t,hre,1)+'</b><span class="srch-s">'+esc(it.s)+'</span>'+ctx(it,-1,"srch-before","Before")+ctx(it,1,"srch-after","After")+'</button>';}
+  const inner='<span class="mono">'+esc(it.k)+'</span><b>'+esc(it.t)+'</b>'+(it.s?'<span class="srch-s">'+esc(it.s)+'</span>':"");return it.a==="none"?'<div class="srch-it srch-def">'+inner+'</div>':'<button type="button" class="srch-it" data-sgo="'+esc(it.a)+'">'+inner+'</button>'}).join("");
+ say(n+" result"+(n===1?"":"s"))}
+function openSearch(q){const d=$("#dlg-search");openDlg(d);const i=$("#srch");i.value=typeof q==="string"?q:"";renderSearch();setTimeout(()=>{i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}},30)}
 function sGo(a){const [k,v,w]=String(a).split(":");const ds=$("#dlg-search"),shut=()=>{if(ds.open||ds.hasAttribute("open"))closeDlg(ds)},top=()=>window.scrollTo({top:0});
  if(k==="wk"){shut();w8setTool(W8TOOLS.some(t=>t[0]===v)?v:W8.tool,false);return}
  if(k==="s7"){shut();if(v==="q")s7go("quotes",{sub:w});else if(v==="x"){S7.x=w;S7.pass=1;S7.xp={picked:[],checked:false};s7go("extract:work",{sub:w})}else s7go(v+(w?":"+w:""));return}
@@ -5707,11 +5764,13 @@ function sGo(a){const [k,v,w]=String(a).split(":");const ds=$("#dlg-search"),shu
  if(k==="next"){const e=nextToRevise();top();go(e?idx(e.id):0,false);return}
  if(k==="readsc"){top();readTo(v,0,w||null);return}
  if(k==="qv"){top();QV.mode=v;S.view==="quotes"?renderQuotes():setView("quotes");return}
- if(k==="hunt"){top();QV.mode="word";QV.word=v;QV.scope="play";S.view==="quotes"?renderQuotes():setView("quotes");return}
+ if(k==="hunt"){shut();top();QV.mode="word";QV.word=v;QV.scope="play";S.view==="quotes"?renderQuotes():setView("quotes");return}
  if(k==="cx4"){top();cx4SetSub(v);return}
  if(k==="people"){top();S.person=S.mapSel=v;setView("people");return}
  shut();top();
- if(k==="go")go(+v,false);else if(k==="view")setView(v);else if(k==="person"){S.person=S.mapSel=v;setView("people")}else if(k==="trace")setTrace(v,w,"trace");else if(k==="extract"){X.id=+v;X.picked=[];X.focus=null;S.view==="extract"?renderExtract():setView("extract")}else if(k==="explode")renderExplode(v);else if(k==="ctx")goCtx(v);else if(k==="ao")goAO(v);else if(k==="game"){QZ.mode=v;setView("quiz")}else if(k==="read"){setScene(+v,+w>=0?+w:null)}}
+ if(k==="go")go(+v,false);else if(k==="view")setView(v);else if(k==="person"){S.person=S.mapSel=v;setView("people")}else if(k==="trace")setTrace(v,w,"trace");else if(k==="extract"){X.id=+v;X.picked=[];X.focus=null;S.view==="extract"?renderExtract():setView("extract")}else if(k==="explode")renderExplode(v);else if(k==="ctx")goCtx(v);else if(k==="ao")goAO(v);else if(k==="game"){QZ.mode=v;setView("quiz")}else if(k==="read"){const ri=+w>=0?+w:null;setScene(+v,ri);
+  /* a result that names a line leaves the keyboard on that line, once the scene has drawn */
+  if(ri!=null)setTimeout(()=>{const el=document.querySelector('#rd-text .rl[data-r="'+ri+'"]');if(el)el.focus({preventScroll:true})},60)}}
 
 /* ================= DISPLAY ================= */
 function applySize(z){const r=document.documentElement;if(z==="m")delete r.dataset.size;else r.dataset.size=z;document.querySelectorAll("button[data-size]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.size===z));lsSet("lf-size",z)}
@@ -5800,7 +5859,7 @@ function renderFlash(){const F=QV.fc,m=$("#qv-main");
  const x=QB[F.deck[0]],e=byId(x.e),words=x.q.t.replace(/ \/ /g," ").split(" ");
  m.innerHTML='<p class="mono fc-count">'+F.deck.length+' to go · '+F.got+' learned</p><div class="fc'+(F.flip?" flipped":"")+'"><div class="fc-inner"><div class="fc-face fc-front"><p class="mono">'+esc(x.q.s)+' · '+e.sc+'</p><h3>'+esc(e.title)+'</h3><p class="fc-prompt">What is the quotation?</p>'+(F.hint?'<p class="fc-hint">It begins ‘'+esc(words.slice(0,2).join(" "))+'…’</p>':'<button type="button" class="small-btn" data-fc="hint">Show a hint</button>')+'</div><div class="fc-face fc-back"><blockquote>‘'+verse(x.q.t)+'’</blockquote><p class="mono">'+esc(x.q.s)+' · '+e.sc+'</p></div></div></div>'+
  '<div class="q-actions fc-acts">'+(F.flip?'<button type="button" class="btn" data-fc="again">Again soon</button><button type="button" class="btn red" data-fc="got">Got it</button>'+sv5(x.q.t,x.q.s,evScene(e),EXPLODE[x.key]?x.key:"","btn",true):'<button type="button" class="btn red" data-fc="flip">Flip the card</button>')+'</div>'}
-function hl(t,re){let o='',i=0,m;re.lastIndex=0;while((m=re.exec(t))){if(!m[0]){re.lastIndex++;continue}o+=esc(t.slice(i,m.index))+'<mark>'+esc(m[0])+'</mark>';i=m.index+m[0].length}return o+esc(t.slice(i))}
+function hl(t,re,fl){const u=fl?t.replace(/[\u00c0-\u024f]/g,c=>c.normalize("NFD")[0]):t;let o='',i=0,m;re.lastIndex=0;while((m=re.exec(u))){if(!m[0]){re.lastIndex++;continue}o+=esc(t.slice(i,m.index))+'<mark>'+esc(t.slice(m.index,m.index+m[0].length))+'</mark>';i=m.index+m[0].length}return o+esc(t.slice(i))}
 
 /* ================= OVERLAYS, SPACING, CONTRAST ================= */
 const OVC={cream:"#FFF1BF",peach:"#FFD2AE",rose:"#FFC3D0",mint:"#C4EFD2",blue:"#BCDDF7",lavender:"#DCCAF5",grey:"#CFCFCF"};
@@ -6044,6 +6103,8 @@ document.addEventListener("keydown",ev=>{if($("#tour").hidden)return;ev.stopImme
  if(ev.key==="Escape")closeTour();else if(ev.key==="ArrowRight"){TOUR.i=Math.min(EV.length-1,TOUR.i+1);renderTour();tourTimer()}else if(ev.key==="ArrowLeft"){TOUR.i=Math.max(0,TOUR.i-1);renderTour();tourTimer()}else return;ev.preventDefault()},true);
 document.addEventListener("keydown",ev=>{
  if(ev.key==="Enter"&&ev.target.id==="srch"){const f=document.querySelector("#srch-res button.srch-it");if(f){ev.preventDefault();f.click()}return}
+ /* typing a character while the Search button has focus opens search with it ("/" and "?" keep their own shortcuts) */
+ if(ev.target.id==="t-search"&&ev.key.length===1&&ev.key!==" "&&ev.key!=="/"&&ev.key!=="?"&&!ev.isComposing&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey){ev.preventDefault();openSearch(ev.key);return}
  if(ev.target.closest("input,textarea,select")||document.querySelector("dialog[open]"))return;
  if(ev.key==="/"){ev.preventDefault();openSearch();return}
  if(ev.key==="?"){ev.preventDefault();renderHelp();return}

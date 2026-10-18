@@ -8,12 +8,13 @@ function buildIndex(){const I=[],nq=s=>s.replace(/ \/ /g," / ");
  EV.forEach(e=>I.push({k:"Scene",t:e.sc+" · "+e.title,s:e.plot,h:e.sc+" "+e.title+" "+e.plot+" "+e.place,a:"go:"+idx(e.id)}));
  Object.keys(PEOPLE).forEach(id=>{const T=TR.character.find(c=>c.id===id);I.push({k:"Character",t:T.name,s:T.thesis,h:T.name+" "+T.role+" "+T.thesis,a:"person:"+id})});
  ["theme","motif"].forEach(ty=>TR[ty].forEach(t=>I.push({k:ty==="theme"?"Theme":"Motif",t:t.name,s:t.thesis,h:t.name+" "+t.thesis+" "+(t.gloss||""),a:"trace:"+ty+":"+t.id})));
- const seen=new Set();const addQ=(q,sp,e)=>{if(seen.has(q))return;seen.add(q);I.push({k:"Quotation",t:"‘"+nq(q)+"’",s:(sp?sp+" · ":"")+byId(e).sc+" · "+byId(e).title,h:q+" "+(sp||""),a:"go:"+idx(e)})};
+ const seen=new Set();const addQ=(q,sp,e)=>{if(seen.has(q))return;seen.add(q);const ev=byId(e),r=qLine(q,evScenes(ev),sp);I.push({k:"Quotation",t:"‘"+nq(q)+"’",s:(sp?sp+" · ":"")+ev.sc+" · "+ev.title,h:q+" "+(sp||""),a:r?"read:"+r.si+":"+r.ri:"go:"+idx(e)})};
  QB.forEach(x=>addQ(x.q.t,x.q.s,x.e));["character","theme","motif"].forEach(ty=>TR[ty].forEach(t=>t.steps.forEach(st=>addQ(st.q,"",st.e))));
- EXTRACTS.forEach(x=>{I.push({k:"Key extract",t:x.sc+" · "+x.t,s:x.s,h:x.sc+" "+x.t+" "+x.s,a:"extract:"+x.id});x.r.forEach(r=>{if(r[0]==="t"||r[0]==="i")I.push({k:"Key extract line",t:r[1],s:x.sc+" · "+x.t,h:r[1],a:"extract:"+x.id,line:1})})});
+ EXTRACTS.forEach(x=>{I.push({k:"Key extract",t:x.sc+" · "+x.t,s:x.s,h:x.sc+" "+x.t+" "+x.s,a:"extract:"+x.id});const inPlay=new Set((LBS[SCI[x.sc]]||[]).map(L=>L.p));x.r.forEach(r=>{if((r[0]==="t"||r[0]==="i")&&!inPlay.has(plain(r[1])))I.push({k:"Key extract line",t:r[1],s:x.sc+" · "+x.t,h:r[1],a:"extract:"+x.id,line:1})})});
  Object.entries(TERMS).forEach(([k,v])=>I.push({k:"Term",t:k,s:v,h:k+" "+v,a:"none"}));
  PLAY.forEach((p,si)=>I.push({k:"Play scene",t:p.id+" · "+p.t,s:p.sum,h:p.id+" "+p.t+" "+p.sum,a:"read:"+si+":-1"}));
- LINES.forEach(L=>I.push({k:"Line",t:L.p,s:(SPNAME[L.sp]||"")+" · "+lineRef(L),h:L.p,a:"read:"+L.si+":"+L.ri,line:1}));
+ /* a Line result shows who speaks it, the act and scene, and the lines either side. No line numbers: they can be one out. */
+ LBS.forEach((B,si)=>B.forEach((L,j)=>I.push({k:"Line",t:L.p,s:spk(L)+" · Act "+L.a+", Scene "+PLAY[si].s+" ("+L.sc+")",h:L.p,a:"read:"+si+":"+L.ri,line:1,L,j})));
  PLAY.forEach((p,si)=>p.g.forEach(g=>I.push({k:"Gloss",t:g[0],s:g[1]+" · "+p.id,h:g[0],a:"read:"+si+":-1",line:1})));
  I.push({k:"Page",t:"Resources",s:"Videos, revision guides, podcasts and full productions",h:"Resources videos youtube podcasts revision guides bitesize productions further reading links",a:"view:resources"});
  RS6ALL.forEach(it=>I.push({k:"Resource",t:it.t,s:it.src+(it.lv!=="a"?" · "+RS6LV[it.lv]:""),h:it.t+" "+it.src+" "+(it.d||"")+" "+(it.cast||"")+" "+(it.dir||"")+" resource",a:"res:item:"+it.id}));
@@ -27,17 +28,51 @@ function buildIndex(){const I=[],nq=s=>s.replace(/ \/ /g," / ");
  I.push({k:"Game",t:"Hidden fours",s:"Sixteen tiles, four hidden groups: quotations, characters, themes, methods",h:"hidden fours connections groups puzzle sixteen game",a:"game:fours"});
  I.push({k:"Game",t:"Guess who?",s:"Find the character with yes-or-no questions, or let the page guess yours",h:"guess who character yes no questions game",a:"game:guess"});
  I.forEach(it=>it.n=snorm(it.h));return I}
-const snorm=s=>s.toLowerCase().replace(/[’‘'“”]/g,"").replace(/[^a-z0-9. ]/g," ");
+/* accents are folded ("weird" finds weïrd, "blessed" finds blessèd); full stops that end a sentence become spaces, so "sleep." is the whole word sleep; 3.4 and 1.3.1 keep theirs */
+const snorm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘'“”]/g,"").replace(/[^a-z0-9. ]/g," ").replace(/(^|[^0-9])\.|\.(?![0-9])/g,"$1 ");
+/* the speaker of a line, from its label: brackets dropped, title case ("MACBETH [aside]" gives "Macbeth") */
+const spk=L=>L.lab.replace(/\s*[\[(].*$/,"").trim().toLowerCase().replace(/(^|[\s,’'-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+/* the play scenes an event covers: "1.3–1.4" is two scenes */
+function evScenes(ev){const [a,b]=ev.sc.split("–"),o=[];if(SCI[a]==null)return o;for(let i=SCI[a];i<=(SCI[b||a]==null?SCI[a]:SCI[b||a]);i++)o.push(i);return o}
+/* find where a bank quotation really sits in the play: the line it starts in, as [scene, row]. The event's own scenes first, then any single match in the whole play; null if unsure. */
+const sKey=t=>fold(t).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+let LKEY=null;
+/* sp is the speaker the bank gives: when several lines hold the words (“Hail, King of Scotland.” is said by Macduff and then by All), the one that speaker says wins; otherwise the first */
+function qLine(text,sis,sp){if(!LKEY)LKEY=LBS.map(B=>B.map(L=>sKey(L.p)));
+ const t=text.split("…")[0],k=sKey(plain(t));if(k.length<6)return null;const n=t.split(" / ").length+1;
+ const inScene=(si,many)=>{const K=LKEY[si],hits=[];for(let i=0;i<K.length;i++){let s=K[i];for(let m=1;m<=n&&i+m<K.length;m++)s+=" "+K[i+m];const at=s.indexOf(k);if(at>=0&&at<K[i].length){hits.push({si,ri:LBS[si][i].ri,who:spk(LBS[si][i]).toLowerCase()});if(!many)break}}return hits};
+ const who=String(sp||"").split(/[·,]/)[0].trim().toLowerCase(),mine=[];for(const si of sis)mine.push(...inScene(si,1));
+ if(mine.length){const r=(who&&mine.find(h=>h.who===who))||mine[0];return {si:r.si,ri:r.ri}}
+ const all=[];for(let si=0;si<PLAY.length;si++){if(sis.includes(si))continue;const r=inScene(si)[0];if(r){all.push(r);if(all.length>1)return null}}
+ return all.length===1?all[0]:null}
 function y9Blocked(a){return a==="view:extract"||a==="view:plan"||a==="ao:AO2"||a==="ao:AO4"||/^extract:/.test(a)}
-function renderSearch(){if(!SINDEX)SINDEX=buildIndex();const q=snorm($("#srch").value).trim(),box=$("#srch-res");
- if(!q){box.innerHTML='<p class="srch-empty">Try <b>blood</b>, <b>Banquo</b>, <b>3.4</b>, <b>equivocation</b> or any line you half-remember. Every line of the play is searchable.</p>';return}
- const words=q.split(/\s+/).filter(Boolean);const y9=YR.get()===9;let res=SINDEX.filter(it=>(!it.line||q.length>=4)&&!(y9&&y9Blocked(it.a))&&words.every(w=>it.n.includes(w)));
- const order=["Page","AO guide","Scene","Play scene","Character","Theme","Motif","Context","Workshop","Game","Quotation","Explosion","Term","Word","Resource","Gloss","Key extract","Key extract line","Line"],ord=k=>{const i=order.indexOf(k);return i<0?order.length:i},qq=q.replace(/\s+/g," ");
+let SLT=0;
+function renderSearch(){if(!SINDEX)SINDEX=buildIndex();const raw=$("#srch").value.trim(),q=snorm(raw).trim(),box=$("#srch-res");
+ /* the live region follows 600 ms after typing stops, so a screen reader hears the outcome once */
+ const say=m=>{clearTimeout(SLT);SLT=setTimeout(()=>{const l=$("#srch-live");if(l)l.textContent=m},600)};
+ if(!q){box.innerHTML='<p class="srch-empty">Try <b>blood</b>, <b>Banquo</b>, <b>3.4</b>, <b>equivocation</b> or any line you half-remember. Each line of the play shows who says it, the act and scene, and the lines either side.</p>';say("");return}
+ const words=q.split(/\s+/).filter(Boolean),qq=q.replace(/\s+/g," "),CAP=60;const y9=YR.get()===9;
+ /* lines are searched from three letters, but three-letter searches match whole words only (so "sea" does not find every "season") */
+ const wq=new RegExp("(^| )"+qq.replace(/[.]/g,"\\.")+"( |$)");
+ let res=SINDEX.filter(it=>(!it.line||(q.length>=3&&(q.length>=4||wq.test(it.n))))&&!(y9&&y9Blocked(it.a))&&words.every(w=>it.n.includes(w)));
+ const order=["Page","AO guide","Scene","Play scene","Character","Theme","Motif","Context","Workshop","Game","Quotation","Explosion","Term","Word","Resource","Gloss","Key extract","Key extract line","Line"],ord=k=>{const i=order.indexOf(k);return i<0?order.length:i};
  /* best match first: exact title, whole words in the title, title starts with it, title contains it, then anywhere; category breaks ties */
- const wq=new RegExp("(^| )"+qq.replace(/[.]/g,"\\.")+"( |$)"),rank=it=>{const t=it.tn||(it.tn=snorm(it.t).replace(/\s+/g," ").trim());return t===qq?0:wq.test(t)?1:t.startsWith(qq)?2:t.includes(qq)?3:words.every(w=>t.includes(w))?4:it.n.includes(qq)?5:6};res.forEach(it=>it.rk=rank(it));res.sort((a,b)=>a.rk-b.rk||ord(a.k)-ord(b.k));
- const n=res.length;res=res.slice(0,40);
- box.innerHTML=n?'<p class="mono srch-n">'+n+' result'+(n===1?"":"s")+(n>40?" · showing 40":"")+'</p>'+res.map(it=>{const inner='<span class="mono">'+esc(it.k)+'</span><b>'+esc(it.t)+'</b>'+(it.s?'<span class="srch-s">'+esc(it.s)+'</span>':"");return it.a==="none"?'<div class="srch-it srch-def">'+inner+'</div>':'<button type="button" class="srch-it" data-sgo="'+esc(it.a)+'">'+inner+'</button>'}).join(""):'<p class="srch-empty">Nothing found. Try a shorter word, or check the spelling.</p>'}
-function openSearch(){const d=$("#dlg-search");openDlg(d);const i=$("#srch");i.value="";renderSearch();setTimeout(()=>i.focus(),30)}
+ const rank=it=>{const t=it.tn||(it.tn=snorm(it.t).replace(/\s+/g," ").trim());return t===qq?0:wq.test(t)?1:t.startsWith(qq)?2:t.includes(qq)?3:words.every(w=>t.includes(w))?4:it.n.includes(qq)?5:6};res.forEach(it=>it.rk=rank(it));res.sort((a,b)=>a.rk-b.rk||ord(a.k)-ord(b.k));
+ const n=res.length;res=res.slice(0,CAP);
+ if(!n){const none="Nothing found for ‘"+raw+"’. Check the spelling, or try part of the word: sleep also finds sleeping, asleep and sleepy. For a scene, type its number, such as 2.2.",more=q.length<3?"Type at least three letters to search the lines of the play.":"";
+  box.innerHTML='<p class="srch-empty">'+esc(none)+'</p>'+(more?'<p class="srch-empty">'+esc(more)+'</p>':"");say(none+(more?" "+more:""));return}
+ /* short words (under three letters, or the whole search under four) are marked as whole words only: "a" does not mark the letters inside "air-drawn" */
+ const hre=new RegExp("(?:"+words.map(w=>{const e=w.replace(/\./g,"\\.");return w.length<3||q.length<4?"\\b"+e+"\\b":e}).join("|")+")","gi");
+ /* a neighbouring line in the same scene; its speaker is named only when it changes */
+ const ctx=(it,d,cls,lab)=>{const M=LBS[it.L.si][it.j+d];return M?'<span class="srch-ctx '+cls+'"><span class="sr-only">'+lab+': </span>'+(spk(M)!==spk(it.L)?'<i>'+esc(spk(M))+':</i> ':"")+esc(M.p)+'</span>':""};
+ const more=n>CAP&&/^[a-z]{3,}$/.test(q)?'<button type="button" class="btn srch-more" data-sgo="hunt:'+q+'">Every use of ‘'+q+'’, scene by scene, in the Word hunt</button>':"";
+ box.innerHTML='<p class="mono srch-n">'+n+' result'+(n===1?"":"s")+(n>CAP?" · showing "+CAP:"")+'</p>'+more+res.map(it=>{
+  if(it.L){const hit=it.t.length>120?it.t.slice(0,120).replace(/\s+\S*$/,"")+"…":it.t;
+   /* the name a screen reader hears: who, where, then the line itself (not the lines either side) */
+   return '<button type="button" class="srch-it srch-line" data-sgo="'+esc(it.a)+'" aria-label="'+esc("Line, "+it.s.replace(" · ",", ").replace(/ \(.*$/,"")+": "+hit)+'"><span class="mono">'+esc(it.k)+'</span><b>'+hl(it.t,hre,1)+'</b><span class="srch-s">'+esc(it.s)+'</span>'+ctx(it,-1,"srch-before","Before")+ctx(it,1,"srch-after","After")+'</button>';}
+  const inner='<span class="mono">'+esc(it.k)+'</span><b>'+esc(it.t)+'</b>'+(it.s?'<span class="srch-s">'+esc(it.s)+'</span>':"");return it.a==="none"?'<div class="srch-it srch-def">'+inner+'</div>':'<button type="button" class="srch-it" data-sgo="'+esc(it.a)+'">'+inner+'</button>'}).join("");
+ say(n+" result"+(n===1?"":"s"))}
+function openSearch(q){const d=$("#dlg-search");openDlg(d);const i=$("#srch");i.value=typeof q==="string"?q:"";renderSearch();setTimeout(()=>{i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}},30)}
 function sGo(a){const [k,v,w]=String(a).split(":");const ds=$("#dlg-search"),shut=()=>{if(ds.open||ds.hasAttribute("open"))closeDlg(ds)},top=()=>window.scrollTo({top:0});
  if(k==="wk"){shut();w8setTool(W8TOOLS.some(t=>t[0]===v)?v:W8.tool,false);return}
  if(k==="s7"){shut();if(v==="q")s7go("quotes",{sub:w});else if(v==="x"){S7.x=w;S7.pass=1;S7.xp={picked:[],checked:false};s7go("extract:work",{sub:w})}else s7go(v+(w?":"+w:""));return}
@@ -48,11 +83,13 @@ function sGo(a){const [k,v,w]=String(a).split(":");const ds=$("#dlg-search"),shu
  if(k==="next"){const e=nextToRevise();top();go(e?idx(e.id):0,false);return}
  if(k==="readsc"){top();readTo(v,0,w||null);return}
  if(k==="qv"){top();QV.mode=v;S.view==="quotes"?renderQuotes():setView("quotes");return}
- if(k==="hunt"){top();QV.mode="word";QV.word=v;QV.scope="play";S.view==="quotes"?renderQuotes():setView("quotes");return}
+ if(k==="hunt"){shut();top();QV.mode="word";QV.word=v;QV.scope="play";S.view==="quotes"?renderQuotes():setView("quotes");return}
  if(k==="cx4"){top();cx4SetSub(v);return}
  if(k==="people"){top();S.person=S.mapSel=v;setView("people");return}
  shut();top();
- if(k==="go")go(+v,false);else if(k==="view")setView(v);else if(k==="person"){S.person=S.mapSel=v;setView("people")}else if(k==="trace")setTrace(v,w,"trace");else if(k==="extract"){X.id=+v;X.picked=[];X.focus=null;S.view==="extract"?renderExtract():setView("extract")}else if(k==="explode")renderExplode(v);else if(k==="ctx")goCtx(v);else if(k==="ao")goAO(v);else if(k==="game"){QZ.mode=v;setView("quiz")}else if(k==="read"){setScene(+v,+w>=0?+w:null)}}
+ if(k==="go")go(+v,false);else if(k==="view")setView(v);else if(k==="person"){S.person=S.mapSel=v;setView("people")}else if(k==="trace")setTrace(v,w,"trace");else if(k==="extract"){X.id=+v;X.picked=[];X.focus=null;S.view==="extract"?renderExtract():setView("extract")}else if(k==="explode")renderExplode(v);else if(k==="ctx")goCtx(v);else if(k==="ao")goAO(v);else if(k==="game"){QZ.mode=v;setView("quiz")}else if(k==="read"){const ri=+w>=0?+w:null;setScene(+v,ri);
+  /* a result that names a line leaves the keyboard on that line, once the scene has drawn */
+  if(ri!=null)setTimeout(()=>{const el=document.querySelector('#rd-text .rl[data-r="'+ri+'"]');if(el)el.focus({preventScroll:true})},60)}}
 
 /* ================= DISPLAY ================= */
 function applySize(z){const r=document.documentElement;if(z==="m")delete r.dataset.size;else r.dataset.size=z;document.querySelectorAll("button[data-size]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.size===z));lsSet("lf-size",z)}
@@ -141,7 +178,7 @@ function renderFlash(){const F=QV.fc,m=$("#qv-main");
  const x=QB[F.deck[0]],e=byId(x.e),words=x.q.t.replace(/ \/ /g," ").split(" ");
  m.innerHTML='<p class="mono fc-count">'+F.deck.length+' to go · '+F.got+' learned</p><div class="fc'+(F.flip?" flipped":"")+'"><div class="fc-inner"><div class="fc-face fc-front"><p class="mono">'+esc(x.q.s)+' · '+e.sc+'</p><h3>'+esc(e.title)+'</h3><p class="fc-prompt">What is the quotation?</p>'+(F.hint?'<p class="fc-hint">It begins ‘'+esc(words.slice(0,2).join(" "))+'…’</p>':'<button type="button" class="small-btn" data-fc="hint">Show a hint</button>')+'</div><div class="fc-face fc-back"><blockquote>‘'+verse(x.q.t)+'’</blockquote><p class="mono">'+esc(x.q.s)+' · '+e.sc+'</p></div></div></div>'+
  '<div class="q-actions fc-acts">'+(F.flip?'<button type="button" class="btn" data-fc="again">Again soon</button><button type="button" class="btn red" data-fc="got">Got it</button>'+sv5(x.q.t,x.q.s,evScene(e),EXPLODE[x.key]?x.key:"","btn",true):'<button type="button" class="btn red" data-fc="flip">Flip the card</button>')+'</div>'}
-function hl(t,re){let o='',i=0,m;re.lastIndex=0;while((m=re.exec(t))){if(!m[0]){re.lastIndex++;continue}o+=esc(t.slice(i,m.index))+'<mark>'+esc(m[0])+'</mark>';i=m.index+m[0].length}return o+esc(t.slice(i))}
+function hl(t,re,fl){const u=fl?t.replace(/[\u00c0-\u024f]/g,c=>c.normalize("NFD")[0]):t;let o='',i=0,m;re.lastIndex=0;while((m=re.exec(u))){if(!m[0]){re.lastIndex++;continue}o+=esc(t.slice(i,m.index))+'<mark>'+esc(t.slice(m.index,m.index+m[0].length))+'</mark>';i=m.index+m[0].length}return o+esc(t.slice(i))}
 
 /* ================= OVERLAYS, SPACING, CONTRAST ================= */
 const OVC={cream:"#FFF1BF",peach:"#FFD2AE",rose:"#FFC3D0",mint:"#C4EFD2",blue:"#BCDDF7",lavender:"#DCCAF5",grey:"#CFCFCF"};
