@@ -3586,14 +3586,37 @@ ol.s7mini{padding:12px 16px 12px 36px}
 
 /* the masthead tabs fall into four groups */
 .s9-sep{width:1px;height:1.1em;align-self:center;background:linear-gradient(transparent,var(--gold) 25% 75%,transparent);opacity:.8;flex:none;margin-inline:calc(clamp(12px,1.25vw,20px) / -2 + 5px)}
+/* phones: the tabs fold into a Menu button and a panel (built in stage9.js, menu9), so the bar stays short and Start here shows on the first screen */
+.s9-mb,.s9-menu{display:none}
 @media (max-width:640px){
   .s9-sep{display:none}
-  /* phones: one swipeable row of tabs instead of four stacked rows */
-  .bar .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;padding-bottom:2px;
-    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
-  .bar .tabs::-webkit-scrollbar{display:none}
-  .bar .tab{flex:none}
+  .bar .tabs{display:none}
+  .s9-mb{display:flex;flex:1 1 100%;align-items:center;gap:8px;min-height:44px;margin-right:20px;padding:4px 12px;border:1px solid var(--gold);border-radius:2px;color:var(--ink);text-align:left;cursor:pointer;min-width:0}
+  .s9-mb svg{width:20px;height:20px;flex:none;color:var(--gold)}
+  .s9-mbt{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .s9-mbc{font-family:var(--f-display);font-style:italic;font-size:.98rem;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .s9-mb[aria-expanded="true"]{background:var(--blood-wash)}
+  .s9-menu:not([hidden]){display:block;flex-basis:100%;padding:6px 0 4px;border-top:1px solid var(--rule)}
+  .s9-menu button{font-family:var(--f-display);color:var(--ink);text-align:left;cursor:pointer}
+  .s9-top{display:block;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:2px;margin-bottom:6px}
+  .s9-top b,.s9-menu li button b{font-weight:400;font-size:1.05rem;display:block}
+  .s9-mg{margin-top:10px}
+  .s9-mh{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 5px}
+  .s9-menu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:6px}
+  .s9-menu li button{display:block;width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--rule);border-radius:2px}
+  .s9-menu li button span{display:block;font-family:var(--f-body);font-size:.78rem;line-height:1.25;color:var(--ink-3);font-style:italic}
+  .s9-menu [aria-current="page"]{color:var(--gold);border-color:var(--gold)}
+  .s9-tl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+  .s9-tl .seg button{min-height:44px;padding:6px 12px}
+  .s9-tb{min-height:44px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:2px;font-family:var(--f-mono)!important;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase}
+  .s9-tb[aria-pressed="true"]{background:var(--blood-fill);color:var(--on-blood)}
+  /* a shorter bar: the strapline, the depth hint and the tools that live in the menu are hidden */
+  .bar .mark small,.depth-hint,.yearbox,#t-present,#t-recall,#t-help{display:none}
+  .bar-in{column-gap:12px;padding-block:8px 6px}
+  .bar .tools{padding-top:17px;gap:6px 8px}
 }
+@media (min-width:360px) and (max-width:640px){.s9-menu ul{grid-template-columns:1fr 1fr}}
+:root[data-sbs] .s9-mb,:root[data-sbs] .s9-menu{display:none!important}
 
 /* views fade in as they open */
 .view:not([hidden]){animation:s9in .24s ease-out}
@@ -3735,7 +3758,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 @media (max-width:820px){.colophon.s9-col{grid-template-columns:1fr;justify-items:center;text-align:center}.s9-school{justify-content:center}}
 @media print{
   .bar{background:none!important;color:#000}
-  .s9-ribbon,.s9-binding,.s9-qs{display:none!important}
+  .s9-ribbon,.s9-binding,.s9-qs,.s9-mb,.s9-menu{display:none!important}
   .title-page.s9{grid-template-columns:1fr;box-shadow:none}
 }
 
@@ -3767,7 +3790,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
   .s9-qs-plate{display:none}
   .s9-qs-mini{display:flex;flex-flow:row wrap;justify-content:center;gap:8px;max-width:440px;margin:8px auto 4px}
   .s9-qs-mini .mono{flex-basis:100%}
-  .s9-qs-mini .s9-qsb{flex:1 1 40%;min-height:44px;padding:8px}
+  .s9-qs-mini .s9-qsb{flex:1 1 28%;min-height:44px;padding:8px}
   .s9-qs-mini .s9-qsb.red{flex-basis:100%}
   .s9-qs-mini .s9-qsb:not(.red) span{display:none}
 }
@@ -3902,6 +3925,23 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
 @media (pointer:coarse){.rdpick .small-btn{min-height:44px}}
 @media print{#rd-pick{display:none!important}}
 .rd-text .rl:not(.cue-hide) .gw{-webkit-user-select:text;user-select:text}
+/* Test soon: a fifteen-minute session in the Organiser (src/features/testsoon.js) */
+#kr-main,.s9-sh{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--barh,120px) + 12px)}
+.s9-soon .cl-title{margin:6px 0 0;font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1.2}
+.s9-soon .cl-title small{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-left:6px}
+.s9-soon .cl-title:focus-visible{outline:2px solid var(--blood);outline-offset:3px}
+.s9-soon .conf-note{display:none}
+.s9-soon .conf{margin-top:10px}
+.s9-soon .ls-body{margin-top:8px}
+.s9-soon .kqs{margin-top:12px}
+.s9-soon-last{margin:10px 0 0;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
+.s9-soon-last .mono{display:block;font-style:normal;color:var(--ink-3)}
+.s9-soon-next{margin:14px 0 0;font-size:1.05rem;line-height:1.5}
+.s9-soon-in{margin:18px 0 0;display:flex;flex-direction:column;gap:6px}
+.s9-soon-in label{font-family:var(--f-display);font-size:1.05rem}
+.s9-soon-in .mono{display:block;color:var(--ink-3)}
+.s9-soon-in input{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--rule);border-radius:2px;padding:10px 12px;min-height:44px;width:100%;box-sizing:border-box}
+.s9-soon-in input:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -3910,6 +3950,7 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
       <span id="logo"></span>
       <span><span class="h1">Hereafter</span><small>Macbeth, from ‘Fair is foul’ to ‘Hail, King of Scotland’</small></span>
     </button>
+    <button type="button" class="s9-mb" id="s9-mb" aria-expanded="false" aria-controls="s9-menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6H21M3 12H21M3 18H21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="s9-mbt">Menu</span><span class="s9-mbc"><span class="sr-only">, now on </span>Title page</span></button>
     <nav class="tabs" role="tablist" aria-label="Views">
       <button class="tab" role="tab" id="tab-timeline" data-view="timeline" title="The play scene by scene, with notes" aria-selected="true">Timeline</button>
       <button class="tab" role="tab" id="tab-read" data-view="read" title="Read all 29 scenes, glossed" aria-selected="false">Play</button>
@@ -3931,6 +3972,7 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
       <button class="tab" role="tab" id="tab-resources" data-view="resources" title="Videos, podcasts, guides and productions" aria-selected="false">Resources</button>
       <button class="tab" role="tab" id="tab-classroom" data-view="classroom" title="For teachers: tools for the board" aria-selected="false">Classroom</button>
     </nav>
+    <nav class="s9-menu" id="s9-menu" aria-label="Sections" hidden></nav>
     <nav class="s7tabs" id="s7tabs" aria-label="Step by step"><button type="button" class="s7tab" data-s7go="start">Start</button><button type="button" class="s7tab" data-s7go="story"><span class="s7tn">1</span>Story</button><button type="button" class="s7tab" data-s7go="quotes"><span class="s7tn">2</span>Quotes</button><button type="button" class="s7tab" data-s7go="extract"><span class="s7tn">3</span>Extract</button><button type="button" class="s7tab" data-s7go="write"><span class="s7tn">4</span>Write</button><button type="button" class="s7tab" data-s7go="exam"><span class="s7tn">5</span>Exam</button><button type="button" class="s7tab s7tt" data-s7go="teachers">Teachers</button></nav>
   </div>
   <div class="tools">
@@ -4040,7 +4082,7 @@ document.documentElement.lang="en-GB";
    any interaction except a plain tab click, Back and Forward, resizing, and a saved setting that
    changes. Registered first, so no other listener can stop it. */
 let VGEN=0,VSWITCH=false;const VDRAWN={},VNOKEEP=new Set(["quiz","classroom","steps"]);
-{const bump=e=>{const t=e&&e.target;if(e&&(e.type==="click"||e.type==="pointerup")&&t&&t.closest&&t.closest(".tab[data-view],#home-btn"))return;VGEN++};
+{const bump=e=>{const t=e&&e.target;if(e&&(e.type==="click"||e.type==="pointerup")&&t&&t.closest&&t.closest(".tab[data-view],#home-btn,[data-s9nav],#s9-mb"))return;VGEN++};
  ["click","pointerup","input","change","keydown"].forEach(t=>window.addEventListener(t,bump,true));
  ["popstate","hashchange","resize"].forEach(t=>window.addEventListener(t,bump))}
 
@@ -7827,12 +7869,12 @@ function kcSet(n,v){const c=kcGet();if(v)c[n]=v;else delete c[n];lsSet("lf-kc-"+
 const KCL=[[1,"Not yet"],[2,"Shaky"],[3,"Got it"]];
 function kcHTML(n){const c=kcGet()[n]||0;return '<span class="kc" role="group" aria-label="How well do you know Q'+n+'?">'+KCL.map(([v,l])=>'<button type="button" class="kc'+v+'" data-kc="'+n+':'+v+'" aria-pressed="'+(c===v)+'" title="'+l+'">'+l+'</button>').join("")+'</span>'}
 function koXKey(q){const F=t=>fold(plain(t)).replace(/[^a-z ]/g,"").replace(/\s+/g," ").trim();const f=F(q);const ks=Object.keys(EXPLODE).filter(k=>!String(k).startsWith("u"));for(const n of [22,16]){const a=f.slice(0,n),k1=ks.find(k=>F(EXPLODE[k].q).includes(a));if(k1)return k1;const k2=ks.find(k=>f.includes(F(EXPLODE[k].q).slice(0,n)));if(k2)return k2}return null}
-const KR={mode:null,mem:null,blurt:null,link:null};
+const KR={mode:null,mem:null,blurt:null,link:null,soon:null};
 function weakest(){const Q=KOQ[YR.get()],c=kcGet();return Q.slice().sort((a,b)=>(c[a.n]||0)-(c[b.n]||0)||a.n-b.n)}
 function revHub(){const Q=KOQ[YR.get()],c=kcGet(),cnt=[0,0,0,0];Q.forEach(q=>cnt[c[q.n]||0]++);
- const modes=[["test","Test me","Ten quick questions"],["mem","Memorise","Learn a quotation word by word"],["blurt","Blurt","Write what you remember, then check"],["link","Link it","Join two quotations to an idea"]];
+ const modes=[["test","Test me","Ten quick questions"],["mem","Memorise","Learn a quotation word by word"],["blurt","Blurt","Write what you remember, then check"],["link","Link it","Join two quotations to an idea"],["soon","Test soon","15 minutes, weakest scenes first"]];
  return '<section class="ko-rev"><div class="kr-top"><div><p class="lab">Revise it · retrieval first, then check</p><p class="kr-sum"><span><i class="k3"></i>'+cnt[3]+' got it</span><span><i class="k2"></i>'+cnt[2]+' shaky</span><span><i class="k1"></i>'+cnt[1]+' not yet</span><span><i class="k0"></i>'+cnt[0]+' unmarked</span> <em>of '+Q.length+' quotations</em></p></div><label class="kr-focus"><span class="mono">Test me on</span><select id="kr-focus">'+[["all","Everything"],["quotes","Quotations"],["words","Key words"],["ideas","Big ideas and context"],["weak","My shaky quotations"]].map(([v,l])=>'<option value="'+v+'"'+(KON.focus===v?" selected":"")+'>'+l+'</option>').join("")+'</select></label></div><div class="kr-modes">'+modes.map(m=>'<button type="button" class="kr-mode" data-krmode="'+m[0]+'" aria-pressed="'+(KR.mode===m[0]||(m[0]==="test"&&!!KON.quiz))+'"><b>'+m[1]+'</b><span>'+m[2]+'</span></button>').join("")+'</div><div id="kr-main">'+krMain()+'</div></section>'}
-function krMain(){if(KR.mode==="mem")return memHTML();if(KR.mode==="blurt")return blurtHTML();if(KR.mode==="link")return linkHTML();return ""}
+function krMain(){if(KR.mode==="mem")return memHTML();if(KR.mode==="blurt")return blurtHTML();if(KR.mode==="link")return linkHTML();if(KR.mode==="soon")return soonHTML();return ""}
 /* memorise: read, first letters, from memory */
 function memNew(n){const Q=KOQ[YR.get()];const q=n?Q.find(x=>x.n===n):weakest()[0];KR.mem={n:q.n,stage:0,typed:"",res:null}}
 function firstLetters(t){return t.replace(/ \/ /g," / ").split(" ").map(w=>w==="/"?"/":w.replace(/^([‘’'(]*)([A-Za-zÀ-ÿ])[A-Za-zÀ-ÿ’'-]*([^A-Za-zÀ-ÿ]*)$/,"$1$2$3")).join(" ")}
@@ -11044,7 +11086,7 @@ function mark9HTML(){const m=mark9();return m?'<span class="mono">Your ribbon is
    below 981px a compact copy (mini) sits under the title, so they show on a phone's first screen. */
 function qs9HTML(mini){const r=lsGet("lf-read"),c=r&&r!==PLAY[0].id&&SCI[r]!=null,b=(a,t,s,on)=>'<button type="button" class="btn s9-qsb'+(on?' red':'')+'" '+a+'><b>'+t+(on?'<i class="sr-only"> (suggested)</i>':'')+'</b><span>'+esc(s)+'</span></button>';
  const cont=c?b('data-s9qs="'+r+'"',"Continue reading","Back to "+r+" · "+PLAY[SCI[r]].t,true):"";
- return '<nav class="s9-qs'+(mini?' s9-qs-mini':' s9-qs-plate')+'" aria-label="Quick starts"><span class="mono">Start here</span>'+cont+b('data-s9qs="'+PLAY[0].id+'"',"Begin the play","The play text from 1.1, with glosses on the hard words",!c)+b('data-home="view:know"',"Revise for a test","Test yourself with the knowledge organiser")+'</nav>'}
+ return '<nav class="s9-qs'+(mini?' s9-qs-mini':' s9-qs-plate')+'" aria-label="Quick starts"><span class="mono">Start here</span>'+cont+b('data-s9qs="'+PLAY[0].id+'"',"Begin the play","The play text from 1.1, with glosses on the hard words",!c)+b('data-home="view:know"',"Revise for a test","Test yourself with the knowledge organiser")+b('data-s9soon',"I have a test soon","15 minutes: a Do Now, cover and recall, one next step")+'</nav>'}
 function ribbon9(sway){const b=document.querySelector(".bar");if(!b)return;let r=b.querySelector(".s9-ribbon");
  if(!r){b.insertAdjacentHTML("beforeend",'<button type="button" class="s9-ribbon" aria-pressed="false"></button><span class="s9-kept" aria-hidden="true"></span>');r=b.querySelector(".s9-ribbon")}
  const m=mark9(),here=!!m&&m.h===location.hash&&S.view!=="home";
@@ -11059,8 +11101,26 @@ function lay9(){const m=mark9();
 function back9(){const m=mark9();if(!m)return;if(location.hash===m.h)return;location.hash=m.h;setTimeout(()=>scrollTo({top:m.y||0,behavior:"auto"}),350)}
 
 const _setView9=setView;
-function tabs9(){const t=$(".bar .tabs"),s=t&&t.querySelector('.tab[aria-selected="true"]');if(s&&t.scrollWidth>t.clientWidth)t.scrollLeft=s.offsetLeft-t.offsetLeft-(t.clientWidth-s.offsetWidth)/2}
-setView=function(v){const before=S.view;const r=_setView9.apply(this,arguments);if(S.view!==before){ribbon9();tabs9()}else ribbon9(false);return r};
+/* the phone menu: below 641px the masthead tabs fold into a Menu button. The panel is built once from the tabs, so the two cannot drift apart. */
+let MENU9=false,MENU9T=false;
+function menu9(){const m=$("#s9-menu"),tabs=$(".bar .tabs");if(!m||!tabs||MENU9)return;MENU9=true;
+ const gs=[[]];[...tabs.children].forEach(c=>{if(c.classList.contains("s9-sep"))gs.push([]);else if(c.matches(".tab[data-view]"))gs[gs.length-1].push(c)});
+ const nm=["The play","Revise","Write","Teach"],it=t=>'<li'+(t.hidden?' hidden':'')+'><button type="button" data-s9nav="'+t.dataset.view+'"><b>'+esc(t.textContent.trim())+'</b><span>'+esc(t.title||"")+'</span></button></li>';
+ let h='<button type="button" class="s9-top" data-s9nav="home"><b>Title page</b></button>';
+ gs.forEach((g,i)=>{if(g.length)h+='<div class="s9-mg"><p class="s9-mh" id="s9-mh-'+i+'">'+(nm[i]||"More")+'</p><ul aria-labelledby="s9-mh-'+i+'">'+g.map(it).join("")+'</ul></div>'});
+ h+='<div class="s9-mg"><p class="s9-mh" id="s9-mh-t">Tools</p><div class="s9-tl" role="group" aria-labelledby="s9-mh-t"><span class="seg" role="group" aria-label="Class"><button type="button" data-yr="9" aria-pressed="false">Year 9</button><button type="button" data-yr="10" aria-pressed="true">GCSE</button></span>'+
+  [["t-present","Present"],["t-recall","Recall"],["t-help","How to use"]].map(a=>'<button type="button" class="s9-tb" data-s9tool="'+a[0]+'" aria-pressed="false">'+a[1]+'</button>').join("")+'</div></div>';
+ m.innerHTML=h}
+function menuCur9(){const m=$("#s9-menu"),b=$("#s9-mb");if(!m||!b)return;
+ m.querySelectorAll("[data-s9nav]").forEach(x=>{const v=x.dataset.s9nav,t=v==="home"?null:$("#tab-"+v);if(t&&x.parentElement.tagName==="LI")x.parentElement.hidden=t.hidden;
+  if(v===S.view)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
+ m.querySelectorAll("[data-s9tool]").forEach(x=>{const t=$("#"+x.dataset.s9tool);if(t)x.setAttribute("aria-pressed",t.getAttribute("aria-pressed")||"false")});
+ m.querySelectorAll("[data-yr]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.yr===YR.get()));
+ const c=b.querySelector(".s9-mbc"),tab=$('.tab[data-view="'+S.view+'"]'),n=S.view==="home"?"Title page":S.view==="steps"?"Step by step":tab?tab.textContent.trim():"This page";
+ if(c&&c.lastChild)c.lastChild.textContent=n}
+function menuOpen9(on){const m=$("#s9-menu"),b=$("#s9-mb");if(!m||!b)return;if(on)menuCur9();m.hidden=!on;b.setAttribute("aria-expanded",on)}
+{const _ay9=applyYear;applyYear=function(){const r=_ay9.apply(this,arguments);menuCur9();return r}}
+setView=function(v){const before=S.view;const r=_setView9.apply(this,arguments);if(S.view!==before){ribbon9();menuOpen9(false)}else ribbon9(false);menuCur9();return r};
 
 /* the colophon */
 (function(){const f=document.querySelector("footer.colophon");if(!f)return;const crest=f.querySelector(".col-crest"),p=f.querySelector("p");
@@ -11078,6 +11138,9 @@ function eye9Click(){const l=$(".s9-live");if(l&&!calm()){l.classList.remove("bo
  if(++eye9<3)return;eye9=0;
  egg("eye","cauldron","Eye of newt","<blockquote>Eye of newt and toe of frog</blockquote><p>4.1. The witches chant in lines of four beats that start on the stress: <i>EYE of NEWT and TOE of FROG</i>. Macbeth and Duncan speak in five beats that start off the stress (da-DUM). The rhythm alone tells you who is not human.</p>")}
 document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;
+ if(t.closest("#s9-mb")){const m=$("#s9-menu");menuOpen9(!!m&&m.hidden);return}
+ const mn=t.closest("[data-s9nav]");if(mn){setView(mn.dataset.s9nav);window.scrollTo({top:0});menuOpen9(false);$("#s9-mb").focus();return}
+ const mt=t.closest("[data-s9tool]");if(mt){const o=$("#"+mt.dataset.s9tool);if(o){if(o.id==="t-help"){menuOpen9(false);$("#s9-mb").focus()}MENU9T=true;try{o.click()}finally{MENU9T=false}menuCur9()}return}
  const kb=t.closest(".s9-kob");if(kb){const sec=kb.closest(".ko-sec");ko9open(sec,sec.classList.contains("s9-shut"));return}
  const ka=t.closest("[data-s9ko]");if(ka){document.querySelectorAll("#know-body .ko-sec").forEach(x=>ko9open(x,ka.dataset.s9ko==="1"));return}
  const mo=t.closest("[data-s9more]");if(mo){MORE9ALL[mo.dataset.s9more]=true;qb9();return}
@@ -11088,6 +11151,12 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Eleme
  if(t.closest(".s9-eye")){eye9Click();return}
  const dv=t.closest("[data-s9dev]");if(dv){if(!calm()){dv.classList.remove("undo");void dv.offsetWidth;dv.classList.add("undo")}
   egg("undone","hands","Undone","<blockquote>what’s done, is done.</blockquote><p>Lady Macbeth, 3.2: forget it, it is finished.</p><blockquote>What’s done, cannot be undone.</blockquote><p>Lady Macbeth, 5.1, asleep: the same words, but now they are a sentence she cannot escape, not a comfort.</p>")}});
+/* a click outside the Menu closes it. Capture phase on window, so it also runs before the handlers that stop the click (reading ruler, gloss words, covers, organiser modes) */
+window.addEventListener("click",ev=>{const t=ev.target,m=$("#s9-menu");if(!(t instanceof Element)||!m||m.hidden||MENU9T)return;if(!t.closest("#s9-menu")&&!t.closest("#s9-mb"))menuOpen9(false)},true);
+window.addEventListener("keydown",ev=>{const m=$("#s9-menu");if(ev.key==="Escape"&&m&&!m.hidden&&!document.querySelector("dialog[open]")){const inside=m.contains(document.activeElement);menuOpen9(false);if(inside)$("#s9-mb").focus()}},true);
+/* the Menu also closes when the window passes the phone width, and when the address changes */
+window.addEventListener("hashchange",()=>menuOpen9(false));
+{const mq=matchMedia("(max-width:640px)"),f=()=>menuOpen9(false);if(mq.addEventListener)mq.addEventListener("change",f);else if(mq.addListener)mq.addListener(f)}
 document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target instanceof Element&&ev.target.closest(".s9-eye")){ev.preventDefault();eye9Click()}});
 
 /* keep the reader's place when a new version of the page arrives */
@@ -11097,7 +11166,7 @@ document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev
   if(d.h&&d.h!==location.hash){try{history.replaceState(null,"",d.h);dispatchEvent(new HashChangeEvent("hashchange"))}catch(e){}}
   requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,d.y)))};
  try{H.ready?H.ready(go):go(H.data)}catch(e){}})();
-ribbon9();requestAnimationFrame(tabs9);
+ribbon9();menu9();menuCur9();
 
 /* ================= STAGE 10 · ACT FOR WHAT YOU SELECT (play reader) ================= */
 /* Select words in the play text (drag, double-click, long-press) and #rd-pick offers what applies: gloss, copy with
@@ -11207,6 +11276,66 @@ document.addEventListener("keyup",ev=>{if(ev.shiftKey||ev.key==="Shift"){clearTi
  window.addEventListener("scroll",q,{passive:true});window.addEventListener("resize",q)}
 {const _rr=renderRead;renderRead=function(){rdpHide();RDP.snap=null;RDP.key="";RDP.gone="";return _rr.apply(this,arguments)}}
 {const _sv=setView;setView=function(v){if(v!=="read"){rdpHide();RDP.snap=null;RDP.key=""}return _sv.apply(this,arguments)}}
+/* ================= TEST SOON (v19): a fifteen-minute session on the Organiser =================
+   Three steps: a Do Now on the weakest scenes (about 4 minutes), cover and recall of three quotations (about 8), one next step (about 3).
+   State lives in KR.soon only (rebuilt if the class changes); the one thing kept is the pupil's own line, in lf9-soon.
+   It uses nothing new: the scene marks (lf-conf), the organiser marks (lf-kc-9, lf-kc-10), the Do Now questions (TQ) and the organiser quotations (KOQ). */
+const SOON_STEPS=[["Do Now",4],["Cover and recall",8],["Next step",3]];
+/* a mark's place in the order weakest first: Not yet, Shaky, unmarked, Confident */
+const soonOrd=v=>v===1?0:v===2?1:v===3?3:2;
+/* every play scene, weakest first: by its mark on the timeline, then by its lowest mark on organiser quotations from it; the rest in random order */
+function soonRank(){const c=getConf(),k=kcGet(),Q=KOQ[YR.get()];
+ const low=sc=>{const m=Q.filter(q=>q.sc===sc).map(q=>soonOrd(k[q.n]||0));return m.length?Math.min(...m):2};
+ return shuffle(PLAY.map(s=>s.id)).map(sc=>({sc,m:soonOrd(c[evForScene(sc).id]||0),k:low(sc)})).sort((a,b)=>a.m-b.m||a.k-b.k).map(x=>x.sc)}
+function soonNew(){const y=YR.get(),rank=soonRank(),Q=KOQ[y],k=kcGet(),dn=[],qs=[];
+ for(const sc of rank){const T=TQ[sc];if(T&&T.dn&&T.dn.length)dn.push({sc,i:rnd(T.dn.length)});if(dn.length===5)break}
+ for(const sc of rank){const p=Q.filter(q=>q.sc===sc);if(!p.length)continue;qs.push(shuffle(p).sort((a,b)=>soonOrd(k[a.n]||0)-soonOrd(k[b.n]||0))[0].n);if(qs.length===3)break}
+ weakest().forEach(q=>{if(qs.length<3&&!qs.includes(q.n))qs.push(q.n)});
+ KR.soon={y,step:0,rank,dn,qs,shown:false,note:"",last:lsGet("lf9-soon")||""}}
+function soonHTML(){if(!KR.soon||KR.soon.y!==YR.get())soonNew();const Z=KR.soon,st=SOON_STEPS[Z.step];
+ const dots='<ol class="ls-dots s9-sdots" aria-label="Test soon: the three steps">'+SOON_STEPS.map((x,i)=>'<li><button type="button" class="'+(i===Z.step?"on":i<Z.step?"done":"")+'" data-s9t="go:'+i+'" aria-current="'+(i===Z.step?"step":"false")+'">'+(i+1)+' <span>'+x[0]+'</span></button></li>').join("")+'</ol>';
+ let body="";
+ if(Z.step===0){
+  body=(Z.last?'<p class="s9-soon-last"><span class="mono">Last time you wrote</span> ‘'+esc(Z.last)+'’</p>':"")+
+   '<p class="be-sub">Five questions, one from each of your weakest scenes. Answer each in your head or on paper first, then reveal the answers and mark how well you knew the scene.</p>'+
+   '<ol class="dn-list">'+Z.dn.map(d=>{const q=TQ[d.sc].dn[d.i];return '<li><p class="qz-kind">Recall · '+d.sc+' · '+esc(PLAY[SCI[d.sc]].t)+'</p><p class="qz-ask">'+esc(q[0])+'</p>'+(Z.shown?'<p class="dn-fb">'+esc(q[1])+'</p>'+confHTML(evForScene(d.sc)):"")+'</li>'}).join("")+'</ol>'+
+   '<div class="q-actions"><button type="button" class="btn red" data-s9t="reveal" aria-expanded="'+Z.shown+'">'+(Z.shown?"Hide answers":"Reveal answers")+'</button></div>'}
+ else if(Z.step===1){
+  body='<p class="be-sub">Say each quotation aloud first. Then reveal it and mark how well you knew it.</p><ul class="kqs">'+Z.qs.map(n=>{const q=koQ(n);
+   return '<li class="kq"><div class="kq-top"><span class="kq-n">Q'+q.n+'</span><span class="mono">'+esc(q.sp)+' · '+q.sc+'</span></div><blockquote><button type="button" class="cover" data-cover aria-label="Reveal: quotation '+q.n+' from '+q.sc+'">Tap to reveal</button><span hidden>‘'+verse(q.q)+'’</span></blockquote>'+
+    '<div class="kq-acts">'+kcHTML(q.n)+'<button type="button" class="small-btn" data-s9t="mem:'+q.n+'">Memorise it</button><button type="button" class="small-btn" data-koread="'+q.n+'">Read it in the play</button></div></li>'}).join("")+'</ul>'}
+ else{
+  const c=getConf(),sc=Z.rank.find(id=>{const m=c[evForScene(id).id]||0;return m===1||m===2}),ev=sc&&evForScene(sc),m=sc?c[ev.id]:0;
+  body=(sc?'<p class="s9-soon-next"><b>Your next step:</b> go back to <b>'+sc+' · '+esc(PLAY[SCI[sc]].t)+'</b>, which you have marked <b>'+(m===1?"Not yet":"Shaky")+'</b>. Read it again, then try its Do Now question from memory.</p><div class="q-actions"><button type="button" class="btn red" data-home="go:'+idx(ev.id)+'">Open it on the timeline</button><button type="button" class="btn" data-s9qs="'+sc+'">Read it</button></div>'
+   :'<p class="s9-soon-next"><b>Your next step:</b> no scene is marked Not yet or Shaky, so test yourself harder. Write down everything you remember about one part of the play, then check it against the organiser.</p><div class="q-actions"><button type="button" class="btn red" data-krmode="blurt">Start a Blurt</button></div>')+
+   '<p class="s9-soon-in"><label for="s9-soon-in">One line for next time: what will you do first?</label><span class="mono" id="s9-soon-keep">Kept only in this browser</span><input type="text" id="s9-soon-in" maxlength="140" autocomplete="off" aria-describedby="s9-soon-keep" value="'+esc(Z.note)+'"></p>'}
+ return '<div class="qz-card s9-soon"><p class="qz-kind">Test soon · about 15 minutes · weakest scenes first</p>'+dots+'<h3 class="cl-title s9-sh" id="s9-soon-h" tabindex="-1">'+(Z.step+1)+'. '+st[0]+' <small>about '+st[1]+' min</small></h3><div class="ls-body">'+body+'</div>'+
+  '<div class="q-actions ls-nav"><button type="button" class="btn" data-s9t="prev"'+(Z.step?"":" disabled")+'>← Back</button>'+(Z.step<2?'<button type="button" class="btn red" data-s9t="next">Next: '+SOON_STEPS[Z.step+1][0]+' →</button>':'<button type="button" class="btn red" data-krmode="soon">Back to the organiser</button>')+'</div></div>'}
+function soonStart(){KR.soon=null;KR.mode="soon";KON.quiz=null;setView("know");const q=$("#ko-quiz");if(q)q.innerHTML="";rerenderKR();
+ const m=$("#kr-main"),h=$("#s9-soon-h");if(m)m.scrollIntoView({block:"start",behavior:"auto"});if(h)h.focus({preventScroll:true})}
+/* capture phase, before the shared handlers redraw or stop the click: note which Test soon mark was pressed (and which question it sits in), and give a revealed cover focus */
+let SOONCF=null;
+window.addEventListener("click",ev=>{SOONCF=null;const t=ev.target;if(!(t instanceof Element))return;
+ const cf=t.closest(".cf[data-conf]");
+ if(cf&&cf.closest(".s9-soon")){const li=cf.closest(".dn-list > li");SOONCF={conf:cf.dataset.conf,li:li?[...li.parentElement.children].indexOf(li):-1}}
+ const cv=t.closest("[data-cover]");
+ if(cv&&cv.closest(".s9-soon")){const sp=cv.nextElementSibling;setTimeout(()=>{if(sp&&sp.isConnected&&!sp.hidden){sp.tabIndex=-1;sp.focus({preventScroll:true})}},0)}},true);
+document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;
+ if(t.closest("[data-s9soon]")){soonStart();return}
+ /* the shared handler has redrawn the mark that was clicked: redraw any other question on the same timeline event, and keep the pupil's place on the button */
+ if(SOONCF&&t.closest(".cf[data-conf]")){const {conf,li}=SOONCF;SOONCF=null;const [id]=conf.split(":").map(Number),e=byId(id);
+  if(e){document.querySelectorAll(".s9-soon .conf").forEach(c=>{const b=c.querySelector(".cf[data-conf]");if(b&&+b.dataset.conf.split(":")[0]===id)c.outerHTML=confHTML(e)});
+   const row=li>=0&&document.querySelectorAll(".s9-soon .dn-list > li")[li],nb=row&&row.querySelector('.cf[data-conf="'+conf+'"]');if(nb)nb.focus({preventScroll:true})}return}
+ const a=t.closest("[data-s9t]");if(!a||!KR.soon)return;const Z=KR.soon,v=a.dataset.s9t;let focus="";
+ if(v==="next"||v==="prev"||v.startsWith("go:")){const n=v==="next"?Z.step+1:v==="prev"?Z.step-1:+v.slice(3);if(!(n>=0&&n<=2))return;Z.step=n;focus="h"}
+ else if(v==="reveal"){Z.shown=!Z.shown;focus="b"}
+ else if(v.startsWith("mem:")){memNew(+v.slice(4));KR.mode="mem";rerenderKR();const m=$("#kr-main");if(m)m.scrollIntoView({block:"start",behavior:"auto"});return}
+ else return;
+ rerenderKR();
+ if(focus==="h"){const h=$("#s9-soon-h");if(h)h.focus()}else{const b=document.querySelector('#kr-main [data-s9t="reveal"]');if(b)b.focus({preventScroll:true})}});
+/* an empty line removes the key rather than storing "" */
+function soonKeep(v){if(v)return lsSet("lf9-soon",v);try{if(localStorage.getItem("lf9-soon")!=null)VGEN++;localStorage.removeItem("lf9-soon")}catch(e){VGEN++;swFail(e)}}
+document.addEventListener("input",ev=>{const el=ev.target;if(el&&el.id==="s9-soon-in"&&KR.soon){KR.soon.note=el.value;soonKeep(el.value.trim())}});
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
@@ -11225,7 +11354,7 @@ const SW_EXACT={
  "lf-best":["scores","hi"],"lf-bz":["scores","hi"],"lf3-equiv-best":["scores","hi"],"lf3-moreless-best":["scores","hi"],
  "lf3-layon-best":["scores","lo"],"lf8-gw-best":["scores","lo"],"lf4-cxbest":["scores","objmax"],
  "lf-eggs":["secrets","set"],"lf-props":["secrets","set"],"lf3-fam":["secrets","set"],"lf-witch":["secrets","flag"],"lf5-cq":["secrets","text"],
- "lf3-clf":["class","text"],"lf3-clim":["class","text"],"lf3-dnt":["class","text"],"lf3-names":["class","text"]};
+ "lf9-soon":["notes","text"],"lf3-clf":["class","text"],"lf3-clim":["class","text"],"lf3-dnt":["class","text"],"lf3-names":["class","text"]};
 const SW_SETTINGS=new Set(["lf-size","lf-calm","lf-candle","lf-ov","lf-ov-a","lf-spacing","lf-contrast","lf-clear","lf-ruler","lf-witch-on","lf-depth","lf-year","lf-rgl","lf-rcol","lf-kfocus","lf-last","lf-read","lf5-hs","lf6-rs","lf6-lv","lf9-ko","lf9-ribbon","lf4-cxsub","lf4-cxmode","lf4-cxcur","lf4-cxgame","lf8-tool","lf7-on","lf7-last","lf7-aim","lf7-tier","lf7-help","lf7-x","lf7-focus","lf7-round","lf7-plan"]);
 const SW_PAT=[
  [/^lf-x-.*-ck\d+$/,"ticks","flag"],[/^lf-aock-/,"ticks","flag"],[/^lf8-pb-/,"ticks","flag"],
@@ -11384,7 +11513,7 @@ function swReload(m,n){try{localStorage.setItem("lf-sw-return",JSON.stringify({a
 
 /* ---------- the dialogue ---------- */
 const SW_LENS={m:"Meaning",i:"Imagery",f:"Feeling",a:"Writer’s aims",l:"Link",solo:"On your own"};
-const SW_NAMES={"lf-size":"Text size","lf-calm":"Calmer motion","lf-candle":"Candlelight","lf-ov":"Colour overlay","lf-ov-a":"Overlay strength","lf-spacing":"Line and letter spacing","lf-contrast":"High contrast","lf-clear":"Clear reading","lf-ruler":"Reading ruler","lf-witch-on":"Witching hour","lf-depth":"Read at","lf-year":"Class (Year 9 or GCSE)","lf-rgl":"Play: how glosses show","lf-rcol":"Play: speaker colours","lf-kfocus":"Organiser: test focus","lf-last":"Last timeline page","lf-read":"Last scene read","lf9-ribbon":"Your ribbon","lf9-ko":"Organiser: open sections","lf5-hs":"Title page: open sections","lf6-rs":"Resources: open shelves","lf6-lv":"Resources: level","lf4-cxsub":"Context: part","lf4-cxmode":"Context: one card or all","lf4-cxcur":"Context: card","lf4-cxgame":"Context: game","lf8-tool":"Workshop: tool","lf7-on":"Step by step: on or off","lf7-last":"Step by step: where you were","lf7-aim":"Step by step: your target grade","lf7-tier":"Step by step: Show","lf7-help":"Step by step: help","lf7-x":"Step by step: extract","lf7-focus":"Step by step: paragraph focus","lf7-round":"Step by step: round","lf7-plan":"Step by step: plan","lf5-cq":"Which character art thou?","lf3-names":"Classroom: class list","lf3-clf":"Classroom: filters","lf3-clim":"Classroom: read up to","lf3-dnt":"Classroom: Do Now type"};
+const SW_NAMES={"lf-size":"Text size","lf-calm":"Calmer motion","lf-candle":"Candlelight","lf-ov":"Colour overlay","lf-ov-a":"Overlay strength","lf-spacing":"Line and letter spacing","lf-contrast":"High contrast","lf-clear":"Clear reading","lf-ruler":"Reading ruler","lf-witch-on":"Witching hour","lf-depth":"Read at","lf-year":"Class (Year 9 or GCSE)","lf-rgl":"Play: how glosses show","lf-rcol":"Play: speaker colours","lf-kfocus":"Organiser: test focus","lf-last":"Last timeline page","lf-read":"Last scene read","lf9-ribbon":"Your ribbon","lf9-ko":"Organiser: open sections","lf5-hs":"Title page: open sections","lf6-rs":"Resources: open shelves","lf6-lv":"Resources: level","lf4-cxsub":"Context: part","lf4-cxmode":"Context: one card or all","lf4-cxcur":"Context: card","lf4-cxgame":"Context: game","lf8-tool":"Workshop: tool","lf7-on":"Step by step: on or off","lf7-last":"Step by step: where you were","lf7-aim":"Step by step: your target grade","lf7-tier":"Step by step: Show","lf7-help":"Step by step: help","lf7-x":"Step by step: extract","lf7-focus":"Step by step: paragraph focus","lf7-round":"Step by step: round","lf7-plan":"Step by step: plan","lf5-cq":"Which character art thou?","lf3-names":"Classroom: class list","lf9-soon":"Test soon: your note for next time","lf3-clf":"Classroom: filters","lf3-clim":"Classroom: read up to","lf3-dnt":"Classroom: Do Now type"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k){if(SW_NAMES[k])return SW_NAMES[k];let m;
  if((m=k.match(/^lf-x-(\d+)-/))){const x=EXTRACTS.find(e=>String(e.id)===m[1]);const f=/-essay$/.test(k)?"your essay":/-thesis$/.test(k)?"your argument":/-q\d+$/.test(k)?"quotation note":"lens note";return "Extract practice · "+(x?swShort(x.t,40):"extract "+m[1])+" · "+f}

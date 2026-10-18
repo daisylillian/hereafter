@@ -26,6 +26,7 @@ const SEED = {
   "lf8-fixta-a-b": "He kills the king.", "lf-best": "7", "lf3-pairs-best-1": "14",
   "lf-eggs": JSON.stringify(["porter", "seyton"]), "lf-size": "l", "lf3-names": "Ann\nBen",
   "lf9-ribbon": JSON.stringify({ h: "#read-2.1", l: "2.1 · The dagger", y: 300 }),
+  "lf9-soon": "Learn the 2.4 omens",
 };
 async function fresh(opts = {}) {
   const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1280, height: 900 }, acceptDownloads: true });
@@ -248,6 +249,16 @@ console.log("11. Files with values of the wrong shape");
   for (const v of views) { await page.evaluate(n => { location.hash = n; }, v); await page.waitForTimeout(120); if (await page.evaluate(id => !document.getElementById("view-" + id).hidden && document.getElementById("view-" + id).textContent.length > 50, v)) shown++; }
   ok(shown >= views.length - 1 && (await snap(page))["lf-best"] === "6", "every view opens (" + shown + " of " + views.length + ") and the good key is in");
   ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+
+console.log("11b. Test soon: the pupil's own line");
+{ const { ctx, page } = await fresh();
+  ok(await page.evaluate(() => window.__sw.swRule("lf9-soon").join()) === "notes,text", "lf9-soon groups under Notes and drafts, as plain text");
+  await seed(page, { "lf9-soon": "My own line." }); await page.reload(); await page.waitForTimeout(300);
+  await openSW(page); await pasteImport(page, mkDoc({ "lf9-soon": "The file has another line." }));
+  const prev = await page.textContent(".sw-prev"); ok(/Notes and drafts/.test(prev) && /Test soon/.test(prev) && !/lf9-soon/.test(prev), "labelled as the Test soon note, not by its key");
+  await page.check('input[name="sw-r-notes"][value="file"]'); await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(800);
+  ok((await snap(page))["lf9-soon"] === "The file has another line.", "'Use the file’s' brings the file's line in");
+  await ctx.close(); }
 
 console.log("12. Explosion ids with underscores");
 { const { ctx, page } = await fresh(); const ids = ["x3_5", "x3_6", "x4_2", "x5_4", "x5_6", "x5_7"];
