@@ -12,6 +12,14 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
+## 18 Oct 2026: exam check and small fixes (in `src/`, not yet published)
+**Exam check** against `Reference/` (mark scheme, AOs, past questions, explosion method, both organisers): consistent apart from three small drifts, now fixed. `S7SHAPE`, the Exam page heading and its checklist (`src/stages/stage7.js`) now say Plan 8 min and Check 5 min, as the organiser's 8/37/5; `LENSAO` (`src/stages/stage2.js`) gives Meaning and Feeling AO1 and AO2; the Step by step starters for Feeling and Writer's aims (`S7LENS`) no longer say "the audience feel" or "Shakespeare wants to show".
+**Fonts.** `src/markup/00-head.html`: the Google Fonts `<link id="hf-fonts">` is `media="print"` and the script after it sets `all` on load (or at once if `l.sheet` exists). Failed request: the page stays in the fallback fonts.
+**320px.** The title page's `.s9-binding` single column is now `minmax(0,1fr)` and `.s9-spine`, `.s9-endpaper` have `min-width:0` (`src/styles/13-bindery.css`), which removed the 9px scroll (and the 2px on People). The Extract picker `#x-sel` is capped at `min(320px,calc(100vw - 32px))` (`src/styles/01-base.css`). Every view now has zero sideways scroll at 300, 320 and 340px.
+**Still open:** Present mode scrolls sideways at 390px (see the Phase 5 follow-up).
+
+---
+
 ## 18 Oct 2026: phone menu and "I have a test soon" (Phase 5; published live as version 65, 18 Oct, after Daisy's yes)
 Nothing here is published to the live link. Two changes, both in `src/`.
 **Phone menu.** Below 641px the masthead tabs (which were one faded, swipeable row) fold into a single **Menu** button (`.s9-mb`, `#s9-mb`, in `src/markup/02-header.html`) that shows the current page's name. It opens an in-page list (`nav.s9-menu`, `#s9-menu`) with a Title page button, the four groups (The play, Revise, Write, Teach) and a Tools group (Year 9 / GCSE, Present, Recall, How to use). `menu9()` in `src/stages/stage9.js` builds the panel once from the real tabs, so the two cannot drift apart; `menuCur9()` marks the current page (`aria-current`), hides tabs that are hidden, and syncs the pressed state of the tools and the class switch; `menuOpen9()` opens or closes it (`aria-expanded`). The tool buttons call the real toolbar buttons' `click()`. The menu closes on Escape (unless a dialog is open), on a click outside it, on choosing a page, and on any view change (`setView` is wrapped). Focus returns to the Menu button. The strapline, depth hint, year box and the three tools are hidden on phones to shorten the bar. Two columns between 360px and 640px. Hidden in print and in Step by step (`:root[data-sbs]`). Styles are in `src/styles/13-bindery.css`. `tabs9()` (scroll the tab row to the chosen tab) is removed because the row no longer scrolls.
