@@ -12,7 +12,7 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
-## 18 Oct 2026: exam check and small fixes (in `src/`, not yet published)
+## 18 Oct 2026: exam check and small fixes (published live as version 67, 18 Oct, after Daisy's yes)
 **Exam check** against `Reference/` (mark scheme, AOs, past questions, explosion method, both organisers): consistent apart from three small drifts, now fixed. `S7SHAPE`, the Exam page heading and its checklist (`src/stages/stage7.js`) now say Plan 8 min and Check 5 min, as the organiser's 8/37/5; `LENSAO` (`src/stages/stage2.js`) gives Meaning and Feeling AO1 and AO2; the Step by step starters for Feeling and Writer's aims (`S7LENS`) no longer say "the audience feel" or "Shakespeare wants to show".
 **Fonts.** `src/markup/00-head.html`: the Google Fonts `<link id="hf-fonts">` is `media="print"` and the script after it sets `all` on load (or at once if `l.sheet` exists). Failed request: the page stays in the fallback fonts.
 **320px.** The title page's `.s9-binding` single column is now `minmax(0,1fr)` and `.s9-spine`, `.s9-endpaper` have `min-width:0` (`src/styles/13-bindery.css`), which removed the 9px scroll (and the 2px on People). The Extract picker `#x-sel` is capped at `min(320px,calc(100vw - 32px))` (`src/styles/01-base.css`). Every view now has zero sideways scroll at 300, 320 and 340px.
