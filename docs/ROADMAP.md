@@ -100,9 +100,10 @@
 - ☑ **"I have a test soon":** a short, structured revision session (for example 15 minutes: a Do Now, then Cover and recall on the weakest scenes), offered from the quick starts. For now "Revise for a test" opens the knowledge organiser. *(from Daisy's feedback, 17 Oct; built 18 Oct; live as version 65, 18 Oct: "Test soon" is a mode in the Organiser hub with three steps (Do Now, Cover and recall, Next step), ranking the weakest scenes by `lf-conf` then `lf-kc`; new key `lf9-soon`; journey J12. The Start here button for it is in place.)*
 - ☐ **Research trail:** a small clickable trail of the pupil's route through one train of thought, e.g. Quotation → Scene 1.4 → Darkness → My paragraph, so they can step back without losing their place. Build on the ribbon and the existing cross-links rather than replacing them. *(from Daisy's feedback, 17 Oct)*
 - ☐ **One "next step" at the end of each scene,** with optional Understand / Think / Remember.
-- ☐ **Spoiler-safe "First reading" mode** for Year 9, hiding later deaths, outcomes and arc endpoints until reached.
+- ☑ **Spoiler-safe "First reading" mode** for Year 9, hiding later deaths, outcomes and arc endpoints until reached. *(built 18 Oct; not yet live. First version covers the Play, Timeline, People, Quotes bank, Trace, Prophecies, Arcs and Search.)*
 - ☐ **Optional content notes** for the most distressing scenes (for example 4.2), shown only when asked for and worded without spoilers. (U17) *from the idea files, 17 Oct*
-- ☐ **One Reading preferences panel.** Bring together Read at, Year 9/GCSE, Display, Clear, Calm and Present, with simple presets. Keep "how much help" separate from "how hard".
+- ☑ **One Reading preferences panel.** Bring together Read at, Year 9/GCSE, Display, Clear, Calm and Present, with simple presets. Keep "how much help" separate from "how hard". *(built 18 Oct; not yet live: see `docs/HANDOFF.md`.)*
+  - ☐ Follow-up for First reading: the title page (lede, Who's who, Context cards) and the Organiser, Games, Workshop, Context, Resources, Explosions, Flashcards and Word hunt still cover the whole play; extend the covers there.
 - ☐ Distinguish the 24 timeline "moments" from the 29 play "scenes" in labels.
 - ☐ Bigger essential labels and tap targets (the 10–12px mono labels).
 - **Done when:** a new pupil can find, read, revise or write without help, on a phone too.
