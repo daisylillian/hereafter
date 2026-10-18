@@ -21,7 +21,7 @@ function frActLab(a){return frActDone(a.n)?a.name:frActStarted(a.n)?"In progress
 function frEvTitle(e){return frEvOk(e)?e.title:"Not read yet"}
 function frTrace(t){return Object.assign({},t,{steps:t.steps.filter(s=>frIdOk(s.e)),hid:t.steps.filter(s=>!frIdOk(s.e)).length})}
 /* a scene number cited in a label, such as "(1.3, 4.1)": the furthest one, as an index, or -1 */
-function frCited(label){let m=-1;(String(label).match(/\b[1-5]\.[1-9]\b/g)||[]).forEach(x=>{if(SCI[x]!=null&&SCI[x]>m)m=SCI[x]});return m}
+function frCited(label){let m=/Takes the crown/.test(label)?PLAY.length-1:-1;(String(label).match(/\b[1-5]\.[1-9]\b/g)||[]).forEach(x=>{if(SCI[x]!=null&&SCI[x]>m)m=SCI[x]});return m}
 function frSet(si){si=Math.max(0,Math.min(PLAY.length-1,si));lsSet("lf9-reach",PLAY[si].id);fr9S().all={}}
 /* opening the scene straight after the last one reached moves the reach on; a bigger jump does not (frJumpBar asks) */
 function frRead(si){if(frOn()&&si===frAt()+1)frSet(si)}

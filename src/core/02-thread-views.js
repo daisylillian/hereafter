@@ -118,7 +118,7 @@ function renderLeaf(anim){
   '<div class="note"><h4>What changes</h4><p>'+esc(ev.change)+'</p></div>'+arc+
   '<div class="note"><h4>Themes · ideas</h4><div class="tags">'+tagList(ev,"theme")+'</div></div>'+
   (ev.motifs.length?'<div class="note" data-d="2"><h4>Motifs · images that return</h4><div class="tags">'+tagList(ev,"motif")+'</div></div>':"")+
-  '<div class="note gcse" data-d="2"><h4>'+(isY9()?"The key point":"The GCSE point")+aoChip("AO1")+(isY9()?"":aoChip("AO2"))+'</h4><p>'+esc(ev.insight)+'</p></div>'+ctxNote(ev)+
+  '<div class="note gcse" data-d="2"><h4>'+(isY9()?"The key point":"The GCSE point")+aoChip("AO1")+(isY9()?"":aoChip("AO2"))+'</h4><p>'+esc(frMore()&&/\blater\b/.test(ev.insight)?"Read on: this moment is picked up again further into the play.":ev.insight)+'</p></div>'+ctxNote(ev)+
   '<div class="note" data-d="2"><h4>Shakespeare’s method · tap a term</h4><div class="terms">'+termsHTML(ev.method)+'</div><p class="def" hidden></p></div>'+
   (echoes.length?'<div class="note" data-d="3"><h4>Echoes elsewhere · structure</h4>'+echoes.map(p=>{const o=byId(p.a===ev.id?p.b:p.a);return '<button type="button" class="echo" data-cmp="'+p.a+'-'+p.b+'"><b>'+o.sc+'</b>Compare with ‘'+esc(o.title)+'’ →</button>'}).join("")+'</div>':"")+
  '</aside>';

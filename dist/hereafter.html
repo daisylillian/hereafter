@@ -5100,7 +5100,7 @@ function renderLeaf(anim){
   '<div class="note"><h4>What changes</h4><p>'+esc(ev.change)+'</p></div>'+arc+
   '<div class="note"><h4>Themes · ideas</h4><div class="tags">'+tagList(ev,"theme")+'</div></div>'+
   (ev.motifs.length?'<div class="note" data-d="2"><h4>Motifs · images that return</h4><div class="tags">'+tagList(ev,"motif")+'</div></div>':"")+
-  '<div class="note gcse" data-d="2"><h4>'+(isY9()?"The key point":"The GCSE point")+aoChip("AO1")+(isY9()?"":aoChip("AO2"))+'</h4><p>'+esc(ev.insight)+'</p></div>'+ctxNote(ev)+
+  '<div class="note gcse" data-d="2"><h4>'+(isY9()?"The key point":"The GCSE point")+aoChip("AO1")+(isY9()?"":aoChip("AO2"))+'</h4><p>'+esc(frMore()&&/\blater\b/.test(ev.insight)?"Read on: this moment is picked up again further into the play.":ev.insight)+'</p></div>'+ctxNote(ev)+
   '<div class="note" data-d="2"><h4>Shakespeare’s method · tap a term</h4><div class="terms">'+termsHTML(ev.method)+'</div><p class="def" hidden></p></div>'+
   (echoes.length?'<div class="note" data-d="3"><h4>Echoes elsewhere · structure</h4>'+echoes.map(p=>{const o=byId(p.a===ev.id?p.b:p.a);return '<button type="button" class="echo" data-cmp="'+p.a+'-'+p.b+'"><b>'+o.sc+'</b>Compare with ‘'+esc(o.title)+'’ →</button>'}).join("")+'</div>':"")+
  '</aside>';
@@ -11440,7 +11440,7 @@ function frActLab(a){return frActDone(a.n)?a.name:frActStarted(a.n)?"In progress
 function frEvTitle(e){return frEvOk(e)?e.title:"Not read yet"}
 function frTrace(t){return Object.assign({},t,{steps:t.steps.filter(s=>frIdOk(s.e)),hid:t.steps.filter(s=>!frIdOk(s.e)).length})}
 /* a scene number cited in a label, such as "(1.3, 4.1)": the furthest one, as an index, or -1 */
-function frCited(label){let m=-1;(String(label).match(/\b[1-5]\.[1-9]\b/g)||[]).forEach(x=>{if(SCI[x]!=null&&SCI[x]>m)m=SCI[x]});return m}
+function frCited(label){let m=/Takes the crown/.test(label)?PLAY.length-1:-1;(String(label).match(/\b[1-5]\.[1-9]\b/g)||[]).forEach(x=>{if(SCI[x]!=null&&SCI[x]>m)m=SCI[x]});return m}
 function frSet(si){si=Math.max(0,Math.min(PLAY.length-1,si));lsSet("lf9-reach",PLAY[si].id);fr9S().all={}}
 /* opening the scene straight after the last one reached moves the reach on; a bigger jump does not (frJumpBar asks) */
 function frRead(si){if(frOn()&&si===frAt()+1)frSet(si)}
