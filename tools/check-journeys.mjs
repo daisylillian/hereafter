@@ -337,14 +337,21 @@ async function j7(page) {
 }
 
 // ---------- J8: the visible Search control, and search results in context ----------
-// Baseline .bar heights (origin/main, version 61, fonts blocked as in this run): 237 px at 1280x900 and 368 px at 390x844. The control may not make the bar taller.
+// Baseline .bar heights (origin/main, version 61, fonts blocked as in this run, height 900): 196.6 px at 1360 and above, 237 at 1355 down to 1280, 279.5 at 1200 down to 981, 368 at 390. The control may not make the bar taller.
+const BAR_BASE = [[1440, 196.6], [1400, 196.6], [1380, 196.6], [1366, 196.6], [1360, 196.6], [1355, 237], [1345, 237], [1280, 237], [1200, 279.5], [1100, 279.5], [981, 279.5]];
 async function j8(page) {
   const w = page.viewportSize().width, base = w >= 1000 ? 237 : 368;
   const bh = await page.evaluate(() => document.querySelector(".bar").getBoundingClientRect().height);
   ok(bh <= base + 2, `the toolbar is no taller than before at ${w}px (${bh.toFixed(1)} px, baseline ${base})`);
   const b = await page.evaluate(() => { const e = document.getElementById("t-search"); return { pill: e.classList.contains("srch-pill"), pop: e.getAttribute("aria-haspopup"), keys: e.getAttribute("aria-keyshortcuts"), name: e.textContent.replace(/\s+/g, " ").trim(), hint: getComputedStyle(e.querySelector(".srch-hint")).display, kbd: getComputedStyle(e.querySelector("kbd")).display, svg: getComputedStyle(e.querySelector("svg")).display }; });
   ok(b.pill && b.pop === "dialog" && b.keys === "/", "the Search button is a pill that announces a dialogue and the / shortcut");
-  ok(w >= 1200 ? b.hint !== "none" && b.kbd !== "none" : b.hint === "none" && b.kbd === "none", `the hint and the / key show only on wide screens (${w}px)`);
+  ok(w >= 1200 && w <= 1344 ? b.hint !== "none" && b.kbd !== "none" : b.hint === "none" && b.kbd === "none", `the hint and the / key show only from 1200 to 1344px, where they fit on the same row (${w}px)`);
+  if (w >= 1000) {   // the bar is as tall as on main at every width in between, not only at 1280
+    const hs = [];
+    for (const [vw, bb] of BAR_BASE) { await page.setViewportSize({ width: vw, height: 900 }); const h = await page.evaluate(() => new Promise(r => requestAnimationFrame(() => r(document.querySelector(".bar").getBoundingClientRect().height)))); if (h > bb + 2) hs.push(`${vw}px: ${h.toFixed(1)} > ${bb}`); }
+    await page.setViewportSize({ width: w, height: 900 });
+    ok(!hs.length, "the toolbar is no taller than main at 1440, 1400, 1380, 1366, 1360, 1355, 1345, 1280, 1200, 1100 and 981px" + (hs.length ? " (" + hs.join("; ") + ")" : ""));
+  }
   ok(w > 640 ? b.svg !== "none" : b.svg === "none" && b.name.startsWith("Search"), w > 640 ? "the magnifier shows above 640px" : "on a phone the button keeps its plain footprint (no magnifier)");
   // type-through: a character typed on the focused button opens search with it
   await page.focus("#t-search"); await page.keyboard.press("b");
@@ -394,6 +401,34 @@ async function j8(page) {
   ok(!!q1 && q1.a.startsWith("read:" + q1.sc + ":") && q1.row.includes("Stars, hide your fires") && q1.t.startsWith("‘Stars, hide your fires"), "stars hide your fires: the Quotation result opens the line in 1.4 that holds it");
   await page.click("#srch-res .srch-it:has(.mono:text-is('Quotation'))");
   ok(await hashIs(page, "#read-1.4") && await until(page, () => document.activeElement?.classList.contains("rl") && /Stars, hide your fires/.test(document.activeElement.textContent)), "clicking it opens #read-1.4 with focus on that line");
+  // several lines hold the quotation: the one its speaker says is opened, not the first
+  await search("Hail, King of Scotland");
+  const q2 = await page.evaluate(() => { const e = [...document.querySelectorAll("#srch-res .srch-it")].find(x => x.querySelector(".mono").textContent === "Quotation" && x.querySelector("b").textContent.startsWith("‘Hail, King of Scotland")); const a = e && e.dataset.sgo, [, si, ri] = a ? a.split(":").map(Number) : []; const L = a ? window.__x.LBS[si].find(l => l.ri === ri) : null; return e ? { si, sc: window.__x.SCI["5.9"], lab: L && L.lab, p: L && L.p } : null; });
+  ok(!!q2 && q2.si === q2.sc && /^all\b/i.test(q2.lab) && /Hail, King of Scotland/.test(q2.p), "Hail, King of Scotland (All): the Quotation result opens the line spoken by All in 5.9, not Macduff’s earlier one" + (q2 ? " (" + q2.lab + ")" : ""));
+  // accents are folded, and the result still shows the exact text of the play
+  await search("weird");
+  const wd = await page.evaluate(() => { const r = [...document.querySelectorAll("#srch-res .srch-line")]; return { n: r.length, ok: r.every(e => /we[iï]rd/i.test(e.querySelector("b").textContent)), acc: r.some(e => e.querySelector("b").textContent.includes("weïrd")), mark: r.some(e => /^we[iï]rd/i.test(e.querySelector("b mark")?.textContent || "")) }; });
+  ok(wd.n > 0 && wd.ok && wd.acc, `weird: Line results for weïrd, shown with the play’s own spelling (${wd.n} found)`);
+  ok(wd.mark, "weird: the accented word is marked in the line");
+  await search("weïrd");
+  ok(await page.evaluate(() => document.querySelectorAll("#srch-res .srch-line").length > 0), "weïrd typed with its accent finds the same lines");
+  await search("blessèd");
+  ok(await page.evaluate(() => [...document.querySelectorAll("#srch-res .srch-line b")].some(e => /blessed/i.test(e.textContent))), "blessèd typed with its accent finds the play’s “blessed” line");
+  // short words are marked as whole words only
+  await search("a dagger");
+  ok(await page.evaluate(() => { const ms = [...document.querySelectorAll("#srch-res .srch-line b mark")].filter(m => m.textContent.toLowerCase() === "a"); return ms.length > 0 && ms.every(m => !/[A-Za-z]$/.test(m.previousSibling?.textContent || "") && !/^[A-Za-z]/.test(m.nextSibling?.textContent || "")); }), "a dagger: the word a is marked only as a whole word, not inside air-drawn or other words");
+  // a very long prose line: clamped on screen, a short name for a screen reader, and clicking still opens the exact line
+  await search("porter of Hell Gate");
+  const pl = await page.evaluate(() => { const e = [...document.querySelectorAll("#srch-res .srch-line")].find(x => x.querySelector("b").textContent.startsWith("Here’s a knocking indeed")); if (!e) return null; const b = e.querySelector("b"), lh = parseFloat(getComputedStyle(b).lineHeight); return { clamp: getComputedStyle(b).webkitLineClamp, h: b.getBoundingClientRect().height, lh, full: b.textContent.length, label: e.getAttribute("aria-label"), a: e.dataset.sgo }; });
+  ok(!!pl && pl.clamp === "4" && pl.h <= pl.lh * 4.5 && pl.full > 900, "porter: the 1,000-character prose line is clamped to about four lines" + (pl ? ` (${pl.h.toFixed(0)} px, line ${pl.lh.toFixed(0)} px)` : ""));
+  ok(!!pl && /^Line, Porter, Act 2, Scene 3: Here’s a knocking indeed/.test(pl.label) && pl.label.length <= 150 && pl.label.endsWith("…"), "porter: the Line button’s name is speaker, act and scene, then the line cut at about 120 characters" + (pl ? ` (${pl.label.length} characters)` : ""));
+  if (pl) {
+    await page.click("#srch-res .srch-line:has(b:text-matches('^Here’s a knocking'))");
+    const [, si, ri] = pl.a.split(":").map(Number);
+    ok(await until(page, ([si, ri]) => document.activeElement?.dataset?.r === String(ri) && document.activeElement.classList.contains("rl") && /Here’s a knocking indeed/.test(document.activeElement.textContent), [si, ri]), "porter: clicking it opens the exact line in the scene and focuses it");
+  }
+  await search("sleep");
+  ok(await page.evaluate(() => { const e = document.querySelector("#srch-res .srch-line"); return e.getAttribute("aria-label").startsWith("Line, ") && !e.getAttribute("aria-label").includes(e.querySelector(".srch-before")?.textContent.replace(/^Before: /, "") || "\u0000"); }), "the name leaves out the lines either side");
   // a key extract line that is simply a line of the play is not listed twice
   await search("is this a dagger");
   const dg = await page.evaluate(() => { const rows = [...document.querySelectorAll("#srch-res .srch-it")].map(e => ({ k: e.querySelector(".mono").textContent, t: e.querySelector("b").textContent })); const lines = rows.filter(r => r.k === "Line").map(r => r.t); return { lines: lines.length, dup: rows.filter(r => r.k === "Key extract line" && lines.includes(r.t)).length }; });
