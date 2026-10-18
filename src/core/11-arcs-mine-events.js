@@ -61,6 +61,7 @@ function applyYear(y,user){if(YR.get()!==y){KON.quiz=null;KR.mem=KR.blurt=KR.lin
  SINDEX=null;if(y===9&&W8Y9.includes(W8.tool)){W8.tool="fix";lsSet("lf8-tool","fix")}if(S.view==="workshop"){renderW8();setHash(false)}}
 
 /* ================= EVENTS for the new views ================= */
+let selUndo=null;
 document.addEventListener("click",ev=>{const t=ev.target;
  const yb=t.closest("button[data-yr]");if(yb){applyYear(+yb.dataset.yr,true);ev.stopImmediatePropagation();return}
  if(t.closest("#t-ruler")){applyRuler($("#ruler").hidden);ev.stopImmediatePropagation();return}
@@ -81,6 +82,11 @@ document.addEventListener("click",ev=>{const t=ev.target;
  const rb=t.closest("[data-rb]");if(rb){ev.stopImmediatePropagation();rbAction(rb.dataset.rb,rb);return}
  const row=t.closest("#rd-text .rl");if(row&&!t.closest("button,a,rt")){ev.stopImmediatePropagation();const ri=+row.dataset.r;
   if(row.classList.contains("cue-hide")){R.cueShown.add(ri);row.classList.remove("cue-hide");row.classList.add("cue-now");renderCueCount();return}
+  /* words dragged or double-clicked belong to the selection toolbar (stage 10): they do not select the whole line. The first click of a double-click has already toggled the line, so it is put back */
+  {const g=window.getSelection(),bx=$("#rd-text");
+   if(ev.detail>1){if(selUndo&&ev.timeStamp-selUndo.t<800){R.sel=selUndo.sel;selUndo=null;document.querySelectorAll("#rd-text .rl").forEach(e=>{const k=+e.dataset.r;const a=R.sel?Math.min(R.sel.a,R.sel.b):-1,b=R.sel?Math.max(R.sel.a,R.sel.b):-2;e.classList.toggle("sel",k>=a&&k<=b)});selBar()}return}
+   if(ev.detail>0&&g&&bx&&!g.isCollapsed&&bx.contains(g.anchorNode)&&bx.contains(g.focusNode))return;
+   selUndo={sel:R.sel?{a:R.sel.a,b:R.sel.b}:null,t:ev.timeStamp}}
   if(!R.sel)R.sel={a:ri,b:ri};else{const a=Math.min(R.sel.a,R.sel.b),b=Math.max(R.sel.a,R.sel.b);if(ri>=a&&ri<=b)R.sel=null;else if(Math.abs(ri-R.sel.a)>80)R.sel={a:ri,b:ri};else R.sel.b=ri}
   document.querySelectorAll("#rd-text .rl").forEach(e=>{const k=+e.dataset.r;const a=R.sel?Math.min(R.sel.a,R.sel.b):-1,b=R.sel?Math.max(R.sel.a,R.sel.b):-2;e.classList.toggle("sel",k>=a&&k<=b)});selBar();return}
  const koq=t.closest("[data-koq]");if(koq){ev.stopImmediatePropagation();const q=koQ(+koq.dataset.koq);if(!q)return;const el=[...document.querySelectorAll(".kq")].find(x=>x.querySelector(".kq-n").textContent==="Q"+q.n);if(el){ko9open(el.closest(".ko-sec"),true);el.scrollIntoView({block:"center",behavior:calm()?"auto":"smooth"});el.classList.remove("hit");void el.offsetWidth;el.classList.add("hit")}else{window.scrollTo({top:0});readTo(q.sc,0,q.q.split(" / ")[0])}return}

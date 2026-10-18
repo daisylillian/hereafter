@@ -171,12 +171,14 @@ function selBar(){let bar=$("#rd-bar");if(!bar){bar=document.createElement("div"
  document.documentElement.classList.add("has-sel");bar.hidden=false;
  bar.innerHTML='<div class="rb-in"><p><b>'+esc(I.ref)+'</b> · '+I.n+' line'+(I.n===1?"":"s")+' · '+esc(I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", "))+'<span class="rb-hint">Tap another line to extend.</span></p><div class="rb-acts">'+
  '<button type="button" class="small-btn" data-rb="copy">Copy with reference</button>'+
+ (R.gloss!=="off"&&document.querySelector("#rd-text .rl.sel .gw")?'<button type="button" class="small-btn" data-rb="gloss">Gloss</button>':'')+
  ("speechSynthesis" in window?'<button type="button" class="small-btn" data-rb="listen">Listen</button>':'')+
  (I.n<=6?'<button type="button" class="small-btn" data-rb="explode">Explode it</button>':'')+
  (I.n<=6?'<button type="button" class="small-btn" data-rb="save">Save to my quotations</button>':'')+
  (I.n>=4?'<button type="button" class="small-btn red" data-rb="extract">Make it an exam extract</button>':'<span class="rb-tip mono">Select 4+ lines to make an extract</span>')+
  '<button type="button" class="small-btn" data-rb="clear" aria-label="Clear selection">×</button></div></div>'}
 function rbAction(a,btn){const I=selInfo();if(!I)return;const s=PLAY[R.si];
+ if(a==="gloss"){const ws=[...document.querySelectorAll("#rd-text .rl.sel .gw")];if(!ws.length)return;const i=(+btn.dataset.gi||0)%ws.length;btn.dataset.gi=i+1;ws[i].scrollIntoView({block:"center",behavior:"auto"});showGloss(ws[i]);return}
  if(a==="clear"){R.sel=null;renderRead();return}
  if(a==="copy"){copyText(refCopy(I.text,I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", "),s.id),btn);return}
  if(a==="listen"){startListen(Math.min(R.sel.a,R.sel.b),Math.max(R.sel.a,R.sel.b));return}

@@ -1,0 +1,9 @@
+/* Stage 10: the toolbar for words selected in the play text (#rd-pick) */
+.rdpick{position:absolute;z-index:75;box-sizing:border-box;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--ink);color:var(--paper);border-radius:2px;box-shadow:4px 4px 0 var(--blood-fill)}
+.rdpick[hidden]{display:none!important}
+.rdpick .small-btn{border-color:var(--paper);color:var(--paper);min-height:36px}
+.rdpick .small-btn:hover{background:var(--paper);color:var(--ink)}
+.rdpick .small-btn:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+@media (pointer:coarse){.rdpick .small-btn{min-height:44px}}
+@media print{#rd-pick{display:none!important}}
+.rd-text .gw{-webkit-user-select:text;user-select:text}
