@@ -119,7 +119,7 @@ function renderRead(){
  if(R.motif)markMotif();
  if(R.decode)markOld();
  selBar();
- rdWhere();
+ requestAnimationFrame(rdWhere);
  if(R.flash!=null){const el=document.querySelector('.rl[data-r="'+R.flash+'"]');R.flash=null;if(el){el.classList.add("flash");setTimeout(()=>{const top=el.getBoundingClientRect().top+window.scrollY-160;window.scrollTo({top,behavior:calm()?"auto":"smooth"})},30)}}
 }
 /* the place marker: act, scene and speaker, once the scene's text has scrolled under the toolbar. It shows labels only, never line text */
@@ -129,7 +129,7 @@ function rdWhere(){
  const p=w.firstElementChild;if(!p)return;
  const top=parseFloat(getComputedStyle(w).top),probe=(isNaN(top)?0:top)+(p.getBoundingClientRect().height||30);
  const turn=document.querySelector(".rd-turn");
- const on=box.getBoundingClientRect().top<probe&&!(turn&&turn.getBoundingClientRect().top<probe);
+ const on=w.getBoundingClientRect().top<=(isNaN(top)?0:top)+.5&&box.getBoundingClientRect().top<probe&&!(turn&&turn.getBoundingClientRect().top<probe);
  let sp="";
  if(on){const rs=box.querySelectorAll(".rs");let lo=0,hi=rs.length-1,f=-1;
   while(lo<=hi){const m=(lo+hi)>>1;if(rs[m].getBoundingClientRect().top<=probe){f=m;lo=m+1}else hi=m-1}

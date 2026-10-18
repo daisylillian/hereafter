@@ -367,6 +367,7 @@ async function j8(page) {
   // results in context
   const search = async q => {   // open search if needed, put q in the box, wait for the results
     if (!(await open(page)).length) await page.click("#t-search");
+    await page.evaluate(() => document.querySelectorAll("#srch-res .srch-n, #srch-res .srch-empty").forEach(e => e.remove()));   // so the wait below cannot be satisfied by the previous search
     await page.fill("#srch", q);
     await until(page, () => !!document.querySelector("#srch-res .srch-n, #srch-res .srch-empty"));
   };
@@ -480,7 +481,7 @@ async function j9(page, calm) {
   ok(m.on && m.vis === "visible" && m.op === "1", "scrolled into the scene, the marker shows");
   ok(m.txt.includes("Act I · Scene 3"), "it names the act and scene: " + m.txt);
   ok(m.w !== "" && m.w === m.want, `it names the speaker the text has reached: ${m.w}`);
-  ok(narrow ? Math.abs(m.top) < 2 : m.top >= m.barBottom - 1, `it sits ${narrow ? "at the top of the screen" : "under the toolbar"} (${Math.round(m.top)}, toolbar ends ${Math.round(m.barBottom)})`);
+  ok(narrow ? Math.abs(m.top) < 2 : Math.abs(m.top - m.barBottom) < 2, `it sits ${narrow ? "at the top of the screen" : "under the toolbar"} (${Math.round(m.top)}, toolbar ends ${Math.round(m.barBottom)})`);
   ok(m.vigBottom == null || m.vigBottom <= m.top + 1, "the illustration is not under it");
   ok(narrow ? m.tVis === "none" : m.tVis !== "none", narrow ? "the scene title is dropped on a phone" : "the scene title is shown");
   ok(!m.hs && Number(m.z) < 40, "no sideways scroll, and it stays below the toolbar (z-index " + m.z + ")");

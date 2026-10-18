@@ -113,6 +113,6 @@ document.addEventListener("input",ev=>{const el=ev.target;if(el.id==="wh-in2"){Q
 document.addEventListener("keydown",ev=>{if(S.view!=="read")return;if(ev.target.closest("input,textarea,select")||document.querySelector("dialog[open]"))return;if(ev.metaKey||ev.ctrlKey||ev.altKey)return;
  if(ev.key==="ArrowRight"){ev.preventDefault();ev.stopImmediatePropagation();setScene(R.si+1)}else if(ev.key==="ArrowLeft"){ev.preventDefault();ev.stopImmediatePropagation();setScene(R.si-1)}else if(ev.key==="Escape"){hideGloss();if(R.sel){R.sel=null;renderRead()}}},true);
 {let wk=0;const wh=()=>{wk=0;rdWhere()};const wq=()=>{if(!wk&&S.view==="read"){wk=1;requestAnimationFrame(wh)}};
- window.addEventListener("scroll",wq,{passive:true});window.addEventListener("resize",wq)}
-window.addEventListener("scroll",()=>{const p=$("#gpop");if(!p||p.hidden)return;const w=p._gw,r=w&&w.isConnected&&w.getBoundingClientRect(),b=$(".bar"),t=b?Math.max(0,b.getBoundingClientRect().bottom):0;if(!r||r.bottom<t||r.top>window.innerHeight)hideGloss()},{passive:true});
+ window.addEventListener("scroll",wq,{passive:true});window.addEventListener("resize",wq);try{const bb=$(".bar");if(bb)new ResizeObserver(wq).observe(bb)}catch(e){}}
+window.addEventListener("scroll",()=>{const p=$("#gpop");if(!p||p.hidden)return;const w=p._gw,r=w&&w.isConnected&&w.getBoundingClientRect(),b=$(".bar"),m=document.querySelector(".rd-where.on p"),t=Math.max(b?Math.max(0,b.getBoundingClientRect().bottom):0,m?m.getBoundingClientRect().bottom:0);if(!r||r.bottom<t||r.top>window.innerHeight)hideGloss()},{passive:true});
 

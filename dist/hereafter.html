@@ -6267,7 +6267,7 @@ function renderRead(){
  if(R.motif)markMotif();
  if(R.decode)markOld();
  selBar();
- rdWhere();
+ requestAnimationFrame(rdWhere);
  if(R.flash!=null){const el=document.querySelector('.rl[data-r="'+R.flash+'"]');R.flash=null;if(el){el.classList.add("flash");setTimeout(()=>{const top=el.getBoundingClientRect().top+window.scrollY-160;window.scrollTo({top,behavior:calm()?"auto":"smooth"})},30)}}
 }
 /* the place marker: act, scene and speaker, once the scene's text has scrolled under the toolbar. It shows labels only, never line text */
@@ -6277,7 +6277,7 @@ function rdWhere(){
  const p=w.firstElementChild;if(!p)return;
  const top=parseFloat(getComputedStyle(w).top),probe=(isNaN(top)?0:top)+(p.getBoundingClientRect().height||30);
  const turn=document.querySelector(".rd-turn");
- const on=box.getBoundingClientRect().top<probe&&!(turn&&turn.getBoundingClientRect().top<probe);
+ const on=w.getBoundingClientRect().top<=(isNaN(top)?0:top)+.5&&box.getBoundingClientRect().top<probe&&!(turn&&turn.getBoundingClientRect().top<probe);
  let sp="";
  if(on){const rs=box.querySelectorAll(".rs");let lo=0,hi=rs.length-1,f=-1;
   while(lo<=hi){const m=(lo+hi)>>1;if(rs[m].getBoundingClientRect().top<=probe){f=m;lo=m+1}else hi=m-1}
@@ -6662,8 +6662,8 @@ document.addEventListener("input",ev=>{const el=ev.target;if(el.id==="wh-in2"){Q
 document.addEventListener("keydown",ev=>{if(S.view!=="read")return;if(ev.target.closest("input,textarea,select")||document.querySelector("dialog[open]"))return;if(ev.metaKey||ev.ctrlKey||ev.altKey)return;
  if(ev.key==="ArrowRight"){ev.preventDefault();ev.stopImmediatePropagation();setScene(R.si+1)}else if(ev.key==="ArrowLeft"){ev.preventDefault();ev.stopImmediatePropagation();setScene(R.si-1)}else if(ev.key==="Escape"){hideGloss();if(R.sel){R.sel=null;renderRead()}}},true);
 {let wk=0;const wh=()=>{wk=0;rdWhere()};const wq=()=>{if(!wk&&S.view==="read"){wk=1;requestAnimationFrame(wh)}};
- window.addEventListener("scroll",wq,{passive:true});window.addEventListener("resize",wq)}
-window.addEventListener("scroll",()=>{const p=$("#gpop");if(!p||p.hidden)return;const w=p._gw,r=w&&w.isConnected&&w.getBoundingClientRect(),b=$(".bar"),t=b?Math.max(0,b.getBoundingClientRect().bottom):0;if(!r||r.bottom<t||r.top>window.innerHeight)hideGloss()},{passive:true});
+ window.addEventListener("scroll",wq,{passive:true});window.addEventListener("resize",wq);try{const bb=$(".bar");if(bb)new ResizeObserver(wq).observe(bb)}catch(e){}}
+window.addEventListener("scroll",()=>{const p=$("#gpop");if(!p||p.hidden)return;const w=p._gw,r=w&&w.isConnected&&w.getBoundingClientRect(),b=$(".bar"),m=document.querySelector(".rd-where.on p"),t=Math.max(b?Math.max(0,b.getBoundingClientRect().bottom):0,m?m.getBoundingClientRect().bottom:0);if(!r||r.bottom<t||r.top>window.innerHeight)hideGloss()},{passive:true});
 
 /* ===== STAGE 2 · Quote explosions, part 1 (Acts 1–2) ===== */
 const XNEW={

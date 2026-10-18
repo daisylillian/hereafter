@@ -12,6 +12,16 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
+## 18 Oct 2026: place marker in the play reader (Phase 5, in `src/`, test link only)
+A slim strip (`.rd-where`, `aria-hidden`, no layout height) sits inside `.rd-page` just before `#rd-text` and sticks under the toolbar (`top = --barh`). Once the scene's text has scrolled under the toolbar it shows `Act I · Scene 3 · title · SPEAKER` (title dropped at 640px and under; no line numbers). It stays off while the heading and vignette are in view, and switches off again when the Previous/Next scene buttons reach it (only on short windows).
+- `rdWhere()` (`src/core/09-whole-play.js`) works out on/off and the speaker: the last `#rd-text .rs` at or above the strip's bottom, found by binary search; the label is the Arden speaker text before any `<em>`. It writes the DOM only when the scene, speaker or state changes, and never reads line text, so Learn lines mode leaks nothing. `renderRead` calls it through `requestAnimationFrame`.
+- Listeners (`src/core/11-arcs-mine-events.js`): one passive rAF-throttled scroll listener, plus resize and a `ResizeObserver` on `.bar`, so a toolbar that wraps updates the strip without a scroll. The gloss popover now also closes when its word goes under the strip.
+- `renderRead` now calls `syncBarH()` for `--barh`, so it is 0 on phones where the toolbar is static (it used to be the toolbar's height there).
+- CSS beside `.rd-tools` in `src/styles/01-base.css`; hidden in print; Calm and reduced motion remove the fade.
+- Journey J9 (1280px, 390px, and 1280px with Calm and reduced motion): off at the top, on with the right act, scene and speaker, sits exactly under the toolbar (or at the top on phones), clear of the vignette, still right in Learn lines, Scene 4 after Next scene, hidden in print. Journeys: 17 of 17. `npm run shots`: 29 compared, 0 changed.
+- Test fix: the J8 search helper could be satisfied by the previous search's results (an occasional "weird" failure); it now clears the old result markers first.
+- Known: a line focused by keyboard or jumped to can sit under the toolbar and strip (see ROADMAP).
+
 ## 18 Oct 2026: visible Search control and search results in context (Phase 5, in `src/`, not yet published)
 `#t-search` (`src/markup/02-header.html`) is now a pill that looks like a search box (`.srch-pill`, `src/styles/01-base.css`): magnifier and "Search" from 641px, plus the italic hint "a word, line or scene" and a `/` key cap from 1200px to 1344px only (the key cap is hidden on touch screens, `(hover:none)`). On phones it keeps its old plain footprint, so the first screen is unchanged; it stays hidden in Step by step (the `data-sbs` rule). It carries `aria-haspopup="dialog"` and `aria-keyshortcuts="/"`.
 - **Type-through:** with the Search button focused, one printable character (not space, `/` or `?`, which keep their own shortcuts, and not with Ctrl, Alt or Meta) opens search with that character in the box: `openSearch(q)` in `src/core/07-search-display.js`, keydown branch in `src/core/08-dialogs-control.js`.
