@@ -12,6 +12,9 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
+## 18 Oct 2026: Daisy's visual references (docs only, nothing published)
+Daisy's mood board is saved as `docs/brief/07-visual-references.pdf`, with a written description and the conventions it suggests in `docs/brief/07-VISUAL-REFERENCES.md`. CLAUDE.md gains rule 2a (new art: ink black, one blood red, cream, flat silhouettes or woodcut, one motif per image, existing colour tokens; the images are other people's work, so steer by them, never copy or embed them). ROADMAP gains R01 to R08 (illustrated line card, one emblem per motif, a Folio-style catalogue, tipped-in plates, Birnam Wood and Dunsinane vignettes, a "Seeing Macbeth" gallery, a collage cover task, and a written art style note). The page and `src/` are unchanged.
+
 ## 18 Oct 2026: place marker in the play reader (Phase 5; published live as version 63, 18 Oct)
 A slim strip (`.rd-where`, `aria-hidden`, no layout height) sits inside `.rd-page` just before `#rd-text` and sticks under the toolbar (`top = --barh`). Once the scene's text has scrolled under the toolbar it shows `Act I · Scene 3 · title · SPEAKER` (title dropped at 640px and under; no line numbers). It stays off while the heading and vignette are in view, and switches off again when the Previous/Next scene buttons reach it (only on short windows).
 - `rdWhere()` (`src/core/09-whole-play.js`) works out on/off and the speaker: the last `#rd-text .rs` at or above the strip's bottom, found by binary search; the label is the Arden speaker text before any `<em>`. It writes the DOM only when the scene, speaker or state changes, and never reads line text, so Learn lines mode leaks nothing. `renderRead` calls it through `requestAnimationFrame`.
