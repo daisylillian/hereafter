@@ -617,6 +617,7 @@ async function j10(page, calm) {
   let mine = JSON.parse(await store(page, "lf-mine") || "[]");
   ok(mine.length === 1 && mine[0].t === "Stars, hide your fires" && mine[0].ref === "1.4" && mine[0].sc === "1.4" && /macbeth/i.test(mine[0].sp), "lf-mine[0] is { t: Stars, hide your fires, ref 1.4 } " + JSON.stringify(mine[0]));
   await page.click('#rd-pick [data-rdp="save"]'); await page.waitForTimeout(100);
+  ok((await page.textContent('#rd-pick [data-rdp="save"]')).trim() === "Already saved", "saving the same words again says Already saved");
   ok(JSON.parse(await store(page, "lf-mine") || "[]").length === 1, "saving the same words again does not add a duplicate");
   // Collapse
   await collapse(); p = await pickState();

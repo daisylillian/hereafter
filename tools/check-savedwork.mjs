@@ -382,6 +382,36 @@ console.log("18b. Find and fix does not reward flagging every sentence");
   const g = await page.evaluate(() => ({ got: localStorage.getItem("lf8-fix-lady"), fb: document.querySelector(".w8fb").textContent }));
   ok(g.got === n + "/" + n && !/your score/.test(g.fb), "a clean run replaces the best (" + g.got + ")");
   ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+console.log("20. A Save that fails says so");
+{ const { ctx, page, errors } = await fresh({ hash: "#read-1.4" }); await page.waitForSelector("#rd-text .rl");
+  await installQuota(page, {}); await page.evaluate(() => window.__qcap(window.__qsize()));
+  // (a) the whole-line bar
+  await page.click("#rd-text .rl .rt"); await page.waitForSelector("#rd-bar:not([hidden]) [data-rb=\"save\"]");
+  await page.click('#rd-bar [data-rb="save"]'); await page.waitForTimeout(150);
+  ok((await page.textContent('#rd-bar [data-rb="save"]')).trim() === "Couldn’t save" && (await page.evaluate(() => localStorage.getItem("lf-mine"))) === null, "the reader’s bar says Couldn’t save, and nothing was kept");
+  ok(await page.isVisible("#sw-warn"), "and the storage warning shows");
+  // (b) the selection toolbar
+  await page.evaluate(() => { const r0 = document.querySelector("#rd-bar [data-rb=\"clear\"]"); if (r0) r0.click(); });
+  const sel = await page.evaluate(phrase => {
+    const rt = [...document.querySelectorAll("#rd-text .rl .rt")].find(x => x.textContent.includes(phrase)); if (!rt) return false;
+    rt.scrollIntoView({ block: "center", behavior: "instant" });
+    const tw = document.createTreeWalker(rt, NodeFilter.SHOW_TEXT), nodes = []; let n, full = "";
+    while ((n = tw.nextNode())) { nodes.push([n, full.length]); full += n.nodeValue; }
+    const i = full.indexOf(phrase), j = i + phrase.length, find = (o, end) => nodes.find(([nd, st]) => end ? o > st && o <= st + nd.nodeValue.length : o >= st && o < st + nd.nodeValue.length);
+    const a = find(i, false), b = find(j, true), r = document.createRange(); r.setStart(a[0], i - a[1]); r.setEnd(b[0], j - b[1]);
+    const g = getSelection(); g.removeAllRanges(); g.addRange(r); return true;
+  }, "Stars, hide your fires");
+  await page.waitForSelector('#rd-pick:not([hidden]) [data-rdp="save"]', { timeout: 3000 }).catch(() => null);
+  ok(sel && !!(await page.$('#rd-pick [data-rdp="save"]')), "the selection toolbar shows for “Stars, hide your fires”");
+  await page.click('#rd-pick [data-rdp="save"]'); await page.waitForTimeout(150);
+  ok((await page.textContent('#rd-pick [data-rdp="save"]')).trim() === "Couldn’t save" && (await page.evaluate(() => localStorage.getItem("lf-mine"))) === null, "the selection toolbar says Couldn’t save, and nothing was kept");
+  ok(/isn’t in My quotations/.test(await page.textContent("#s7toast")), "a note says it is not in My quotations");
+  ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+{ const { ctx, page } = await fresh({ hash: "#quotes" }); await page.waitForSelector("[data-sv5]");
+  await installQuota(page, {}); await page.evaluate(() => window.__qcap(window.__qsize()));
+  await page.click("[data-sv5]"); await page.waitForTimeout(150);
+  const q = await page.evaluate(() => { const b = document.querySelector("[data-sv5]"); return { p: b.getAttribute("aria-pressed"), l: b.querySelector(".sv5-l").textContent.trim(), m: localStorage.getItem("lf-mine") }; });
+  ok(q.p === "false" && q.l === "Couldn’t save" && q.m === null, "the quotation bank stays unpressed and says Couldn’t save (" + q.p + ", " + q.l + ")"); await ctx.close(); }
 await browser.close();
 console.log(failures ? `\n${failures} problem(s) found.` : "\nAll saved-work checks passed.");
 process.exit(failures ? 1 : 0);

@@ -182,11 +182,25 @@ function rbAction(a,btn){const I=selInfo();if(!I)return;const s=PLAY[R.si];
  if(a==="clear"){R.sel=null;renderRead();return}
  if(a==="copy"){copyText(refCopy(I.text,I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", "),s.id),btn);return}
  if(a==="listen"){startListen(Math.min(R.sel.a,R.sel.b),Math.max(R.sel.a,R.sel.b));return}
- if(a==="save"){const M=getMine();if(!M.some(m=>m.t===I.text&&m.ref===I.ref)){M.unshift({t:I.text,sp:I.sps.join(", "),ref:I.ref,sc:s.id});setMine(M)}btn.textContent="Saved";setTimeout(()=>{if(btn.isConnected)btn.textContent="Save to my quotations"},1400);return}
+ if(a==="save"){mineSaid(mineSave({t:I.text,sp:I.sps.join(", "),ref:I.ref,sc:s.id}),btn,"Save to my quotations");return}
  if(a==="explode"){explodeOwn(I.text,I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", ")+" · "+I.ref);return}
  if(a==="extract"){const a0=Math.min(R.sel.a,R.sel.b),b0=Math.max(R.sel.a,R.sel.b);const x=makeExtract(s.id,a0,b0,true);X.id=x.id;X.picked=[];X.focus=null;R.sel=null;selBar();setView("extract");window.scrollTo({top:0});return}}
 function getMine(){try{return JSON.parse(lsGet("lf-mine")||"[]")}catch(e){return []}}
-function setMine(M){lsSet("lf-mine",JSON.stringify(M.slice(0,200)))}
+const MINE_MAX=200,MINE_WARN=180;   /* My quotations holds 200; from 180 a save says how full it is */
+function setMine(M){return lsSet("lf-mine",JSON.stringify(M.slice(0,MINE_MAX)))}
+/* the one save behind every "Save to my quotations" (the reader's bar, the selection toolbar, the quotation bank):
+   the same words from the same scene are kept once; a full list refuses a new one rather than dropping an old one.
+   Returns "saved", "have", "full" or "fail" (the browser didn't keep it). */
+function mineSave(o){const M=getMine();if(M.some(m=>m.t===o.t&&m.sc===o.sc))return "have";if(M.length>=MINE_MAX)return "full";M.unshift(o);return setMine(M)?"saved":"fail"}
+/* a note after a save: when it failed (and, from item 3, when the list is nearly full or full) */
+function mineNote(r){
+ if(r==="fail")return "Couldn’t save: this browser didn’t keep it, so it isn’t in My quotations.";
+ return ""}
+/* what the button says afterwards (back to `back` after a moment), and a note when there is one */
+function mineSaid(r,el,back){const L={saved:"Saved",have:"Already saved",full:"Not saved: list full",fail:"Couldn’t save"};
+ if(el){el.textContent=L[r];setTimeout(()=>{if(el.isConnected)el.textContent=back},r==="saved"||r==="have"?1400:2600)}
+ const note=mineNote(r);if(note)s7toast('<p class="mono">My quotations</p><p>'+esc(note)+'</p>'+(r==="fail"?'':'<p><button type="button" class="small-btn" data-sw-open>Export a copy</button></p>'));
+ announce(note||(r==="saved"?"Saved to my quotations":L[r]))}
 function explodeOwn(text,src){const id="u"+hash(text);const L={};LENS.forEach(([k])=>{L[k]=[XLENS[k],""]});
  EXPLODE[id]={q:text,s:src,L,w:"Shakespeare presents … through ‘…’, which suggests … . This matters because, across the play, … ."};renderExplode(id);
  const d=$("#dlg-explode");d.querySelectorAll(".showm,.model").forEach(e=>e.remove());const wr=d.querySelector(".writing");if(wr){wr.querySelector(".lab").textContent="A frame to start from";}

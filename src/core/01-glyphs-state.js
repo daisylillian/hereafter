@@ -50,7 +50,7 @@ const S={person:"macbeth",mapSel:"macbeth",view:"timeline",i:0,depth:1,recall:fa
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const lsSet=(k,v)=>{try{if(localStorage.getItem(k)!==String(v))VGEN++;localStorage.setItem(k,v)}catch(e){VGEN++;swFail(e)}};
+const lsSet=(k,v)=>{try{if(localStorage.getItem(k)!==String(v))VGEN++;localStorage.setItem(k,v);return true}catch(e){VGEN++;swFail(e);return false}};   /* true when the browser kept it */
 const byId=id=>EV.find(e=>e.id===id);
 const idx=id=>EV.findIndex(e=>e.id===id);
 function slot(i){return i+(EV[i].act-1)}
