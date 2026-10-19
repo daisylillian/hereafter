@@ -194,8 +194,8 @@ function menu9(){const m=$("#s9-menu"),tabs=$(".bar .tabs");if(!m||!tabs||MENU9)
  const gs=[[]];[...tabs.children].forEach(c=>{if(c.classList.contains("s9-sep"))gs.push([]);else if(c.matches(".tab[data-view]"))gs[gs.length-1].push(c)});
  const nm=["The play","Revise","Write","Teach"],it=t=>'<li'+(t.hidden?' hidden':'')+'><button type="button" data-s9nav="'+t.dataset.view+'"><b>'+esc(t.textContent.trim())+'</b><span>'+esc(t.title||"")+'</span></button></li>';
  let h='<button type="button" class="s9-top" data-s9nav="home"><b>Title page</b></button>';
- gs.forEach((g,i)=>{if(g.length)h+='<div class="s9-mg"><p class="s9-mh" id="s9-mh-'+i+'">'+(nm[i]||"More")+'</p><ul aria-labelledby="s9-mh-'+i+'">'+g.map(it).join("")+'</ul></div>'});
- h+='<div class="s9-mg"><p class="s9-mh" id="s9-mh-t">Tools</p><div class="s9-tl" role="group" aria-labelledby="s9-mh-t"><span class="seg" role="group" aria-label="Class"><button type="button" data-yr="9" aria-pressed="false">Year 9</button><button type="button" data-yr="10" aria-pressed="true">GCSE</button></span>'+
+ gs.forEach((g,i)=>{if(g.length)h+='<div class="s9-mg"><button type="button" class="s9-mh" id="s9-mh-'+i+'" aria-expanded="false" aria-controls="s9-ml-'+i+'">'+(nm[i]||"More")+'</button><ul id="s9-ml-'+i+'" class="s9-ml" hidden aria-labelledby="s9-mh-'+i+'">'+g.map(it).join("")+'</ul></div>'});
+ h+='<div class="s9-mg"><button type="button" class="s9-mh" id="s9-mh-t" aria-expanded="false" aria-controls="s9-ml-t">Tools</button><div class="s9-tl s9-ml" id="s9-ml-t" hidden role="group" aria-labelledby="s9-mh-t"><span class="seg" role="group" aria-label="Class"><button type="button" data-yr="9" aria-pressed="false">Year 9</button><button type="button" data-yr="10" aria-pressed="true">GCSE</button></span>'+
   [["t-present","Present"],["t-recall","Recall"],["t-help","How to use"]].map(a=>'<button type="button" class="s9-tb" data-s9tool="'+a[0]+'" aria-pressed="false">'+a[1]+'</button>').join("")+'</div></div>';
  m.innerHTML=h}
 function menuCur9(){const m=$("#s9-menu"),b=$("#s9-mb");if(!m||!b)return;
@@ -205,7 +205,9 @@ function menuCur9(){const m=$("#s9-menu"),b=$("#s9-mb");if(!m||!b)return;
  m.querySelectorAll("[data-yr]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.yr===YR.get()));
  const c=b.querySelector(".s9-mbc"),tab=$('.tab[data-view="'+S.view+'"]'),n=S.view==="home"?"Title page":S.view==="steps"?"Step by step":tab?tab.textContent.trim():"This page";
  if(c&&c.lastChild)c.lastChild.textContent=n}
-function menuOpen9(on){const m=$("#s9-menu"),b=$("#s9-mb");if(!m||!b)return;if(on)menuCur9();m.hidden=!on;b.setAttribute("aria-expanded",on)}
+/* the phone menu folds into groups: a heading button opens or closes its list. Nothing is stored; each time the menu opens, the group that holds the current page is open (The play on the Title page and Step by step) and the rest are shut. */
+function grp9(g,on){const b=g&&g.querySelector(".s9-mh"),l=g&&g.querySelector(".s9-ml");if(!b||!l)return;b.setAttribute("aria-expanded",on?"true":"false");l.hidden=!on}
+function menuOpen9(on){const m=$("#s9-menu"),b=$("#s9-mb");if(!m||!b)return;if(on){menuCur9();const cur=m.querySelector("[aria-current=page]"),gc=cur&&cur.closest(".s9-mg");m.querySelectorAll(".s9-mg").forEach((g,i)=>grp9(g,gc?g===gc:i===0))}m.hidden=!on;b.setAttribute("aria-expanded",on)}
 {const _ay9=applyYear;applyYear=function(){const r=_ay9.apply(this,arguments);menuCur9();return r}}
 setView=function(v){const before=S.view;const r=_setView9.apply(this,arguments);if(S.view!==before){ribbon9();menuOpen9(false)}else ribbon9(false);menuCur9();return r};
 
@@ -226,6 +228,7 @@ function eye9Click(){const l=$(".s9-live");if(l&&!calm()){l.classList.remove("bo
  egg("eye","cauldron","Eye of newt","<blockquote>Eye of newt and toe of frog</blockquote><p>4.1. The witches chant in lines of four beats that start on the stress: <i>EYE of NEWT and TOE of FROG</i>. Macbeth and Duncan speak in five beats that start off the stress (da-DUM). The rhythm alone tells you who is not human.</p>")}
 document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;
  if(t.closest("#s9-mb")){const m=$("#s9-menu");menuOpen9(!!m&&m.hidden);return}
+ const mh=t.closest("#s9-menu .s9-mh");if(mh){grp9(mh.parentElement,mh.getAttribute("aria-expanded")!=="true");return}
  const mn=t.closest("[data-s9nav]");if(mn){setView(mn.dataset.s9nav);window.scrollTo({top:0});menuOpen9(false);$("#s9-mb").focus();return}
  const mt=t.closest("[data-s9tool]");if(mt){const o=$("#"+mt.dataset.s9tool);if(o){if(o.id==="t-help"){menuOpen9(false);$("#s9-mb").focus()}MENU9T=true;try{o.click()}finally{MENU9T=false}menuCur9()}return}
  const kb=t.closest(".s9-kob");if(kb){const sec=kb.closest(".ko-sec");ko9open(sec,sec.classList.contains("s9-shut"));return}

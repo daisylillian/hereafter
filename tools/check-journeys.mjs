@@ -39,15 +39,22 @@ const page_ = page => page.evaluate(() => { const e = document.querySelector("#s
 
 // Below 641px the tabs fold into a Menu button: nav() clicks the tab where it shows, and otherwise goes through the Menu. year() does the same for the Year 9 / GCSE switch.
 const menuOpen = page => page.getAttribute("#s9-mb", "aria-expanded").then(v => v === "true");
+// the menu folds into groups: open the group that holds the target if it is not showing
+const openGroup = async (page, sel) => {
+  if (await page.isVisible(sel)) return;
+  await page.evaluate(s => document.querySelector(s).closest(".s9-mg").querySelector(".s9-mh").click(), sel);
+};
 const nav = async (page, v) => {
   if (await page.isVisible("#tab-" + v)) { await page.click("#tab-" + v); return; }
   if (!(await menuOpen(page))) await page.click("#s9-mb");
+  await openGroup(page, `[data-s9nav="${v}"]`);
   await page.click(`[data-s9nav="${v}"]`);
 };
 const year = async (page, y) => {
   const sel = `.yearbox [data-yr="${y}"]`;
   if (await page.isVisible(sel)) { await page.click(sel); return; }
   if (!(await menuOpen(page))) await page.click("#s9-mb");
+  await openGroup(page, `.s9-menu [data-yr="${y}"]`);
   await page.click(`.s9-menu [data-yr="${y}"]`);
 };
 
@@ -772,17 +779,28 @@ async function j11(page, o) {
   ok(await page.getAttribute("#s9-mb", "aria-expanded") === "true" && await page.isVisible("#s9-menu"), "Menu opens the panel and says aria-expanded true");
   ok(await activeId(page) === "s9-mb", "focus stays on the Menu button");
   const g = await page.evaluate(() => [...document.querySelectorAll("#s9-menu .s9-mh")].map(e => { const u = e.parentElement.querySelector("ul,[role=group]"); return [e.textContent, u.getAttribute("aria-labelledby") === e.id]; }));
+  const gstate = () => page.evaluate(() => [...document.querySelectorAll("#s9-menu .s9-mh")].map(e => e.id.replace("s9-mh-", "") + ":" + e.getAttribute("aria-expanded") + (document.getElementById(e.getAttribute("aria-controls")).hidden ? "h" : "v")).join(" "));
+  ok(await page.evaluate(() => [...document.querySelectorAll("#s9-menu .s9-mh")].every(e => e.tagName === "BUTTON" && e.getAttribute("aria-expanded") && document.getElementById(e.getAttribute("aria-controls")))), "each group heading is a button with aria-expanded and aria-controls");
+  ok(await gstate() === "0:truev 1:falseh 2:falseh 3:falseh t:falseh", "on the Title page only The play is open: " + await gstate());
+  ok(await page.evaluate(() => document.getElementById("s9-menu").getBoundingClientRect().height + document.getElementById("s9-mb").getBoundingClientRect().height) <= 620, "the open menu is no taller than 620px: " + await page.evaluate(() => Math.round(document.getElementById("s9-menu").getBoundingClientRect().height)));
+  await page.click("#s9-mh-1");
+  ok(await gstate() === "0:truev 1:truev 2:falseh 3:falseh t:falseh" && await activeId(page) === "s9-mh-1", "Revise opens beside The play and keeps focus: " + await gstate());
+  await page.click("#s9-mh-1");
+  ok(await gstate() === "0:truev 1:falseh 2:falseh 3:falseh t:falseh", "and closes again while The play stays open");
   ok(JSON.stringify(g.map(x => x[0])) === JSON.stringify(["The play", "Revise", "Write", "Teach", "Tools"]) && g.every(x => x[1]), "groups: " + g.map(x => x[0]).join(", ") + ", each list labelled by its heading");
   const items = await page.evaluate(() => ({ menu: [...document.querySelectorAll("#s9-menu [data-s9nav]")].map(e => e.dataset.s9nav).filter(v => v !== "home"), tabs: [...document.querySelectorAll(".bar .tab[data-view]")].map(e => e.dataset.view), first: document.querySelector("#s9-menu").firstElementChild.dataset.s9nav }));
   ok(items.menu.length === items.tabs.length && items.tabs.every(v => items.menu.filter(m => m === v).length === 1), "every tab appears once in the menu (" + items.menu.length + ")");
   ok(items.first === "home" && await page.evaluate(() => document.querySelector('#s9-menu [data-s9nav="home"]').getAttribute("aria-current")) === "page", "Title page comes first and is the current page");
-  ok(await page.evaluate(() => [...document.querySelectorAll("#s9-menu [data-s9nav]")].every(e => e.getBoundingClientRect().height >= 44)), "every menu item is at least 44px tall");
+  ok(await page.evaluate(() => [...document.querySelectorAll("#s9-menu [data-s9nav]")].filter(e => e.offsetParent).every(e => e.getBoundingClientRect().height >= 44)), "every showing menu item is at least 44px tall");
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "open: no sideways scroll");
   // 3. keyboard
+  await page.focus("#s9-mb");
   await page.keyboard.press("Tab");
   ok(await page.evaluate(() => document.activeElement?.dataset.s9nav) === "home", "Tab from Menu reaches the first item");
   await page.keyboard.press("Tab");
-  ok(await page.evaluate(() => document.activeElement?.dataset.s9nav) === "timeline", "and the next Tab the one after");
+  ok(await activeId(page) === "s9-mh-0" && await page.getAttribute("#s9-mh-0", "aria-expanded") === "true", "then the first group heading, open");
+  await page.keyboard.press("Tab");
+  ok(await page.evaluate(() => document.activeElement?.dataset.s9nav) === "timeline", "and the next Tab the first item in it");
   // 4. choose
   await page.click('#s9-menu [data-s9nav="read"]');
   ok(await until(page, () => location.hash.startsWith("#read-")), "choosing Play opens the Play view: " + await page.evaluate(() => location.hash));
@@ -793,6 +811,17 @@ async function j11(page, o) {
   ok(await page.evaluate(() => document.getElementById("s9-mb").textContent.replace(/\s+/g, " ").trim()) === "Menu, now on Play", "the button now says: " + await text(page, "#s9-mb"));
   await page.click("#s9-mb");
   ok(await page.evaluate(() => [...document.querySelectorAll('#s9-menu [aria-current="page"]')].map(e => e.dataset.s9nav).join()) === "read", "only Play is marked as the current page");
+  await page.keyboard.press("Escape"); await page.click("#s9-mb");
+  ok(await gstate() === "0:truev 1:falseh 2:falseh 3:falseh t:falseh", "reopened on Play, only The play is open");
+  await page.keyboard.press("Escape"); await page.evaluate(() => { location.hash = "#quotes"; });
+  ok(await until(page, () => !document.getElementById("view-quotes").hidden), "Quotes shows");
+  await page.click("#s9-mb");
+  ok(await gstate() === "0:falseh 1:truev 2:falseh 3:falseh t:falseh", "reopened on Quotes, only Revise is open: " + await gstate());
+  await page.focus("#s9-mh-1"); await page.keyboard.press("Escape");
+  ok(await shut() && await activeId(page) === "s9-mb", "Escape from a group heading closes the menu and focuses Menu");
+  await page.click("#s9-mb"); await page.click("#s9-mh-0"); await page.click('#s9-menu [data-s9nav="read"]');
+  await until(page, () => location.hash.startsWith("#read-"));
+  await page.click("#s9-mb");
   // 5. Escape, and a click outside
   await page.keyboard.press("Escape");
   ok(await shut() && await activeId(page) === "s9-mb", "Escape closes the panel and focus is on the Menu button");
@@ -810,12 +839,14 @@ async function j11(page, o) {
   await page.keyboard.press("Escape");
   // 6. the tools: Year, Recall, How to use
   await page.click("#s9-mb");
+  await page.click("#s9-mh-t");
   await page.click('#s9-menu [data-yr="9"]');
   ok(await store(page, "lf-year") === "9" && await page.evaluate(() => document.documentElement.dataset.year) === "9", "Year 9 in the menu sets the class");
   ok(await page.getAttribute('#s9-menu [data-yr="9"]', "aria-pressed") === "true" && await page.getAttribute('#s9-menu [data-yr="10"]', "aria-pressed") === "false", "the menu's Year buttons show Year 9 as pressed");
   ok(await page.isHidden('#s9-menu [data-s9nav="extract"]') && await page.isHidden('#s9-menu [data-s9nav="plan"]'), "Year 9: Extract and Plan are left out of the menu, as they are from the tabs");
   ok(await page.isVisible("#s9-menu"), "the panel stays open while you set the class");
   await page.click('#s9-menu [data-yr="10"]');
+  await page.click("#s9-mh-2");
   ok(await page.isVisible('#s9-menu [data-s9nav="extract"]'), "GCSE brings Extract back");
   await page.click('#s9-menu [data-s9tool="t-recall"]');
   ok(await page.getAttribute("#t-recall", "aria-pressed") === "true" && await page.getAttribute('#s9-menu [data-s9tool="t-recall"]', "aria-pressed") === "true", "Recall works from the menu and shows as pressed");
