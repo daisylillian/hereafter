@@ -1,4 +1,4 @@
-# Hereafter: hand-off (current to version 74, 19 Oct 2026; 74 is on the test link and not yet live; 73 is live (19 Oct, after Daisy's go-ahead), and 72 and 71 were live before it)
+# Hereafter: hand-off (current to version 74, 19 Oct 2026; 74 is live (19 Oct, after Daisy's go-ahead), and 73, 72 and 71 were live before it)
 
 This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bindery" of 11 Oct, and the repository note of 15 Oct). Newest changes come first; the reference sections follow.
 
@@ -12,7 +12,7 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
-## 19 Oct 2026: Next step at the end of each scene, and optional content notes (Phase 5; version 74, on the test link, not yet live)
+## 19 Oct 2026: Next step at the end of each scene, and optional content notes (Phase 5; version 74, live 19 Oct after Daisy's go-ahead)
 Two features, built as two commits, `49d6b3a` (next step) and `ebc2c1e` (content notes), with a review fix in `6cd36e4`. Not published to the live link; live waits for Daisy's go-ahead. One new saved-work key, `lf9-cn`. Nothing else is stored.
 - **Next step (`src/content/06-scene-steps.js`, `src/features/nextstep.js`, `src/styles/22-nextstep.css`).** At the end of each scene in the Play reader, between the last line and the Previous / Next scene bar, a **Next step** block suggests one tool for that scene (Explode, Extract practice, a timeline moment, Trace, a motif highlight or Prophecies), with a line on why. Its button reuses the existing handlers (`data-explode`, `data-sgo`, `data-openev`, `data-motgo`, `data-view-go`), so there is no new navigation code. A closed fold-out holds **Understand** (a question, then "Show one answer"), **Think** (an open question, with a fixed line that there is no single right answer) and **Remember** (one quotation, with Cover it, Find it in the scene and Save to my quotations). The red Next scene button stays the one primary action; the block is a plain `.btn`.
 - **Choosing the suggestion (`nsPick`).** The scene's own choice is used if it is available, else its fallback, else no button. Year 9 never gets Extract practice (that tab is hidden there). First reading swaps out explosions and Extract practice, because explosions cite later scenes and Extract practice is not covered; a timeline moment is offered only once `frEvOk` says it is reached.
