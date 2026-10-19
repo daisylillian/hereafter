@@ -387,7 +387,7 @@ async function j7(page) {
 // Baseline .bar heights (origin/main, version 61, fonts blocked as in this run, height 900): 196.6 px at 1360 and above, 237 at 1355 down to 1280, 279.5 at 1200 down to 981, 368 at 390 (before the phone Menu; with it 215 at 390, fonts blocked). The control may not make the bar taller.
 const BAR_BASE = [[1440, 196.6], [1400, 196.6], [1380, 196.6], [1366, 196.6], [1360, 196.6], [1355, 237], [1345, 237], [1280, 237], [1200, 279.5], [1100, 279.5], [981, 279.5]];
 async function j8(page) {
-  const w = page.viewportSize().width, base = w >= 1000 ? 237 : 215;
+  const w = page.viewportSize().width, base = w >= 1000 ? 237 : w < 641 ? 230 : 215;   // 230 on phones: the toolbar's tap targets are 40px (21-legible.css)
   const bh = await page.evaluate(() => document.querySelector(".bar").getBoundingClientRect().height);
   ok(bh <= base + 2, `the toolbar is no taller than before at ${w}px (${bh.toFixed(1)} px, baseline ${base})`);
   if (w < 641) ok(bh <= 368 - 100, `on a phone the toolbar is at least 100px lower than the old 368px (${bh.toFixed(1)} px)`);
