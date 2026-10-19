@@ -27,7 +27,7 @@ const sv5Lab=(on,big)=>on?(big?"In my quotations":"Saved"):(big?"Save to my quot
 function sv5Toggle(b){const t=b.dataset.t;const M=getMine();const i=M.findIndex(m=>m.t===t);let on;
  if(i>=0){M.splice(i,1);setMine(M);on=false}
  else{const r=q5Ref(t,b.dataset.sc);const o={t,sp:b.dataset.sp,ref:r.ref,sc:r.sc};if(b.dataset.k)o.k=b.dataset.k;const res=mineSave(o);
-  if(res==="full"||res==="fail"){const l=b.querySelector(".sv5-l");mineSaid(res,l,sv5Lab(false,b.classList.contains("big")));return}   /* pressed state unchanged */
+  if(res==="full"||res==="fail"){const l=b.querySelector(".sv5-l");mineSaid(res,l,sv5Lab(false,b.classList.contains("big")),!b.classList.contains("big"));return}   /* pressed state unchanged */
   on=true}
  document.querySelectorAll("[data-sv5]").forEach(x=>{if(x.dataset.t!==t)return;x.setAttribute("aria-pressed",on);x.title=(on?"Remove from":"Save to")+" my quotations";x.querySelector(".sv5-l").textContent=sv5Lab(on,x.classList.contains("big"));if(on&&!calm()){x.classList.remove("pop");void x.offsetWidth;x.classList.add("pop")}});
  if(on)mineSaid("saved");else announce("Removed from my quotations");sv5Count();

@@ -199,8 +199,8 @@ function mineNote(r){const n=getMine().length;
  if(r==="saved"&&n>=MINE_WARN)return "Saved. You have "+n+" of "+MINE_MAX+" in My quotations. When it is full, new ones can’t be saved, so export a copy and remove any you no longer need.";
  return ""}
 /* what the button says afterwards (back to `back` after a moment), and a note when there is one */
-function mineSaid(r,el,back){const L={saved:"Saved",have:"Already saved",full:"Not saved: list full",fail:"Couldn’t save"};
- if(el){el.textContent=L[r];setTimeout(()=>{if(el.isConnected)el.textContent=back},r==="saved"||r==="have"?1400:2600)}
+function mineSaid(r,el,back,short){const L={saved:"Saved",have:"Already saved",full:"Not saved: list full",fail:"Couldn’t save"},Sh={full:"List full",fail:"Not saved"};   /* short: the small button has no room for the long form */
+ if(el){el.textContent=short&&Sh[r]||L[r];setTimeout(()=>{if(el.isConnected)el.textContent=back},r==="saved"||r==="have"?1400:2600)}
  const note=mineNote(r);if(note)s7toast('<p class="mono">My quotations</p><p>'+esc(note)+'</p>'+(r==="fail"?'':'<p><button type="button" class="small-btn" data-sw-open>Export a copy</button></p>'));
  announce(note||(r==="saved"?"Saved to my quotations":L[r]))}
 function explodeOwn(text,src){const id="u"+hash(text);const L={};LENS.forEach(([k])=>{L[k]=[XLENS[k],""]});

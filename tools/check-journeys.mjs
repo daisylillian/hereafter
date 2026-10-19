@@ -224,6 +224,11 @@ async function j4(page) {
   await page.click("[data-s9back]");
   ok(await until(page, () => !document.getElementById("view-read").hidden), "same address: the Play view shows");
   ok(await until(page, y => Math.abs(scrollY - y) <= 2, rb.y), "same address: it lands at the ribbon's place");
+  // a page now shorter than the stored height: it goes to the end of the page within about 2 s, not after the 3 s limit
+  await page.evaluate(() => { const m = JSON.parse(localStorage.getItem("lf9-ribbon")); m.y = 99999; localStorage.setItem("lf9-ribbon", JSON.stringify(m)); });
+  await page.click("#home-btn"); await page.click("[data-s9back]"); const t0 = Date.now();
+  const atEnd = await page.waitForFunction(() => scrollY > 0 && Math.abs(scrollY - (document.documentElement.scrollHeight - innerHeight)) <= 2, null, { timeout: 2500 }).then(() => true, () => false);
+  ok(atEnd && Date.now() - t0 < 2500, "a page shorter than the ribbon’s height scrolls to its end without waiting out the limit (" + (Date.now() - t0) + " ms)");
   // quick starts (on the bookplate on wide screens, under the title below 981px)
   const qv = () => page.evaluate(() => document.querySelector(".s9-qs-plate")?.offsetParent ? ".s9-qs-plate" : ".s9-qs-mini");
   await page.click("#home-btn"); await page.waitForSelector(".s9-qs:visible"); let q = await qv();

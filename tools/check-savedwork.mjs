@@ -382,6 +382,17 @@ console.log("18b. Find and fix does not reward flagging every sentence");
   const g = await page.evaluate(() => ({ got: localStorage.getItem("lf8-fix-lady"), fb: document.querySelector(".w8fb").textContent }));
   ok(g.got === n + "/" + n && !/your score/.test(g.fb), "a clean run replaces the best (" + g.got + ")");
   ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+console.log("18c. Show all the mistakes never earns or changes a score");
+{ const { ctx, page, errors } = await fresh({ hash: "#workshop-fix" });
+  const flag = async id => { await page.click('[data-w8s="' + id + '"]'); await page.click('.w8pick [data-w8ft]:not([data-w8ft=""])'); };
+  await page.click('[data-w8fx="show"]'); await page.waitForTimeout(200);
+  ok(!/your score/.test(await page.textContent(".w8fb")) && (await page.evaluate(() => localStorage.getItem("lf8-fix-lady"))) === null, "Show on its own saves nothing and gives no score");
+  await page.click('[data-w8fx="again"]'); await flag("0-0"); await flag("0-1"); await page.click('[data-w8fx="check"]'); await page.waitForTimeout(200);
+  const best = await page.evaluate(() => localStorage.getItem("lf8-fix-lady"));
+  ok(/your score/.test(await page.textContent(".w8fb")) && best === "0/5", "Check with a fine sentence flagged shows the score and saves it (" + best + ")");
+  await page.click('[data-w8fx="show"]'); await page.waitForTimeout(200);
+  ok(!/your score/.test(await page.textContent(".w8fb")) && (await page.evaluate(() => localStorage.getItem("lf8-fix-lady"))) === best, "Check then Show drops the score line and leaves the best alone");
+  ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
 console.log("19. My quotations at 200");
 { const mk = (n, from = 0) => JSON.stringify(Array.from({ length: n }, (_, i) => ({ t: "Line " + (from + i), sp: "X", ref: "1.1", sc: "1.1" })));
   const saveLine = async page => { await page.click("#rd-text .rl .rt"); await page.waitForSelector('#rd-bar:not([hidden]) [data-rb="save"]'); await page.click('#rd-bar [data-rb="save"]'); await page.waitForTimeout(200); };
@@ -393,6 +404,11 @@ console.log("19. My quotations at 200");
     ok(P.over === 5 && P.w.length === 200 && P.w[0] === "Line 0" && P.w[194] === "Line 194" && P.w[195] === "Line 1000", "a file with 10 new on a device of 195: 5 left out, the device’s 195 first, 200 written (" + P.over + ", " + P.w.length + ")");
     await openSW(page); await pasteImport(page, doc);
     ok(/5 saved quotations in the file won’t be added/.test(await page.textContent(".sw-prev")), "the preview says 5 won’t be added");
+    await page.click('[data-sw="cancel"]'); await page.evaluate(() => localStorage.setItem("lf-mine", JSON.stringify(Array.from({ length: 200 }, (_, i) => ({ t: "Line " + i, sp: "X", ref: "1.1", sc: "1.1" }))))); await page.reload(); await page.waitForTimeout(300);
+    await openSW(page); await pasteImport(page, doc);
+    ok(/Nothing will be added: My quotations is full\./.test(await page.textContent("#sw-sum")), "with 200 already here the summary says Nothing will be added: My quotations is full");
+    await page.click('[data-sw="cancel"]'); await page.evaluate(() => localStorage.setItem("lf-mine", JSON.stringify(Array.from({ length: 195 }, (_, i) => ({ t: "Line " + i, sp: "X", ref: "1.1", sc: "1.1" }))))); await page.reload(); await page.waitForTimeout(300);
+    await openSW(page); await pasteImport(page, doc);
     await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(1500);
     ok(/5 saved quotations from the file didn’t fit/.test(await page.textContent("#s7toast")) && await mineLen(page) === 200, "after the reload the note says 5 didn’t fit, and 200 are kept");
     ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
@@ -452,7 +468,7 @@ console.log("20. A Save that fails says so");
   await installQuota(page, {}); await page.evaluate(() => window.__qcap(window.__qsize()));
   await page.click("[data-sv5]"); await page.waitForTimeout(150);
   const q = await page.evaluate(() => { const b = document.querySelector("[data-sv5]"); return { p: b.getAttribute("aria-pressed"), l: b.querySelector(".sv5-l").textContent.trim(), m: localStorage.getItem("lf-mine") }; });
-  ok(q.p === "false" && q.l === "Couldn’t save" && q.m === null, "the quotation bank stays unpressed and says Couldn’t save (" + q.p + ", " + q.l + ")"); await ctx.close(); }
+  ok(q.p === "false" && q.l === "Not saved" && q.m === null, "the quotation bank stays unpressed and its small button says Not saved (" + q.p + ", " + q.l + ")"); await ctx.close(); }
 await browser.close();
 console.log(failures ? `\n${failures} problem(s) found.` : "\nAll saved-work checks passed.");
 process.exit(failures ? 1 : 0);

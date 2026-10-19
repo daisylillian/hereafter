@@ -38,8 +38,11 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   const ids = T.PLAY.map(s => s.id);
   // a scene id, or a range such as "1.3–1.4" (an event may span scenes)
   const scText = sc => { const m = /^(\d\.\d)[–-](\d\.\d)$/.exec(sc); if (!m) return sceneText[sc]; const a = ids.indexOf(m[1]), z = ids.indexOf(m[2]); return a >= 0 && z >= a ? ids.slice(a, z + 1).map(i => sceneText[i]).join(" ") : undefined; };
-  const items = [];
-  T.QB.forEach(q => items.push(["Quotation bank " + q.key, q.q && q.q.t, (T.EV.find(e => e.id === q.e) || {}).sc]));
+  const items = []; let bankBad = 0;
+  T.QB.forEach(q => { const ev = T.EV.find(e => e.id === q.e);
+    if (!q.q || !q.q.t) { bankBad++; fail(`Quotation bank ${q.key}: has no quotation text`); }
+    else if (!ev) { bankBad++; fail(`Quotation bank ${q.key}: its event ${q.e} is not found`); }
+    else items.push(["Quotation bank " + q.key, q.q.t, ev.sc]); });
   for (const y of Object.keys(T.KOQ)) T.KOQ[y].forEach(q => items.push(["Organiser Y" + y + " #" + q.n, q.q, q.sc]));
   T.S7Q.forEach(q => { items.push(["Step by step " + q.id, q.full, q.sc]); items.push(["Step by step " + q.id + " (short)", q.t, q.sc]); });
   for (const k of Object.keys(T.TR)) (T.TR[k] || []).forEach(th => (th.steps || []).forEach(s => { if (s.q && !/^\[/.test(s.q)) items.push(["Trace " + th.id, s.q, null]); }));
@@ -58,7 +61,7 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
       if (parts.some(p => !st.includes(p)) && !/5\.[89]/.test(sc)) { wrongScene++; fail(`${where}: found in the play, but not in ${sc} — “${q}”`); }
     }
   }
-  console.log(`  ${items.length - bad - wrongScene - noScene} fine, ${bad} not found, ${wrongScene} in a different scene, ${noScene} with a scene that doesn't exist`);
+  console.log(`  ${items.length - bad - wrongScene - noScene} fine, ${bad + bankBad} not found, ${wrongScene} in a different scene, ${noScene} with a scene that doesn't exist`);
   await page.close();
 }
 

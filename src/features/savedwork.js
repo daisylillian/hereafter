@@ -49,6 +49,7 @@ function swNum(s){if(s==null||String(s).trim()==="")return null;const n=+String(
 /* saved quotations: this device's, then the file's that are new here (same words and reference); not yet cut to MINE_MAX */
 function swMineJoin(h,f){const A=h==null||h===""?[]:swArr(h),B=swArr(f);if(!A||!B)return null;const id=o=>o&&typeof o==="object"?o.t+"|"+o.ref:JSON.stringify(o),seen=new Set(A.map(id)),r=A.slice();
  B.forEach(o=>{const i=id(o);if(SW_SHAPE.mine[1](o)&&!seen.has(i)){seen.add(i);r.push(o)}});return r}
+const swMineLen=h=>{const a=h==null||h===""?null:swArr(h);return a?a.length:0};
 /* two different values for one key → the combined value, or null when the pupil must choose */
 function swMerge(kind,h,f,pick){
  if(kind==="flag")return h==="1"||f==="1"?"1":h;
@@ -138,7 +139,7 @@ const SW_PASTEHINT=" If you can, choose the saved file instead.";
 function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0,things:0,over:0};SW_CATS.forEach(([c])=>{P.cats[c]={new:0,joined:0,differ:[],same:0,here:0}});
  for(const k of Object.keys(F)){const [c,kind]=swRule(k),C=P.cats[c],h=H[k],pick=(picks&&picks[c])||"here";let f=F[k];
   if(f==="")continue;   /* a box the pupil emptied counts as nothing: never written, never "different" */
-  if(kind==="mine"){const j=swMineJoin(h,f);if(j&&j.length>MINE_MAX){P.over=j.length-MINE_MAX;if(h==null||h==="")f=JSON.stringify(j.slice(0,MINE_MAX))}}   /* more than My quotations holds: say so; on an empty device write only what fits */
+  if(kind==="mine"){const j=swMineJoin(h,f);if(j&&j.length>MINE_MAX){P.over=Math.max(0,j.length-Math.max(MINE_MAX,swMineLen(h)));if(h==null||h==="")f=JSON.stringify(j.slice(0,MINE_MAX))}}   /* more than My quotations holds: say so; on an empty device write only what fits */
   if(h===undefined||h===""||SW_DEFAULTS[k]===h){if(f!==h){const n=Math.max(1,swCount(k,f));P.writes[k]=f;C.new+=n;P.things+=n}else C.same+=swCount(k,f);continue}
   if(h===f){C.same+=swCount(k,h);continue}
   const m=swMerge(kind,h,f,pick);
@@ -200,7 +201,7 @@ function swHaveHTML(){const H=swCollect(),n={};Object.keys(H).forEach(k=>{const 
  const parts=SW_CATS.filter(([c])=>n[c]).map(([c,t])=>esc(t)+": <b>"+n[c]+"</b>");
  return '<p class="sw-have">'+(parts.length?"On this device: "+parts.join(" · "):"Nothing is saved on this device yet.")+'</p>'}
 function swSumText(P,nd){return P.total?"Adding this will change "+P.things+" saved item"+(P.things===1?"":"s")+" on this device. A safety copy of each is kept first, so you can undo it."+(lsGet("lf-sw-undo")?" This replaces the safety copy from your last import.":"")
- :nd?"Nothing will change unless you choose ‘Use the file’s’ above.":"Nothing new: everything in this file is already here."}
+ :P.over?"Nothing will be added: My quotations is full.":nd?"Nothing will change unless you choose ‘Use the file’s’ above.":"Nothing new: everything in this file is already here."}
 function swPrevHTML(){const R=SWS.file,P=swPlan(R.F,SWS.picks),when=swWhen(R.at),from=swFrom(R.from);let nd=0;
  const rows=SW_CATS.map(([c,t])=>{const C=P.cats[c],d=C.differ.length;if(!(C.new||C.joined||d||C.same||C.here))return "";if(d)nd++;
   const bits=[C.new&&'<span class="sw-new">'+C.new+' new</span>',C.joined&&C.joined+' joined together',d&&'<span class="sw-dif">'+d+' different</span>',C.same&&C.same+' already here',C.here&&C.here+' only on this device (kept)'].filter(Boolean);
@@ -215,7 +216,7 @@ function swPrevHTML(){const R=SWS.file,P=swPlan(R.F,SWS.picks),when=swWhen(R.at)
   '<ul class="sw-cats">'+rows+'</ul>'+
   (nd>1?'<div class="sw-row"><button type="button" class="small-btn" data-sw="allhere">Keep this device’s for everything</button><button type="button" class="small-btn" data-sw="allfile">Use the file’s for everything</button></div>':'')+
   (R.skipped?'<p class="sw-note">'+(R.skipped===1?"1 item in the file was":R.skipped+" items in the file were")+' left out, because Hereafter can’t use them.</p>':'')+
-  (P.over?'<p class="sw-note">'+(P.over===1?"1 saved quotation in the file won’t":P.over+" saved quotations in the file won’t")+' be added, because My quotations holds '+MINE_MAX+' at most. To bring them in, remove some you no longer need from My quotations, then bring the file in again.</p>':'')+
+  (P.over?'<p class="sw-note">'+(P.over===1?"1 saved quotation in the file won’t":P.over+" saved quotations in the file won’t")+' be added, because My quotations holds '+MINE_MAX+' at most. Export a copy first, then remove some from My quotations here.</p>':'')+
   '<p class="sw-sum" id="sw-sum">'+swSumText(P,nd)+'</p>'+
   '<div class="sw-row"><button type="button" class="btn red" data-sw="apply"'+(P.total?"":" disabled")+'>Add to my work</button><button type="button" class="btn" data-sw="cancel">Choose another file</button></div>'+
   '<p class="sw-msg" id="sw-m-in" role="status"></p></div>'}
