@@ -46,7 +46,7 @@ function renderMine(){const M=getMine(),m=$("#qv-main");
   +' <button type="button" class="small-btn" data-sw-open>Export a copy</button></p>':'')+'<div id="mine5-test"></div><ol class="mine">'+M.map((x,i)=>'<li><blockquote>‘'+verse(x.t)+'’</blockquote><p class="mono">'+esc(x.sp)+' · '+esc(x.ref)+'</p><div class="kq-acts"><button type="button" class="small-btn" data-mine-read="'+i+'">Read it in the play</button><button type="button" class="small-btn" data-mine-exp="'+i+'">'+(x.k&&EXPLODE[x.k]?"Open its explosion":"Explode it")+'</button><button type="button" class="small-btn" data-copy="'+esc(refCopy(x.t,tc5(x.sp),String(x.ref||"").split(".").slice(0,2).join(".")))+'">Copy</button><button type="button" class="small-btn" data-mine-del="'+i+'">Remove</button></div></li>').join("")+'</ol>':'<div class="empty-card"><p class="empty">No saved quotations yet.</p><p>Tap <b>Save</b> on any key quotation: in the <button type="button" class="linkish" data-sgo="qv:bank">quotation bank</button>, the <button type="button" class="linkish" data-sgo="qv:explode">explosions</button>, the flashcards or a scene page. Or open <button type="button" class="linkish" data-view-go="read">the play</button>, tap a line (or two, to take several) and choose <b>Save to my quotations</b>. They stay on this device.</p></div>'}
 
 /* Remove from My quotations, with an Undo for the last one removed (undoOffer is in src/features/undo.js) */
-function mineRemove(i){const M=getMine(),item=M[i];if(!item)return;M.splice(i,1);
+function mineRemove(i,kb){const M=getMine(),item=M[i];if(!item)return;M.splice(i,1);
  if(!setMine(M)){s7toast('<p class="mono">My quotations</p><p>Couldn’t remove it: this browser didn’t keep the change.</p>');announce("Couldn’t remove it: this browser didn’t keep the change.");return}   /* the list stays as it was */
  renderMine();sv5Count();
  const li=()=>{if(S.view!=="quotes"||QV.mode!=="mine")return null;const ol=$("#qv-main .mine"),el=ol&&ol.children[Math.min(i,ol.children.length-1)];return el||ol||$("#qv-main .empty-card")||$("#qv-main")};
@@ -56,7 +56,7 @@ function mineRemove(i){const M=getMine(),item=M[i];if(!item)return;M.splice(i,1)
    if(S.view==="quotes"&&QV.mode==="mine"&&$("#qv-main"))renderMine();sv5Count();
    document.querySelectorAll("[data-sv5]").forEach(x=>{if(x.dataset.t===item.t){x.setAttribute("aria-pressed","true");x.title="Remove from my quotations";const l=x.querySelector(".sv5-l");if(l)l.textContent=sv5Lab(true,x.classList.contains("big"))}});
    return "ok"},
-  ()=>{const el=li();if(el&&!el.hasAttribute("tabindex"))el.setAttribute("tabindex","-1");return el})}
+  ()=>{const el=li();if(el&&!el.hasAttribute("tabindex"))el.setAttribute("tabindex","-1");return el},kb)}
 
 /* ================= CLASSROOM: cold read ================= */
 function coldHTML(){if(!CL.cold)clCold();const C=CL.cold,s=PLAY[C.si];let rows="";for(let i=C.a;i<=C.b;i++){const r=s.r[i];if(r[0]==="s")rows+='<p class="rs">'+esc(r[1])+'</p>';else if(r[0]==="d")rows+='<p class="rd-d">['+esc(r[1])+']</p>';else rows+='<p class="cold-l">'+inl(r[1])+'</p>'}
@@ -122,7 +122,7 @@ document.addEventListener("click",ev=>{const t=ev.target;
  const whs=t.closest("[data-whs]");if(whs){ev.stopImmediatePropagation();QV.scope=whs.dataset.whs;renderHunt(true);return}
  const mr=t.closest("[data-mine-read]");if(mr){ev.stopImmediatePropagation();const x=getMine()[+mr.dataset.mineRead];if(x)qipGo(x.t,qipMineSis(x),x.sp);return}
  const me=t.closest("[data-mine-exp]");if(me){ev.stopImmediatePropagation();const x=getMine()[+me.dataset.mineExp];if(x)explodeOwn(x.t,x.sp+" · "+x.ref);return}
- const md=t.closest("[data-mine-del]");if(md){ev.stopImmediatePropagation();mineRemove(+md.dataset.mineDel);return}
+ const md=t.closest("[data-mine-del]");if(md){ev.stopImmediatePropagation();mineRemove(+md.dataset.mineDel,ev.detail===0);return}
  if(t.closest("[data-cold-new]")){ev.stopImmediatePropagation();clCold();renderCL();return}
  if(t.closest("[data-cold-gl]")){ev.stopImmediatePropagation();CL.cold.gl=!CL.cold.gl;renderCL();return}
  if(t.closest("[data-cold-where]")){ev.stopImmediatePropagation();CL.cold.where=!CL.cold.where;renderCL();return}
