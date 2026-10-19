@@ -38,7 +38,7 @@ function renderHelp(){
  const rest=HOWTO.filter(h=>!used.has(h));if(rest.length)groups.push(["And more",rest]);
  const K=[["← →","Previous or next scene (Timeline and Play), or card (Context)"],["1 2 3","Story, Study or Stretch depth"],["/","Search everything"],["Enter","Open the top search result"],["?","Open this guide"],["Esc","Close a window or panel"]];
  $("#dlg-help").innerHTML='<div class="dlg-top"><div><p class="mono">How to use Hereafter</p><h2 id="help-title">Follow the red thread.</h2></div><button type="button" class="x" data-close>Close</button></div>'+
- '<ol class="hp-quick"><li><b>Choose your class.</b> <em>Year 9</em> or <em>GCSE</em>, in the header. It changes what you see.</li><li><b>Pick a way in.</b> Each tile on the title page opens one part; the tabs along the top do the same.</li><li><b>Make it comfortable.</b> <em>Display</em> sets text size, a colour overlay, spacing and contrast.</li></ol>'+
+ '<ol class="hp-quick"><li><b>Choose your class.</b> <em>Year 9</em> or <em>GCSE</em>, in the header. It changes what you see.</li><li><b>Pick a way in.</b> Each tile on the title page opens one part; the tabs along the top do the same.</li><li><b>Make it comfortable.</b> <em>Settings</em> has quick set-ups, text size, a colour overlay, spacing and contrast.</li></ol>'+
  '<label class="hp-search" for="hp-q"><span class="sr-only">Search this guide</span><input type="search" id="hp-q" placeholder="Search this guide: quotations, games, overlay…" autocomplete="off"></label><p class="hp-none" hidden>Nothing matches. Try a shorter word.</p>'+
  groups.map(([g,items],i)=>'<details class="hp-g"'+(i===0?" open":"")+'><summary>'+esc(g)+' <span class="mono">'+items.length+'</span></summary><ol>'+items.map(h=>'<li><b>'+h[0]+'</b> '+h[1]+'</li>').join("")+'</ol></details>').join("")+
  '<details class="hp-g"><summary>Keyboard shortcuts</summary><dl class="hp-keys">'+K.map(([k,v])=>'<div><dt>'+k.split(" ").map(x=>'<kbd>'+x+'</kbd>').join(" ")+'</dt><dd>'+v+'</dd></div>').join("")+'</dl><p class="hp-note">Click the crown, top left, to return to the title page.</p></details>'+
@@ -84,8 +84,8 @@ function go(i,fromUser){
  if(S.view!=="timeline"){setView("timeline");}
  else{renderAct();renderLeaf(true);updateThread(false);setHash()}
  scrollThread();
- announce("Scene "+EV[i].sc+": "+EV[i].title);
- if(fromUser){const h=$("#leaf-title");if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}}}
+ announce("Scene "+EV[i].sc+": "+(frEvOk(EV[i])?EV[i].title:"not read yet"));
+ if(fromUser){const h=$("#leaf > .fr9-cv > .fr9-top > p")||$("#leaf-title");if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}}}
  if(fromUser){const lf=$("#leaf");const r=lf.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.7){const top=lf.getBoundingClientRect().top+window.scrollY-$(".bar").offsetHeight-12;window.scrollTo({top,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
 }
 function setTrace(type,id,toView){

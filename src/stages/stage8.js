@@ -475,7 +475,7 @@ HOWTO.splice(0,HOWTO.length,
  ["Find more resources.","Videos, study guides, podcasts and full productions of the play. "+'<button type="button" class="linkish" data-sgo="view:resources">Open Resources →</button>'],
  ["Teach with it.","<em>Classroom</em> has a Do Now, exit tickets, discussion starters, a timer and <em>Run a lesson</em>. Set how far the class has read and nothing later appears; <em>Present</em> enlarges a scene for the board."],
  ["Find anything.","<em>Search</em> (or <kbd>/</kbd>) finds any scene, person, quotation, term or line. Press <kbd>Enter</kbd> to open the top result."],
- ["Make it comfortable.","<em>Display</em> sets the text size, a colour overlay and its strength, line and letter spacing, high contrast, a plainer font, dark mode (<em>Thick night</em>), calmer motion and a reading ruler. Your choices are remembered on this device."],
+ ["Make it comfortable.","<em>Settings</em> holds quick set-ups, your class, Read at, and the display choices: text size, a colour overlay and its strength, line and letter spacing, high contrast, a plainer font, dark mode (<em>Thick night</em>), calmer motion and a reading ruler. Your choices are remembered on this device."],
  ["Look for hidden things.","The title page has the sisters’ prophecies, the day’s line, <em>Which character art thou?</em> and the Porter’s riddles. Every scene picture hides a prop to collect."]);
 HT5.splice(0,HT5.length,
  ["Start here",["Read the play","Choose your depth","Go step by step","Find anything","Make it comfortable"]],

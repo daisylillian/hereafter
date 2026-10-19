@@ -97,21 +97,23 @@ const MAP={nodes:{witches:[150,110,"The Witches"],lady:[500,80,"Lady Macbeth"],d
 const EDGE_KEY=[["family","Family"],["violence","Violence"],["tempt","Temptation"],["ally","Alliance"],["rival","Rivalry"]];
 function nm(id){return (MAP.nodes[id]||[0,0,(CH[id]||{n:id}).n])[2]}
 function presentIn(id,e){return e.chars.includes(id)||(id==="banquo"&&e.chars.includes("ghost"))||(id==="witches"&&e.chars.includes("apparitions"))}
+/* First reading: a link whose label cites a scene beyond the reach is left out */
+const mapEdges=()=>frOn()?MAP.edges.filter(e=>frCited(e[3])<=frAt()):MAP.edges;
 function mapSVG(){
- const sel=S.mapSel,rel=e=>e[0]===sel||e[1]===sel,linked=new Set([sel]);MAP.edges.forEach(e=>{if(rel(e)){linked.add(e[0]);linked.add(e[1])}});
+ const sel=S.mapSel,rel=e=>e[0]===sel||e[1]===sel,linked=new Set([sel]);mapEdges().forEach(e=>{if(rel(e)){linked.add(e[0]);linked.add(e[1])}});
  let s='<svg viewBox="0 0 1000 560" role="group" aria-label="Relationship map. Choose a character to see their relationships.">';
- MAP.edges.forEach(e=>{const a=MAP.nodes[e[0]],b=MAP.nodes[e[1]];s+='<line class="me '+e[2]+(rel(e)?" on":" off")+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'});
+ mapEdges().forEach(e=>{const a=MAP.nodes[e[0]],b=MAP.nodes[e[1]];s+='<line class="me '+e[2]+(rel(e)?" on":" off")+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'});
  Object.entries(MAP.nodes).forEach(([id,[x,y,label]])=>{const page=!!PEOPLE[id],r=page?40:28;
   s+='<g class="mn'+(id===sel?" sel":"")+(linked.has(id)?"":" off")+'" data-mapsel="'+id+'" role="button" tabindex="0" aria-label="'+esc(label)+(page?": show relationships and character page":": show relationships")+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'+(page?'<g class="glyph mapglyph" transform="translate('+(x-24)+' '+(y-24)+') scale(.48)"><g filter="url(#rough)">'+GL[PEOPLE[id].glyph]()+'</g></g>':"")+'<text x="'+x+'" y="'+(y+r+24)+'" text-anchor="middle">'+esc(label)+'</text></g>'});
  return s+'</svg>';
 }
-function relPanelHTML(){const sel=S.mapSel,id=S.person,rels=MAP.edges.filter(e=>e[0]===sel||e[1]===sel);
- return '<div class="rel-panel"><p class="lab">Relationships</p><h3>'+esc(nm(sel))+'</h3><ul class="rel-list">'+rels.map(e=>{const o=e[0]===sel?e[1]:e[0];return '<li><i class="sw '+e[2]+'"></i><div><b>'+esc(nm(o))+'</b><span>'+esc(e[3])+'</span></div></li>'}).join("")+'</ul><div class="edge-key">'+EDGE_KEY.map(k=>'<span><i class="sw '+k[0]+'"></i>'+k[1]+'</span>').join("")+'</div>'+(PEOPLE[sel]?"":'<p class="rel-note">'+esc(nm(sel))+' does not have a full page. The page below still shows '+esc(nm(id))+'.</p>')+'</div>'}
+function relPanelHTML(){const sel=S.mapSel,id=S.person,rels=mapEdges().filter(e=>e[0]===sel||e[1]===sel),later=frOn()&&MAP.edges.some(e=>(e[0]===sel||e[1]===sel)&&frCited(e[3])>frAt());
+ return '<div class="rel-panel"><p class="lab">Relationships</p><h3>'+esc(nm(sel))+'</h3><ul class="rel-list">'+rels.map(e=>{const o=e[0]===sel?e[1]:e[0];return '<li><i class="sw '+e[2]+'"></i><div><b>'+esc(nm(o))+'</b><span>'+esc(e[3])+'</span></div></li>'}).join("")+'</ul>'+(later?'<p class="rel-note">Some links come later in the play.</p>':"")+'<div class="edge-key">'+EDGE_KEY.map(k=>'<span><i class="sw '+k[0]+'"></i>'+k[1]+'</span>').join("")+'</div>'+(PEOPLE[sel]?"":'<p class="rel-note">'+esc(nm(sel))+' does not have a full page. The page below still shows '+esc(nm(id))+'.</p>')+'</div>'}
 function personPageHTML(){const id=S.person,P0=PEOPLE[id],T=TR.character.find(c=>c.id===id);
  const quotes=QB.filter(x=>speakerName(x.q.s)===nm(id));
  const pres=ACTS.map(a=>'<div class="pres-act"><span class="ra">'+a.r+'</span>'+EV.filter(e=>e.act===a.n).map(e=>{const on=presentIn(id,e);return '<button type="button" class="cell'+(on?" on":"")+'" data-openev="'+e.id+'" title="'+esc(e.sc+" "+e.title)+(on?" (on stage)":"")+'" aria-label="'+esc(e.sc+" "+e.title+(on?", on stage":", not on stage"))+'">'+scLab(EV.indexOf(e)).split(".")[1]+'</button>'}).join("")+'</div>').join("");
  const count=EV.filter(e=>presentIn(id,e)).length;
- return '<article class="person-page" aria-labelledby="pp-name">'+
+ const inner=
   '<header class="pp-head">'+G(P0.glyph)+'<div><p class="lab">'+esc(T.role)+'</p><h2 class="pp-name" id="pp-name">'+esc(T.name)+'</h2><p class="pp-epi">'+esc(T.thesis)+'</p><p class="pp-sent">'+esc(P0.sentence)+'</p></div></header>'+
   '<section class="pp-sec"><div class="pres-head"><p class="lab">On stage</p><span class="mono">In '+count+' of '+EV.length+' timeline pages · tap one to open it</span></div><div class="presence">'+pres+'</div></section>'+
   '<div class="pp-grid"><div>'+
@@ -125,8 +127,8 @@ function personPageHTML(){const id=S.person,P0=PEOPLE[id],T=TR.character.find(c=
    '<section class="pp-sec"><p class="lab">Avoid</p><ul class="avoid">'+P0.avoid.map(a=>'<li>'+esc(a)+'</li>').join("")+'</ul></section>'+
    '<section class="pp-sec try"><p class="lab">Try this question</p><p class="tryq">'+esc(P0.question)+'</p><button type="button" class="btn red" data-plan-person="'+id+'">Plan it →</button></section>'+
   '</div></div>'+
-  (quotes.length?'<section class="pp-sec"><p class="lab">In their own words</p><div class="pp-quotes">'+quotes.map(x=>'<div class="ppq"><blockquote>‘'+verse(x.q.t)+'’</blockquote><p class="who3">'+esc(x.q.s)+' · '+byId(x.e).sc+'</p><div class="acts">'+(EXPLODE[x.key]?'<button type="button" class="small-btn red" data-explode="'+x.key+'">Explode</button>':"")+'<button type="button" class="small-btn" data-openev="'+x.e+'">Open scene</button></div></div>').join("")+'</div></section>':"")+
- '</article>'}
+  (quotes.length?'<section class="pp-sec"><p class="lab">In their own words</p><div class="pp-quotes">'+quotes.map(x=>'<div class="ppq"><blockquote>‘'+verse(x.q.t)+'’</blockquote><p class="who3">'+esc(x.q.s)+' · '+byId(x.e).sc+'</p><div class="acts">'+(EXPLODE[x.key]?'<button type="button" class="small-btn red" data-explode="'+x.key+'">Explode</button>':"")+'<button type="button" class="small-btn" data-openev="'+x.e+'">Open scene</button></div></div>').join("")+'</div></section>':"");
+ return '<article class="person-page" aria-labelledby="pp-name">'+(frMore()?frCover(inner,nm(id)+"’s page follows them through the whole play.","person:"+id):inner)+'</article>'}
 function renderPeople(){const id=S.person;
  $("#people-body").innerHTML=
  '<div class="arc-top"><div><p class="lab">Dramatis personae</p><h2>Who is bound to whom.</h2><p>Choose anyone on the map to see their relationships. The seven main characters each have a full page below.</p></div><div class="person-picks">'+Object.keys(PEOPLE).map(p=>'<button type="button" class="pick" data-mapsel="'+p+'" aria-pressed="'+(p===id)+'">'+esc(nm(p))+'</button>').join("")+'</div></div>'+

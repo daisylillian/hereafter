@@ -260,6 +260,21 @@ console.log("11b. Test soon: the pupil's own line");
   ok((await snap(page))["lf9-soon"] === "The file has another line.", "'Use the file’s' brings the file's line in");
   await ctx.close(); }
 
+console.log("11c. First reading: its two keys");
+{ const { ctx, page } = await fresh();
+  ok(await page.evaluate(() => window.__sw.swRule("lf9-first").join() + " " + window.__sw.swRule("lf9-reach").join()) === "settings,text ticks,hi", "lf9-first is a setting; lf9-reach keeps the furthest scene (ticks, hi)");
+  await seed(page, { "lf9-first": "1", "lf9-reach": "2.2" }); await page.reload(); await page.waitForTimeout(300);
+  const ex = await page.evaluate(() => JSON.parse(window.__sw.swExportText()).data || {});
+  ok(ex["lf9-first"] === "1" && ex["lf9-reach"] === "2.2", "both keys are exported: " + JSON.stringify({ first: ex["lf9-first"], reach: ex["lf9-reach"] }));
+  ok(await page.evaluate(() => window.__sw.swMerge("hi", "2.2", "4.1") === "4.1" && window.__sw.swMerge("hi", "4.1", "2.2") === "4.1"), "merging 2.2 with 4.1 keeps 4.1, whichever side holds it");
+  await openSW(page); await pasteImport(page, mkDoc({ "lf9-reach": "4.1", "lf9-first": "1" }));
+  const prev = await page.textContent(".sw-prev"); ok(/Ticks and progress1 joined together/.test(prev) && /Settings and bookmarks1 already here/.test(prev) && !/lf9-/.test(prev), "the reach is joined (Ticks and progress) and the setting is already here (Settings), neither by its key: " + prev.replace(/\s+/g, " ").slice(0, 120));
+  await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(800);
+  ok((await snap(page))["lf9-reach"] === "4.1", "after the import the reach is the further scene, 4.1");
+  await ctx.close(); }
+{ const { ctx, page } = await fresh({ hash: "#read-2.3" }); await seed(page, { "lf9-first": "1", "lf9-reach": "9.9", "lf-read": "2.3" }); await page.reload(); await page.waitForTimeout(500);
+  ok((await page.evaluate(() => document.querySelector(".rd-turn .red")?.innerText.trim())) === "Next: 2.4 →", "a bad reach (9.9) falls back to the last scene read (2.3)"); await ctx.close(); }
+
 console.log("12. Explosion ids with underscores");
 { const { ctx, page } = await fresh(); const ids = ["x3_5", "x3_6", "x4_2", "x5_4", "x5_6", "x5_7"];
   const rules = await page.evaluate(ids => ids.flatMap(id => ["m", "i", "f", "a", "l", "solo"].map(l => window.__sw.swRule("lf-" + id + "-" + l).join())), ids);

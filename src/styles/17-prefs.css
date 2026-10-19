@@ -1,0 +1,18 @@
+/* Reading preferences: the Settings panel (src/features/prefs.js) */
+.disp-panel .rp9-g{grid-column:1/-1;gap:8px}
+.disp-panel .rp9-g + .rp9-g,.disp-panel .rp9-h5{border-top:1px solid var(--rule);padding-top:10px}
+.disp-panel > .rp9-top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-16px;z-index:1;margin:-16px -16px 0;padding:12px 16px 8px;background:var(--leaf)}
+.rp9-top .mono{font-size:.8rem}
+.rp9-top .small-btn{min-height:32px}
+.disp-row > .rp9-h{color:var(--ink)}
+.rp9-presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rp9-presets .small-btn{min-height:40px;text-align:left;line-height:1.25}
+.disp-row > .rp9-note{font-family:var(--f-display);font-style:italic;font-size:.92rem;letter-spacing:0;text-transform:none;line-height:1.35;color:var(--ink-2)}
+.rp9-g .tog{justify-self:start}
+@media (pointer:coarse){.rp9-top .small-btn,.rp9-presets .small-btn,.rp9-g .seg button,.rp9-g .tog{min-height:44px}}
+@media (max-width:360px){.rp9-presets{grid-template-columns:1fr}}
+/* Step by step has its own controls: the class, Read at and help groups stay out of it */
+:root[data-sbs] .disp-panel .rp9-g:not(.sw-disp){display:none}
+:root[data-sbs] .disp-panel .rp9-g + .rp9-g,:root[data-sbs] .disp-panel .rp9-h5{border-top:0;padding-top:0}
+/* "Settings" is a letter longer than "Display" was: from 1345px to 1399px, where the toolbar fits on one row with little to spare, the gaps give that letter back */
+@media (min-width:1345px) and (max-width:1399px){.tools{column-gap:11px}}

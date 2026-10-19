@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR};\n" + MARK);
+html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
 const FILE = join(dir, "test.html");
@@ -495,6 +495,7 @@ async function j9(page, calm) {
       tVis: getComputedStyle(p.querySelector(".t")).display, hs: document.documentElement.scrollWidth > innerWidth, aria: w.getAttribute("aria-hidden"), z: getComputedStyle(w).zIndex };
   });
   ok(await page.evaluate(() => !!document.querySelector(".rd-page > .rd-where + #rd-text")), "the marker sits directly before the text, inside the leaf");
+  await page.waitForSelector(".rd-where .t", { state: "attached" });
   let m = await mk();
   ok(m.aria === "true" && !m.on && m.vis === "hidden", "at the top of the scene the marker is hidden from view and from screen readers");
   await to('#rd-text .rl[data-r="60"]'); m = await mk();
@@ -716,8 +717,8 @@ async function j10(page, calm) {
 async function j11(page, o) {
   const w = page.viewportSize().width, h = page.viewportSize().height, phone = w < 641;
   const shut = async () => (await page.isHidden("#s9-menu")) && await page.getAttribute("#s9-mb", "aria-expanded") === "false";
-  if (o.calm) {
-    await page.click("#t-display"); await page.click("#t-calm"); await page.click("#t-display");
+  if (o.calm) {   // on a phone the Settings sheet covers the toolbar, so it is closed with its Done button
+    await page.click("#t-display"); await page.click("#t-calm"); await page.click("[data-rp9-close]");
     ok(await page.evaluate(() => document.documentElement.dataset.calm) === "1", "Calm is on");
   }
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${w}px`);
@@ -766,7 +767,7 @@ async function j11(page, o) {
   ok(await shut() && await activeId(page) === "s9-mb", "Escape closes the panel and focus is on the Menu button");
   await page.click("#s9-mb"); await page.click("#t-display");
   ok(await shut(), "a click outside closes the panel");
-  await page.click("#t-display");
+  await page.click("[data-rp9-close]");
   // a gloss word stops the click before the page's own handlers see it: the Menu must still close
   await page.click("#s9-mb");
   const gwPos = await page.evaluate(() => { const g = document.querySelector("#rd-text .gw"); if (!g) return null; g.scrollIntoView({ block: "center" }); const r = g.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return document.elementFromPoint(x, y) === g ? { x, y } : null; });
@@ -919,6 +920,191 @@ async function j12(page) {
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll");
 }
 
+// ---------- J13: the Settings panel (Reading preferences) ----------
+const lsAll = page => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])));
+const changedKeys = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => a[k] !== b[k]).sort();
+async function j13(page, o) {
+  const w = page.viewportSize().width, h = page.viewportSize().height;
+  const panelOpen = () => page.evaluate(() => !document.getElementById("display-panel").hidden);
+  const attr = (sel, a) => page.evaluate(([s, a]) => document.querySelector(s)?.getAttribute(a), [sel, a]);
+  const dset = k => page.evaluate(k => document.documentElement.dataset[k] ?? null, k);
+  if (o.calm) { await page.click("#t-display"); await page.click("#t-calm"); await page.click("[data-rp9-close]"); ok(await dset("calm") === "1", "Calm is on"); }
+  // 1. open, name, groups in order
+  ok((await text(page, "#t-display")) === "Settings" && await attr("#t-display", "title") === "Reading preferences: class, Read at, help and display", "the button says Settings, with a title that names what it holds");
+  await page.click("#t-display");
+  ok(await panelOpen() && await attr("#t-display", "aria-expanded") === "true", "it opens the panel (aria-expanded true)");
+  ok(await text(page, "#display-panel .rp9-title") === "Reading preferences", "the heading is Reading preferences");
+  const heads = await page.evaluate(() => [...document.querySelectorAll("#display-panel .rp9-h, #display-panel .rp9-h5")].map(e => e.textContent));
+  ok(JSON.stringify(heads) === JSON.stringify(["Quick set-ups", "Who’s reading", "How hard: Read at", "How much help", "How it looks"]), "groups in order: " + heads.join(" | "));
+  ok(await page.evaluate(() => { const p = document.getElementById("display-panel"), e = [...p.children].map(c => c.className); return p.lastElementChild.classList.contains("sw-disp") && !!p.querySelector("[data-sw-open]"); }), "Your work stays at the foot");
+  ok(await page.evaluate(() => [...document.querySelectorAll("#display-panel [data-rp9]")].map(b => b.dataset.rp9).join()) === "first,gcse,plain,board", "four quick set-ups: first, gcse, plain, board");
+  ok(await page.evaluate(() => ["d1", "t-clear", "t-present", "t-recall", "t-calm"].every(id => document.querySelectorAll("#" + id).length === 1)), "the real controls keep unique ids");
+  // 2. Who's reading
+  await page.click('#display-panel [data-yr="9"]');
+  ok(await store(page, "lf-year") === "9" && await panelOpen(), "Year 9 in the panel sets the class and the panel stays open");
+  ok(await page.evaluate(() => [...document.querySelectorAll('[data-yr="9"]')].every(b => b.getAttribute("aria-pressed") === "true") && [...document.querySelectorAll('[data-yr="10"]')].every(b => b.getAttribute("aria-pressed") === "false")), "every Year 9 / GCSE switch (toolbar, bookplate, menu, panel) shows Year 9 as pressed");
+  ok(await page.evaluate(() => document.getElementById("tab-extract").hidden && document.getElementById("tab-plan").hidden && document.documentElement.dataset.year === "9"), "Extract and Plan are hidden for Year 9");
+  await page.click('#display-panel [data-yr="10"]');
+  ok(await page.evaluate(() => !document.getElementById("tab-extract").hidden && !document.getElementById("tab-plan").hidden), "GCSE brings them back");
+  // 3. Read at
+  await page.click('#display-panel [data-depth="3"]');
+  ok(await store(page, "lf-depth") === "3" && await panelOpen(), "Stretch in the panel stores lf-depth 3, panel open");
+  ok(await attr("#d3", "aria-pressed") === "true" && await attr("#d1", "aria-pressed") === "false" && await attr('#display-panel [data-depth="3"]', "aria-pressed") === "true", "the toolbar's Read at and the panel's both show Stretch");
+  ok(await page.evaluate(() => document.body.dataset.depth) === "3" && (await page.evaluate(() => document.getElementById("depth-hint").textContent)) === "Argue about it.", "the hint reads: Argue about it.");
+  await page.click('#display-panel [data-depth="1"]');
+  ok(await attr("#d1", "aria-pressed") === "true" && await attr('#display-panel [data-depth="1"]', "aria-pressed") === "true", "and back to Story");
+  // 4. Present and Recall proxies
+  await page.click('#display-panel [data-rp9t="t-present"]');
+  ok(await dset("present") === "1" && await attr("#t-present", "aria-pressed") === "true" && await attr('[data-rp9t="t-present"]', "aria-pressed") === "true" && await panelOpen(), "Present in the panel turns Present on, shows pressed, and the panel stays open");
+  await page.click('#display-panel [data-rp9t="t-present"]');
+  ok(await dset("present") === null && await attr('[data-rp9t="t-present"]', "aria-pressed") === "false", "and off again");
+  await page.click('#display-panel [data-rp9t="t-recall"]');
+  ok(await page.evaluate(() => window.__x.S.recall) === true && await attr('[data-rp9t="t-recall"]', "aria-pressed") === "true", "Recall in the panel sets S.recall and shows pressed");
+  await page.click('#display-panel [data-rp9t="t-recall"]');
+  ok(await page.evaluate(() => window.__x.S.recall) === false, "and switches off");
+  // 5. presets: each changes only what it names
+  const preset = async (k, allowed, check, label) => {
+    const before = await lsAll(page); await page.click(`#display-panel [data-rp9="${k}"]`); const after = await lsAll(page);
+    const ch = changedKeys(before, after);
+    ok(ch.every(x => allowed.includes(x)), `${label}: only ${allowed.join(", ")} may change (changed: ${ch.join(", ") || "none"})`);
+    ok(await check(), `${label}: the settings it names are set`);
+    ok(await panelOpen(), `${label}: the panel stays open`);
+    ok((await text(page, "#announce")).toLowerCase().startsWith("quick set-up"), `${label}: it says so in the live region`);
+  };
+  await preset("first", ["lf-year", "lf-depth", "lf9-first", "lf9-reach"], async () => await store(page, "lf-year") === "9" && await store(page, "lf-depth") === "1" && await attr("#d1", "aria-pressed") === "true" && await store(page, "lf9-first") === "1" && await attr('[data-fr9="toggle"]', "aria-pressed") === "true", "First time through");
+  await preset("gcse", ["lf-year", "lf-depth", "lf9-first"], async () => await store(page, "lf-year") === "10" && await store(page, "lf-depth") === "2" && await attr("#d2", "aria-pressed") === "true" && await store(page, "lf9-first") === "0" && await attr('[data-fr9="toggle"]', "aria-pressed") === "false", "Revising for GCSE");
+  await page.click('#display-panel [data-size="l"]');
+  await preset("plain", ["lf-clear", "lf-calm", "lf-spacing"], async () => await dset("read") === "clear" && await dset("calm") === "1" && await dset("spacing") === "wide" && await dset("size") === "l" && await dset("contrast") === null && await dset("ov") === null, "Plain and steady");
+  ok(await attr("#t-clear", "aria-pressed") === "true" && await attr("#t-calm", "aria-pressed") === "true", "Plain and steady: Clear reading and Calmer motion show as pressed");
+  await preset("plain", [], async () => await dset("read") === "clear" && await dset("calm") === "1", "Plain and steady again (nothing to change)");
+  await preset("board", ["lf-calm"], async () => await dset("present") === "1" && await dset("calm") === "1" && await attr('[data-rp9t="t-present"]', "aria-pressed") === "true", "On the board");
+  ok(await dset("read") === "clear" && await dset("spacing") === "wide", "On the board leaves Clear reading and spacing as they were");
+  await page.click('#display-panel [data-rp9t="t-present"]');
+  // 6. the sheet
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${w}px with the panel open`);
+  const sh = await page.evaluate(() => { const p = document.getElementById("display-panel"), r = p.getBoundingClientRect(); return { fits: r.top >= -1 && r.bottom <= innerHeight + 1, sc: p.scrollHeight > p.clientHeight, oy: getComputedStyle(p).overflowY, h: Math.round(r.height) }; });
+  ok(sh.fits && sh.oy === "auto", `the panel fits the window (${sh.h}px of ${h}px) and scrolls when it is taller (${sh.sc ? "it is" : "it is not"})`);
+  if (h <= 700) {
+    ok(sh.sc, "at " + w + "x" + h + " the panel scrolls");
+    await page.evaluate(() => { const p = document.getElementById("display-panel"); p.scrollTop = p.scrollHeight; });
+    ok(await page.evaluate(() => { const p = document.getElementById("display-panel").getBoundingClientRect(), b = document.querySelector("#display-panel [data-sw-open]").getBoundingClientRect(); return b.bottom <= p.bottom && b.top >= p.top; }), "scrolled to the end, Save or move my work is in view");
+    ok(await page.evaluate(() => { const p = document.getElementById("display-panel"); p.scrollTop = 0; const d = document.querySelector("#display-panel [data-rp9-close]").getBoundingClientRect(); p.scrollTop = p.scrollHeight; const d2 = document.querySelector("#display-panel [data-rp9-close]").getBoundingClientRect(); return Math.abs(d.top - d2.top) < 2; }), "the Done button stays at the top as the sheet scrolls");
+  }
+  // 7. Escape, and Done
+  await page.focus('#display-panel [data-rp9="gcse"]'); await page.keyboard.press("Escape");
+  ok(!(await panelOpen()) && await activeId(page) === "t-display" && await attr("#t-display", "aria-expanded") === "false", "Escape from inside the panel closes it and focus returns to the Settings button");
+  await page.click("#t-display"); await page.click("[data-rp9-close]");
+  ok(!(await panelOpen()) && await activeId(page) === "t-display", "Done closes it and focus returns to the Settings button");
+  // 8. Step by step: the class, Read at and help groups stay out of it
+  await page.evaluate(() => { location.hash = "#steps"; });
+  ok(await until(page, () => document.documentElement.dataset.sbs === "1"), "Step by step opens");
+  await page.click("#t-display");
+  ok(await page.evaluate(() => [...document.querySelectorAll("#display-panel .rp9-g")].filter(g => !g.classList.contains("sw-disp")).every(g => getComputedStyle(g).display === "none") && getComputedStyle(document.querySelector("#display-panel .rp9-h5")).display !== "none" && !!document.querySelector("#display-panel #t-calm").offsetParent), "in Step by step the first four groups are hidden; the display choices and Your work remain");
+  await page.click("[data-rp9-close]");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at the end");
+}
+
+// ---------- J14: First reading (no spoilers) ----------
+async function j14(page, o) {
+  const w = page.viewportSize().width;
+  const inner = (sel) => page.evaluate(s => document.querySelector(s)?.innerText ?? "", sel);   // innerText leaves out hidden content (textContent would not)
+  const reach = () => store(page, "lf9-reach");
+  const go = async h => { await page.evaluate(h => { location.hash = h; }, h); await hashIs(page, h); await page.waitForTimeout(250); };
+  if (o.calm) { await page.click("#t-display"); await page.click("#t-calm"); await page.click("[data-rp9-close]"); ok(await page.evaluate(() => document.documentElement.dataset.calm) === "1", "Calm is on"); }
+  ok(await store(page, "lf9-first") === null, "nothing is stored for First reading until it is turned on");
+  // 1. turn it on at 2.2
+  await page.waitForSelector("#rd-title");
+  await page.click("#t-display");
+  ok(await page.isHidden("#fr9-atw") && await page.getAttribute('[data-fr9="toggle"]', "aria-pressed") === "false", "off: the toggle is not pressed and \"I have read up to\" is hidden");
+  await page.click('[data-fr9="toggle"]');
+  ok(await store(page, "lf9-first") === "1" && await reach() === "2.2", "on at 2.2: lf9-first is 1 and lf9-reach is 2.2");
+  ok(await page.isVisible("#fr9-atw") && await page.evaluate(() => document.getElementById("fr9-at").value) === "2.2" && await page.getAttribute('[data-fr9="toggle"]', "aria-pressed") === "true", "the select shows 2.2 and the toggle is pressed");
+  const opts = await page.evaluate(() => [...document.getElementById("fr9-at").options].map(o => o.textContent));
+  ok(opts.length === 29 && opts[0] === "Act 1, Scene 1" && !opts.some(t => /[a-z]{4,}\s[a-z]{4,}\s[a-z]{4,}/i.test(t.replace(/Act \d, Scene \d/, ""))), "the select has 29 options, numbers only, no titles (" + opts[0] + " … " + opts[28] + ")");
+  ok(/Revision tools still cover the whole play/.test(await text(page, "#display-panel")), "the panel says what First reading covers and what it leaves");
+  await page.click("[data-rp9-close]");
+  // 2. the Play
+  ok((await inner(".rd-turn .red")).trim() === "Next: 2.3 →", "Play: the Next button reads " + JSON.stringify((await inner(".rd-turn .red")).trim()));
+  ok(!/Porter/.test(await inner("#view-read")), "Play at 2.2: the word Porter is not visible");
+  ok(!(await page.evaluate(() => document.querySelector(".rd-sum").open)) && /what happens in this scene/i.test(await inner(".rd-sum")), "the scene summary is folded");
+  ok(await page.evaluate(() => [...document.querySelectorAll(".rd-sc")].filter(b => +b.dataset.rsc > window.__x.SCI["2.2"]).every(b => /Not read yet/.test(b.title) && !/[a-z]{5}/.test(b.title.replace("Not read yet", "")))), "scene index tooltips after 2.2 say Not read yet");
+  ok(!(await page.evaluate(() => [...document.querySelectorAll(".rd-links .sclink")].some(b => /Porter|3\.|4\.|5\./.test(b.innerText)))), "On the timeline: no event past 2.2");
+  await page.click(".rd-turn .red");
+  ok(await until(page, () => document.getElementById("rd-title")?.textContent.trim() === "The Porter and the discovery") && await reach() === "2.3", "Next opens 2.3 and moves the reach to 2.3");
+  ok((await inner(".rd-turn .red")).trim() === "Next: 2.4 →", "and Next now reads Next: 2.4");
+  // a jump ahead asks first
+  await page.evaluate(() => { const b = document.querySelector('.rd-sc[data-rsc="' + window.__x.SCI["4.1"] + '"]'); b.scrollIntoView({ block: "center" }); });
+  await page.click('.rd-sc[data-rsc="' + await page.evaluate(() => window.__x.SCI["4.1"]) + '"]');
+  ok(await page.isVisible(".fr9-jump") && /jumped ahead to 4\.1\. You had read up to 2\.3/.test(await inner(".fr9-jump")), "jumping to 4.1 shows the bar: " + (await inner(".fr9-jump")).replace(/\s+/g, " ").slice(0, 80));
+  ok(await reach() === "2.3", "the reach has not moved");
+  await page.click("[data-fr9keep]");
+  ok(await page.isHidden(".fr9-jump") && await reach() === "2.3", "Keep 2.3 closes the bar and leaves the reach at 2.3");
+  ok(await activeId(page) === "rd-title", "focus goes to the scene title");
+  // 3. Timeline
+  await go("#e15");
+  ok(await page.isVisible("#leaf .fr9-top") && /You have not reached 3\.3 yet/.test(await inner("#leaf")), "#e15 (3.3) shows the cover: " + (await inner("#leaf")).replace(/\s+/g, " ").slice(0, 70));
+  ok(!/Banquo is murdered|murder/i.test(await inner("#leaf")), "no visible mention of the murder on the covered page");
+  ok(await page.evaluate(() => [...document.querySelectorAll("#act-cards .acard")].every(c => c.querySelector("h3").textContent === "Not read yet")), "Act 3's cards all say Not read yet");
+  ok(await page.evaluate(() => [...document.querySelectorAll(".node")].filter(n => +n.dataset.i >= 12 && +n.dataset.i <= 15).every(n => /: not read yet$/.test(n.getAttribute("aria-label")) && n.querySelector(".tip").textContent === "Not read yet")), "thread nodes for 3.1 to 3.4 are neutral in label and tip");
+  ok(await page.evaluate(() => document.querySelector('.node[data-i="10"]').getAttribute("aria-label") === "Scene 2.3: " + window.__x.EV[10].title), "a reached node keeps its title");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll on the covered page");
+  await page.click("#leaf [data-fr9show]");
+  ok(await page.isVisible("#leaf-title") && await activeId(page) === "leaf-title", "Show it anyway reveals the page and puts focus on its title");
+  ok(await reach() === "2.3", "and it does not change the reach");
+  // the page of the next event: the catchword and Therefore stay neutral
+  await go("#e11");
+  ok(/Read on to find out/.test(await inner("#leaf .then")) && /Not read yet/.test(await inner("#leaf .turnbar")), "2.3: Therefore says Read on to find out, and the catchword says Not read yet");
+  // 4. Search
+  await page.click("#t-search"); await page.keyboard.type("Banquo");
+  ok(await until(page, () => !!document.querySelector("#srch-res .srch-it")), "searching Banquo gives results");
+  const late = /\b(3\.[1-9]|4\.[1-9]|5\.[1-9])\b/;
+  const items = async () => page.evaluate(() => [...document.querySelectorAll("#srch-res .srch-it")].map(e => e.innerText.replace(/\s+/g, " ")));
+  const sr = await items();
+  ok(!sr.some(t => late.test(t)), "no result cites a scene after 2.3 (" + sr.length + " results)");
+  ok(/more results? (is|are) from scenes you have not read yet/.test(await inner("#srch-res .fr9-more")), "the footer says so: " + (await inner("#srch-res .fr9-more")).replace(/\s+/g, " ").slice(0, 60));
+  const n1 = (await text(page, "#srch-res .srch-n"));
+  await page.click('#srch-res [data-fr9all="search"]');
+  ok((await items()).some(t => late.test(t)), "Show them brings the later results back (" + n1 + " then " + (await text(page, "#srch-res .srch-n")) + ")");
+  await page.keyboard.press("Escape"); await page.keyboard.press("Escape");
+  // 5. Quotes, Trace, Prophecies, Arcs, People
+  await go("#quotes");
+  const qb = await text(page, "#qb-count");
+  const qn = +(qb.match(/Showing (\d+) of (\d+)/)?.[1]), qt = +(qb.match(/Showing (\d+) of (\d+)/)?.[2]);
+  ok(qn === qt && qt < 74 && qb.includes(`${74 - qt} more quotations are from scenes you have not read yet`), "Quotes: " + qb.replace(/\s+/g, " ").slice(0, 100));
+  await page.click('#qb-count [data-fr9all="qb"]');
+  ok(/Showing 74 of 74/.test(await text(page, "#qb-count")), "Show them brings all 74 back");
+  await go("#trace-motif-blood");
+  const full = await page.evaluate(() => window.__x.TR.motif.find(m => m.id === "blood").steps.length);
+  const steps = await page.evaluate(() => document.querySelectorAll("#trail .step").length);
+  ok(steps > 0 && steps < full && /so far/i.test(await inner("#trail .count")) && /thread to the end of the play/.test(await inner("#trail .trail-head")), `Trace (blood): ${steps} of ${full} moments, "so far", summary covered`);
+  ok(/more moments? (is|are) in scenes you have not read yet/.test(await inner("#trail .fr9-more")), "Trace: a line counts the others");
+  await go("#prophecies");
+  ok((await page.evaluate(() => document.querySelectorAll("#ledger .fr9-lrow").length)) === 3 && !/Beware Macduff/.test(await inner("#ledger")) && /A later prophecy \(4\.1\)/.test(await inner("#ledger")), "Prophecies: the three from 4.1 are one neutral line each");
+  ok(await page.evaluate(() => [...document.querySelectorAll("#ledger .lrow:not(.head):not(.fr9-lrow)")].every(r => /1\.3/.test(r.innerText))) && (await page.evaluate(() => document.querySelectorAll("#ledger .lrow .fr9-cv").length)) >= 2, "Prophecies: Did and Happened are covered while they come later");
+  await go("#arcs");
+  ok(/The arcs follow each character to the end of the play/.test(await inner("#arcs-body")) && !/body count/i.test(await inner("#arcs-body")), "Arcs are covered, the body count included");
+  await go("#people-macbeth");
+  const edges = await page.evaluate(() => document.querySelectorAll(".map-box line.me").length);
+  ok(edges < 14 && /Some links come later in the play/.test(await inner(".rel-panel")) && !/\(3\.3\)|\(4\.2\)|\(5\.8\)/.test(await inner(".rel-panel")), `People: ${edges} of 14 links, none citing a later scene, and a line says some come later`);
+  ok(/page follows them through the whole play/.test(await inner(".person-page")), "People: Macbeth's page is covered");
+  // 6. it persists, and turning it off restores everything
+  await page.reload(); await page.waitForSelector("#t-help", { state: "attached" });
+  ok(await store(page, "lf9-first") === "1" && await reach() === "2.3", "after a reload the setting and the reach are still there");
+  await go("#e15");
+  ok(await page.isVisible("#leaf .fr9-top"), "and the covers are back");
+  await page.click("#t-display"); await page.click('[data-fr9="toggle"]'); await page.click("[data-rp9-close]");
+  ok(await store(page, "lf9-first") === "0" && await page.isVisible("#leaf-title") && !(await page.evaluate(() => !!document.querySelector("#leaf .fr9-cv"))), "turning it off shows the page without a cover");
+  await go("#quotes");
+  ok(/Showing 74 of 74/.test(await text(page, "#qb-count")) && !/not read yet/.test(await text(page, "#qb-count")), "Quotes: all 74, no note");
+  await go("#arcs");
+  ok(!/follow each character to the end/.test(await inner("#arcs-body")), "Arcs: back in full after a view switch");
+  await go("#people-macbeth");
+  ok(!/follows them through the whole play/.test(await inner(".person-page")) && (await page.evaluate(() => document.querySelectorAll(".map-box line.me").length)) === 14, "People: all 14 links and the page");
+  await go("#read-2.2");
+  ok(!/Next: /.test(await inner(".rd-turn .red")), "Play: titles are back");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${w}px at the end`);
+}
+
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
@@ -950,6 +1136,14 @@ await run("J11 wide screens keep the tab row (1280px)", { hash: "#home" }, p => 
 
 await run("J12 I have a test soon (1280px)", { hash: "#home" }, j12);
 await run("J12 I have a test soon (390px)", { hash: "#home", viewport: { width: 390, height: 844 } }, j12);
+
+await run("J13 Settings panel (1280px)", { hash: "#home" }, p => j13(p, {}));
+await run("J13 Settings panel (390px)", { hash: "#home", viewport: { width: 390, height: 844 } }, p => j13(p, {}));
+await run("J13 Settings panel (360x640)", { hash: "#home", viewport: { width: 360, height: 640 } }, p => j13(p, {}));
+await run("J13 Settings panel (1280px, reduced motion and Calm)", { hash: "#home", rm: "reduce" }, p => j13(p, { calm: true }));
+await run("J14 First reading (1280px)", { hash: "#read-2.2" }, p => j14(p, {}));
+await run("J14 First reading (390px)", { hash: "#read-2.2", viewport: { width: 390, height: 844 } }, p => j14(p, {}));
+await run("J14 First reading (1280px, reduced motion and Calm)", { hash: "#read-2.2", rm: "reduce" }, p => j14(p, { calm: true }));
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));

@@ -49,6 +49,8 @@ src/styles/13-bindery.css
 src/styles/14-savedwork.css
 src/styles/15-pick.css
 src/styles/16-soon.css
+src/styles/17-prefs.css
+src/styles/18-firstread.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -82,6 +84,8 @@ src/stages/stage8.js
 src/stages/stage9.js
 src/stages/stage10.js
 src/features/testsoon.js
+src/features/prefs.js
+src/features/firstread.js
 src/features/savedwork.js
 src/init.js
 > </script>

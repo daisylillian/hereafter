@@ -8,7 +8,7 @@ function buildThread(){
   h+='<button class="act-lab" data-act="'+a.n+'" style="left:'+((x0+x1)/2)+'%"><b>'+a.r+'</b>'+a.name+'</button>';
  });
  EV.forEach((e,i)=>{h+='<button class="node" data-i="'+i+'" style="left:'+xPct(i)+'%" aria-label="'+esc("Scene "+e.sc+": "+e.title)+'"><i></i><span>'+scLab(i)+'</span><em class="tip">'+esc(e.title)+'</em></button>'});
- th.innerHTML=h;
+ th.innerHTML=h;frThread();
  th.addEventListener("click",ev=>{
   const n=ev.target.closest(".node");if(n){go(+n.dataset.i,true);return}
   const a=ev.target.closest(".act-lab");if(a){go(EV.findIndex(e=>e.act===+a.dataset.act),true)}
@@ -17,6 +17,7 @@ function buildThread(){
 let lastThreadW=0;
 function updateThread(animate){
  if($("#thread-block").hidden)return;
+ frThread();
  const t=traceItem();const set=t?new Set(t.steps.map(s=>s.e)):null;const seen=getSeen(),conf=getConf();
  document.querySelectorAll(".node").forEach(n=>{
   const i=+n.dataset.i,id=EV[i].id;
@@ -45,9 +46,10 @@ function scrollThread(){if($("#thread-block").hidden)return;const sc=$("#thread-
 /* ================= TIMELINE VIEW ================= */
 function renderAct(){
  const ev=EV[S.i],a=ACTS[ev.act-1];
- $("#act-head").innerHTML='<div class="act-head"><p class="kick">Act '+a.r+'</p><h2>'+esc(a.name)+'.</h2><p class="tagline">'+esc(a.tag)+'</p><p class="bigq"><span class="mono">Big question</span><q>'+esc(a.q)+'</q></p></div>';
+ const aOk=frActDone(a.n);
+ $("#act-head").innerHTML='<div class="act-head"><p class="kick">Act '+a.r+'</p><h2>'+esc(aOk?a.name:frActLab(a))+(aOk?'.':'')+'</h2>'+(aOk?'<p class="tagline">'+esc(a.tag)+'</p><p class="bigq"><span class="mono">Big question</span><q>'+esc(a.q)+'</q></p>':'')+'</div>';
  const t=traceItem(),set=t?new Set(t.steps.map(s=>s.e)):null;
- $("#act-cards").innerHTML=EV.map((e,i)=>e.act!==a.n?"":'<button class="acard'+(set&&!set.has(e.id)?' dim':'')+'" data-i="'+i+'" aria-current="'+(i===S.i)+'">'+G(e.glyph)+'<span class="n">'+e.sc+'</span><h3>'+esc(e.title)+'</h3><p>'+esc(e.short)+'</p></button>').join("");
+ $("#act-cards").innerHTML=EV.map((e,i)=>e.act!==a.n?"":'<button class="acard'+(set&&!set.has(e.id)?' dim':'')+'" data-i="'+i+'" aria-current="'+(i===S.i)+'">'+G(e.glyph)+'<span class="n">'+e.sc+'</span><h3>'+esc(frEvTitle(e))+'</h3>'+(frEvOk(e)?'<p>'+esc(e.short)+'</p>':'')+'</button>').join("");
  requestAnimationFrame(()=>{const cur=document.querySelector('.acard[aria-current="true"]');if(cur){const box=$("#act-cards");if(box.scrollWidth>box.clientWidth)box.scrollTo({left:cur.offsetLeft-16,behavior:"smooth"})}})
 }
 function quoteHTML(q,withGap){
@@ -82,7 +84,7 @@ function tagList(ev,type){
  return list.map(id=>{const t=TR[type].find(x=>x.id===id);const on=S.trace&&S.trace.type===type&&S.trace.id===id;return '<button type="button" class="tag'+(type==="motif"?' motif':'')+(on?' on':'')+'" data-trace="'+type+':'+id+'">'+esc(t.name)+'</button>'}).join("");
 }
 function renderLeaf(anim){
- const ev=EV[S.i],leaf=$("#leaf"),prev=EV[S.i-1],next=EV[S.i+1];markSeen(ev.id);
+ const ev=EV[S.i],leaf=$("#leaf"),prev=EV[S.i-1],next=EV[S.i+1],fr=!frEvOk(ev)&&!fr9S().show["leaf:"+ev.id];if(!fr)markSeen(ev.id);
  const t=traceItem();let tn="";
  if(t){const k=t.steps.findIndex(s=>s.e===ev.id);if(k>=0){const st=t.steps[k];const pe=t.steps[k-1],ne=t.steps[k+1];
   tn='<div class="note trailnote"><h4>On the '+esc(t.name)+' thread · '+(k+1)+' of '+t.steps.length+'</h4><p>‘'+verse(st.q)+'’</p><p style="font-family:var(--f-body);font-size:.95rem;margin-top:6px">'+esc(st.n)+'</p><div class="row"><button type="button" data-goto="'+(pe?pe.e:"")+'" '+(pe?'':'disabled')+'>← Previous</button><button type="button" data-goto="'+(ne?ne.e:"")+'" '+(ne?'':'disabled')+'>Next on thread →</button></div></div>'}}
@@ -90,9 +92,10 @@ function renderLeaf(anim){
  const firstMotif=ev.motifs[0]?TR.motif.find(m=>m.id===ev.motifs[0]):null;
  const tm=firstMotif?'<button type="button" class="btn" data-trace="motif:'+firstMotif.id+'">Trace '+esc(firstMotif.name.toLowerCase())+' →</button>':"";
  const plot=S.recall?'<button type="button" class="reveal" data-reveal="plot"><span class="mono">Recall</span>What happens in this scene? Say it aloud or jot it down, then tap to check.</button><p class="plot" hidden>'+esc(ev.plot)+'</p>':'<p class="plot">'+esc(ev.plot)+'</p>';
- const then=ev.then.to?(S.recall?'<button type="button" class="reveal" data-reveal="then"><span class="mono">Therefore…</span>What happens as a result? Predict, then tap to check.</button><div class="then" hidden>':'<div class="then">')+'<span class="hand" aria-hidden="true">☞</span><div><p class="lab" style="margin:0">Therefore</p><p>'+esc(ev.then.t)+'</p><button type="button" class="go" data-go="'+ev.then.to+'">Go to '+byId(ev.then.to).sc+' · '+esc(byId(ev.then.to).title)+' →</button></div></div>':'<div class="then"><span class="hand" aria-hidden="true">☞</span><div><p class="lab" style="margin:0">Finally</p><p>'+esc(ev.then.t)+'</p></div></div>';
- const echoes=ECHOES.filter(p=>p.a===ev.id||p.b===ev.id);
- const arc=ev.arc?'<div class="note" data-d="2"><h4>Character journey</h4><dl class="journey"><dt>Before</dt><dd>'+esc(ev.arc[0])+'</dd><dt>Now</dt><dd class="now">'+esc(ev.arc[1])+'</dd><dt>Later</dt><dd>'+esc(ev.arc[2])+'</dd></dl></div>':"";
+ const frThen=ev.then.to&&!frIdOk(ev.then.to);
+ const then=frThen?'<div class="then"><span class="hand" aria-hidden="true">☞</span><div><p class="lab" style="margin:0">Therefore</p><p>What happens next? Read on to find out.</p>'+frReadOn()+'</div></div>':ev.then.to?(S.recall?'<button type="button" class="reveal" data-reveal="then"><span class="mono">Therefore…</span>What happens as a result? Predict, then tap to check.</button><div class="then" hidden>':'<div class="then">')+'<span class="hand" aria-hidden="true">☞</span><div><p class="lab" style="margin:0">Therefore</p><p>'+esc(ev.then.t)+'</p><button type="button" class="go" data-go="'+ev.then.to+'">Go to '+byId(ev.then.to).sc+' · '+esc(byId(ev.then.to).title)+' →</button></div></div>':'<div class="then"><span class="hand" aria-hidden="true">☞</span><div><p class="lab" style="margin:0">Finally</p><p>'+esc(ev.then.t)+'</p></div></div>';
+ const echoes=ECHOES.filter(p=>(p.a===ev.id||p.b===ev.id)&&frIdOk(p.a===ev.id?p.b:p.a));
+ const arc=ev.arc?'<div class="note" data-d="2"><h4>Character journey</h4><dl class="journey"><dt>Before</dt><dd>'+esc(ev.arc[0])+'</dd><dt>Now</dt><dd class="now">'+esc(ev.arc[1])+'</dd><dt>Later</dt><dd>'+esc(frMore()?'Read on to find out.':ev.arc[2])+'</dd></dl></div>':"";
  leaf.innerHTML=
  '<div class="leaf-main">'+
   '<p class="meta mono"><b>Act '+ev.act+' · Scene '+ev.sc.replace(/^\d\./,"").replace(/–\d\./,"–")+'</b> · '+esc(ev.place)+' · '+(S.i+1)+' of '+EV.length+'</p>'+
@@ -103,11 +106,11 @@ function renderLeaf(anim){
   '<figure class="quote"><p class="lab">Key quotation</p><blockquote>'+quoteHTML(ev.q,true)+'</blockquote><figcaption>'+esc(ev.q.s)+' · '+ev.sc+'</figcaption><div class="q-actions">'+ex+tm+sv5(ev.q.t,ev.q.s,evScene(ev),String(ev.id),"btn",true)+'</div></figure>'+
   (ev.q2?'<figure class="quote q2" data-d="2"><p class="lab">Also worth knowing</p><blockquote>'+quoteHTML(ev.q2,false)+'</blockquote><figcaption>'+esc(ev.q2.s)+'</figcaption><div class="q-actions">'+(EXPLODE[ev.id+"b"]?'<button type="button" class="btn" data-explode="'+ev.id+'b">'+ICON.a.replace('<svg','<svg class="ico"')+'Explode this one too</button>':"")+sv5(ev.q2.t,ev.q2.s,evScene(ev),EXPLODE[ev.id+"b"]?ev.id+"b":"","btn",true)+'</div></figure>':"")+
   then+directHTML(ev)+
-  '<section class="deep" data-d="3"><h3>Going deeper</h3>'+ev.deep.map(p=>'<p>'+p+'</p>').join("")+(ev.debate?'<div class="debate"><span class="mono">Argue it</span><q>'+esc(ev.debate)+'</q></div>':"")+'</section>'+
+  (frMore()?frCover('<section class="deep"><h3>Going deeper</h3>'+ev.deep.map(p=>'<p>'+p+'</p>').join("")+(ev.debate?'<div class="debate"><span class="mono">Argue it</span><q>'+esc(ev.debate)+'</q></div>':"")+'</section>',"Going deeper and Argue it look across the whole play.","deep:"+ev.id,"",'data-d="3"'):'<section class="deep" data-d="3"><h3>Going deeper</h3>'+ev.deep.map(p=>'<p>'+p+'</p>').join("")+(ev.debate?'<div class="debate"><span class="mono">Argue it</span><q>'+esc(ev.debate)+'</q></div>':"")+'</section>')+
   '<p class="upsell" data-only="1">Why does this scene matter?<button type="button" class="btn" data-setdepth="2">Switch to Study</button></p>'+
   confHTML(ev)+'<nav class="turnbar" aria-label="Turn the page">'+
-   (prev?'<button type="button" data-step="-1"><span class="mono">← Previous · '+prev.sc+'</span><span class="cw">'+esc(prev.title)+'</span></button>':'<span></span>')+
-   (next?'<button type="button" class="next" data-step="1"><span class="mono">Catchword · next '+next.sc+' →</span><span class="cw">'+esc(next.title)+'</span></button>':'<button type="button" class="next" data-view-go="arcs"><span class="mono">Finis · see the arcs →</span><span class="cw">The whole shape</span></button>')+
+   (prev?'<button type="button" data-step="-1"><span class="mono">← Previous · '+prev.sc+'</span><span class="cw">'+esc(frEvTitle(prev))+'</span></button>':'<span></span>')+
+   (next?'<button type="button" class="next" data-step="1"><span class="mono">'+(frEvOk(next)?'Catchword · ':'')+'next '+next.sc+' →</span><span class="cw">'+esc(frEvTitle(next))+'</span></button>':'<button type="button" class="next" data-view-go="arcs"><span class="mono">Finis · see the arcs →</span><span class="cw">The whole shape</span></button>')+
   '</nav>'+
  '</div>'+
  '<aside class="margins" aria-label="Notes in the margin">'+
@@ -115,12 +118,14 @@ function renderLeaf(anim){
   '<div class="note"><h4>What changes</h4><p>'+esc(ev.change)+'</p></div>'+arc+
   '<div class="note"><h4>Themes · ideas</h4><div class="tags">'+tagList(ev,"theme")+'</div></div>'+
   (ev.motifs.length?'<div class="note" data-d="2"><h4>Motifs · images that return</h4><div class="tags">'+tagList(ev,"motif")+'</div></div>':"")+
-  '<div class="note gcse" data-d="2"><h4>'+(isY9()?"The key point":"The GCSE point")+aoChip("AO1")+(isY9()?"":aoChip("AO2"))+'</h4><p>'+esc(ev.insight)+'</p></div>'+ctxNote(ev)+
+  '<div class="note gcse" data-d="2"><h4>'+(isY9()?"The key point":"The GCSE point")+aoChip("AO1")+(isY9()?"":aoChip("AO2"))+'</h4><p>'+esc(frMore()&&/\blater\b/.test(ev.insight)?"Read on: this moment is picked up again further into the play.":ev.insight)+'</p></div>'+ctxNote(ev)+
   '<div class="note" data-d="2"><h4>Shakespeare’s method · tap a term</h4><div class="terms">'+termsHTML(ev.method)+'</div><p class="def" hidden></p></div>'+
   (echoes.length?'<div class="note" data-d="3"><h4>Echoes elsewhere · structure</h4>'+echoes.map(p=>{const o=byId(p.a===ev.id?p.b:p.a);return '<button type="button" class="echo" data-cmp="'+p.a+'-'+p.b+'"><b>'+o.sc+'</b>Compare with ‘'+esc(o.title)+'’ →</button>'}).join("")+'</div>':"")+
  '</aside>';
+ if(fr){const to=SCI[ev.sc.split("–")[0]]>frAt()?ev.sc.split("–")[0]:PLAY[Math.min(PLAY.length-1,frAt()+1)].id;
+  leaf.innerHTML=frCover(leaf.innerHTML,"You have not reached "+ev.sc+" yet.","leaf:"+ev.id,'<button type="button" class="btn red" data-sgo="readsc:'+to+'">Read '+to+' in the play</button>')}
  if(anim){leaf.classList.remove("turn");void leaf.offsetWidth;leaf.classList.add("turn")}
- const mt=$("#mn-t");if(mt)mt.textContent=ev.sc+" · "+ev.title;
+ const mt=$("#mn-t");if(mt)mt.textContent=ev.sc+(frEvOk(ev)?" · "+ev.title:"");
 }
 
 /* ================= TRACE VIEW ================= */
@@ -131,14 +136,14 @@ function renderPicker(){
 function renderTrail(){
  const t=traceItem();if(!t){$("#trail").innerHTML="";return}
  const kind={character:"Trace a character",theme:"Trace a theme",motif:"Trace a motif"}[S.trace.type];
- const first=t.steps[0],last=t.steps[t.steps.length-1];
+ const first=t.steps[0],last=t.steps[t.steps.length-1],fo=frMore()&&!fr9S().all.trace;
  const nm=S.trace.type==="character"?t.name:t.name.toLowerCase().replace(/ & /g," and ");
  const qtxt=S.trace.type==="character"?"Starting with this extract, explore how Shakespeare presents "+t.name+" as a character who changes.":S.trace.type==="theme"?"Starting with this extract, explore how Shakespeare presents "+nm+" in Macbeth.":"Starting with this extract, explore how Shakespeare uses the motif of "+nm+" in Macbeth.";
  $("#trail").innerHTML=
- '<div class="trail-head"><div><p class="kick">'+kind+(t.role?' · '+esc(t.role):"")+'</p><h2>'+esc(t.name)+'.</h2><p class="thesis">'+esc(t.thesis)+'</p></div><p class="count"><b>'+t.steps.length+'</b>moments on the thread</p></div>'+
+ '<div class="trail-head"><div><p class="kick">'+kind+(t.role?' · '+esc(t.role):"")+'</p><h2>'+esc(t.name)+'.</h2>'+(fo?frCover('<p class="thesis">'+esc(t.thesis)+'</p>',"The summary follows the thread to the end of the play.","thesis:"+S.trace.type+":"+S.trace.id):'<p class="thesis">'+esc(t.thesis)+'</p>')+'</div><p class="count"><b>'+t.steps.length+'</b>'+(fo?'so far':'moments on the thread')+'</p></div>'+(fo&&t.hid?'<p class="fr9-more">'+t.hid+' more moment'+(t.hid===1?' is':'s are')+' in scenes you have not read yet. <button type="button" class="btn" data-fr9all="trace">Show them</button></p>':"")+
  '<ol class="trail">'+t.steps.map(s=>{const e=byId(s.e);return '<li class="step"><span class="sc-no">'+(s.r||e.sc.split("–")[0])+'<small>ACT '+ACTS[e.act-1].r+'</small></span><div><h3>'+esc(e.title)+'</h3><blockquote>‘'+verse(s.q)+'’</blockquote><p>'+esc(s.n)+'</p></div><button type="button" class="btn open" data-openev="'+s.e+'">Open scene →</button></li>'}).join("")+'</ol>'+
- '<div class="essay"><div><p class="mono">Telescope</p><h3>How it changes</h3><p>It begins with <q>'+esc(first.q.split(" / ")[0])+'</q> ('+(first.r||byId(first.e).sc)+') and ends with <q>'+esc(last.q.split(" / ")[0])+'</q> ('+(last.r||byId(last.e).sc)+'). Say in one sentence what has changed between those two moments, and why.</p></div>'+
- '<div><p class="mono">Try it</p><h3>An exam-style question</h3><p><q>'+esc(qtxt)+'</q></p><p style="margin-top:8px;color:var(--ink-2)">Pick one moment for the microscope (the extract) and two from this thread for the telescope (the whole play).</p></div></div>';
+ (first?'<div class="essay"><div><p class="mono">Telescope</p><h3>How it changes</h3><p>It begins with <q>'+esc(first.q.split(" / ")[0])+'</q> ('+(first.r||byId(first.e).sc)+') and ends with <q>'+esc(last.q.split(" / ")[0])+'</q> ('+(last.r||byId(last.e).sc)+'). Say in one sentence what has changed between those two moments, and why.</p></div>'+
+ '<div><p class="mono">Try it</p><h3>An exam-style question</h3><p><q>'+esc(qtxt)+'</q></p><p style="margin-top:8px;color:var(--ink-2)">Pick one moment for the microscope (the extract) and two from this thread for the telescope (the whole play).</p></div></div>':'');
 }
 
 /* ================= ARCS VIEW ================= */
@@ -165,6 +170,7 @@ function chartSVG(key){
 }
 function arcSeg(){return '<div class="seg" role="group" aria-label="Choose a chart">'+[["cross","The Macbeths"],["crown","Crown &amp; conscience"],["bodies","The body count"],["voices","Who speaks"],["motifs","Motif map"]].map(([k,l])=>'<button type="button" data-chart="'+k+'" aria-pressed="'+(S.chart===k)+'">'+l+'</button>').join("")+'</div>'}
 function renderArcs(){
+ if(frMore()&&!fr9S().show.arcs&&!renderArcs.busy){renderArcs.busy=1;try{renderArcs()}finally{renderArcs.busy=0}const b=$("#arcs-body");b.innerHTML=frCover(b.innerHTML,"The arcs follow each character to the end of the play.","arcs",frReadOn());return}
  if(S.chart==="voices"||S.chart==="motifs"){renderArcs2();return}
  if(S.chart==="bodies"){$("#arcs-body").innerHTML='<div class="arc-top"><div><p class="lab">Violence across the play</p><h2>The body count</h2><p>Who dies, act by act, and whose hands are responsible.</p></div>'+arcSeg()+'</div><div style="margin-top:18px">'+bodiesHTML()+'</div>';return}
  const C=CHARTS[S.chart];
@@ -184,8 +190,8 @@ function renderLedger(){
  $("#ledger").innerHTML=
  '<div class="ledger-intro"><div><h2>Said, heard, done.</h2></div><div><p>The witches <b>never tell Macbeth to kill anyone</b>. Follow each prophecy across the page: what is said, what Macbeth hears in it, what he does, and what actually happens.</p><button type="button" class="tog" id="t-predict" aria-pressed="'+!!S.predict+'" style="margin-top:12px">Predict first: hide the answers</button></div></div>'+
  '<div class="ledger" role="table" aria-label="Prophecies"><div class="lrow head" role="row"><div role="columnheader">Who, when</div><div role="columnheader">Said<span>the exact words</span></div><div role="columnheader">Heard<span>what Macbeth takes it to mean</span></div><div role="columnheader">Did<span>what he does about it</span></div><div role="columnheader">Happened<span>how it really comes true</span></div></div>'+
- PROPH.map(p=>'<div class="lrow" role="row"><div class="who2" role="cell">'+(p.g==="kings"?'<button type="button" class="lensglyph" data-kings aria-label="The line of kings">'+G(p.g)+'</button>':G(p.g))+'<span class="mono">'+esc(p.who)+'<br>'+p.sc+'</span></div><div class="said" role="cell"><span class="ml">Said</span><blockquote>‘'+verse(p.said)+'’</blockquote></div><div role="cell"><span class="ml">Heard</span>'+hideC(esc(p.heard),"What will Macbeth take it to mean?")+'</div><div role="cell"><span class="ml">Did</span>'+hideC(esc(p.did),"What will he do?")+'</div><div class="hap" role="cell"><span class="ml">Happened</span>'+hideC(esc(p.hap)+'<div class="links">'+p.ev.map(id=>'<button type="button" data-openev="'+id+'" aria-label="Open '+esc(byId(id).title)+'">'+byId(id).sc+'</button>').join("")+'</div>',"How does it really come true?")+'</div></div>').join("")+
- '</div><div class="ledger-foot"><span>Equivocation: words that are true, and still mislead. The Porter jokes about it in 2.3; by 5.5 Macbeth begins ‘To doubt th’equivocation of the fiend, / That lies like truth’.</span><button type="button" class="btn" data-trace="motif:equivocation" data-goview="trace">Trace equivocation →</button></div>';
+ PROPH.map((p,pi)=>{if(!frSiOk(SCI[p.sc]==null?0:SCI[p.sc]))return '<div class="lrow fr9-lrow" role="row"><div role="cell" class="fr9-lr">A later prophecy ('+p.sc+')</div></div>';const fl=p.ev.some(id=>!frIdOk(id)),cv=(h,l,k)=>fl?frCover(h,"This comes later in the play.","ph:"+pi+":"+k):h;return '<div class="lrow" role="row"><div class="who2" role="cell">'+(p.g==="kings"?'<button type="button" class="lensglyph" data-kings aria-label="The line of kings">'+G(p.g)+'</button>':G(p.g))+'<span class="mono">'+esc(p.who)+'<br>'+p.sc+'</span></div><div class="said" role="cell"><span class="ml">Said</span><blockquote>‘'+verse(p.said)+'’</blockquote></div><div role="cell"><span class="ml">Heard</span>'+hideC(esc(p.heard),"What will Macbeth take it to mean?")+'</div><div role="cell"><span class="ml">Did</span>'+cv(hideC(esc(p.did),"What will he do?"),0,"did")+'</div><div class="hap" role="cell"><span class="ml">Happened</span>'+cv(hideC(esc(p.hap)+'<div class="links">'+p.ev.map(id=>'<button type="button" data-openev="'+id+'" aria-label="Open '+esc(byId(id).title)+'">'+byId(id).sc+'</button>').join("")+'</div>',"How does it really come true?"),0,"hap")+'</div></div>'}).join("")+
+ '</div><div class="ledger-foot"><span>'+(frSiOk(SCI["5.5"])?'Equivocation: words that are true, and still mislead. The Porter jokes about it in 2.3; by 5.5 Macbeth begins ‘To doubt th’equivocation of the fiend, / That lies like truth’.':'Equivocation: words that are true, and still mislead.')+'</span><button type="button" class="btn" data-trace="motif:equivocation" data-goview="trace">Trace equivocation →</button></div>';
 }
 
 /* ================= LEAF HELPERS ================= */

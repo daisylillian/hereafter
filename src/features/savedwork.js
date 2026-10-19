@@ -1,7 +1,7 @@
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
-   Entry points carry data-sw-open: the bookplate (stage9.js, bind9), the Display panel, How to use.
+   Entry points carry data-sw-open: the bookplate (stage9.js, bind9), the Settings panel (Reading preferences), How to use.
    Clicks: data-sw="…" and data-sw-open; radios: data-swr. Keys of its own: lf-ver (savedwork-version.js),
    lf-sw-undo (the safety copy of the last import) and lf-sw-return (read once, after a reload). */
 const SW_FORMAT=1,SW_APP="hereafter",SW_MAXFILE=5e6,SW_MAXKEYS=5000,SW_MAXVAL=2e6;
@@ -16,8 +16,8 @@ const SW_EXACT={
  "lf-best":["scores","hi"],"lf-bz":["scores","hi"],"lf3-equiv-best":["scores","hi"],"lf3-moreless-best":["scores","hi"],
  "lf3-layon-best":["scores","lo"],"lf8-gw-best":["scores","lo"],"lf4-cxbest":["scores","objmax"],
  "lf-eggs":["secrets","set"],"lf-props":["secrets","set"],"lf3-fam":["secrets","set"],"lf-witch":["secrets","flag"],"lf5-cq":["secrets","text"],
- "lf9-soon":["notes","text"],"lf3-clf":["class","text"],"lf3-clim":["class","text"],"lf3-dnt":["class","text"],"lf3-names":["class","text"]};
-const SW_SETTINGS=new Set(["lf-size","lf-calm","lf-candle","lf-ov","lf-ov-a","lf-spacing","lf-contrast","lf-clear","lf-ruler","lf-witch-on","lf-depth","lf-year","lf-rgl","lf-rcol","lf-kfocus","lf-last","lf-read","lf5-hs","lf6-rs","lf6-lv","lf9-ko","lf9-ribbon","lf4-cxsub","lf4-cxmode","lf4-cxcur","lf4-cxgame","lf8-tool","lf7-on","lf7-last","lf7-aim","lf7-tier","lf7-help","lf7-x","lf7-focus","lf7-round","lf7-plan"]);
+ "lf9-soon":["notes","text"],"lf9-reach":["ticks","hi"],"lf3-clf":["class","text"],"lf3-clim":["class","text"],"lf3-dnt":["class","text"],"lf3-names":["class","text"]};
+const SW_SETTINGS=new Set(["lf-size","lf-calm","lf-candle","lf-ov","lf-ov-a","lf-spacing","lf-contrast","lf-clear","lf-ruler","lf-witch-on","lf-depth","lf-year","lf-rgl","lf-rcol","lf-kfocus","lf-last","lf-read","lf5-hs","lf6-rs","lf6-lv","lf9-ko","lf9-ribbon","lf9-first","lf4-cxsub","lf4-cxmode","lf4-cxcur","lf4-cxgame","lf8-tool","lf7-on","lf7-last","lf7-aim","lf7-tier","lf7-help","lf7-x","lf7-focus","lf7-round","lf7-plan"]);
 const SW_PAT=[
  [/^lf-x-.*-ck\d+$/,"ticks","flag"],[/^lf-aock-/,"ticks","flag"],[/^lf8-pb-/,"ticks","flag"],
  [/^lf-x-/,"notes","text"],[/^lf-plan-/,"notes","text"],[/^lf-dec-/,"notes","text"],[/^lf4-cxw-/,"notes","text"],[/^lf7-n-/,"notes","text"],[/^lf8-fixta-/,"notes","text"],
@@ -175,7 +175,7 @@ function swReload(m,n){try{localStorage.setItem("lf-sw-return",JSON.stringify({a
 
 /* ---------- the dialogue ---------- */
 const SW_LENS={m:"Meaning",i:"Imagery",f:"Feeling",a:"Writer’s aims",l:"Link",solo:"On your own"};
-const SW_NAMES={"lf-size":"Text size","lf-calm":"Calmer motion","lf-candle":"Candlelight","lf-ov":"Colour overlay","lf-ov-a":"Overlay strength","lf-spacing":"Line and letter spacing","lf-contrast":"High contrast","lf-clear":"Clear reading","lf-ruler":"Reading ruler","lf-witch-on":"Witching hour","lf-depth":"Read at","lf-year":"Class (Year 9 or GCSE)","lf-rgl":"Play: how glosses show","lf-rcol":"Play: speaker colours","lf-kfocus":"Organiser: test focus","lf-last":"Last timeline page","lf-read":"Last scene read","lf9-ribbon":"Your ribbon","lf9-ko":"Organiser: open sections","lf5-hs":"Title page: open sections","lf6-rs":"Resources: open shelves","lf6-lv":"Resources: level","lf4-cxsub":"Context: part","lf4-cxmode":"Context: one card or all","lf4-cxcur":"Context: card","lf4-cxgame":"Context: game","lf8-tool":"Workshop: tool","lf7-on":"Step by step: on or off","lf7-last":"Step by step: where you were","lf7-aim":"Step by step: your target grade","lf7-tier":"Step by step: Show","lf7-help":"Step by step: help","lf7-x":"Step by step: extract","lf7-focus":"Step by step: paragraph focus","lf7-round":"Step by step: round","lf7-plan":"Step by step: plan","lf5-cq":"Which character art thou?","lf3-names":"Classroom: class list","lf9-soon":"Test soon: your note for next time","lf3-clf":"Classroom: filters","lf3-clim":"Classroom: read up to","lf3-dnt":"Classroom: Do Now type"};
+const SW_NAMES={"lf-size":"Text size","lf-calm":"Calmer motion","lf-candle":"Candlelight","lf-ov":"Colour overlay","lf-ov-a":"Overlay strength","lf-spacing":"Line and letter spacing","lf-contrast":"High contrast","lf-clear":"Clear reading","lf-ruler":"Reading ruler","lf-witch-on":"Witching hour","lf-depth":"Read at","lf-year":"Class (Year 9 or GCSE)","lf-rgl":"Play: how glosses show","lf-rcol":"Play: speaker colours","lf-kfocus":"Organiser: test focus","lf-last":"Last timeline page","lf-read":"Last scene read","lf9-ribbon":"Your ribbon","lf9-ko":"Organiser: open sections","lf5-hs":"Title page: open sections","lf6-rs":"Resources: open shelves","lf6-lv":"Resources: level","lf4-cxsub":"Context: part","lf4-cxmode":"Context: one card or all","lf4-cxcur":"Context: card","lf4-cxgame":"Context: game","lf8-tool":"Workshop: tool","lf7-on":"Step by step: on or off","lf7-last":"Step by step: where you were","lf7-aim":"Step by step: your target grade","lf7-tier":"Step by step: Show","lf7-help":"Step by step: help","lf7-x":"Step by step: extract","lf7-focus":"Step by step: paragraph focus","lf7-round":"Step by step: round","lf7-plan":"Step by step: plan","lf5-cq":"Which character art thou?","lf3-names":"Classroom: class list","lf9-soon":"Test soon: your note for next time","lf9-first":"First reading (no spoilers)","lf9-reach":"First reading: read up to","lf3-clf":"Classroom: filters","lf3-clim":"Classroom: read up to","lf3-dnt":"Classroom: Do Now type"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k){if(SW_NAMES[k])return SW_NAMES[k];let m;
  if((m=k.match(/^lf-x-(\d+)-/))){const x=EXTRACTS.find(e=>String(e.id)===m[1]);const f=/-essay$/.test(k)?"your essay":/-thesis$/.test(k)?"your argument":/-q\d+$/.test(k)?"quotation note":"lens note";return "Extract practice · "+(x?swShort(x.t,40):"extract "+m[1])+" · "+f}
@@ -251,7 +251,7 @@ function swWarn(){const w=$("#sw-warn");if(!w||SWS.warnHidden||!w.hidden)return;
  w.hidden=false}
 
 /* ---------- wiring ---------- */
-HOWTO.push(["Keep your work safe.","Your ticks, notes, saved quotations and scores stay in this browser, at this web address only. <em>Save or move my work</em> (on the title page, and under <em>Display</em>) saves them all to one file, so you can bring them back here or onto another computer. <button type=\"button\" class=\"small-btn\" data-sw-open>Save or move my work</button>"]);
+HOWTO.push(["Keep your work safe.","Your ticks, notes, saved quotations and scores stay in this browser, at this web address only. <em>Save or move my work</em> (on the title page, and under <em>Settings</em>) saves them all to one file, so you can bring them back here or onto another computer. <button type=\"button\" class=\"small-btn\" data-sw-open>Save or move my work</button>"]);
 {const g=HT5.find(x=>x[0]==="Start here");if(g)g[1].push("Keep your work safe")}
 document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;
  const o=t.closest("[data-sw-open]");if(o){ev.preventDefault();swOpen(o);return}

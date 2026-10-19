@@ -3946,6 +3946,45 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
 .s9-soon-in .mono{display:block;color:var(--ink-3)}
 .s9-soon-in input{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--rule);border-radius:2px;padding:10px 12px;min-height:44px;width:100%;box-sizing:border-box}
 .s9-soon-in input:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+/* Reading preferences: the Settings panel (src/features/prefs.js) */
+.disp-panel .rp9-g{grid-column:1/-1;gap:8px}
+.disp-panel .rp9-g + .rp9-g,.disp-panel .rp9-h5{border-top:1px solid var(--rule);padding-top:10px}
+.disp-panel > .rp9-top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-16px;z-index:1;margin:-16px -16px 0;padding:12px 16px 8px;background:var(--leaf)}
+.rp9-top .mono{font-size:.8rem}
+.rp9-top .small-btn{min-height:32px}
+.disp-row > .rp9-h{color:var(--ink)}
+.rp9-presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rp9-presets .small-btn{min-height:40px;text-align:left;line-height:1.25}
+.disp-row > .rp9-note{font-family:var(--f-display);font-style:italic;font-size:.92rem;letter-spacing:0;text-transform:none;line-height:1.35;color:var(--ink-2)}
+.rp9-g .tog{justify-self:start}
+@media (pointer:coarse){.rp9-top .small-btn,.rp9-presets .small-btn,.rp9-g .seg button,.rp9-g .tog{min-height:44px}}
+@media (max-width:360px){.rp9-presets{grid-template-columns:1fr}}
+/* Step by step has its own controls: the class, Read at and help groups stay out of it */
+:root[data-sbs] .disp-panel .rp9-g:not(.sw-disp){display:none}
+:root[data-sbs] .disp-panel .rp9-g + .rp9-g,:root[data-sbs] .disp-panel .rp9-h5{border-top:0;padding-top:0}
+/* "Settings" is a letter longer than "Display" was: from 1345px to 1399px, where the toolbar fits on one row with little to spare, the gaps give that letter back */
+@media (min-width:1345px) and (max-width:1399px){.tools{column-gap:11px}}
+/* First reading (src/features/firstread.js) */
+.fr9-cv{border:1.5px dashed var(--ink-3);background:var(--paper-2);padding:14px 16px;margin:14px 0}
+.fr9-cv > .fr9-top > p{margin:0 0 10px;font-family:var(--f-display);font-style:italic;font-size:1.05rem;color:var(--ink-2)}
+.fr9-btns{display:flex;flex-wrap:wrap;gap:8px}
+/* the whole timeline page is covered: the cover and, once shown, the page itself take part in the leaf's own grid */
+#leaf > .fr9-cv,#leaf > .fr9-cv > .fr9-in{display:contents}
+#leaf > .fr9-cv > .fr9-top{grid-column:1/-1;padding:14px 16px;border:1.5px dashed var(--ink-3);background:var(--paper-2)}
+.fr9-jump{border:1.5px solid var(--blood);background:var(--blood-wash);padding:12px 16px;margin:0 0 16px}
+.fr9-jump p{margin:0 0 10px;font-family:var(--f-display);font-size:1.05rem}
+.fr9-sum summary{cursor:pointer;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);padding:6px 0}
+.fr9-sum p{margin:6px 0 0}
+.fr9-more{font-family:var(--f-display);font-style:italic;color:var(--ink-2);margin:10px 0}
+.fr9-more .btn,.fr9-more .small-btn{margin-left:6px;font-style:normal}
+.fr9-lrow{grid-template-columns:1fr!important}
+.fr9-lr{font-family:var(--f-display);font-style:italic;color:var(--ink-3);padding:10px 14px}
+/* the panel */
+.fr9-atw{display:flex;flex-direction:column;gap:6px}
+.fr9-atw > span{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.fr9-atw select{font:inherit;font-size:.95rem;padding:8px 10px;border:1.5px solid var(--ink);background:var(--leaf);color:var(--ink);border-radius:2px;min-height:40px}
+@media (pointer:coarse){.fr9-atw select{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.fr9-cv,.fr9-jump{transition:none;animation:none}}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -3997,8 +4036,13 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
     <button type="button" class="tog" id="t-recall" aria-pressed="false" title="Hide answers so you can test yourself">Recall</button>
     <button type="button" class="tog plain srch-pill" id="t-search" aria-haspopup="dialog" aria-keyshortcuts="/"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.8 12.8 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><span class="srch-hint"> a word, line or scene</span><kbd aria-hidden="true">/</kbd></button>
     <button type="button" class="tog plain" id="t-full" data-s7exit title="Leave Step by step and open the full site">Full site</button>
-    <span class="disp-wrap"><button type="button" class="tog plain" id="t-display" aria-expanded="false" aria-controls="display-panel">Display</button>
-    <span class="disp-panel" id="display-panel" hidden><span class="mono">Display</span>
+    <span class="disp-wrap"><button type="button" class="tog plain" id="t-display" aria-expanded="false" aria-controls="display-panel" title="Reading preferences: class, Read at, help and display">Settings</button>
+    <span class="disp-panel" id="display-panel" role="group" hidden aria-label="Reading preferences"><span class="rp9-top"><span class="mono rp9-title">Reading preferences</span><button type="button" class="small-btn" data-rp9-close>Done</button></span>
+      <span class="disp-row rp9-g rp9-g1" role="group" aria-labelledby="rp9-h1"><span class="rp9-h" id="rp9-h1">Quick set-ups</span><span class="rp9-presets"><button type="button" class="small-btn" data-rp9="first" title="Year 9, Read at Story, First reading on">First time through</button><button type="button" class="small-btn" data-rp9="gcse" title="GCSE, Read at Study, First reading off">Revising for GCSE</button><button type="button" class="small-btn" data-rp9="plain" title="Clear reading, calmer motion, wide spacing">Plain and steady</button><button type="button" class="small-btn" data-rp9="board" title="Present on, calmer motion">On the board</button></span><span class="rp9-note">Each one changes only what it names. You can change anything afterwards.</span></span>
+      <span class="disp-row rp9-g rp9-g2" role="group" aria-labelledby="rp9-h2"><span class="rp9-h" id="rp9-h2">Who’s reading</span><span class="seg"><button type="button" data-yr="9" aria-pressed="false">Year 9</button><button type="button" data-yr="10" aria-pressed="true">GCSE</button></span></span>
+      <span class="disp-row rp9-g rp9-g3 rp9-hard" role="group" aria-labelledby="rp9-h3"><span class="rp9-h" id="rp9-h3">How hard: Read at</span><span class="seg"><button type="button" data-depth="1" aria-pressed="true">Story</button><button type="button" data-depth="2" aria-pressed="false">Study</button><button type="button" data-depth="3" aria-pressed="false">Stretch</button></span><span class="rp9-note">Changes the notes on the title page, Timeline, Context and Quotes.</span></span>
+      <span class="disp-row rp9-g rp9-g4 rp9-help" role="group" aria-labelledby="rp9-h4"><span class="rp9-h" id="rp9-h4">How much help</span><button type="button" class="tog" data-rp9t="t-recall" aria-pressed="false" title="Hide answers so you can test yourself">Recall</button><button type="button" class="tog" data-fr9="toggle" aria-pressed="false" title="Keep the later events of the play hidden until you have read them">First reading (no spoilers)</button><label class="fr9-atw" id="fr9-atw" for="fr9-at" hidden><span>I have read up to</span><select id="fr9-at"></select></label><span class="rp9-note">First reading hides later events in the Play, Timeline, People, Quotes bank, Trace, Prophecies, Arcs and Search. Revision tools still cover the whole play.</span></span>
+      <span class="mono rp9-h5">How it looks</span>
       <span class="disp-row"><span>Text size</span><span class="seg" role="group" aria-label="Text size"><button type="button" data-size="s" aria-pressed="false">A−</button><button type="button" data-size="m" aria-pressed="true">A</button><button type="button" data-size="l" aria-pressed="false">A+</button><button type="button" data-size="xl" aria-pressed="false">A++</button></span></span>
       <span class="disp-row"><span id="ov-lab">Colour overlay</span><span class="ov-sw" role="group" aria-labelledby="ov-lab"><button type="button" data-ov="off" aria-pressed="true" aria-label="Off overlay" title="Off" style="--sw:transparent"></button><button type="button" data-ov="cream" aria-pressed="false" aria-label="Cream overlay" title="Cream" style="--sw:#FFF1BF"></button><button type="button" data-ov="peach" aria-pressed="false" aria-label="Peach overlay" title="Peach" style="--sw:#FFD2AE"></button><button type="button" data-ov="rose" aria-pressed="false" aria-label="Rose overlay" title="Rose" style="--sw:#FFC3D0"></button><button type="button" data-ov="mint" aria-pressed="false" aria-label="Mint overlay" title="Mint" style="--sw:#C4EFD2"></button><button type="button" data-ov="blue" aria-pressed="false" aria-label="Blue overlay" title="Blue" style="--sw:#BCDDF7"></button><button type="button" data-ov="lavender" aria-pressed="false" aria-label="Lavender overlay" title="Lavender" style="--sw:#DCCAF5"></button><button type="button" data-ov="grey" aria-pressed="false" aria-label="Grey overlay" title="Grey" style="--sw:#CFCFCF"></button></span><label class="ov-str" for="ov-str"><span>Strength</span><input type="range" id="ov-str" min="10" max="100" step="5" value="45" disabled><output id="ov-out" for="ov-str">45%</output></label></span>
       <span class="disp-row"><span id="sp-lab">Line and letter spacing</span><span class="seg" role="group" aria-labelledby="sp-lab"><button type="button" data-spacing="normal" aria-pressed="true">Normal</button><button type="button" data-spacing="wide" aria-pressed="false">Wide</button><button type="button" data-spacing="wider" aria-pressed="false">Wider</button></span></span>
@@ -4006,6 +4050,7 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
       <button type="button" class="tog" id="t-clear" aria-pressed="false" title="Plainer font, larger text, no paper texture">Clear reading</button>
       <button type="button" class="tog" id="t-night" aria-pressed="false" title="Switch between light and dark">Thick night</button>
       <button type="button" class="tog" id="t-calm" aria-pressed="false" title="Turn off animations">Calmer motion</button>
+      <button type="button" class="tog" data-rp9t="t-present" aria-pressed="false" title="Larger text for the board">Present</button>
       <button type="button" class="tog" id="t-candle" aria-pressed="false" title="Darken the page except around the pointer">Candlelight</button>
       <button type="button" class="tog" id="t-ruler" aria-pressed="false" title="A band that follows your pointer to help you keep your place">Reading ruler</button>
       <button type="button" class="tog" id="t-witch" aria-pressed="false" hidden>Witching hour</button>
@@ -4914,7 +4959,7 @@ function xPct(i){return 3+(slot(i)+.5)*(94/SLOTS)}
 function verse(t){return esc(t).replace(/ \/ /g,"<br>")}
 /* short scene label for a timeline page; a page spanning two scenes shows the second when the first is already labelled */
 function scLab(i){const p=EV[i].sc.split("–");return i&&p[1]&&EV[i-1].sc.split("–")[0]===p[0]?p[1]:p[0]}
-function traceItem(){if(!S.trace)return null;return TR[S.trace.type].find(t=>t.id===S.trace.id)}
+function traceItem(){if(!S.trace)return null;const t=TR[S.trace.type].find(t=>t.id===S.trace.id);return t&&frOn()&&!fr9S().all.trace?frTrace(t):t}
 function announce(t){$("#announce").textContent=t}
 
 /* ================= SAVED WORK · VERSION ================= */
@@ -4947,7 +4992,7 @@ function buildThread(){
   h+='<button class="act-lab" data-act="'+a.n+'" style="left:'+((x0+x1)/2)+'%"><b>'+a.r+'</b>'+a.name+'</button>';
  });
  EV.forEach((e,i)=>{h+='<button class="node" data-i="'+i+'" style="left:'+xPct(i)+'%" aria-label="'+esc("Scene "+e.sc+": "+e.title)+'"><i></i><span>'+scLab(i)+'</span><em class="tip">'+esc(e.title)+'</em></button>'});
- th.innerHTML=h;
+ th.innerHTML=h;frThread();
  th.addEventListener("click",ev=>{
   const n=ev.target.closest(".node");if(n){go(+n.dataset.i,true);return}
   const a=ev.target.closest(".act-lab");if(a){go(EV.findIndex(e=>e.act===+a.dataset.act),true)}
@@ -4956,6 +5001,7 @@ function buildThread(){
 let lastThreadW=0;
 function updateThread(animate){
  if($("#thread-block").hidden)return;
+ frThread();
  const t=traceItem();const set=t?new Set(t.steps.map(s=>s.e)):null;const seen=getSeen(),conf=getConf();
  document.querySelectorAll(".node").forEach(n=>{
   const i=+n.dataset.i,id=EV[i].id;
@@ -4984,9 +5030,10 @@ function scrollThread(){if($("#thread-block").hidden)return;const sc=$("#thread-
 /* ================= TIMELINE VIEW ================= */
 function renderAct(){
  const ev=EV[S.i],a=ACTS[ev.act-1];
- $("#act-head").innerHTML='<div class="act-head"><p class="kick">Act '+a.r+'</p><h2>'+esc(a.name)+'.</h2><p class="tagline">'+esc(a.tag)+'</p><p class="bigq"><span class="mono">Big question</span><q>'+esc(a.q)+'</q></p></div>';
+ const aOk=frActDone(a.n);
+ $("#act-head").innerHTML='<div class="act-head"><p class="kick">Act '+a.r+'</p><h2>'+esc(aOk?a.name:frActLab(a))+(aOk?'.':'')+'</h2>'+(aOk?'<p class="tagline">'+esc(a.tag)+'</p><p class="bigq"><span class="mono">Big question</span><q>'+esc(a.q)+'</q></p>':'')+'</div>';
  const t=traceItem(),set=t?new Set(t.steps.map(s=>s.e)):null;
- $("#act-cards").innerHTML=EV.map((e,i)=>e.act!==a.n?"":'<button class="acard'+(set&&!set.has(e.id)?' dim':'')+'" data-i="'+i+'" aria-current="'+(i===S.i)+'">'+G(e.glyph)+'<span class="n">'+e.sc+'</span><h3>'+esc(e.title)+'</h3><p>'+esc(e.short)+'</p></button>').join("");
+ $("#act-cards").innerHTML=EV.map((e,i)=>e.act!==a.n?"":'<button class="acard'+(set&&!set.has(e.id)?' dim':'')+'" data-i="'+i+'" aria-current="'+(i===S.i)+'">'+G(e.glyph)+'<span class="n">'+e.sc+'</span><h3>'+esc(frEvTitle(e))+'</h3>'+(frEvOk(e)?'<p>'+esc(e.short)+'</p>':'')+'</button>').join("");
  requestAnimationFrame(()=>{const cur=document.querySelector('.acard[aria-current="true"]');if(cur){const box=$("#act-cards");if(box.scrollWidth>box.clientWidth)box.scrollTo({left:cur.offsetLeft-16,behavior:"smooth"})}})
 }
 function quoteHTML(q,withGap){
@@ -5021,7 +5068,7 @@ function tagList(ev,type){
  return list.map(id=>{const t=TR[type].find(x=>x.id===id);const on=S.trace&&S.trace.type===type&&S.trace.id===id;return '<button type="button" class="tag'+(type==="motif"?' motif':'')+(on?' on':'')+'" data-trace="'+type+':'+id+'">'+esc(t.name)+'</button>'}).join("");
 }
 function renderLeaf(anim){
- const ev=EV[S.i],leaf=$("#leaf"),prev=EV[S.i-1],next=EV[S.i+1];markSeen(ev.id);
+ const ev=EV[S.i],leaf=$("#leaf"),prev=EV[S.i-1],next=EV[S.i+1],fr=!frEvOk(ev)&&!fr9S().show["leaf:"+ev.id];if(!fr)markSeen(ev.id);
  const t=traceItem();let tn="";
  if(t){const k=t.steps.findIndex(s=>s.e===ev.id);if(k>=0){const st=t.steps[k];const pe=t.steps[k-1],ne=t.steps[k+1];
   tn='<div class="note trailnote"><h4>On the '+esc(t.name)+' thread · '+(k+1)+' of '+t.steps.length+'</h4><p>‘'+verse(st.q)+'’</p><p style="font-family:var(--f-body);font-size:.95rem;margin-top:6px">'+esc(st.n)+'</p><div class="row"><button type="button" data-goto="'+(pe?pe.e:"")+'" '+(pe?'':'disabled')+'>← Previous</button><button type="button" data-goto="'+(ne?ne.e:"")+'" '+(ne?'':'disabled')+'>Next on thread →</button></div></div>'}}
@@ -5029,9 +5076,10 @@ function renderLeaf(anim){
  const firstMotif=ev.motifs[0]?TR.motif.find(m=>m.id===ev.motifs[0]):null;
  const tm=firstMotif?'<button type="button" class="btn" data-trace="motif:'+firstMotif.id+'">Trace '+esc(firstMotif.name.toLowerCase())+' →</button>':"";
  const plot=S.recall?'<button type="button" class="reveal" data-reveal="plot"><span class="mono">Recall</span>What happens in this scene? Say it aloud or jot it down, then tap to check.</button><p class="plot" hidden>'+esc(ev.plot)+'</p>':'<p class="plot">'+esc(ev.plot)+'</p>';
- const then=ev.then.to?(S.recall?'<button type="button" class="reveal" data-reveal="then"><span class="mono">Therefore…</span>What happens as a result? Predict, then tap to check.</button><div class="then" hidden>':'<div class="then">')+'<span class="hand" aria-hidden="true">☞</span><div><p class="lab" style="margin:0">Therefore</p><p>'+esc(ev.then.t)+'</p><button type="button" class="go" data-go="'+ev.then.to+'">Go to '+byId(ev.then.to).sc+' · '+esc(byId(ev.then.to).title)+' →</button></div></div>':'<div class="then"><span class="hand" aria-hidden="true">☞</span><div><p class="lab" style="margin:0">Finally</p><p>'+esc(ev.then.t)+'</p></div></div>';
- const echoes=ECHOES.filter(p=>p.a===ev.id||p.b===ev.id);
- const arc=ev.arc?'<div class="note" data-d="2"><h4>Character journey</h4><dl class="journey"><dt>Before</dt><dd>'+esc(ev.arc[0])+'</dd><dt>Now</dt><dd class="now">'+esc(ev.arc[1])+'</dd><dt>Later</dt><dd>'+esc(ev.arc[2])+'</dd></dl></div>':"";
+ const frThen=ev.then.to&&!frIdOk(ev.then.to);
+ const then=frThen?'<div class="then"><span class="hand" aria-hidden="true">☞</span><div><p class="lab" style="margin:0">Therefore</p><p>What happens next? Read on to find out.</p>'+frReadOn()+'</div></div>':ev.then.to?(S.recall?'<button type="button" class="reveal" data-reveal="then"><span class="mono">Therefore…</span>What happens as a result? Predict, then tap to check.</button><div class="then" hidden>':'<div class="then">')+'<span class="hand" aria-hidden="true">☞</span><div><p class="lab" style="margin:0">Therefore</p><p>'+esc(ev.then.t)+'</p><button type="button" class="go" data-go="'+ev.then.to+'">Go to '+byId(ev.then.to).sc+' · '+esc(byId(ev.then.to).title)+' →</button></div></div>':'<div class="then"><span class="hand" aria-hidden="true">☞</span><div><p class="lab" style="margin:0">Finally</p><p>'+esc(ev.then.t)+'</p></div></div>';
+ const echoes=ECHOES.filter(p=>(p.a===ev.id||p.b===ev.id)&&frIdOk(p.a===ev.id?p.b:p.a));
+ const arc=ev.arc?'<div class="note" data-d="2"><h4>Character journey</h4><dl class="journey"><dt>Before</dt><dd>'+esc(ev.arc[0])+'</dd><dt>Now</dt><dd class="now">'+esc(ev.arc[1])+'</dd><dt>Later</dt><dd>'+esc(frMore()?'Read on to find out.':ev.arc[2])+'</dd></dl></div>':"";
  leaf.innerHTML=
  '<div class="leaf-main">'+
   '<p class="meta mono"><b>Act '+ev.act+' · Scene '+ev.sc.replace(/^\d\./,"").replace(/–\d\./,"–")+'</b> · '+esc(ev.place)+' · '+(S.i+1)+' of '+EV.length+'</p>'+
@@ -5042,11 +5090,11 @@ function renderLeaf(anim){
   '<figure class="quote"><p class="lab">Key quotation</p><blockquote>'+quoteHTML(ev.q,true)+'</blockquote><figcaption>'+esc(ev.q.s)+' · '+ev.sc+'</figcaption><div class="q-actions">'+ex+tm+sv5(ev.q.t,ev.q.s,evScene(ev),String(ev.id),"btn",true)+'</div></figure>'+
   (ev.q2?'<figure class="quote q2" data-d="2"><p class="lab">Also worth knowing</p><blockquote>'+quoteHTML(ev.q2,false)+'</blockquote><figcaption>'+esc(ev.q2.s)+'</figcaption><div class="q-actions">'+(EXPLODE[ev.id+"b"]?'<button type="button" class="btn" data-explode="'+ev.id+'b">'+ICON.a.replace('<svg','<svg class="ico"')+'Explode this one too</button>':"")+sv5(ev.q2.t,ev.q2.s,evScene(ev),EXPLODE[ev.id+"b"]?ev.id+"b":"","btn",true)+'</div></figure>':"")+
   then+directHTML(ev)+
-  '<section class="deep" data-d="3"><h3>Going deeper</h3>'+ev.deep.map(p=>'<p>'+p+'</p>').join("")+(ev.debate?'<div class="debate"><span class="mono">Argue it</span><q>'+esc(ev.debate)+'</q></div>':"")+'</section>'+
+  (frMore()?frCover('<section class="deep"><h3>Going deeper</h3>'+ev.deep.map(p=>'<p>'+p+'</p>').join("")+(ev.debate?'<div class="debate"><span class="mono">Argue it</span><q>'+esc(ev.debate)+'</q></div>':"")+'</section>',"Going deeper and Argue it look across the whole play.","deep:"+ev.id,"",'data-d="3"'):'<section class="deep" data-d="3"><h3>Going deeper</h3>'+ev.deep.map(p=>'<p>'+p+'</p>').join("")+(ev.debate?'<div class="debate"><span class="mono">Argue it</span><q>'+esc(ev.debate)+'</q></div>':"")+'</section>')+
   '<p class="upsell" data-only="1">Why does this scene matter?<button type="button" class="btn" data-setdepth="2">Switch to Study</button></p>'+
   confHTML(ev)+'<nav class="turnbar" aria-label="Turn the page">'+
-   (prev?'<button type="button" data-step="-1"><span class="mono">← Previous · '+prev.sc+'</span><span class="cw">'+esc(prev.title)+'</span></button>':'<span></span>')+
-   (next?'<button type="button" class="next" data-step="1"><span class="mono">Catchword · next '+next.sc+' →</span><span class="cw">'+esc(next.title)+'</span></button>':'<button type="button" class="next" data-view-go="arcs"><span class="mono">Finis · see the arcs →</span><span class="cw">The whole shape</span></button>')+
+   (prev?'<button type="button" data-step="-1"><span class="mono">← Previous · '+prev.sc+'</span><span class="cw">'+esc(frEvTitle(prev))+'</span></button>':'<span></span>')+
+   (next?'<button type="button" class="next" data-step="1"><span class="mono">'+(frEvOk(next)?'Catchword · ':'')+'next '+next.sc+' →</span><span class="cw">'+esc(frEvTitle(next))+'</span></button>':'<button type="button" class="next" data-view-go="arcs"><span class="mono">Finis · see the arcs →</span><span class="cw">The whole shape</span></button>')+
   '</nav>'+
  '</div>'+
  '<aside class="margins" aria-label="Notes in the margin">'+
@@ -5054,12 +5102,14 @@ function renderLeaf(anim){
   '<div class="note"><h4>What changes</h4><p>'+esc(ev.change)+'</p></div>'+arc+
   '<div class="note"><h4>Themes · ideas</h4><div class="tags">'+tagList(ev,"theme")+'</div></div>'+
   (ev.motifs.length?'<div class="note" data-d="2"><h4>Motifs · images that return</h4><div class="tags">'+tagList(ev,"motif")+'</div></div>':"")+
-  '<div class="note gcse" data-d="2"><h4>'+(isY9()?"The key point":"The GCSE point")+aoChip("AO1")+(isY9()?"":aoChip("AO2"))+'</h4><p>'+esc(ev.insight)+'</p></div>'+ctxNote(ev)+
+  '<div class="note gcse" data-d="2"><h4>'+(isY9()?"The key point":"The GCSE point")+aoChip("AO1")+(isY9()?"":aoChip("AO2"))+'</h4><p>'+esc(frMore()&&/\blater\b/.test(ev.insight)?"Read on: this moment is picked up again further into the play.":ev.insight)+'</p></div>'+ctxNote(ev)+
   '<div class="note" data-d="2"><h4>Shakespeare’s method · tap a term</h4><div class="terms">'+termsHTML(ev.method)+'</div><p class="def" hidden></p></div>'+
   (echoes.length?'<div class="note" data-d="3"><h4>Echoes elsewhere · structure</h4>'+echoes.map(p=>{const o=byId(p.a===ev.id?p.b:p.a);return '<button type="button" class="echo" data-cmp="'+p.a+'-'+p.b+'"><b>'+o.sc+'</b>Compare with ‘'+esc(o.title)+'’ →</button>'}).join("")+'</div>':"")+
  '</aside>';
+ if(fr){const to=SCI[ev.sc.split("–")[0]]>frAt()?ev.sc.split("–")[0]:PLAY[Math.min(PLAY.length-1,frAt()+1)].id;
+  leaf.innerHTML=frCover(leaf.innerHTML,"You have not reached "+ev.sc+" yet.","leaf:"+ev.id,'<button type="button" class="btn red" data-sgo="readsc:'+to+'">Read '+to+' in the play</button>')}
  if(anim){leaf.classList.remove("turn");void leaf.offsetWidth;leaf.classList.add("turn")}
- const mt=$("#mn-t");if(mt)mt.textContent=ev.sc+" · "+ev.title;
+ const mt=$("#mn-t");if(mt)mt.textContent=ev.sc+(frEvOk(ev)?" · "+ev.title:"");
 }
 
 /* ================= TRACE VIEW ================= */
@@ -5070,14 +5120,14 @@ function renderPicker(){
 function renderTrail(){
  const t=traceItem();if(!t){$("#trail").innerHTML="";return}
  const kind={character:"Trace a character",theme:"Trace a theme",motif:"Trace a motif"}[S.trace.type];
- const first=t.steps[0],last=t.steps[t.steps.length-1];
+ const first=t.steps[0],last=t.steps[t.steps.length-1],fo=frMore()&&!fr9S().all.trace;
  const nm=S.trace.type==="character"?t.name:t.name.toLowerCase().replace(/ & /g," and ");
  const qtxt=S.trace.type==="character"?"Starting with this extract, explore how Shakespeare presents "+t.name+" as a character who changes.":S.trace.type==="theme"?"Starting with this extract, explore how Shakespeare presents "+nm+" in Macbeth.":"Starting with this extract, explore how Shakespeare uses the motif of "+nm+" in Macbeth.";
  $("#trail").innerHTML=
- '<div class="trail-head"><div><p class="kick">'+kind+(t.role?' · '+esc(t.role):"")+'</p><h2>'+esc(t.name)+'.</h2><p class="thesis">'+esc(t.thesis)+'</p></div><p class="count"><b>'+t.steps.length+'</b>moments on the thread</p></div>'+
+ '<div class="trail-head"><div><p class="kick">'+kind+(t.role?' · '+esc(t.role):"")+'</p><h2>'+esc(t.name)+'.</h2>'+(fo?frCover('<p class="thesis">'+esc(t.thesis)+'</p>',"The summary follows the thread to the end of the play.","thesis:"+S.trace.type+":"+S.trace.id):'<p class="thesis">'+esc(t.thesis)+'</p>')+'</div><p class="count"><b>'+t.steps.length+'</b>'+(fo?'so far':'moments on the thread')+'</p></div>'+(fo&&t.hid?'<p class="fr9-more">'+t.hid+' more moment'+(t.hid===1?' is':'s are')+' in scenes you have not read yet. <button type="button" class="btn" data-fr9all="trace">Show them</button></p>':"")+
  '<ol class="trail">'+t.steps.map(s=>{const e=byId(s.e);return '<li class="step"><span class="sc-no">'+(s.r||e.sc.split("–")[0])+'<small>ACT '+ACTS[e.act-1].r+'</small></span><div><h3>'+esc(e.title)+'</h3><blockquote>‘'+verse(s.q)+'’</blockquote><p>'+esc(s.n)+'</p></div><button type="button" class="btn open" data-openev="'+s.e+'">Open scene →</button></li>'}).join("")+'</ol>'+
- '<div class="essay"><div><p class="mono">Telescope</p><h3>How it changes</h3><p>It begins with <q>'+esc(first.q.split(" / ")[0])+'</q> ('+(first.r||byId(first.e).sc)+') and ends with <q>'+esc(last.q.split(" / ")[0])+'</q> ('+(last.r||byId(last.e).sc)+'). Say in one sentence what has changed between those two moments, and why.</p></div>'+
- '<div><p class="mono">Try it</p><h3>An exam-style question</h3><p><q>'+esc(qtxt)+'</q></p><p style="margin-top:8px;color:var(--ink-2)">Pick one moment for the microscope (the extract) and two from this thread for the telescope (the whole play).</p></div></div>';
+ (first?'<div class="essay"><div><p class="mono">Telescope</p><h3>How it changes</h3><p>It begins with <q>'+esc(first.q.split(" / ")[0])+'</q> ('+(first.r||byId(first.e).sc)+') and ends with <q>'+esc(last.q.split(" / ")[0])+'</q> ('+(last.r||byId(last.e).sc)+'). Say in one sentence what has changed between those two moments, and why.</p></div>'+
+ '<div><p class="mono">Try it</p><h3>An exam-style question</h3><p><q>'+esc(qtxt)+'</q></p><p style="margin-top:8px;color:var(--ink-2)">Pick one moment for the microscope (the extract) and two from this thread for the telescope (the whole play).</p></div></div>':'');
 }
 
 /* ================= ARCS VIEW ================= */
@@ -5104,6 +5154,7 @@ function chartSVG(key){
 }
 function arcSeg(){return '<div class="seg" role="group" aria-label="Choose a chart">'+[["cross","The Macbeths"],["crown","Crown &amp; conscience"],["bodies","The body count"],["voices","Who speaks"],["motifs","Motif map"]].map(([k,l])=>'<button type="button" data-chart="'+k+'" aria-pressed="'+(S.chart===k)+'">'+l+'</button>').join("")+'</div>'}
 function renderArcs(){
+ if(frMore()&&!fr9S().show.arcs&&!renderArcs.busy){renderArcs.busy=1;try{renderArcs()}finally{renderArcs.busy=0}const b=$("#arcs-body");b.innerHTML=frCover(b.innerHTML,"The arcs follow each character to the end of the play.","arcs",frReadOn());return}
  if(S.chart==="voices"||S.chart==="motifs"){renderArcs2();return}
  if(S.chart==="bodies"){$("#arcs-body").innerHTML='<div class="arc-top"><div><p class="lab">Violence across the play</p><h2>The body count</h2><p>Who dies, act by act, and whose hands are responsible.</p></div>'+arcSeg()+'</div><div style="margin-top:18px">'+bodiesHTML()+'</div>';return}
  const C=CHARTS[S.chart];
@@ -5123,8 +5174,8 @@ function renderLedger(){
  $("#ledger").innerHTML=
  '<div class="ledger-intro"><div><h2>Said, heard, done.</h2></div><div><p>The witches <b>never tell Macbeth to kill anyone</b>. Follow each prophecy across the page: what is said, what Macbeth hears in it, what he does, and what actually happens.</p><button type="button" class="tog" id="t-predict" aria-pressed="'+!!S.predict+'" style="margin-top:12px">Predict first: hide the answers</button></div></div>'+
  '<div class="ledger" role="table" aria-label="Prophecies"><div class="lrow head" role="row"><div role="columnheader">Who, when</div><div role="columnheader">Said<span>the exact words</span></div><div role="columnheader">Heard<span>what Macbeth takes it to mean</span></div><div role="columnheader">Did<span>what he does about it</span></div><div role="columnheader">Happened<span>how it really comes true</span></div></div>'+
- PROPH.map(p=>'<div class="lrow" role="row"><div class="who2" role="cell">'+(p.g==="kings"?'<button type="button" class="lensglyph" data-kings aria-label="The line of kings">'+G(p.g)+'</button>':G(p.g))+'<span class="mono">'+esc(p.who)+'<br>'+p.sc+'</span></div><div class="said" role="cell"><span class="ml">Said</span><blockquote>‘'+verse(p.said)+'’</blockquote></div><div role="cell"><span class="ml">Heard</span>'+hideC(esc(p.heard),"What will Macbeth take it to mean?")+'</div><div role="cell"><span class="ml">Did</span>'+hideC(esc(p.did),"What will he do?")+'</div><div class="hap" role="cell"><span class="ml">Happened</span>'+hideC(esc(p.hap)+'<div class="links">'+p.ev.map(id=>'<button type="button" data-openev="'+id+'" aria-label="Open '+esc(byId(id).title)+'">'+byId(id).sc+'</button>').join("")+'</div>',"How does it really come true?")+'</div></div>').join("")+
- '</div><div class="ledger-foot"><span>Equivocation: words that are true, and still mislead. The Porter jokes about it in 2.3; by 5.5 Macbeth begins ‘To doubt th’equivocation of the fiend, / That lies like truth’.</span><button type="button" class="btn" data-trace="motif:equivocation" data-goview="trace">Trace equivocation →</button></div>';
+ PROPH.map((p,pi)=>{if(!frSiOk(SCI[p.sc]==null?0:SCI[p.sc]))return '<div class="lrow fr9-lrow" role="row"><div role="cell" class="fr9-lr">A later prophecy ('+p.sc+')</div></div>';const fl=p.ev.some(id=>!frIdOk(id)),cv=(h,l,k)=>fl?frCover(h,"This comes later in the play.","ph:"+pi+":"+k):h;return '<div class="lrow" role="row"><div class="who2" role="cell">'+(p.g==="kings"?'<button type="button" class="lensglyph" data-kings aria-label="The line of kings">'+G(p.g)+'</button>':G(p.g))+'<span class="mono">'+esc(p.who)+'<br>'+p.sc+'</span></div><div class="said" role="cell"><span class="ml">Said</span><blockquote>‘'+verse(p.said)+'’</blockquote></div><div role="cell"><span class="ml">Heard</span>'+hideC(esc(p.heard),"What will Macbeth take it to mean?")+'</div><div role="cell"><span class="ml">Did</span>'+cv(hideC(esc(p.did),"What will he do?"),0,"did")+'</div><div class="hap" role="cell"><span class="ml">Happened</span>'+cv(hideC(esc(p.hap)+'<div class="links">'+p.ev.map(id=>'<button type="button" data-openev="'+id+'" aria-label="Open '+esc(byId(id).title)+'">'+byId(id).sc+'</button>').join("")+'</div>',"How does it really come true?"),0,"hap")+'</div></div>'}).join("")+
+ '</div><div class="ledger-foot"><span>'+(frSiOk(SCI["5.5"])?'Equivocation: words that are true, and still mislead. The Porter jokes about it in 2.3; by 5.5 Macbeth begins ‘To doubt th’equivocation of the fiend, / That lies like truth’.':'Equivocation: words that are true, and still mislead.')+'</span><button type="button" class="btn" data-trace="motif:equivocation" data-goview="trace">Trace equivocation →</button></div>';
 }
 
 /* ================= LEAF HELPERS ================= */
@@ -5147,7 +5198,7 @@ function renderHome(){
   ["torch","Read the whole play","All 29 scenes, glossed, with Listen and Learn lines","view:read"],
   ["grid","Knowledge organiser","Year 9 or GCSE, with Cover and recall","view:know"],
   ["crownDotted","Begin at the beginning","The timeline, from 1.1 · Fair is foul","go:0"],
-  lastEv?["eye","Carry on in the timeline",lastEv.sc+" · "+lastEv.title,"go:"+idx(last)]:["dagger","Start in the middle","2.1 · The dagger","go:7"],
+  lastEv?["eye","Carry on in the timeline",lastEv.sc+(frEvOk(lastEv)?" · "+lastEv.title:""),"go:"+idx(last)]:["dagger","Start in the middle","2.1 · The dagger","go:7"],
   ["swords","Meet the characters","A relationship map and a page for each","view:people"],
   ["hands","Follow a thread","Blood, sleep, ambition, Lady Macbeth…","view:trace"],
   ["die","Games",GAME_MODES.length+" games: Lay on Macduff, the Equivocator, Double double…","view:quiz"],
@@ -5165,8 +5216,8 @@ function renderHome(){
  ].filter(w=>!(YR.get()===9&&(w[3]==="view:plan"||w[3]==="view:extract")));
  const rank=a=>{const i=WAYORDER.indexOf(a!=="go:0"&&/^go:/.test(a)?"go:*":a);return i<0?99:i};
  ways.sort((a,b)=>rank(a[3])-rank(b[3]));
- const conf=getConf(),cc=[0,0,0,0];EV.forEach(e=>cc[conf[e.id]||0]++);const nx=nextToRevise();
- const prog='<div class="progress" aria-label="'+nSeen+' of '+EV.length+' timeline pages opened">'+EV.map(e=>'<i class="'+(conf[e.id]?"c"+conf[e.id]:seen.has(e.id)?"on":"")+'" title="'+esc(e.sc+" "+e.title)+'"></i>').join("")+'</div><p class="tp-conf"><span><i class="k3"></i>'+cc[3]+' confident</span><span><i class="k2"></i>'+cc[2]+' shaky</span><span><i class="k1"></i>'+cc[1]+' not yet</span><span><i class="k0"></i>'+cc[0]+' unmarked</span></p>'+(nx?'<button type="button" class="btn" data-home="go:'+idx(nx.id)+'">Revise next: '+nx.sc+' · '+esc(nx.title)+' →</button>':'<p class="tp-conf">Every scene marked confident. ‘Thou hast it now.’</p>');
+ const conf=getConf(),cc=[0,0,0,0];EV.forEach(e=>cc[conf[e.id]||0]++);const nx0=nextToRevise(),nx=nx0&&frEvOk(nx0)?nx0:null;
+ const prog='<div class="progress" aria-label="'+nSeen+' of '+EV.length+' timeline pages opened">'+EV.map(e=>'<i class="'+(conf[e.id]?"c"+conf[e.id]:seen.has(e.id)?"on":"")+'" title="'+esc(e.sc+(frEvOk(e)?" "+e.title:" · Not read yet"))+'"></i>').join("")+'</div><p class="tp-conf"><span><i class="k3"></i>'+cc[3]+' confident</span><span><i class="k2"></i>'+cc[2]+' shaky</span><span><i class="k1"></i>'+cc[1]+' not yet</span><span><i class="k0"></i>'+cc[0]+' unmarked</span></p>'+(nx?'<button type="button" class="btn" data-home="go:'+idx(nx.id)+'">Revise next: '+nx.sc+' · '+esc(nx.title)+' →</button>':nx0?"":'<p class="tp-conf">Every scene marked confident. ‘Thou hast it now.’</p>');
  $("#home-body").innerHTML=
  '<section class="title-page"><div class="tp-left"><p class="tp-kick">The Tragedie of Macbeth</p><h1 class="tp-title">Hereafter<span class="tp-stop" data-stop role="button" tabindex="0" aria-label="A red full stop">.</span></h1><p class="tp-sub">Every scene, line, quotation and thread of the play.</p></div>'+
  '<div class="tp-right">'+G("crownDotted","tp-glyph")+'<p class="tp-lede">The witches promise Macbeth he will be <q>king hereafter</q> (1.3). By 5.5 the same word brings only death: <q>She should have died hereafter.</q> This is a map of everything in between.</p>'+
@@ -5174,7 +5225,7 @@ function renderHome(){
  '<div class="tp-prog"><span class="mono">You have opened '+nSeen+' of '+EV.length+' timeline pages</span>'+prog+'</div></div></section>'+
  '<nav class="ways" aria-label="Ways in">'+ways.map(w=>'<button type="button" class="way" '+(w[3]==="s7:start"?'data-s7go="start"':'data-home="'+w[3]+'"')+'>'+G(w[0])+'<b>'+esc(w[1])+'</b><span>'+esc(w[2])+'</span></button>').join("")+'</nav>'+
  sistersHTML()+'<section class="home-sec h5-pair" id="hs-fun" data-hs="fun"><div id="h5-day">'+dayHTML()+'</div><div id="h5-cq">'+cqHTML()+'</div></section>'+
- '<section class="home-sec"><p class="lab">The whole play</p><h2>Five acts, five sentences.</h2><ol class="five">'+ACTS.map((a,k)=>'<li><button type="button" data-home="go:'+EV.findIndex(e=>e.act===a.n)+'"><span class="rn">'+a.r+'</span><span class="an">'+esc(a.name)+'</span><p>'+esc(ACT_SUM[k])+'</p></button></li>').join("")+'</ol></section>'+
+ '<section class="home-sec"><p class="lab">The whole play</p><h2>Five acts, five sentences.</h2><ol class="five">'+ACTS.map((a,k)=>'<li><button type="button" data-home="go:'+EV.findIndex(e=>e.act===a.n)+'"><span class="rn">'+a.r+'</span><span class="an">'+esc(frActLab(a))+'</span><p>'+esc(frActDone(a.n)?ACT_SUM[k]:"Read on to find out.")+'</p></button></li>').join("")+'</ol></section>'+
  '<section class="home-sec"><p class="lab">Dramatis personae</p><h2>Who’s who.</h2><div class="cast">'+PERSONAE.map(g=>'<div class="cast-group"><h3>'+esc(g[0])+'</h3><dl>'+g[1].map(p=>'<dt>'+(p[0]?'<button type="button" data-mapsel="'+p[0]+'" title="Open the page for '+esc(p[1])+'">'+esc(p[1])+' <span aria-hidden="true">→</span></button>':esc(p[1]))+'</dt><dd>'+esc(p[2])+'</dd>').join("")+'</dl></div>').join("")+'</div></section>'+
  '<section class="home-sec"><p class="lab">Context · AO3</p><h2>The play and its first audiences.</h2><p class="home-intro">Use context to explain an idea in the play, not as a bolt-on sentence. Open a card to see what it changes and how to weave it in.</p><div class="ctx">'+CTX.map(c=>'<div><h3>'+esc(c.t)+'</h3><p>'+esc(c.one)+'</p><div class="sclinks"><button type="button" data-ctxgo="'+c.id+'">Open the card →</button>'+c.ev.slice(0,2).map(id=>'<button type="button" data-openev="'+id+'">'+byId(id).sc+' '+esc(byId(id).title)+'</button>').join("")+'</div></div>').join("")+'</div></section>'+
  '<section class="home-sec">'+porterList()+'</section>'+
@@ -5209,13 +5260,14 @@ function renderBank(){
 function renderQBResults(){
  if(!$("#qb-count"))return;
  const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'");const s=norm(QF.s.trim());
- const list=QB.filter(x=>{const e=byId(x.e);
+ const list0=QB.filter(x=>{const e=byId(x.e);
   if(QF.sp!=="all"&&x.sp!==QF.sp)return false;
   if(QF.th!=="all"&&!e.themes.includes(QF.th))return false;
   if(QF.act&&e.act!==QF.act)return false;
   if(QF.flex&&!x.flex)return false;
   if(s&&!norm(x.q.t+" "+x.q.s+" "+e.sc+" "+e.title).includes(s))return false;return true});
- $("#qb-count").textContent="Showing "+list.length+" of "+QB.length+" quotations"+(S.recall?" · Recall is on: tap the gaps":"");
+ const fq=frOn()&&!fr9S().all.qb,list=fq?list0.filter(x=>frIdOk(x.e)):list0,fqHid=list0.length-list.length;
+ $("#qb-count").innerHTML=esc("Showing "+list.length+" of "+(fq?QB.filter(x=>frIdOk(x.e)).length:QB.length)+" quotations"+(S.recall?" · Recall is on: tap the gaps":""))+(fqHid?'<br><span class="fr9-more">'+fqHid+' more quotation'+(fqHid===1?' is':'s are')+' from scenes you have not read yet. <button type="button" class="small-btn" data-fr9all="qb">Show them</button></span>':"");
  $("#qb-results").innerHTML=list.length?list.map(x=>{const e=byId(x.e);const exKey=EXPLODE[x.key]?x.key:null;
   return '<article class="qcard">'+(x.flex?'<span class="star" title="Flexible: works for many questions">★</span>':"")+'<blockquote>'+quoteHTML(x.q,true)+'</blockquote><p class="who3">'+esc(x.q.s)+' · '+e.sc+' · '+esc(e.title)+'</p><div class="tags">'+e.themes.map(id=>'<span class="tag small">'+esc(TR.theme.find(t=>t.id===id).name)+'</span>').join("")+'</div><div class="acts">'+(exKey?'<button type="button" class="small-btn red" data-explode="'+exKey+'">Explode</button>':"")+'<button type="button" class="small-btn" data-openev="'+e.id+'">Open scene</button><button type="button" class="small-btn" data-copy="'+esc("‘"+x.q.t+"’ ("+x.q.s+", "+e.sc+")")+'">Copy</button>'+sv5(x.q.t,x.q.s,e.sc.split("–")[0],exKey||"")+'</div></article>'}).join(""):'<p class="empty">No quotations match. Try fewer filters, or a different word.</p>';
 }
@@ -5415,21 +5467,23 @@ const MAP={nodes:{witches:[150,110,"The Witches"],lady:[500,80,"Lady Macbeth"],d
 const EDGE_KEY=[["family","Family"],["violence","Violence"],["tempt","Temptation"],["ally","Alliance"],["rival","Rivalry"]];
 function nm(id){return (MAP.nodes[id]||[0,0,(CH[id]||{n:id}).n])[2]}
 function presentIn(id,e){return e.chars.includes(id)||(id==="banquo"&&e.chars.includes("ghost"))||(id==="witches"&&e.chars.includes("apparitions"))}
+/* First reading: a link whose label cites a scene beyond the reach is left out */
+const mapEdges=()=>frOn()?MAP.edges.filter(e=>frCited(e[3])<=frAt()):MAP.edges;
 function mapSVG(){
- const sel=S.mapSel,rel=e=>e[0]===sel||e[1]===sel,linked=new Set([sel]);MAP.edges.forEach(e=>{if(rel(e)){linked.add(e[0]);linked.add(e[1])}});
+ const sel=S.mapSel,rel=e=>e[0]===sel||e[1]===sel,linked=new Set([sel]);mapEdges().forEach(e=>{if(rel(e)){linked.add(e[0]);linked.add(e[1])}});
  let s='<svg viewBox="0 0 1000 560" role="group" aria-label="Relationship map. Choose a character to see their relationships.">';
- MAP.edges.forEach(e=>{const a=MAP.nodes[e[0]],b=MAP.nodes[e[1]];s+='<line class="me '+e[2]+(rel(e)?" on":" off")+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'});
+ mapEdges().forEach(e=>{const a=MAP.nodes[e[0]],b=MAP.nodes[e[1]];s+='<line class="me '+e[2]+(rel(e)?" on":" off")+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'});
  Object.entries(MAP.nodes).forEach(([id,[x,y,label]])=>{const page=!!PEOPLE[id],r=page?40:28;
   s+='<g class="mn'+(id===sel?" sel":"")+(linked.has(id)?"":" off")+'" data-mapsel="'+id+'" role="button" tabindex="0" aria-label="'+esc(label)+(page?": show relationships and character page":": show relationships")+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'+(page?'<g class="glyph mapglyph" transform="translate('+(x-24)+' '+(y-24)+') scale(.48)"><g filter="url(#rough)">'+GL[PEOPLE[id].glyph]()+'</g></g>':"")+'<text x="'+x+'" y="'+(y+r+24)+'" text-anchor="middle">'+esc(label)+'</text></g>'});
  return s+'</svg>';
 }
-function relPanelHTML(){const sel=S.mapSel,id=S.person,rels=MAP.edges.filter(e=>e[0]===sel||e[1]===sel);
- return '<div class="rel-panel"><p class="lab">Relationships</p><h3>'+esc(nm(sel))+'</h3><ul class="rel-list">'+rels.map(e=>{const o=e[0]===sel?e[1]:e[0];return '<li><i class="sw '+e[2]+'"></i><div><b>'+esc(nm(o))+'</b><span>'+esc(e[3])+'</span></div></li>'}).join("")+'</ul><div class="edge-key">'+EDGE_KEY.map(k=>'<span><i class="sw '+k[0]+'"></i>'+k[1]+'</span>').join("")+'</div>'+(PEOPLE[sel]?"":'<p class="rel-note">'+esc(nm(sel))+' does not have a full page. The page below still shows '+esc(nm(id))+'.</p>')+'</div>'}
+function relPanelHTML(){const sel=S.mapSel,id=S.person,rels=mapEdges().filter(e=>e[0]===sel||e[1]===sel),later=frOn()&&MAP.edges.some(e=>(e[0]===sel||e[1]===sel)&&frCited(e[3])>frAt());
+ return '<div class="rel-panel"><p class="lab">Relationships</p><h3>'+esc(nm(sel))+'</h3><ul class="rel-list">'+rels.map(e=>{const o=e[0]===sel?e[1]:e[0];return '<li><i class="sw '+e[2]+'"></i><div><b>'+esc(nm(o))+'</b><span>'+esc(e[3])+'</span></div></li>'}).join("")+'</ul>'+(later?'<p class="rel-note">Some links come later in the play.</p>':"")+'<div class="edge-key">'+EDGE_KEY.map(k=>'<span><i class="sw '+k[0]+'"></i>'+k[1]+'</span>').join("")+'</div>'+(PEOPLE[sel]?"":'<p class="rel-note">'+esc(nm(sel))+' does not have a full page. The page below still shows '+esc(nm(id))+'.</p>')+'</div>'}
 function personPageHTML(){const id=S.person,P0=PEOPLE[id],T=TR.character.find(c=>c.id===id);
  const quotes=QB.filter(x=>speakerName(x.q.s)===nm(id));
  const pres=ACTS.map(a=>'<div class="pres-act"><span class="ra">'+a.r+'</span>'+EV.filter(e=>e.act===a.n).map(e=>{const on=presentIn(id,e);return '<button type="button" class="cell'+(on?" on":"")+'" data-openev="'+e.id+'" title="'+esc(e.sc+" "+e.title)+(on?" (on stage)":"")+'" aria-label="'+esc(e.sc+" "+e.title+(on?", on stage":", not on stage"))+'">'+scLab(EV.indexOf(e)).split(".")[1]+'</button>'}).join("")+'</div>').join("");
  const count=EV.filter(e=>presentIn(id,e)).length;
- return '<article class="person-page" aria-labelledby="pp-name">'+
+ const inner=
   '<header class="pp-head">'+G(P0.glyph)+'<div><p class="lab">'+esc(T.role)+'</p><h2 class="pp-name" id="pp-name">'+esc(T.name)+'</h2><p class="pp-epi">'+esc(T.thesis)+'</p><p class="pp-sent">'+esc(P0.sentence)+'</p></div></header>'+
   '<section class="pp-sec"><div class="pres-head"><p class="lab">On stage</p><span class="mono">In '+count+' of '+EV.length+' timeline pages · tap one to open it</span></div><div class="presence">'+pres+'</div></section>'+
   '<div class="pp-grid"><div>'+
@@ -5443,8 +5497,8 @@ function personPageHTML(){const id=S.person,P0=PEOPLE[id],T=TR.character.find(c=
    '<section class="pp-sec"><p class="lab">Avoid</p><ul class="avoid">'+P0.avoid.map(a=>'<li>'+esc(a)+'</li>').join("")+'</ul></section>'+
    '<section class="pp-sec try"><p class="lab">Try this question</p><p class="tryq">'+esc(P0.question)+'</p><button type="button" class="btn red" data-plan-person="'+id+'">Plan it →</button></section>'+
   '</div></div>'+
-  (quotes.length?'<section class="pp-sec"><p class="lab">In their own words</p><div class="pp-quotes">'+quotes.map(x=>'<div class="ppq"><blockquote>‘'+verse(x.q.t)+'’</blockquote><p class="who3">'+esc(x.q.s)+' · '+byId(x.e).sc+'</p><div class="acts">'+(EXPLODE[x.key]?'<button type="button" class="small-btn red" data-explode="'+x.key+'">Explode</button>':"")+'<button type="button" class="small-btn" data-openev="'+x.e+'">Open scene</button></div></div>').join("")+'</div></section>':"")+
- '</article>'}
+  (quotes.length?'<section class="pp-sec"><p class="lab">In their own words</p><div class="pp-quotes">'+quotes.map(x=>'<div class="ppq"><blockquote>‘'+verse(x.q.t)+'’</blockquote><p class="who3">'+esc(x.q.s)+' · '+byId(x.e).sc+'</p><div class="acts">'+(EXPLODE[x.key]?'<button type="button" class="small-btn red" data-explode="'+x.key+'">Explode</button>':"")+'<button type="button" class="small-btn" data-openev="'+x.e+'">Open scene</button></div></div>').join("")+'</div></section>':"");
+ return '<article class="person-page" aria-labelledby="pp-name">'+(frMore()?frCover(inner,nm(id)+"’s page follows them through the whole play.","person:"+id):inner)+'</article>'}
 function renderPeople(){const id=S.person;
  $("#people-body").innerHTML=
  '<div class="arc-top"><div><p class="lab">Dramatis personae</p><h2>Who is bound to whom.</h2><p>Choose anyone on the map to see their relationships. The seven main characters each have a full page below.</p></div><div class="person-picks">'+Object.keys(PEOPLE).map(p=>'<button type="button" class="pick" data-mapsel="'+p+'" aria-pressed="'+(p===id)+'">'+esc(nm(p))+'</button>').join("")+'</div></div>'+
@@ -5800,9 +5854,10 @@ function renderSearch(){if(!SINDEX)SINDEX=buildIndex();const raw=$("#srch").valu
  const order=["Page","AO guide","Scene","Play scene","Character","Theme","Motif","Context","Workshop","Game","Quotation","Explosion","Term","Word","Resource","Gloss","Key extract","Key extract line","Line"],ord=k=>{const i=order.indexOf(k);return i<0?order.length:i};
  /* best match first: exact title, whole words in the title, title starts with it, title contains it, then anywhere; category breaks ties */
  const rank=it=>{const t=it.tn||(it.tn=snorm(it.t).replace(/\s+/g," ").trim());return t===qq?0:wq.test(t)?1:t.startsWith(qq)?2:t.includes(qq)?3:words.every(w=>t.includes(w))?4:it.n.includes(qq)?5:6};res.forEach(it=>it.rk=rank(it));res.sort((a,b)=>a.rk-b.rk||ord(a.k)-ord(b.k));
+ const frAll=frOn()&&!fr9S().all.search;let frHid=0,frFoot="";if(frAll){const k=res.length;res=res.filter(frItemOk);frHid=k-res.length;res.forEach(it=>{if(it.k==="Character"||it.k==="Theme"||it.k==="Motif")it.fs=1});if(frHid)frFoot='<p class="fr9-more">'+frHid+' more result'+(frHid===1?' is':'s are')+' from scenes you have not read yet. <button type="button" class="small-btn" data-fr9all="search">Show them</button></p>'}
  const n=res.length;res=res.slice(0,CAP);
  if(!n){const none="Nothing found for ‘"+raw+"’. Check the spelling, or try part of the word: sleep also finds sleeping, asleep and sleepy. For a scene, type its number, such as 2.2.",more=q.length<3?"Type at least three letters to search the lines of the play.":"";
-  box.innerHTML='<p class="srch-empty">'+esc(none)+'</p>'+(more?'<p class="srch-empty">'+esc(more)+'</p>':"");say(none+(more?" "+more:""));return}
+  box.innerHTML='<p class="srch-empty">'+esc(none)+'</p>'+(more?'<p class="srch-empty">'+esc(more)+'</p>':"")+frFoot;say(none+(more?" "+more:"")+(frHid?" "+frHid+" more are from scenes you have not read yet.":""));return}
  /* short words (under three letters, or the whole search under four) are marked as whole words only: "a" does not mark the letters inside "air-drawn" */
  const hre=new RegExp("(?:"+words.map(w=>{const e=w.replace(/\./g,"\\.");return w.length<3||q.length<4?"\\b"+e+"\\b":e}).join("|")+")","gi");
  /* a neighbouring line in the same scene; its speaker is named only when it changes */
@@ -5812,9 +5867,9 @@ function renderSearch(){if(!SINDEX)SINDEX=buildIndex();const raw=$("#srch").valu
   if(it.L){const hit=it.t.length>120?it.t.slice(0,120).replace(/\s+\S*$/,"")+"…":it.t;
    /* the name a screen reader hears: who, where, then the line itself (not the lines either side) */
    return '<button type="button" class="srch-it srch-line" data-sgo="'+esc(it.a)+'" aria-label="'+esc("Line, "+it.s.replace(" · ",", ").replace(/ \(.*$/,"")+": "+hit)+'"><span class="mono">'+esc(it.k)+'</span><b>'+hl(it.t,hre,1)+'</b><span class="srch-s">'+esc(it.s)+'</span>'+ctx(it,-1,"srch-before","Before")+ctx(it,1,"srch-after","After")+'</button>';}
-  const inner='<span class="mono">'+esc(it.k)+'</span><b>'+esc(it.t)+'</b>'+(it.s?'<span class="srch-s">'+esc(it.s)+'</span>':"");return it.a==="none"?'<div class="srch-it srch-def">'+inner+'</div>':'<button type="button" class="srch-it" data-sgo="'+esc(it.a)+'">'+inner+'</button>'}).join("");
- say(n+" result"+(n===1?"":"s"))}
-function openSearch(q){const d=$("#dlg-search");openDlg(d);const i=$("#srch");i.value=typeof q==="string"?q:"";renderSearch();setTimeout(()=>{i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}},30)}
+  const inner='<span class="mono">'+esc(it.k)+'</span><b>'+esc(it.t)+'</b>'+(it.s&&!(frAll&&it.fs)?'<span class="srch-s">'+esc(it.s)+'</span>':"");return it.a==="none"?'<div class="srch-it srch-def">'+inner+'</div>':'<button type="button" class="srch-it" data-sgo="'+esc(it.a)+'">'+inner+'</button>'}).join("")+frFoot;
+ say(n+" result"+(n===1?"":"s")+(frHid?", and "+frHid+" more from scenes you have not read yet":""))}
+function openSearch(q){const d=$("#dlg-search");if(frOn())fr9S().all.search=false;openDlg(d);const i=$("#srch");i.value=typeof q==="string"?q:"";renderSearch();setTimeout(()=>{i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}},30)}
 function sGo(a){const [k,v,w]=String(a).split(":");const ds=$("#dlg-search"),shut=()=>{if(ds.open||ds.hasAttribute("open"))closeDlg(ds)},top=()=>window.scrollTo({top:0});
  if(k==="wk"){shut();w8setTool(W8TOOLS.some(t=>t[0]===v)?v:W8.tool,false);return}
  if(k==="s7"){shut();if(v==="q")s7go("quotes",{sub:w});else if(v==="x"){S7.x=w;S7.pass=1;S7.xp={picked:[],checked:false};s7go("extract:work",{sub:w})}else s7go(v+(w?":"+w:""));return}
@@ -5986,7 +6041,7 @@ function renderHelp(){
  const rest=HOWTO.filter(h=>!used.has(h));if(rest.length)groups.push(["And more",rest]);
  const K=[["← →","Previous or next scene (Timeline and Play), or card (Context)"],["1 2 3","Story, Study or Stretch depth"],["/","Search everything"],["Enter","Open the top search result"],["?","Open this guide"],["Esc","Close a window or panel"]];
  $("#dlg-help").innerHTML='<div class="dlg-top"><div><p class="mono">How to use Hereafter</p><h2 id="help-title">Follow the red thread.</h2></div><button type="button" class="x" data-close>Close</button></div>'+
- '<ol class="hp-quick"><li><b>Choose your class.</b> <em>Year 9</em> or <em>GCSE</em>, in the header. It changes what you see.</li><li><b>Pick a way in.</b> Each tile on the title page opens one part; the tabs along the top do the same.</li><li><b>Make it comfortable.</b> <em>Display</em> sets text size, a colour overlay, spacing and contrast.</li></ol>'+
+ '<ol class="hp-quick"><li><b>Choose your class.</b> <em>Year 9</em> or <em>GCSE</em>, in the header. It changes what you see.</li><li><b>Pick a way in.</b> Each tile on the title page opens one part; the tabs along the top do the same.</li><li><b>Make it comfortable.</b> <em>Settings</em> has quick set-ups, text size, a colour overlay, spacing and contrast.</li></ol>'+
  '<label class="hp-search" for="hp-q"><span class="sr-only">Search this guide</span><input type="search" id="hp-q" placeholder="Search this guide: quotations, games, overlay…" autocomplete="off"></label><p class="hp-none" hidden>Nothing matches. Try a shorter word.</p>'+
  groups.map(([g,items],i)=>'<details class="hp-g"'+(i===0?" open":"")+'><summary>'+esc(g)+' <span class="mono">'+items.length+'</span></summary><ol>'+items.map(h=>'<li><b>'+h[0]+'</b> '+h[1]+'</li>').join("")+'</ol></details>').join("")+
  '<details class="hp-g"><summary>Keyboard shortcuts</summary><dl class="hp-keys">'+K.map(([k,v])=>'<div><dt>'+k.split(" ").map(x=>'<kbd>'+x+'</kbd>').join(" ")+'</dt><dd>'+v+'</dd></div>').join("")+'</dl><p class="hp-note">Click the crown, top left, to return to the title page.</p></details>'+
@@ -6032,8 +6087,8 @@ function go(i,fromUser){
  if(S.view!=="timeline"){setView("timeline");}
  else{renderAct();renderLeaf(true);updateThread(false);setHash()}
  scrollThread();
- announce("Scene "+EV[i].sc+": "+EV[i].title);
- if(fromUser){const h=$("#leaf-title");if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}}}
+ announce("Scene "+EV[i].sc+": "+(frEvOk(EV[i])?EV[i].title:"not read yet"));
+ if(fromUser){const h=$("#leaf > .fr9-cv > .fr9-top > p")||$("#leaf-title");if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}}}
  if(fromUser){const lf=$("#leaf");const r=lf.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.7){const top=lf.getBoundingClientRect().top+window.scrollY-$(".bar").offsetHeight-12;window.scrollTo({top,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
 }
 function setTrace(type,id,toView){
@@ -6275,7 +6330,7 @@ function sceneStats(si){const L=LBS[si];const words=L.reduce((a,x)=>a+x.w,0);con
  const by={};L.forEach(x=>{if(x.sp==="all")return;by[x.sp]=(by[x.sp]||0)+x.w});return {words,verse:vs,proseW:pw,by:Object.entries(by).sort((a,b)=>b[1]-a[1])}}
 function readHead(){return '<div class="arc-top"><div><h2>Every line, glossed.</h2><p>All '+PLAY.length+' scenes with glosses. Tap an underlined word for its meaning. Tap a line to copy it, hear it, explode it or turn it into an exam extract.</p></div></div>'}
 function sceneIndex(){const mm=R.motif?motMap()[MOT.findIndex(m=>m.id===R.motif)]:null,mx=mm?Math.max(1,...mm):1;
- return '<nav class="rd-index" aria-label="Scenes">'+ACTS.map(a=>'<div class="rd-act"><span class="rd-actn">'+a.r+'</span><div class="rd-scs">'+PLAY.map((s,si)=>s.a!==a.n?"":'<button type="button" class="rd-sc'+(si===R.si?" on":"")+'" data-rsc="'+si+'" title="'+esc(s.id+" · "+s.t)+'"'+(si===R.si?' aria-current="true"':"")+'>'+s.s+(mm?'<i style="--h:'+(mm[si]/mx*100).toFixed(0)+'%" aria-hidden="true"></i>':"")+'</button>').join("")+'</div></div>').join("")+'</nav>'}
+ return '<nav class="rd-index" aria-label="Scenes">'+ACTS.map(a=>'<div class="rd-act"><span class="rd-actn">'+a.r+'</span><div class="rd-scs">'+PLAY.map((s,si)=>s.a!==a.n?"":'<button type="button" class="rd-sc'+(si===R.si?" on":"")+'" data-rsc="'+si+'" title="'+esc(s.id+" · "+(frSiOk(si)||si===R.si?s.t:"Not read yet"))+'"'+(si===R.si?' aria-current="true"':"")+'>'+s.s+(mm?'<i style="--h:'+(mm[si]/mx*100).toFixed(0)+'%" aria-hidden="true"></i>':"")+'</button>').join("")+'</div></div>').join("")+'</nav>'}
 function readTools(s){const sps=[...new Set(LBS[R.si].filter(x=>x.sp!=="all").map(x=>x.sp))];
  const tts="speechSynthesis" in window;
  return '<div class="rd-tools" role="group" aria-label="Reading tools">'+
@@ -6288,8 +6343,8 @@ function readTools(s){const sps=[...new Set(LBS[R.si].filter(x=>x.sp!=="all").ma
  '</div>'}
 function renderRead(){
  try{syncBarH()}catch(e){}
- const s=PLAY[R.si];markScene(s.id);if(GSI!==R.si){GSC=glossSpans(s);GSI=R.si}
- const show=numShow(s),st=sceneStats(R.si),evs=evsForScene(s.id),xs=EXTRACTS.filter(x=>x.sc===s.id&&x.id<900);
+ const s=PLAY[R.si];markScene(s.id);frRead(R.si);if(GSI!==R.si){GSC=glossSpans(s);GSI=R.si}
+ const show=numShow(s),st=sceneStats(R.si),evs=evsForScene(s.id).filter(frEvOk),xs=EXTRACTS.filter(x=>x.sc===s.id&&x.id<900);
  let sp="all",html="";const cueRows=new Set(),cueCues=new Set();
  if(R.cue){let lastOther=-1;s.r.forEach((r,ri)=>{if(r[0]==="s"){sp=spKey(r[1],s.id)}else if(r[0]==="v"||r[0]==="p"){if(sp===R.cue){cueRows.add(ri);if(lastOther>=0)cueCues.add(lastOther);lastOther=-1}else lastOther=ri}});sp="all"}
  const selA=R.sel?Math.min(R.sel.a,R.sel.b):-1,selB=R.sel?Math.max(R.sel.a,R.sel.b):-1;
@@ -6305,13 +6360,13 @@ function renderRead(){
  const glist=R.gloss==="margin"?'<div class="rd-gl"><p class="lab">Glossary · '+s.g.length+' entries</p><dl>'+s.g.map((g,gi)=>'<div data-glist="'+gi+'"><dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd></div>').join("")+'</dl></div>':"";
  const cueN=cueRows.size,cueDone=[...cueRows].filter(ri=>R.cueShown.has(ri)).length;R.cueTotal=cueN;
  $("#read-body").innerHTML=readHead()+sceneIndex()+
- '<div class="rd-wrap"><article class="rd-page" aria-labelledby="rd-title">'+
-  '<header class="rd-top"><div><p class="lat">'+esc("Act "+ACTS[s.a-1].r+" · Scene "+s.s)+'</p><h3 id="rd-title" tabindex="-1">'+esc(s.t)+'</h3><p class="rd-sum">'+esc(s.sum)+'</p></div><div class="leafglyph" data-egg="'+scGlyph(s.id)+'">'+G(scGlyph(s.id))+'</div></header>'+vigHTML(s.id,"read")+(s.id==="5.1"?'<button type="button" class="spot" data-spot aria-label="A spot of blood on the page. Rub it out."></button>':"")+
+ '<div class="rd-wrap"><article class="rd-page" aria-labelledby="rd-title">'+frJumpBar(R.si)+
+  '<header class="rd-top"><div><p class="lat">'+esc("Act "+ACTS[s.a-1].r+" · Scene "+s.s)+'</p><h3 id="rd-title" tabindex="-1">'+esc(s.t)+'</h3>'+(frOn()?'<details class="rd-sum fr9-sum"><summary>What happens in this scene</summary><p>'+esc(s.sum)+'</p></details>':'<p class="rd-sum">'+esc(s.sum)+'</p>')+'</div><div class="leafglyph" data-egg="'+scGlyph(s.id)+'">'+G(scGlyph(s.id))+'</div></header>'+vigHTML(s.id,"read")+(s.id==="5.1"?'<button type="button" class="spot" data-spot aria-label="A spot of blood on the page. Rub it out."></button>':"")+
   readTools(s)+
   (R.cue?'<div class="cue-bar"><p><b>'+esc(SPNAME[R.cue]||R.cue)+'</b>: '+cueDone+' of '+cueN+' lines revealed. Say each line aloud from its cue, then check.</p><div class="q-actions"><button type="button" class="btn red" data-cue-next>Reveal the next line</button><button type="button" class="btn" data-cue-all>Show all</button><button type="button" class="btn" data-cue-reset>Hide all again</button></div></div>':'')+
   '<div class="rd-where" aria-hidden="true"><p></p></div>'+
   '<div class="rd-text'+(R.colour?" colour":"")+(R.gloss==="off"?" nogl":"")+'" id="rd-text">'+html+'</div>'+
-  '<nav class="rd-turn" aria-label="Previous and next scene">'+(pv?'<button type="button" class="btn" data-rsc="'+(R.si-1)+'">← '+pv.id+' · '+esc(pv.t)+'</button>':'<span></span>')+(nx?'<button type="button" class="btn red" data-rsc="'+(R.si+1)+'">'+nx.id+' · '+esc(nx.t)+' →</button>':'<button type="button" class="btn" data-view-go="home">The end. Back to the title page</button>')+'</nav>'+
+  '<nav class="rd-turn" aria-label="Previous and next scene">'+(pv?'<button type="button" class="btn" data-rsc="'+(R.si-1)+'">← '+pv.id+(frSiOk(R.si-1)?' · '+esc(pv.t):'')+'</button>':'<span></span>')+(nx?'<button type="button" class="btn red" data-rsc="'+(R.si+1)+'">'+(frOn()&&!frSiOk(R.si+1)?'Next: '+nx.id:nx.id+' · '+esc(nx.t))+' →</button>':'<button type="button" class="btn" data-view-go="home">The end. Back to the title page</button>')+'</nav>'+
  '</article><aside class="rd-side">'+
   '<div class="note"><h4>'+esc(s.lk)+' lens</h4><p>'+esc(s.lens)+'</p></div>'+
   (evs.length?'<div class="rd-links"><p class="lab">On the timeline</p>'+evs.map(e=>'<button type="button" class="sclink" data-openev="'+e.id+'">'+G(e.glyph)+'<span><b>'+e.sc+' · '+esc(e.title)+'</b><span>'+esc(e.short)+'</span></span></button>').join("")+'</div>':"")+
@@ -10353,7 +10408,7 @@ function s7Teach(){const tbl=(head,rows)=>'<div class="s7tbl"><table><thead><tr>
   ["6","Timed mini-response","Full response, compared with week 1","Focus, evidence, explanation, whole-play links"]].map(r=>'<tr>'+r.map((c,i)=>'<td>'+(i?c:'<b>'+c+'</b>')+'</td>').join("")+'</tr>')))+
  T("prompts","When a pupil is stuck","Prompts and feedback",'<ol class="s7prompt">'+[["Self","‘What is your next step?’"],["General","‘Look at the question focus.’"],["Narrowed","‘Which of these two lines is about guilt?’"],["Partial","‘“Murdered sleep” suggests Macbeth has lost his…’"],["Model","‘It suggests he has lost his peace. Now explain why.’"]].map((p,i)=>'<li style="--i:'+i+'"><b>'+p[0]+'</b><span>'+p[1]+'</span></li>').join("")+'</ol><p class="s7p">Note how far down the ladder a pupil needed to go, and start one step higher next time.</p>'+
   '<div class="s7two"><div class="s7box"><p class="lab">TA prompt card</p><ul class="s7tl"><li>Wait before helping.</li><li>Ask the pupil to find the question word.</li><li>Ask them to say it before they write it.</li><li>Cue the routine, not the answer.</li><li>Step back once they have started.</li></ul></div><div class="s7box"><p class="lab">Feedback codes</p><ul class="s7codes">'+[["Q","question focus"],["E","evidence"],["X","explanation"],["M","writer’s method"],["W","whole-play link"],["C","context or idea"],["S","sentence clarity"]].map(c=>'<li><b>'+c[0]+'</b>'+c[1]+'</li>').join("")+'</ul></div></div>')+
- T("eal","Features","EAL and SEND: what to use",'<div class="s7two"><div class="s7box"><p class="lab">EAL</p><ul class="s7tl"><li><b>Hear it</b> on every quotation, summary and extract chunk.</li><li><b>Pass 1</b> puts plain English beside Shakespeare’s lines.</li><li>Tap any dotted word for its meaning; key words are in pink.</li><li>'+go("write:ladder","Climb the ladder")+', swap one word, and '+go("write:builder","build a sentence")+' (Step 4, Useful).</li><li>Sentence starters in every writing box.</li><li>People cards and drawings for new-to-English pupils.</li></ul></div><div class="s7box"><p class="lab">SEND</p><ul class="s7tl"><li><b>Show: Must know</b> keeps each page short.</li><li>The extract opens one pass at a time.</li><li>The order game works with or without pictures.</li><li>Paragraph rounds 1 to 4 fade the model.</li><li>Three-item checks on every step.</li><li>Under <b>Display</b>: Clear reading, larger text, Calmer motion, Reading ruler.</li></ul></div></div>')+
+ T("eal","Features","EAL and SEND: what to use",'<div class="s7two"><div class="s7box"><p class="lab">EAL</p><ul class="s7tl"><li><b>Hear it</b> on every quotation, summary and extract chunk.</li><li><b>Pass 1</b> puts plain English beside Shakespeare’s lines.</li><li>Tap any dotted word for its meaning; key words are in pink.</li><li>'+go("write:ladder","Climb the ladder")+', swap one word, and '+go("write:builder","build a sentence")+' (Step 4, Useful).</li><li>Sentence starters in every writing box.</li><li>People cards and drawings for new-to-English pupils.</li></ul></div><div class="s7box"><p class="lab">SEND</p><ul class="s7tl"><li><b>Show: Must know</b> keeps each page short.</li><li>The extract opens one pass at a time.</li><li>The order game works with or without pictures.</li><li>Paragraph rounds 1 to 4 fade the model.</li><li>Three-item checks on every step.</li><li>Under <b>Settings</b>: Clear reading, larger text, Calmer motion, Reading ruler.</li></ul></div></div>')+
  T("access","Exams","Access arrangements, 2026/27",'<ul class="s7tl"><li>A <b>reader or computer reader</b> is permitted in GCSE English Literature for eligible candidates.</li><li>A <b>scribe or speech recognition</b> may be permitted; spelling, punctuation and grammar marks only reward what the candidate shows independently.</li><li><b>Extra time</b> is not automatic, and EAL alone does not bring extra time.</li><li><b>Bilingual dictionaries are not permitted</b> in GCSE English Literature.</li><li>Arrangements must reflect the pupil’s normal way of working, so practise the Macbeth task with them.</li><li>Confirm eligibility with the SENCo or exams officer, against the current JCQ documents.</li></ul>')+
  T("track","Track","Tracking",'<div class="s7two"><div class="s7box"><p class="lab">The Friday check</p><p>Without support, the pupil:</p><ol class="s7mini"><li>explains one scene;</li><li>recalls one quotation;</li><li>explains one quotation;</li><li>answers one question in a paragraph.</li></ol><p class="s7hint">Next week starts at the step that failed.</p></div><div class="s7box"><p class="lab">Scaffold fading</p>'+tbl(["Scaffold","Next reduction"],[["Show","Must know → + Useful → + Stretch"],["Quotation page","With help → Icons only → On my own"],["Paragraph builder","Round 1 → Round 4, then Develop"],["Extract","Plain English shown → hidden"],["Teacher prompt","Wait ten seconds longer"]].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'))+'</div></div><p class="s7hint">Record each skill as not yet · with support · independent · on a new task.</p>')+
  '<nav class="s7nav"><button type="button" data-s7go="start"><span class="mono">Back</span>The start</button><button type="button" class="s7next" data-s7go="story"><span class="mono">Pupil steps</span>Step 1: Story</button></nav>'}
@@ -10917,7 +10972,7 @@ HOWTO.splice(0,HOWTO.length,
  ["Find more resources.","Videos, study guides, podcasts and full productions of the play. "+'<button type="button" class="linkish" data-sgo="view:resources">Open Resources →</button>'],
  ["Teach with it.","<em>Classroom</em> has a Do Now, exit tickets, discussion starters, a timer and <em>Run a lesson</em>. Set how far the class has read and nothing later appears; <em>Present</em> enlarges a scene for the board."],
  ["Find anything.","<em>Search</em> (or <kbd>/</kbd>) finds any scene, person, quotation, term or line. Press <kbd>Enter</kbd> to open the top result."],
- ["Make it comfortable.","<em>Display</em> sets the text size, a colour overlay and its strength, line and letter spacing, high contrast, a plainer font, dark mode (<em>Thick night</em>), calmer motion and a reading ruler. Your choices are remembered on this device."],
+ ["Make it comfortable.","<em>Settings</em> holds quick set-ups, your class, Read at, and the display choices: text size, a colour overlay and its strength, line and letter spacing, high contrast, a plainer font, dark mode (<em>Thick night</em>), calmer motion and a reading ruler. Your choices are remembered on this device."],
  ["Look for hidden things.","The title page has the sisters’ prophecies, the day’s line, <em>Which character art thou?</em> and the Porter’s riddles. Every scene picture hides a prop to collect."]);
 HT5.splice(0,HT5.length,
  ["Start here",["Read the play","Choose your depth","Go step by step","Find anything","Make it comfortable"]],
@@ -11340,10 +11395,95 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Eleme
 /* an empty line removes the key rather than storing "" */
 function soonKeep(v){if(v)return lsSet("lf9-soon",v);try{if(localStorage.getItem("lf9-soon")!=null)VGEN++;localStorage.removeItem("lf9-soon")}catch(e){VGEN++;swFail(e)}}
 document.addEventListener("input",ev=>{const el=ev.target;if(el&&el.id==="s9-soon-in"&&KR.soon){KR.soon.note=el.value;soonKeep(el.value.trim())}});
+/* ================= READING PREFERENCES ================= */
+/* The Settings panel (#display-panel): quick set-ups, plus proxies for Present and Recall. Not a stage patch: no existing function is wrapped.
+   The real buttons (#t-present, #t-recall, #t-clear) keep their ids and handlers; the panel's copies call those handlers directly
+   (calling .click() on #t-present would reach the core "click outside closes the panel" rule, because #t-present sits outside the panel).
+   Class (data-yr) and Read at (data-depth) are duplicated buttons that applyYear and setDepth already keep in step. */
+function rp9Sync(){document.querySelectorAll("[data-rp9t]").forEach(b=>{const t=document.getElementById(b.dataset.rp9t);if(t)b.setAttribute("aria-pressed",t.getAttribute("aria-pressed")==="true"?"true":"false")});fr9Sync()}
+function rp9Tog(id,on){const t=document.getElementById(id);if(t&&(t.getAttribute("aria-pressed")==="true")!==on&&t.onclick)t.onclick.call(t)}
+function rp9Preset(k){let m="";
+ if(k==="first"){applyYear(9,true);setDepth(1);fr9Set(true);m="Quick set-up: first time through. Year 9, Read at Story, and First reading on."}
+ else if(k==="gcse"){applyYear(10,true);setDepth(2);fr9Set(false);m="Quick set-up: revising for GCSE. GCSE, Read at Study, and First reading off."}
+ else if(k==="plain"){rp9Tog("t-clear",true);applyCalm(true);applySpacing("wide");m="Quick set-up: plain and steady. Clear reading and Calmer motion are on, and spacing is Wide."}
+ else if(k==="board"){rp9Tog("t-present",true);applyCalm(true);m="Quick set-up: on the board. Present and Calmer motion are on."}
+ else return;
+ rp9Sync();try{menuCur9()}catch(e){}requestAnimationFrame(fitDisp);announce(m)}
+document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;
+ if(t.closest("[data-rp9-close]")){const pn=document.getElementById("display-panel"),b=document.getElementById("t-display");pn.hidden=true;b.setAttribute("aria-expanded","false");b.focus();return}
+ const p=t.closest("[data-rp9]");if(p){rp9Preset(p.dataset.rp9);return}
+ const x=t.closest("[data-rp9t]");if(x){const r=document.getElementById(x.dataset.rp9t);if(r&&r.onclick)r.onclick.call(r);rp9Sync();try{menuCur9()}catch(e){}requestAnimationFrame(fitDisp);return}
+ if(t.closest("#t-display"))rp9Sync()});
+/* Escape closes the panel and puts focus back on its button, also from a control inside the panel */
+document.addEventListener("keydown",ev=>{if(ev.key!=="Escape")return;const pn=document.getElementById("display-panel"),b=document.getElementById("t-display");
+ if(!pn||pn.hidden||document.querySelector("dialog[open]"))return;
+ const a=document.activeElement;if(!(pn.contains(a)||a===b))return;
+ pn.hidden=true;b.setAttribute("aria-expanded","false");b.focus();ev.stopPropagation()},true);
+/* ================= FIRST READING (spoiler-safe mode) ================= */
+/* Keys: lf9-first ("1" on, "0" off; not written at start-up) and lf9-reach (the furthest scene reached, e.g. "2.2").
+   The core builders call these helpers where they would otherwise show a later scene, so nothing is drawn and then removed.
+   Helpers are function declarations (hoisted) and the state sits behind fr9S(), never a top-level const or let:
+   core render code calls them, and a const would throw if anything rendered before this file ran.
+   Nothing here is stored except the two keys. A "Show it anyway" lasts for this visit only (fr9S().show). */
+function fr9S(){return fr9S.s||(fr9S.s={show:{},all:{},keep:{}})}
+function frOn(){return lsGet("lf9-first")==="1"}
+/* the furthest scene reached, as an index into PLAY: lf9-reach, else the last scene opened (lf-read), else 1.1 */
+function frAt(){let i=SCI[lsGet("lf9-reach")];if(i==null)i=SCI[lsGet("lf-read")];return i==null?0:i}
+/* First reading is on and part of the play is still unread: the covers over whole-play pages apply only then */
+function frMore(){return frOn()&&frAt()<PLAY.length-1}
+function frSiOk(si){return !frOn()||si<=frAt()}
+/* an event counts as reached only when the last scene it covers is reached (as limSc does) */
+function frEvOk(e){if(!frOn())return true;const i=SCI[e.sc.split("–").pop()];return i==null||i<=frAt()}
+function frIdOk(id){return frEvOk(byId(id))}
+function frActDone(a){if(!frOn())return true;let last=-1;PLAY.forEach((s,i)=>{if(s.a===a)last=i});return last<=frAt()}
+function frActStarted(a){return PLAY.findIndex(s=>s.a===a)<=frAt()}
+/* what an act's name shows: the name once the act is finished, never before */
+function frActLab(a){return frActDone(a.n)?a.name:frActStarted(a.n)?"In progress":"Not read yet"}
+function frEvTitle(e){return frEvOk(e)?e.title:"Not read yet"}
+function frTrace(t){return Object.assign({},t,{steps:t.steps.filter(s=>frIdOk(s.e)),hid:t.steps.filter(s=>!frIdOk(s.e)).length})}
+/* a scene number cited in a label, such as "(1.3, 4.1)": the furthest one, as an index, or -1 */
+function frCited(label){let m=/Takes the crown/.test(label)?PLAY.length-1:-1;(String(label).match(/\b[1-5]\.[1-9]\b/g)||[]).forEach(x=>{if(SCI[x]!=null&&SCI[x]>m)m=SCI[x]});return m}
+function frSet(si){si=Math.max(0,Math.min(PLAY.length-1,si));lsSet("lf9-reach",PLAY[si].id);fr9S().all={}}
+/* opening the scene straight after the last one reached moves the reach on; a bigger jump does not (frJumpBar asks) */
+function frRead(si){if(frRead.last===si)return;frRead.last=si;if(frOn()&&si===frAt()+1)frSet(si)}
+function frReadOn(){const n=frAt()+1;return n<PLAY.length?'<button type="button" class="btn red" data-sgo="readsc:'+PLAY[n].id+'">Read on: '+PLAY[n].id+'</button>':""}
+/* text and a Show it anyway button over content that is in the page but hidden (hidden, never blurred: blurred text still reaches screen readers) */
+function frCover(html,label,key,extra,attr){if(fr9S().show[key])return html;
+ return '<div class="fr9-cv"'+(attr?" "+attr:"")+'><div class="fr9-top"><p>'+esc(label)+'</p><div class="fr9-btns">'+(extra||"")+'<button type="button" class="btn" data-fr9show="'+esc(key)+'">Show it anyway</button></div></div><div class="fr9-in" hidden>'+html+'</div></div>'}
+/* the bar in the Play when a scene is opened beyond the next one: one stray tap must not unlock the play */
+function frJumpBar(si){if(!frOn()||si<=frAt()||fr9S().keep[si])return"";const at=PLAY[frAt()].id,to=PLAY[si].id;
+ return '<div class="fr9-jump" role="group" aria-label="You have jumped ahead"><p>You have jumped ahead to '+to+'. You had read up to '+at+'.</p><div class="q-actions"><button type="button" class="btn red" data-fr9count="'+si+'">Count '+to+' as read</button><button type="button" class="btn" data-fr9keep="'+si+'">Keep '+at+'</button></div></div>'}
+/* the thread's scene nodes and act names, kept neutral for what is not reached (the thread is built once, so it is updated in place) */
+function frThread(){const th=document.getElementById("thread");if(!th)return;
+ th.querySelectorAll(".node").forEach(n=>{const e=EV[+n.dataset.i];if(!e)return;const t=frEvTitle(e);n.setAttribute("aria-label","Scene "+e.sc+": "+(t==="Not read yet"?"not read yet":t));const tip=n.querySelector(".tip");if(tip)tip.textContent=t});
+ th.querySelectorAll(".act-lab").forEach(l=>{const a=ACTS[+l.dataset.act-1];if(!a)return;const b=l.querySelector("b");if(b)b.nextSibling&&(b.nextSibling.nodeValue=frActDone(a.n)?a.name:"")})}
+/* search: which scene does a result belong to? null when it is not tied to one */
+function frItemOk(it){if(!frOn())return true;const a=String(it.a||""),p=a.split(":");let si=null;
+ if(it.L)si=it.L.si;else if(p[0]==="read")si=+p[1];else if(p[0]==="go"){const e=EV[+p[1]];return !e||frEvOk(e)}
+ else if(p[0]==="extract"){const x=EXTRACTS.find(x=>x.id===+p[1]);si=x&&SCI[x.sc]!=null?SCI[x.sc]:null}
+ else if(p[0]==="explode"){const i=SCI[String(xSc(p[1])).split("–").pop()];return i==null||i<=frAt()}
+ return si==null||si<=frAt()}
+/* the panel: the toggle, and "I have read up to" while it is on */
+function fr9Sync(){const b=document.querySelector("[data-fr9=toggle]"),w=document.getElementById("fr9-atw"),s=document.getElementById("fr9-at");if(!b||!w||!s)return;
+ const on=frOn();b.setAttribute("aria-pressed",on?"true":"false");w.hidden=!on;
+ if(!s.options.length)s.innerHTML=PLAY.map(p=>'<option value="'+p.id+'">Act '+p.a+', Scene '+p.s+'</option>').join("");
+ s.value=PLAY[frAt()].id}
+function frRefresh(){fr9S().all={};renderAll(false);fr9Sync();try{menuCur9()}catch(e){}requestAnimationFrame(fitDisp)}
+function fr9Set(on){if(on===frOn())return;fr9S.s=null;if(on){lsSet("lf9-first","1");lsSet("lf9-reach",PLAY[frAt()].id)}else lsSet("lf9-first","0");frRefresh()}
+document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;let b;
+ if((b=t.closest("[data-fr9show]"))){const cv=b.closest(".fr9-cv"),c=cv&&cv.querySelector(":scope > .fr9-in");if(!c)return;
+  fr9S().show[b.dataset.fr9show]=1;cv.querySelector(":scope > .fr9-top").hidden=true;c.hidden=false;
+  const f=c.querySelector("#leaf-title,#pp-name,h2,h3,h4")||c;if(!f.hasAttribute("tabindex"))f.setAttribute("tabindex","-1");try{f.focus()}catch(e){}return}
+ if((b=t.closest("[data-fr9count]"))){frSet(+b.dataset.fr9count);renderAll(false);fr9Sync();const h=$("#rd-title");if(h)try{h.focus({preventScroll:true})}catch(e){}return}
+ if((b=t.closest("[data-fr9keep]"))){fr9S().keep[+b.dataset.fr9keep]=1;renderAll(false);const h=$("#rd-title");if(h)try{h.focus({preventScroll:true})}catch(e){}return}
+ if((b=t.closest("[data-fr9all]"))){const k=b.dataset.fr9all;fr9S().all[k]=1;if(k==="search")renderSearch();else if(k==="qb")renderQBResults();else renderAll(false);return}
+ if(t.closest("[data-fr9=toggle]")){fr9Set(!frOn());return}
+},true);
+document.addEventListener("change",ev=>{if(ev.target.id!=="fr9-at")return;const si=SCI[ev.target.value];if(si==null)return;frSet(si);renderAll(false);fr9Sync()});
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
-   Entry points carry data-sw-open: the bookplate (stage9.js, bind9), the Display panel, How to use.
+   Entry points carry data-sw-open: the bookplate (stage9.js, bind9), the Settings panel (Reading preferences), How to use.
    Clicks: data-sw="…" and data-sw-open; radios: data-swr. Keys of its own: lf-ver (savedwork-version.js),
    lf-sw-undo (the safety copy of the last import) and lf-sw-return (read once, after a reload). */
 const SW_FORMAT=1,SW_APP="hereafter",SW_MAXFILE=5e6,SW_MAXKEYS=5000,SW_MAXVAL=2e6;
@@ -11358,8 +11498,8 @@ const SW_EXACT={
  "lf-best":["scores","hi"],"lf-bz":["scores","hi"],"lf3-equiv-best":["scores","hi"],"lf3-moreless-best":["scores","hi"],
  "lf3-layon-best":["scores","lo"],"lf8-gw-best":["scores","lo"],"lf4-cxbest":["scores","objmax"],
  "lf-eggs":["secrets","set"],"lf-props":["secrets","set"],"lf3-fam":["secrets","set"],"lf-witch":["secrets","flag"],"lf5-cq":["secrets","text"],
- "lf9-soon":["notes","text"],"lf3-clf":["class","text"],"lf3-clim":["class","text"],"lf3-dnt":["class","text"],"lf3-names":["class","text"]};
-const SW_SETTINGS=new Set(["lf-size","lf-calm","lf-candle","lf-ov","lf-ov-a","lf-spacing","lf-contrast","lf-clear","lf-ruler","lf-witch-on","lf-depth","lf-year","lf-rgl","lf-rcol","lf-kfocus","lf-last","lf-read","lf5-hs","lf6-rs","lf6-lv","lf9-ko","lf9-ribbon","lf4-cxsub","lf4-cxmode","lf4-cxcur","lf4-cxgame","lf8-tool","lf7-on","lf7-last","lf7-aim","lf7-tier","lf7-help","lf7-x","lf7-focus","lf7-round","lf7-plan"]);
+ "lf9-soon":["notes","text"],"lf9-reach":["ticks","hi"],"lf3-clf":["class","text"],"lf3-clim":["class","text"],"lf3-dnt":["class","text"],"lf3-names":["class","text"]};
+const SW_SETTINGS=new Set(["lf-size","lf-calm","lf-candle","lf-ov","lf-ov-a","lf-spacing","lf-contrast","lf-clear","lf-ruler","lf-witch-on","lf-depth","lf-year","lf-rgl","lf-rcol","lf-kfocus","lf-last","lf-read","lf5-hs","lf6-rs","lf6-lv","lf9-ko","lf9-ribbon","lf9-first","lf4-cxsub","lf4-cxmode","lf4-cxcur","lf4-cxgame","lf8-tool","lf7-on","lf7-last","lf7-aim","lf7-tier","lf7-help","lf7-x","lf7-focus","lf7-round","lf7-plan"]);
 const SW_PAT=[
  [/^lf-x-.*-ck\d+$/,"ticks","flag"],[/^lf-aock-/,"ticks","flag"],[/^lf8-pb-/,"ticks","flag"],
  [/^lf-x-/,"notes","text"],[/^lf-plan-/,"notes","text"],[/^lf-dec-/,"notes","text"],[/^lf4-cxw-/,"notes","text"],[/^lf7-n-/,"notes","text"],[/^lf8-fixta-/,"notes","text"],
@@ -11517,7 +11657,7 @@ function swReload(m,n){try{localStorage.setItem("lf-sw-return",JSON.stringify({a
 
 /* ---------- the dialogue ---------- */
 const SW_LENS={m:"Meaning",i:"Imagery",f:"Feeling",a:"Writer’s aims",l:"Link",solo:"On your own"};
-const SW_NAMES={"lf-size":"Text size","lf-calm":"Calmer motion","lf-candle":"Candlelight","lf-ov":"Colour overlay","lf-ov-a":"Overlay strength","lf-spacing":"Line and letter spacing","lf-contrast":"High contrast","lf-clear":"Clear reading","lf-ruler":"Reading ruler","lf-witch-on":"Witching hour","lf-depth":"Read at","lf-year":"Class (Year 9 or GCSE)","lf-rgl":"Play: how glosses show","lf-rcol":"Play: speaker colours","lf-kfocus":"Organiser: test focus","lf-last":"Last timeline page","lf-read":"Last scene read","lf9-ribbon":"Your ribbon","lf9-ko":"Organiser: open sections","lf5-hs":"Title page: open sections","lf6-rs":"Resources: open shelves","lf6-lv":"Resources: level","lf4-cxsub":"Context: part","lf4-cxmode":"Context: one card or all","lf4-cxcur":"Context: card","lf4-cxgame":"Context: game","lf8-tool":"Workshop: tool","lf7-on":"Step by step: on or off","lf7-last":"Step by step: where you were","lf7-aim":"Step by step: your target grade","lf7-tier":"Step by step: Show","lf7-help":"Step by step: help","lf7-x":"Step by step: extract","lf7-focus":"Step by step: paragraph focus","lf7-round":"Step by step: round","lf7-plan":"Step by step: plan","lf5-cq":"Which character art thou?","lf3-names":"Classroom: class list","lf9-soon":"Test soon: your note for next time","lf3-clf":"Classroom: filters","lf3-clim":"Classroom: read up to","lf3-dnt":"Classroom: Do Now type"};
+const SW_NAMES={"lf-size":"Text size","lf-calm":"Calmer motion","lf-candle":"Candlelight","lf-ov":"Colour overlay","lf-ov-a":"Overlay strength","lf-spacing":"Line and letter spacing","lf-contrast":"High contrast","lf-clear":"Clear reading","lf-ruler":"Reading ruler","lf-witch-on":"Witching hour","lf-depth":"Read at","lf-year":"Class (Year 9 or GCSE)","lf-rgl":"Play: how glosses show","lf-rcol":"Play: speaker colours","lf-kfocus":"Organiser: test focus","lf-last":"Last timeline page","lf-read":"Last scene read","lf9-ribbon":"Your ribbon","lf9-ko":"Organiser: open sections","lf5-hs":"Title page: open sections","lf6-rs":"Resources: open shelves","lf6-lv":"Resources: level","lf4-cxsub":"Context: part","lf4-cxmode":"Context: one card or all","lf4-cxcur":"Context: card","lf4-cxgame":"Context: game","lf8-tool":"Workshop: tool","lf7-on":"Step by step: on or off","lf7-last":"Step by step: where you were","lf7-aim":"Step by step: your target grade","lf7-tier":"Step by step: Show","lf7-help":"Step by step: help","lf7-x":"Step by step: extract","lf7-focus":"Step by step: paragraph focus","lf7-round":"Step by step: round","lf7-plan":"Step by step: plan","lf5-cq":"Which character art thou?","lf3-names":"Classroom: class list","lf9-soon":"Test soon: your note for next time","lf9-first":"First reading (no spoilers)","lf9-reach":"First reading: read up to","lf3-clf":"Classroom: filters","lf3-clim":"Classroom: read up to","lf3-dnt":"Classroom: Do Now type"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k){if(SW_NAMES[k])return SW_NAMES[k];let m;
  if((m=k.match(/^lf-x-(\d+)-/))){const x=EXTRACTS.find(e=>String(e.id)===m[1]);const f=/-essay$/.test(k)?"your essay":/-thesis$/.test(k)?"your argument":/-q\d+$/.test(k)?"quotation note":"lens note";return "Extract practice · "+(x?swShort(x.t,40):"extract "+m[1])+" · "+f}
@@ -11593,7 +11733,7 @@ function swWarn(){const w=$("#sw-warn");if(!w||SWS.warnHidden||!w.hidden)return;
  w.hidden=false}
 
 /* ---------- wiring ---------- */
-HOWTO.push(["Keep your work safe.","Your ticks, notes, saved quotations and scores stay in this browser, at this web address only. <em>Save or move my work</em> (on the title page, and under <em>Display</em>) saves them all to one file, so you can bring them back here or onto another computer. <button type=\"button\" class=\"small-btn\" data-sw-open>Save or move my work</button>"]);
+HOWTO.push(["Keep your work safe.","Your ticks, notes, saved quotations and scores stay in this browser, at this web address only. <em>Save or move my work</em> (on the title page, and under <em>Settings</em>) saves them all to one file, so you can bring them back here or onto another computer. <button type=\"button\" class=\"small-btn\" data-sw-open>Save or move my work</button>"]);
 {const g=HT5.find(x=>x[0]==="Start here");if(g)g[1].push("Keep your work safe")}
 document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;
  const o=t.closest("[data-sw-open]");if(o){ev.preventDefault();swOpen(o);return}

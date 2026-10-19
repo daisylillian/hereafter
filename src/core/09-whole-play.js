@@ -70,7 +70,7 @@ function sceneStats(si){const L=LBS[si];const words=L.reduce((a,x)=>a+x.w,0);con
  const by={};L.forEach(x=>{if(x.sp==="all")return;by[x.sp]=(by[x.sp]||0)+x.w});return {words,verse:vs,proseW:pw,by:Object.entries(by).sort((a,b)=>b[1]-a[1])}}
 function readHead(){return '<div class="arc-top"><div><h2>Every line, glossed.</h2><p>All '+PLAY.length+' scenes with glosses. Tap an underlined word for its meaning. Tap a line to copy it, hear it, explode it or turn it into an exam extract.</p></div></div>'}
 function sceneIndex(){const mm=R.motif?motMap()[MOT.findIndex(m=>m.id===R.motif)]:null,mx=mm?Math.max(1,...mm):1;
- return '<nav class="rd-index" aria-label="Scenes">'+ACTS.map(a=>'<div class="rd-act"><span class="rd-actn">'+a.r+'</span><div class="rd-scs">'+PLAY.map((s,si)=>s.a!==a.n?"":'<button type="button" class="rd-sc'+(si===R.si?" on":"")+'" data-rsc="'+si+'" title="'+esc(s.id+" · "+s.t)+'"'+(si===R.si?' aria-current="true"':"")+'>'+s.s+(mm?'<i style="--h:'+(mm[si]/mx*100).toFixed(0)+'%" aria-hidden="true"></i>':"")+'</button>').join("")+'</div></div>').join("")+'</nav>'}
+ return '<nav class="rd-index" aria-label="Scenes">'+ACTS.map(a=>'<div class="rd-act"><span class="rd-actn">'+a.r+'</span><div class="rd-scs">'+PLAY.map((s,si)=>s.a!==a.n?"":'<button type="button" class="rd-sc'+(si===R.si?" on":"")+'" data-rsc="'+si+'" title="'+esc(s.id+" · "+(frSiOk(si)||si===R.si?s.t:"Not read yet"))+'"'+(si===R.si?' aria-current="true"':"")+'>'+s.s+(mm?'<i style="--h:'+(mm[si]/mx*100).toFixed(0)+'%" aria-hidden="true"></i>':"")+'</button>').join("")+'</div></div>').join("")+'</nav>'}
 function readTools(s){const sps=[...new Set(LBS[R.si].filter(x=>x.sp!=="all").map(x=>x.sp))];
  const tts="speechSynthesis" in window;
  return '<div class="rd-tools" role="group" aria-label="Reading tools">'+
@@ -83,8 +83,8 @@ function readTools(s){const sps=[...new Set(LBS[R.si].filter(x=>x.sp!=="all").ma
  '</div>'}
 function renderRead(){
  try{syncBarH()}catch(e){}
- const s=PLAY[R.si];markScene(s.id);if(GSI!==R.si){GSC=glossSpans(s);GSI=R.si}
- const show=numShow(s),st=sceneStats(R.si),evs=evsForScene(s.id),xs=EXTRACTS.filter(x=>x.sc===s.id&&x.id<900);
+ const s=PLAY[R.si];markScene(s.id);frRead(R.si);if(GSI!==R.si){GSC=glossSpans(s);GSI=R.si}
+ const show=numShow(s),st=sceneStats(R.si),evs=evsForScene(s.id).filter(frEvOk),xs=EXTRACTS.filter(x=>x.sc===s.id&&x.id<900);
  let sp="all",html="";const cueRows=new Set(),cueCues=new Set();
  if(R.cue){let lastOther=-1;s.r.forEach((r,ri)=>{if(r[0]==="s"){sp=spKey(r[1],s.id)}else if(r[0]==="v"||r[0]==="p"){if(sp===R.cue){cueRows.add(ri);if(lastOther>=0)cueCues.add(lastOther);lastOther=-1}else lastOther=ri}});sp="all"}
  const selA=R.sel?Math.min(R.sel.a,R.sel.b):-1,selB=R.sel?Math.max(R.sel.a,R.sel.b):-1;
@@ -100,13 +100,13 @@ function renderRead(){
  const glist=R.gloss==="margin"?'<div class="rd-gl"><p class="lab">Glossary · '+s.g.length+' entries</p><dl>'+s.g.map((g,gi)=>'<div data-glist="'+gi+'"><dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd></div>').join("")+'</dl></div>':"";
  const cueN=cueRows.size,cueDone=[...cueRows].filter(ri=>R.cueShown.has(ri)).length;R.cueTotal=cueN;
  $("#read-body").innerHTML=readHead()+sceneIndex()+
- '<div class="rd-wrap"><article class="rd-page" aria-labelledby="rd-title">'+
-  '<header class="rd-top"><div><p class="lat">'+esc("Act "+ACTS[s.a-1].r+" · Scene "+s.s)+'</p><h3 id="rd-title" tabindex="-1">'+esc(s.t)+'</h3><p class="rd-sum">'+esc(s.sum)+'</p></div><div class="leafglyph" data-egg="'+scGlyph(s.id)+'">'+G(scGlyph(s.id))+'</div></header>'+vigHTML(s.id,"read")+(s.id==="5.1"?'<button type="button" class="spot" data-spot aria-label="A spot of blood on the page. Rub it out."></button>':"")+
+ '<div class="rd-wrap"><article class="rd-page" aria-labelledby="rd-title">'+frJumpBar(R.si)+
+  '<header class="rd-top"><div><p class="lat">'+esc("Act "+ACTS[s.a-1].r+" · Scene "+s.s)+'</p><h3 id="rd-title" tabindex="-1">'+esc(s.t)+'</h3>'+(frOn()?'<details class="rd-sum fr9-sum"><summary>What happens in this scene</summary><p>'+esc(s.sum)+'</p></details>':'<p class="rd-sum">'+esc(s.sum)+'</p>')+'</div><div class="leafglyph" data-egg="'+scGlyph(s.id)+'">'+G(scGlyph(s.id))+'</div></header>'+vigHTML(s.id,"read")+(s.id==="5.1"?'<button type="button" class="spot" data-spot aria-label="A spot of blood on the page. Rub it out."></button>':"")+
   readTools(s)+
   (R.cue?'<div class="cue-bar"><p><b>'+esc(SPNAME[R.cue]||R.cue)+'</b>: '+cueDone+' of '+cueN+' lines revealed. Say each line aloud from its cue, then check.</p><div class="q-actions"><button type="button" class="btn red" data-cue-next>Reveal the next line</button><button type="button" class="btn" data-cue-all>Show all</button><button type="button" class="btn" data-cue-reset>Hide all again</button></div></div>':'')+
   '<div class="rd-where" aria-hidden="true"><p></p></div>'+
   '<div class="rd-text'+(R.colour?" colour":"")+(R.gloss==="off"?" nogl":"")+'" id="rd-text">'+html+'</div>'+
-  '<nav class="rd-turn" aria-label="Previous and next scene">'+(pv?'<button type="button" class="btn" data-rsc="'+(R.si-1)+'">← '+pv.id+' · '+esc(pv.t)+'</button>':'<span></span>')+(nx?'<button type="button" class="btn red" data-rsc="'+(R.si+1)+'">'+nx.id+' · '+esc(nx.t)+' →</button>':'<button type="button" class="btn" data-view-go="home">The end. Back to the title page</button>')+'</nav>'+
+  '<nav class="rd-turn" aria-label="Previous and next scene">'+(pv?'<button type="button" class="btn" data-rsc="'+(R.si-1)+'">← '+pv.id+(frSiOk(R.si-1)?' · '+esc(pv.t):'')+'</button>':'<span></span>')+(nx?'<button type="button" class="btn red" data-rsc="'+(R.si+1)+'">'+(frOn()&&!frSiOk(R.si+1)?'Next: '+nx.id:nx.id+' · '+esc(nx.t))+' →</button>':'<button type="button" class="btn" data-view-go="home">The end. Back to the title page</button>')+'</nav>'+
  '</article><aside class="rd-side">'+
   '<div class="note"><h4>'+esc(s.lk)+' lens</h4><p>'+esc(s.lens)+'</p></div>'+
   (evs.length?'<div class="rd-links"><p class="lab">On the timeline</p>'+evs.map(e=>'<button type="button" class="sclink" data-openev="'+e.id+'">'+G(e.glyph)+'<span><b>'+e.sc+' · '+esc(e.title)+'</b><span>'+esc(e.short)+'</span></span></button>').join("")+'</div>':"")+
