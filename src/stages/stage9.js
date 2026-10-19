@@ -171,7 +171,9 @@ function lay9(){const m=mark9();
  const isNew=!m;lsSet("lf9-ribbon",JSON.stringify({h:location.hash,l:place9(),y:Math.round(scrollY)}));ribbon9();kept9("Kept: "+place9());
  if(isNew)egg("ribbon","book","The yellow leaf","<blockquote>my way of life / Is fallen into the sere, the yellow leaf</blockquote><p>Macbeth, 5.3: his life is a leaf turning brown. Yours is marked. The bookplate on the title page will take you back to it.</p>")}
 /* back to the ribbon: open its address, then scroll once that page has drawn and is tall enough (checked each frame, for up to 3 s; a pupil's own scroll or key press stops it) */
-function back9(){const m=mark9();if(!m)return;const y=+m.y||0,t0=performance.now();let routed=true,tv=null;
+function back9(){back9go(mark9())}
+/* the return itself, for any {h,y}: the ribbon's mark, or a crumb of Your trail (stage 11) */
+function back9go(m){if(!m)return;const y=+m.y||0,t0=performance.now();let routed=true,tv=null;
  if(m.h&&location.hash!==m.h){routed=false;addEventListener("hashchange",()=>{routed=true},{once:true});location.hash=m.h}   /* init.js routes it on hashchange */
  else{if(!m.h){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}routeHash()}   /* the same address (or an empty one): route it here */
  let last=-1,still=0,gave=false;const KEYS=["wheel","touchstart","keydown","pointerdown"],stop=()=>{gave=true},off=()=>KEYS.forEach(t=>removeEventListener(t,stop));KEYS.forEach(t=>addEventListener(t,stop,{passive:true}));

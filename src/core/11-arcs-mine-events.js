@@ -107,7 +107,7 @@ document.addEventListener("click",ev=>{const t=ev.target;
  const wg=t.closest("[data-wg]");if(wg){ev.stopImmediatePropagation();const q=WG.q;WG.picked=+wg.dataset.wg;const gs=wgS(WG.kind);gs.n++;if(q.opts[WG.picked]===q.ans){gs.score++;gs.streak++;gs.best=Math.max(gs.best,gs.streak);lsSet("lf-wgbest-"+WG.kind,gs.best)}else gs.streak=0;renderWG();return}
  if(t.closest("[data-wg-next]")){ev.stopImmediatePropagation();wgNew();renderWG();return}
  const whs=t.closest("[data-whs]");if(whs){ev.stopImmediatePropagation();QV.scope=whs.dataset.whs;renderHunt(true);return}
- const mr=t.closest("[data-mine-read]");if(mr){ev.stopImmediatePropagation();const x=getMine()[+mr.dataset.mineRead];if(x){window.scrollTo({top:0});readTo(x.sc,0,x.t.split(" / ")[0])}return}
+ const mr=t.closest("[data-mine-read]");if(mr){ev.stopImmediatePropagation();const x=getMine()[+mr.dataset.mineRead];if(x)qipGo(x.t,qipMineSis(x),x.sp);return}
  const me=t.closest("[data-mine-exp]");if(me){ev.stopImmediatePropagation();const x=getMine()[+me.dataset.mineExp];if(x)explodeOwn(x.t,x.sp+" · "+x.ref);return}
  const md=t.closest("[data-mine-del]");if(md){ev.stopImmediatePropagation();const M=getMine();M.splice(+md.dataset.mineDel,1);setMine(M);renderMine();return}
  if(t.closest("[data-cold-new]")){ev.stopImmediatePropagation();clCold();renderCL();return}

@@ -1,4 +1,4 @@
-# Hereafter: hand-off (current to version 69, 19 Oct 2026; 69 is live (published 19 Oct))
+# Hereafter: hand-off (current to version 70, 19 Oct 2026; 70 is live (published 19 Oct, after Daisy's go-ahead))
 
 This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bindery" of 11 Oct, and the repository note of 15 Oct). Newest changes come first; the reference sections follow.
 
@@ -11,6 +11,19 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 **Status:** Hereafter has been trialled with a class (an independent Year 11 cover lesson, mixed attainment, projected grades 4–8). It works well, and the next round is improvement, not a rebuild. It will move to the school website; until then the artifact link is its home. The department, the head of department and the senior team have received it well. The HoD has asked for *An Inspector Calls* and poetry editions.
 
 ---
+
+## 19 Oct 2026: Read it in the play and Your trail (Phase 5; version 70, live 19 Oct)
+Two commits, `0e7059b` and `f361310`. Published to the test link, then live on 19 Oct 2026 after Daisy's go-ahead (downloads permission unchanged). No new saved-work keys. One new session key, `lf10-trail`, which is not saved work.
+1. **Read it in the play (`src/stages/stage11.js`).** Each quotation bank card has a **Read it in the play** button (`button[data-qip]`, between Explode and Open scene). It opens the Play tab at the line the quotation starts in, flashed and focused like a search result. My quotations' existing "Read it in the play" uses the same resolver. `qipFind(text, sis, sp)` tries `qLine` first, then a whole-word match of the opening words in those scenes, else the top of the first scene; `qipGo` opens it through `sGo("read:si:ri")`, or says "Couldn’t find that line in the play." when no scene is known. Search results already did this, so they are unchanged. A selection toolbar outside the reader was judged unnecessary: a button per card does the job.
+2. **Your trail (`#tr11`).** A row under the toolbar at the top of `<main>`, after `#sw-warn` (`tr11Nav`, `tr11Render`, styles in `src/styles/19-trail.css`). It lists up to six places visited in this tab, newest on the right. Labels come from `tr11Lab`: Play 1.4, Timeline 1.3–1.4, thread names, people, tool names, never scene or event titles. Tapping a crumb goes back at the same scroll position through `tr11Go`, which calls `back9go`, the ribbon's return. Revisiting moves the marker; a new place goes at the end, and the oldest drops off past six. The next or previous scene, a neighbouring event or another tool on the same page updates the current crumb in place (`sameStop11`). Clear empties the trail.
+   - **Recording.** A `setView` wrapper and a rAF-debounced MutationObserver on `#main` call `tr11Soon()` (which runs `tr11Sync`). The observer ignores changes inside `#tr11`. The scroll position of the current place is saved on scroll, debounced by 500 ms.
+   - **Hidden** on the Title page (`home`), Step by step (`steps`), in Present and in print, and with fewer than two places. In Year 9 it hides crumbs for hidden tabs. In First reading it hides crumbs for scenes or events beyond the reach (`frSiOk`, `frEvOk`), except the current one.
+   - **Phones (640px and below, `TR11MQ`).** The last three crumbs and a "+N earlier" button (`data-tr11-more`). A scroll back up to the Menu does not overwrite the saved place (the check against `#s9-mb`).
+   - **Storage.** `lf10-trail` in sessionStorage, shaped `{c:[crumbs], i:index}`. `tr11Load` rejects anything malformed, and a crumb's address must match its own fields (`tr11H`). It is per tab and is not in the saved-work rules; a comment in `src/features/savedwork.js` says so.
+3. **Retrace your steps.** A How to use entry in the Start here group (`HOWTO`, placed after "Find anything" in `HT5`).
+4. **Ribbon (`src/stages/stage9.js`).** `back9` now calls a new `back9go(m)` with the ribbon's address (`m.h`, `m.y`). The trail uses the same function, so both go back in the same way. The ribbon's behaviour is unchanged.
+5. **Checks.** J15 (Read it in the play) and J16 (Your trail), each at 1280px and 390px, in `tools/check-journeys.mjs`. Journeys now 39 of 39.
+6. **Map.** `src/stages/stage11.js` (after `stage10.js`, before `init.js`) and `src/styles/19-trail.css`. The Phase 5 items "Open in play outside the reader" and "Research trail" are ticked in `docs/ROADMAP.md`.
 
 ## 19 Oct 2026: saving and Find and fix fixes (version 69; live, published 19 Oct)
 The outside review's five items plus the check-tooling item, as eight commits (`c536330` to `44318a5`). Published live on 19 Oct 2026 after Daisy's go-ahead. No new storage keys; one new field `o` inside the reserved `lf-sw-return` value.
@@ -234,6 +247,9 @@ If a write fails part-way, the import is rolled back from the safety copy.
 | `src/stages/stage7.js` | 9550–10386 | Stage 7: Step by step |
 | `src/stages/stage8.js` | 10387–10879 | Stage 8: Workshop, Hidden fours, Guess who? |
 | `src/stages/stage9.js` | 10880–11084 | Stage 9: the Bindery |
+| `src/stages/stage10.js` | (after stage 9) | Stage 10: Act for what you select |
+| `src/stages/stage11.js` | (new, after stage 10) | Stage 11: Read it in the play, and Your trail (`#tr11`) |
+| `src/styles/19-trail.css` | (new) | Your trail styles |
 | `src/init.js` | 11085–11136 | INIT: start-up, routing, the IIFE's closing `})();` |
 | `src/styles/14-savedwork.css` | (new, after the 1.54 numbering) | Saved work styles (Phase 3) |
 | `src/styles/16-soon.css` | (new) | Test soon styles (Phase 5) |
@@ -311,7 +327,7 @@ The three rows above were added in Phase 3, so they have no line numbers in the 
 - **Title spread above 980px:** Commonplace's proportions (board 0.86 to leaf 1.14, a 56px spine, a bookplate up to 400px), with a sticky, slightly tilted bookplate.
 - **Less scrolling (v18.3):** the home sections and Resources shelves start closed (`HS5` and `RS6OPEN` defaults are 0, but saved choices win). The organiser sections fold (`lf9-ko`). The quotation bank shows 12 quotations, then "Show all 74 quotations". "In their own words" shows 6 per character. At 390px, the home page went from 14.9 to 7.1 screenfuls and the organiser from 19.4 to 3.5.
 - **Earlier fixes:** a clipped Display panel, the initials, duplicate eyebrows, the Latin scene line, animated art drawn outside the filter, a slow crown animation (the SVG-filter grain was replaced), organiser card columns and tab dividers.
-- **Code:** CSS is in `<style id="s9css">` before `<header class="bar">`. The JS block `STAGE 9 · THE BINDERY` sits before INIT. A rAF-debounced MutationObserver on `#main` runs `ini9` (initials), `ko9` (organiser folds) and `qb9` (the "show all" lists). Other pieces are `bind9`, `frey9`, the `stopEgg` override, `ribbon9` / `lay9` / `back9`, `menu9` / `menuCur9` / `menuOpen9` (the phone menu; `tabs9` has gone), the `setDepth` wrapper and `EGGS.push`. Desktop title-spread rules are in `@media (min-width:981px)` just before `/* ---------- the catalogue ---------- */`.
+- **Code:** CSS is in `<style id="s9css">` before `<header class="bar">`. The JS block `STAGE 9 · THE BINDERY` sits before INIT. A rAF-debounced MutationObserver on `#main` runs `ini9` (initials), `ko9` (organiser folds) and `qb9` (the "show all" lists). Other pieces are `bind9`, `frey9`, the `stopEgg` override, `ribbon9` / `lay9` / `back9` (which calls `back9go(m)`, also used by Your trail), `menu9` / `menuCur9` / `menuOpen9` (the phone menu; `tabs9` has gone), the `setDepth` wrapper and `EGGS.push`. Desktop title-spread rules are in `@media (min-width:981px)` just before `/* ---------- the catalogue ---------- */`.
 
 ---
 
