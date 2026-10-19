@@ -382,6 +382,47 @@ console.log("18b. Find and fix does not reward flagging every sentence");
   const g = await page.evaluate(() => ({ got: localStorage.getItem("lf8-fix-lady"), fb: document.querySelector(".w8fb").textContent }));
   ok(g.got === n + "/" + n && !/your score/.test(g.fb), "a clean run replaces the best (" + g.got + ")");
   ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+console.log("19. My quotations at 200");
+{ const mk = (n, from = 0) => JSON.stringify(Array.from({ length: n }, (_, i) => ({ t: "Line " + (from + i), sp: "X", ref: "1.1", sc: "1.1" })));
+  const saveLine = async page => { await page.click("#rd-text .rl .rt"); await page.waitForSelector('#rd-bar:not([hidden]) [data-rb="save"]'); await page.click('#rd-bar [data-rb="save"]'); await page.waitForTimeout(200); };
+  const mineLen = page => page.evaluate(() => JSON.parse(localStorage.getItem("lf-mine") || "[]").length);
+  { // the import
+    const { ctx, page, errors } = await fresh(); await seed(page, { "lf-mine": mk(195) }); await page.reload(); await page.waitForTimeout(300);
+    const doc = mkDoc({ "lf-mine": mk(10, 1000) });
+    const P = await page.evaluate(doc => { const r = window.__sw.swParse(doc); const p = window.__sw.swPlan(r.F, {}); return { over: p.over, w: JSON.parse(p.writes["lf-mine"]).map(x => x.t) }; }, doc);
+    ok(P.over === 5 && P.w.length === 200 && P.w[0] === "Line 0" && P.w[194] === "Line 194" && P.w[195] === "Line 1000", "a file with 10 new on a device of 195: 5 left out, the device’s 195 first, 200 written (" + P.over + ", " + P.w.length + ")");
+    await openSW(page); await pasteImport(page, doc);
+    ok(/5 saved quotations in the file won’t be added/.test(await page.textContent(".sw-prev")), "the preview says 5 won’t be added");
+    await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(1500);
+    ok(/5 saved quotations from the file didn’t fit/.test(await page.textContent("#s7toast")) && await mineLen(page) === 200, "after the reload the note says 5 didn’t fit, and 200 are kept");
+    ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+  { // an empty device and a file of 205
+    const { ctx, page } = await fresh();
+    const P = await page.evaluate(doc => { const r = window.__sw.swParse(doc); const p = window.__sw.swPlan(r.F, {}); return { over: p.over, n: JSON.parse(p.writes["lf-mine"]).length }; }, mkDoc({ "lf-mine": mk(205) }));
+    ok(P.over === 5 && P.n === 200, "an empty device and a file of 205: 5 left out, 200 written (" + P.over + ", " + P.n + ")"); await ctx.close(); }
+  { // near the limit
+    const { ctx, page } = await fresh(); await seed(page, { "lf-mine": mk(179) }); await page.goto(URL_ + "#read-1.4"); await page.reload(); await page.waitForSelector("#rd-text .rl");
+    await saveLine(page);
+    ok((await page.textContent('#rd-bar [data-rb="save"]')).trim() === "Saved" && await mineLen(page) === 180, "the 180th save works and reads Saved");
+    ok(/180 of 200/.test(await page.textContent("#s7toast")) && !!(await page.$("#s7toast [data-sw-open]")), "and a note says 180 of 200, with Export a copy"); await ctx.close(); }
+  { // full
+    const { ctx, page } = await fresh(); await seed(page, { "lf-mine": mk(200) }); await page.goto(URL_ + "#read-1.4"); await page.reload(); await page.waitForSelector("#rd-text .rl");
+    await saveLine(page);
+    const m = await page.evaluate(() => JSON.parse(localStorage.getItem("lf-mine")));
+    ok((await page.textContent('#rd-bar [data-rb="save"]')).trim() === "Not saved: list full" && m.length === 200 && m[199].t === "Line 199", "at 200 the save is refused and the oldest is kept");
+    ok(/is full/.test(await page.textContent("#s7toast")), "and the note says the list is full");
+    await page.click("#s7toast [data-sw-open]"); await page.waitForSelector("#dlg-sw[open]", { timeout: 3000 }).catch(() => null);
+    ok(await page.evaluate(() => document.getElementById("dlg-sw").open), "Export a copy in the note opens Save or move my work"); await ctx.close(); }
+  { // the My quotations page, and the bank
+    const { ctx, page } = await fresh({ hash: "#quotes" }); await seed(page, { "lf-mine": mk(200) }); await page.reload(); await page.waitForSelector("[data-sv5]");
+    await page.click("[data-sv5]"); await page.waitForTimeout(200);
+    const q = await page.evaluate(() => ({ p: document.querySelector("[data-sv5]").getAttribute("aria-pressed"), n: JSON.parse(localStorage.getItem("lf-mine")).length }));
+    ok(q.p === "false" && q.n === 200, "the quotation bank cannot add a 201st (" + q.p + ", " + q.n + ")");
+    await page.click('[data-qv="mine"]'); await page.waitForSelector(".mine5-cap");
+    ok(/full/.test(await page.textContent(".mine5-cap")) && !!(await page.$(".mine5-cap [data-sw-open]")), "My quotations says it is full, with Export a copy");
+    await page.click("[data-mine-del]"); await page.waitForTimeout(200);
+    ok(/199 of 200/.test(await page.textContent(".mine5-cap")), "after one Remove it says 199 of 200"); await ctx.close(); }
+}
 console.log("20. A Save that fails says so");
 { const { ctx, page, errors } = await fresh({ hash: "#read-1.4" }); await page.waitForSelector("#rd-text .rl");
   await installQuota(page, {}); await page.evaluate(() => window.__qcap(window.__qsize()));

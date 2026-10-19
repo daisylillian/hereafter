@@ -192,9 +192,11 @@ function setMine(M){return lsSet("lf-mine",JSON.stringify(M.slice(0,MINE_MAX)))}
    the same words from the same scene are kept once; a full list refuses a new one rather than dropping an old one.
    Returns "saved", "have", "full" or "fail" (the browser didn't keep it). */
 function mineSave(o){const M=getMine();if(M.some(m=>m.t===o.t&&m.sc===o.sc))return "have";if(M.length>=MINE_MAX)return "full";M.unshift(o);return setMine(M)?"saved":"fail"}
-/* a note after a save: when it failed (and, from item 3, when the list is nearly full or full) */
-function mineNote(r){
+/* a note after a save: when it failed, when the list is full, and from MINE_WARN on how full it is */
+function mineNote(r){const n=getMine().length;
  if(r==="fail")return "Couldn’t save: this browser didn’t keep it, so it isn’t in My quotations.";
+ if(r==="full")return "My quotations is full: it holds "+MINE_MAX+". Remove some you no longer need, then save this one. Export a copy first if you want to keep them all.";
+ if(r==="saved"&&n>=MINE_WARN)return "Saved. You have "+n+" of "+MINE_MAX+" in My quotations. When it is full, new ones can’t be saved, so export a copy and remove any you no longer need.";
  return ""}
 /* what the button says afterwards (back to `back` after a moment), and a note when there is one */
 function mineSaid(r,el,back){const L={saved:"Saved",have:"Already saved",full:"Not saved: list full",fail:"Couldn’t save"};

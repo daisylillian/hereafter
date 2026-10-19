@@ -46,6 +46,9 @@ function swOk(k,v){const t=SW_SHAPE[k]||SW_SHAPE[swRule(k)[1]];if(!t||v==="")ret
 const swArr=s=>{const v=swJ(s);return Array.isArray(v)?v:null};
 const swObj=s=>{const v=swJ(s);return v&&typeof v==="object"&&!Array.isArray(v)?v:null};
 function swNum(s){if(s==null||String(s).trim()==="")return null;const n=+String(s).split("/")[0];return isNaN(n)?null:n}
+/* saved quotations: this device's, then the file's that are new here (same words and reference); not yet cut to MINE_MAX */
+function swMineJoin(h,f){const A=h==null||h===""?[]:swArr(h),B=swArr(f);if(!A||!B)return null;const id=o=>o&&typeof o==="object"?o.t+"|"+o.ref:JSON.stringify(o),seen=new Set(A.map(id)),r=A.slice();
+ B.forEach(o=>{const i=id(o);if(SW_SHAPE.mine[1](o)&&!seen.has(i)){seen.add(i);r.push(o)}});return r}
 /* two different values for one key → the combined value, or null when the pupil must choose */
 function swMerge(kind,h,f,pick){
  if(kind==="flag")return h==="1"||f==="1"?"1":h;
@@ -54,8 +57,7 @@ function swMerge(kind,h,f,pick){
  if(kind==="set"||kind==="days"){const A=swArr(h),B=swArr(f);if(!A||!B)return null;const ok=SW_SHAPE[kind][1],seen=new Set(A.map(x=>JSON.stringify(x))),r=A.slice();
   B.forEach(x=>{const s=JSON.stringify(x);if(ok(x)&&!seen.has(s)){seen.add(s);r.push(x)}});
   return JSON.stringify(kind==="days"?r.filter(x=>typeof x==="number").sort((x,y)=>x-y).slice(-60):r)}
- if(kind==="mine"){const A=swArr(h),B=swArr(f);if(!A||!B)return null;const id=o=>o&&typeof o==="object"?o.t+"|"+o.ref:JSON.stringify(o),seen=new Set(A.map(id)),r=A.slice();
-  B.forEach(o=>{const i=id(o);if(SW_SHAPE.mine[1](o)&&!seen.has(i)){seen.add(i);r.push(o)}});return JSON.stringify(r.slice(0,200))}
+ if(kind==="mine"){const r=swMineJoin(h,f);return r&&swArr(h)?JSON.stringify(r.slice(0,MINE_MAX)):null}
  if(kind==="myx"){const A=swArr(h),B=swArr(f);if(!A||!B)return null;const ids=new Set(A.map(m=>Array.isArray(m)?String(m[3]):"")),lines=new Set(A.map(m=>Array.isArray(m)?m.slice(0,3).join(","):"")),r=A.slice();
   B.forEach(m=>{if(!SW_SHAPE.myx[1](m)||m.length<4)return;const L=m.slice(0,3).join(",");if(ids.has(String(m[3]))||lines.has(L))return;ids.add(String(m[3]));lines.add(L);r.push(m)});
   return r.length>SW_MAXMYX?null:JSON.stringify(r)}   /* over the page's cap: the pupil chooses, rather than the page dropping some */
@@ -133,9 +135,10 @@ function swErr(r){switch(r.err){
  default:return "This doesn’t look like saved work from Hereafter. If you copied it, make sure you copied all of it, from the first { to the last }."}}
 const SW_PASTEHINT=" If you can, choose the saved file instead.";
 /* what an import would do. picks: {category: "here"|"file"} for values that differ */
-function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0,things:0};SW_CATS.forEach(([c])=>{P.cats[c]={new:0,joined:0,differ:[],same:0,here:0}});
- for(const k of Object.keys(F)){const [c,kind]=swRule(k),C=P.cats[c],f=F[k],h=H[k],pick=(picks&&picks[c])||"here";
+function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0,things:0,over:0};SW_CATS.forEach(([c])=>{P.cats[c]={new:0,joined:0,differ:[],same:0,here:0}});
+ for(const k of Object.keys(F)){const [c,kind]=swRule(k),C=P.cats[c],h=H[k],pick=(picks&&picks[c])||"here";let f=F[k];
   if(f==="")continue;   /* a box the pupil emptied counts as nothing: never written, never "different" */
+  if(kind==="mine"){const j=swMineJoin(h,f);if(j&&j.length>MINE_MAX){P.over=j.length-MINE_MAX;if(h==null||h==="")f=JSON.stringify(j.slice(0,MINE_MAX))}}   /* more than My quotations holds: say so; on an empty device write only what fits */
   if(h===undefined||h===""||SW_DEFAULTS[k]===h){if(f!==h){const n=Math.max(1,swCount(k,f));P.writes[k]=f;C.new+=n;P.things+=n}else C.same+=swCount(k,f);continue}
   if(h===f){C.same+=swCount(k,h);continue}
   const m=swMerge(kind,h,f,pick);
@@ -163,14 +166,14 @@ function swApply(){if(SWS.busy||!SWS.file)return;const P=swPlan(SWS.file.F,SWS.p
   if(bad){SWS.failed=true;SWS.undoAsk=false;SWS.file=null;SWS.picks={};swRender();swSay("in","There wasn’t room for all of it, and not everything could be put back as it was. Use ‘Undo that import’ below to put your work back.",true);const ub=$("#dlg-sw [data-sw=undo]");if(ub){ub.setAttribute("aria-describedby","sw-m-in");ub.focus()}else{const m=$("#sw-m-in");if(m){m.tabIndex=-1;m.focus()}}return}
   try{prev==null?L.removeItem("lf-sw-undo"):L.setItem("lf-sw-undo",prev)}catch(_){}   /* the last import stays undoable */
   swSay("in","There wasn’t room on this device for all of it, so nothing was changed.",true);return}
- swReload("added",P.things)}
+ swReload("added",P.things,P.over)}
 function swUndo(){const u=swObj(lsGet("lf-sw-undo")||"");if(!u||!u.before||typeof u.before!=="object")return;
  try{const L=localStorage;const sz=(k,v)=>v==null?0:k.length+String(v).length,cur=k=>{const c=L.getItem(k);return c==null?0:k.length+c.length};   /* least room first: keys that shrink or go, then those that grow */
   for(const k of Object.keys(u.before).filter(swAllowed).sort((a,b)=>(sz(a,u.before[a])-cur(a))-(sz(b,u.before[b])-cur(b)))){const v=u.before[k];if(v==null)L.removeItem(k);else L.setItem(k,String(v))}L.removeItem("lf-sw-undo")}
  catch(e){swSay("undo","Sorry, the undo didn’t finish. Try again, or ask your teacher.",true);return}
  swReload("undone",0)}
 /* reload so every part of the page reads the new work; come back to the same place */
-function swReload(m,n){try{localStorage.setItem("lf-sw-return",JSON.stringify({at:Date.now(),h:location.hash||"#home",y:Math.round(scrollY),m,n}))}catch(e){}
+function swReload(m,n,o){try{localStorage.setItem("lf-sw-return",JSON.stringify({at:Date.now(),h:location.hash||"#home",y:Math.round(scrollY),m,n,o:+o||0}))}catch(e){}
  location.reload();
  setTimeout(()=>{SWS.busy=false;swSay(m==="undone"?"undo":"in","Done. Reload the page to see all of it in place.")},1500)}
 
@@ -212,6 +215,7 @@ function swPrevHTML(){const R=SWS.file,P=swPlan(R.F,SWS.picks),when=swWhen(R.at)
   '<ul class="sw-cats">'+rows+'</ul>'+
   (nd>1?'<div class="sw-row"><button type="button" class="small-btn" data-sw="allhere">Keep this device’s for everything</button><button type="button" class="small-btn" data-sw="allfile">Use the file’s for everything</button></div>':'')+
   (R.skipped?'<p class="sw-note">'+(R.skipped===1?"1 item in the file was":R.skipped+" items in the file were")+' left out, because Hereafter can’t use them.</p>':'')+
+  (P.over?'<p class="sw-note">'+(P.over===1?"1 saved quotation in the file won’t":P.over+" saved quotations in the file won’t")+' be added, because My quotations holds '+MINE_MAX+' at most. To bring them in, remove some you no longer need from My quotations, then bring the file in again.</p>':'')+
   '<p class="sw-sum" id="sw-sum">'+swSumText(P,nd)+'</p>'+
   '<div class="sw-row"><button type="button" class="btn red" data-sw="apply"'+(P.total?"":" disabled")+'>Add to my work</button><button type="button" class="btn" data-sw="cancel">Choose another file</button></div>'+
   '<p class="sw-msg" id="sw-m-in" role="status"></p></div>'}
@@ -274,7 +278,7 @@ swFail.on=swWarn;swWarn();
 {const raw=lsGet("lf-sw-return");if(raw!=null){try{localStorage.removeItem("lf-sw-return")}catch(e){}
  const r=swObj(raw);if(r&&Date.now()-(+r.at||0)<120000){
   if(typeof r.h==="string"&&/^#[\w.:-]*$/.test(r.h)&&r.h!==location.hash){try{history.replaceState(null,"",r.h)}catch(e){}}
-  const msg=r.m==="undone"?"Import undone. Your work is back as it was.":"Your work is in: "+(+r.n||0)+" item"+(+r.n===1?"":"s")+" added or updated. To take it back, open ‘Save or move my work’ and choose Undo.";
+  const msg=r.m==="undone"?"Import undone. Your work is back as it was.":"Your work is in: "+(+r.n||0)+" item"+(+r.n===1?"":"s")+" added or updated. To take it back, open ‘Save or move my work’ and choose Undo."+(+r.o?" "+(+r.o)+" saved quotation"+(+r.o===1?"":"s")+" from the file didn’t fit: My quotations holds "+MINE_MAX+".":"");
   setTimeout(()=>{if(+r.y)window.scrollTo({top:+r.y});s7toast('<p class="mono">My work</p><p>'+esc(msg)+'</p>');announce(msg)},600)}}}
 /* a link ending #mywork opens My work (at start-up) */
 if(location.hash==="#mywork"){try{history.replaceState(null,"","#home")}catch(e){}setTimeout(()=>swOpen(null),400)}
