@@ -96,6 +96,15 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
       if (n.go && (n.go[0] === "ex" || n.go[0] === "xp") && !n.f) fail(`Next step ${sc}: an ${n.go[0]} step needs a fallback (First reading)`);
       for (const g of [n.go, n.f]) if (g && g[0] === "mot" && !(await page.evaluate(([id, i]) => window.__tmot(id, i), [g[1], si]))) fail(`Next step ${sc}: the motif ${g[1]} has no match in this scene`);
       for (const r of [n.r, n.r9].filter(Boolean)) if (!exactText[sc].includes(r[0])) fail(`Next step ${sc}: the Remember line is not an exact quotation of the scene — “${r[0]}”`);
+      // the speaker named for the Remember line must be the speaker of the row where its first words are spoken
+      for (const r of [n.r, n.r9].filter(Boolean)) {
+        const sp = x => String(x).replace(/[\[(].*$/, "").toLowerCase().replace(/^the /, "").trim();
+        const first = r[0].split(" / ")[0], keys = [norm(first), norm(first).split(" ").slice(0, 3).join(" ")];
+        const rows = T.PLAY[si].r; let cur = "", found = null;
+        for (const key of keys) { cur = ""; for (const row of rows) { if (row[0] === "s") cur = row[1]; else if ((row[0] === "v" || row[0] === "p") && (" " + norm(row[1]) + " ").includes(" " + key + " ")) { found = cur; break; } } if (found != null) break; }
+        if (found == null) fail(`Next step ${sc}: cannot find where “${r[0]}” starts, to check its speaker`);
+        else if (!(sp(found) === sp(r[1]) || (sp(found) === "all" && sp(r[1]) === "witches"))) fail(`Next step ${sc}: the Remember line is spoken by ${found}, not ${r[1]}`);
+      }
       // every phrase in ‘single quotation marks’ must be in the play, no later than this scene; no later scene number
       const texts = [n.l, n.w, n.k, ...(n.u || [])].filter(Boolean);
       for (const t of texts) {

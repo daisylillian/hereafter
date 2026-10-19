@@ -1,6 +1,6 @@
 /* ================= CONTENT NOTES (optional, off unless turned on) ================= */
 /* Key: lf9-cn ("1" on, "0" off; not written at start-up). Data: CN12 (src/content/07-content-notes.js).
-   cnHTML(si) is called by renderRead after header.rd-top. "Read on" lasts for this visit only (cn12S). */
+   cnHTML(si) is called by renderRead straight after the scene title (above the summary). "Read on" lasts for this visit only (cn12S). */
 function cn12S(){return cn12S.s||(cn12S.s={ok:{}})}
 function cnOn(){return lsGet("lf9-cn")==="1"}
 function cnHTML(si){const s=PLAY[si],t=CN12[s.id];if(!t||!cnOn()||cn12S().ok[s.id])return"";const nx=PLAY[si+1];

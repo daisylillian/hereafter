@@ -1668,8 +1668,8 @@ async function j20(page, o) {
   ok(await store(page, "lf9-cn") === "1" && await page.getAttribute('[data-cn12="toggle"]', "aria-pressed") === "true", "turned on: lf9-cn is 1 and the toggle is pressed");
   ok(await text(page, "#announce") === "Content notes on.", "the live region says: " + await text(page, "#announce"));
   await page.click("[data-rp9-close]");
-  const N = await page.evaluate(() => { const n = document.querySelector(".cn12[role=note]"); return n ? { after: n.previousElementSibling?.matches("header.rd-top"), before: n.nextElementSibling?.matches("figure.vig"), t: n.querySelector(".cn12-t").textContent, want: window.__x.CN12["4.2"], svg: document.querySelectorAll(".vig-svg").length, rl: document.querySelectorAll("#rd-text .rl").length, svgHTML: document.querySelector(".vig-svg").outerHTML.length } : null; });
-  ok(!!N && N.after && N.before, "the note is straight after header.rd-top and before the picture");
+  const N = await page.evaluate(() => { const n = document.querySelector(".cn12[role=note]"); return n ? { after: n.previousElementSibling?.matches("h3#rd-title") && !!n.closest("header.rd-top"), before: n.nextElementSibling?.matches("details.rd-sum, p.rd-sum"), t: n.querySelector(".cn12-t").textContent, want: window.__x.CN12["4.2"], svg: document.querySelectorAll(".vig-svg").length, rl: document.querySelectorAll("#rd-text .rl").length, svgHTML: document.querySelector(".vig-svg").outerHTML.length } : null; });
+  ok(!!N && N.after && N.before, "the note is straight after the scene title and before the summary");
   ok(!!N && N.t === N.want, "its text is CN12[4.2]: " + (N && N.t));
   ok(!!N && N.svg === base.svg && N.rl === base.rl && N.svgHTML === base.svgHTML, "the scene picture and text are unchanged");
   ok((await note()).btns.join("|") === "Read on|Skip to 4.3", "buttons (First reading off): " + (await note()).btns.join("|"));
