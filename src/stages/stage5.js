@@ -25,9 +25,12 @@ const isSaved5=t=>getMine().some(m=>m.t===t);
 function sv5(t,sp,sc,k,cls,big){const on=isSaved5(t);return '<button type="button" class="'+(cls||"small-btn")+' sv5'+(big?" big":"")+'" data-sv5 data-t="'+esc(t)+'" data-sp="'+esc(sp||"")+'" data-sc="'+esc(sc||"")+'" data-k="'+esc(k||"")+'" aria-pressed="'+on+'" title="'+(on?"Remove from":"Save to")+' my quotations"><span class="sv5-i" aria-hidden="true"></span><span class="sv5-l">'+sv5Lab(on,big)+'</span></button>'}
 const sv5Lab=(on,big)=>on?(big?"In my quotations":"Saved"):(big?"Save to my quotations":"Save");
 function sv5Toggle(b){const t=b.dataset.t;const M=getMine();const i=M.findIndex(m=>m.t===t);let on;
- if(i>=0){M.splice(i,1);on=false}else{const r=q5Ref(t,b.dataset.sc);const o={t,sp:b.dataset.sp,ref:r.ref,sc:r.sc};if(b.dataset.k)o.k=b.dataset.k;M.unshift(o);on=true}
- setMine(M);document.querySelectorAll("[data-sv5]").forEach(x=>{if(x.dataset.t!==t)return;x.setAttribute("aria-pressed",on);x.title=(on?"Remove from":"Save to")+" my quotations";x.querySelector(".sv5-l").textContent=sv5Lab(on,x.classList.contains("big"));if(on&&!calm()){x.classList.remove("pop");void x.offsetWidth;x.classList.add("pop")}});
- announce(on?"Saved to my quotations":"Removed from my quotations");sv5Count();
+ if(i>=0){M.splice(i,1);setMine(M);on=false}
+ else{const r=q5Ref(t,b.dataset.sc);const o={t,sp:b.dataset.sp,ref:r.ref,sc:r.sc};if(b.dataset.k)o.k=b.dataset.k;const res=mineSave(o);
+  if(res==="full"||res==="fail"){const l=b.querySelector(".sv5-l");mineSaid(res,l,sv5Lab(false,b.classList.contains("big")),!b.classList.contains("big"));return}   /* pressed state unchanged */
+  on=true}
+ document.querySelectorAll("[data-sv5]").forEach(x=>{if(x.dataset.t!==t)return;x.setAttribute("aria-pressed",on);x.title=(on?"Remove from":"Save to")+" my quotations";x.querySelector(".sv5-l").textContent=sv5Lab(on,x.classList.contains("big"));if(on&&!calm()){x.classList.remove("pop");void x.offsetWidth;x.classList.add("pop")}});
+ if(on)mineSaid("saved");else announce("Removed from my quotations");sv5Count();
  const n=getMine().length;if(on&&n>=12)egg("commonplace","book","The commonplace book","<p>Twelve quotations saved. Elizabethan students kept a <i>commonplace book</i>: a notebook of striking lines copied out to learn, reuse and argue with. Shakespeare’s first audiences would have recognised yours.</p><p>Hamlet keeps one too: ‘My tables, meet it is I set it down’.</p>")}
 function sv5Count(){document.querySelectorAll(".sv5-n").forEach(x=>x.textContent=getMine().length)}
 

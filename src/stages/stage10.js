@@ -81,8 +81,7 @@ function rdpPlace(){const e=$("#rd-pick");if(!e||e.hidden)return false;
 function rdpAct(b){const sn=RDP.snap;if(!sn)return;const k=b.dataset.rdp;
  if(k==="gloss"){const w=document.querySelector('#rd-text .gw[data-gw="'+b.dataset.rdpGi+'"]');if(w)showGloss(w);return}
  if(k==="copy"){copyText(refCopy(sn.text,sn.spt,sn.sc),b);return}
- if(k==="save"){const M=getMine();if(!M.some(m=>m.t===sn.text&&m.sc===sn.sc)){M.unshift({t:sn.text,sp:sn.sps.join(", "),ref:sn.sc,sc:sn.sc});setMine(M)}
-  b.textContent="Saved";setTimeout(()=>{if(b.isConnected)b.textContent="Save to my quotations"},1400);return}
+ if(k==="save"){mineSaid(mineSave({t:sn.text,sp:sn.sps.join(", "),ref:sn.sc,sc:sn.sc}),b,"Save to my quotations");return}
  if(k==="find"){const w=sn.find.toLowerCase();try{getSelection().removeAllRanges()}catch(x){}rdpHide();RDP.snap=null;RDP.key="";
   QV.mode="word";QV.word=w;QV.scope="play";window.scrollTo({top:0});S.view==="quotes"?renderQuotes():setView("quotes")}}
 /* events: window capture, so these run before the reader's own key and click handlers */

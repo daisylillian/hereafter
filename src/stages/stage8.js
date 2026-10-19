@@ -300,10 +300,14 @@ function w8modInner(){const M=W8.md,Q=W8MOD[M.i];
  return h}
 
 /* ================= FIND AND FIX ================= */
-function w8fxLoad(i){W8.fx={i,flag:{},act:null,checked:false}}
+function w8fxLoad(i){W8.fx={i,flag:{},act:null,checked:false,shown:false}}
 function w8fxSents(E){const L=[];E.p.forEach((para,pi)=>para.forEach((s,si)=>L.push({id:pi+"-"+si,s})));return L}
-function w8fxInner(){if(!W8.fx)w8fxLoad(0);const F=W8.fx,E=W8FIX[F.i],S=w8fxSents(E),errs=S.filter(x=>x.s[1]),best=lsGet("lf8-fix-"+E.id);
- let h='<div class="w8chips" role="group" aria-label="Choose an essay">'+W8FIX.map((x,k)=>'<button type="button" data-w8fxi="'+k+'" aria-pressed="'+(k===F.i)+'">'+esc(x.n)+(lsGet("lf8-fix-"+x.id)?' <span class="w8tick">'+lsGet("lf8-fix-"+x.id)+'</span>':'')+'</button>').join("")+'</div>';
+/* a saved best is "score/total"; anything else (a doctored file, a hand edit) counts as no best */
+function w8fxBest(id){const v=lsGet("lf8-fix-"+id);return v&&/^\d{1,3}\/\d{1,3}$/.test(v)?v:""}
+/* the saved score: mistakes found, less one for each fine sentence flagged (never below 0) */
+function w8fxScore(F,S){const found=S.filter(x=>x.s[1]&&F.flag[x.id]).length,wrong=S.filter(x=>!x.s[1]&&F.flag[x.id]).length;return Math.max(0,found-wrong)}   /* only flags with a kind chosen count: "Show all" fills the rest with "" */
+function w8fxInner(){if(!W8.fx)w8fxLoad(0);const F=W8.fx,E=W8FIX[F.i],S=w8fxSents(E),errs=S.filter(x=>x.s[1]);
+ let h='<div class="w8chips" role="group" aria-label="Choose an essay">'+W8FIX.map((x,k)=>'<button type="button" data-w8fxi="'+k+'" aria-pressed="'+(k===F.i)+'">'+esc(x.n)+(w8fxBest(x.id)?' <span class="w8tick">'+esc(w8fxBest(x.id))+'</span>':'')+'</button>').join("")+'</div>';
  h+='<p class="w8q"><span class="lab">The question</span>'+esc(E.q)+'</p>';
  h+='<p class="w8do">This answer has <b>'+errs.length+' mistakes</b>. Tap a sentence you think is wrong, then choose the kind of mistake. When you have found them all, press <b>Check</b>.</p>';
  h+='<details class="w8types"><summary>The kinds of mistake</summary><ul>'+Object.keys(W8FT).map(k=>'<li><b>'+W8FT[k][0]+'.</b> '+W8FT[k][1]+'</li>').join("")+'</ul></details>';
@@ -314,7 +318,7 @@ function w8fxInner(){if(!W8.fx)w8fxLoad(0);const F=W8.fx,E=W8FIX[F.i],S=w8fxSent
  const nf=Object.keys(F.flag).length;
  h+='<div class="w8row">'+(F.checked?'<button type="button" class="btn" data-w8fx="again">Try again</button>':'<button type="button" class="btn red" data-w8fx="check"'+(nf?'':' disabled')+'>Check ('+nf+' flagged)</button>')+'<button type="button" class="btn" data-w8fx="show">Show all the mistakes</button>'+(F.i<W8FIX.length-1?'<button type="button" class="btn" data-w8fxi="'+(F.i+1)+'">Next essay →</button>':'')+'</div>';
  if(F.checked){const found=errs.filter(x=>F.flag[x.id]!=null),typed=errs.filter(x=>F.flag[x.id]===x.s[1]),wrong=S.filter(x=>!x.s[1]&&F.flag[x.id]!=null);
-  h+='<div class="w8fb'+(found.length===errs.length&&!wrong.length?" ok":"")+'" role="status"><p><b>You found '+found.length+' of '+errs.length+'</b>, and named '+typed.length+' correctly.'+(wrong.length?' '+wrong.length+' of your flags '+(wrong.length===1?"was a sentence that is":"were sentences that are")+' fine.':'')+'</p></div>';
+  h+='<div class="w8fb'+(found.length===errs.length&&!wrong.length?" ok":"")+'" role="status"><p><b>You found '+found.length+' of '+errs.length+'</b>, and named '+typed.length+' correctly.'+(wrong.length?' '+wrong.length+' of your flags '+(wrong.length===1?"was a sentence that is":"were sentences that are")+' fine.':'')+(wrong.length&&!F.shown?' That makes your score <b>'+w8fxScore(F,S)+' out of '+errs.length+'</b>, because each fine sentence you flagged takes one off.':'')+'</p></div>';
   h+='<ol class="w8fixes">'+errs.map(x=>{const s=x.s,fl=F.flag[x.id];return '<li class="'+(fl!=null?"got":"miss")+'"><p class="w8bad"><span class="mono">'+(fl!=null?"Found":"Missed")+' · '+W8FT[s[1]][0]+(fl&&fl!==s[1]?' (you said: '+W8FT[fl][0]+')':'')+'</span><span class="w8strike">'+esc(s[0])+'</span></p><p class="w8whyx">'+esc(s[2])+'</p>'+
    '<label class="w8your"><span class="mono">Your fix</span><textarea rows="2" data-w8fixta="'+E.id+"-"+x.id+'">'+esc(lsGet("lf8-fixta-"+E.id+"-"+x.id)||"")+'</textarea></label><details class="w8good"><summary>Show a fix</summary><p>'+esc(s[3])+'</p></details></li>'}).join("")+'</ol>';
   if(wrong.length)h+='<div class="w8box"><p class="lab">These sentences were fine</p><ul class="w8why">'+wrong.map(x=>'<li><b>‘'+esc(x.s[0])+'’</b> '+esc(x.s[2]||"This sentence does its job.")+'</li>').join("")+'</ul></div>'}
@@ -420,8 +424,8 @@ window.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;let 
  if((el=t.closest("[data-w8s]"))){stop();const F=W8.fx,id=el.dataset.w8s;if(F.checked)return;if(F.act===id&&F.flag[id]!=null){F.act=null}else{if(F.flag[id]==null)F.flag[id]="";F.act=id}w8re("w8fix");const p=w8box("w8fix")&&w8box("w8fix").querySelector(".w8pick");if(p&&p.getBoundingClientRect().bottom>innerHeight)p.scrollIntoView({block:"nearest",behavior:calm()?"auto":"smooth"});return}
  if((el=t.closest("[data-w8ft]"))){stop();const F=W8.fx,k=el.dataset.w8ft;if(!F.act)return;if(k==="")delete F.flag[F.act];else F.flag[F.act]=k;F.act=null;w8re("w8fix");return}
  if((el=t.closest("[data-w8fx]"))){stop();const F=W8.fx,a=el.dataset.w8fx,E=W8FIX[F.i];
-  if(a==="check"){F.checked=true;F.act=null;const errs=w8fxSents(E).filter(x=>x.s[1]),found=errs.filter(x=>F.flag[x.id]!=null).length,prev=lsGet("lf8-fix-"+E.id),pn=prev?+prev.split("/")[0]:-1;if(found>pn)lsSet("lf8-fix-"+E.id,found+"/"+errs.length)}
-  else if(a==="again")w8fxLoad(F.i);else if(a==="show"){w8fxSents(E).forEach(x=>{if(x.s[1]&&F.flag[x.id]==null)F.flag[x.id]=""});F.checked=true;F.act=null}
+  if(a==="check"){F.checked=true;F.act=null;const S=w8fxSents(E),n=S.filter(x=>x.s[1]).length,sc=w8fxScore(F,S),prev=w8fxBest(E.id),pn=prev?+prev.split("/")[0]:-1;if(sc>pn)lsSet("lf8-fix-"+E.id,sc+"/"+n)}
+  else if(a==="again")w8fxLoad(F.i);else if(a==="show"){w8fxSents(E).forEach(x=>{if(x.s[1]&&F.flag[x.id]==null)F.flag[x.id]=""});F.checked=true;F.shown=true;F.act=null}
   w8re("w8fix");return}
  /* words */
  if((el=t.closest("[data-w8vt]"))){stop();W8.vc.tier=+el.dataset.w8vt;w8re("w8voc");return}

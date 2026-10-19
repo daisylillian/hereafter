@@ -232,12 +232,13 @@ console.log("11. Files with values of the wrong shape");
   const BAD = [["lf-mine", '{"x":1}'], ["lf-mine", '[1,null]'], ["lf-mine", '[{"t":1}]'], ["lf-mine", "garbage"], ["lf-myx", '{"a":1}'], ["lf-myx", '[[1]]'], ["lf-myx", '[["9.9",1,2,3]]'], ["lf-myx", '[["2.1",5,2,3]]'],
     ["lf-seen", '"str"'], ["lf-eggs", "{}"], ["lf-props", "5"], ["lf3-fam", "3"], ["lf-conf", "[1]"], ["lf-kc-9", "[]"], ["lf-kc-10", '{"1":"x"}'], ["lf5-fulfilled", "7"], ["lf5-fulfilled", "{}"], ["lf5-days", '{"a":1}'], ["lf5-days", '["a"]'],
     ["lf4-cxseen", "5"], ["lf4-cxseen", "{}"], ["lf4-cxconf", '"x"'], ["lf4-cxbest", "5"], ["lf6-seen", "{}"], ["lf6-seen", "5"], ["lf7-chk", "5"], ["lf7-chk", '{"story":5}'], ["lf7-chk", '{"story":"abc"}'],
-    ["lf5-hs", "5"], ["lf5-hs", "[]"], ["lf6-rs", "5"], ["lf6-rs", "[]"], ["lf9-ko", "3"], ["lf9-ko", '{"a":"x"}'], ["lf9-ribbon", "[1]"], ["lf9-ribbon", '{"h":5}'], ["lf3-clf", "[1]"], ["lf3-clf", '{"sc":5}']];
+    ["lf5-hs", "5"], ["lf5-hs", "[]"], ["lf6-rs", "5"], ["lf6-rs", "[]"], ["lf9-ko", "3"], ["lf9-ko", '{"a":"x"}'], ["lf9-ribbon", "[1]"], ["lf9-ribbon", '{"h":5}'], ["lf3-clf", "[1]"], ["lf3-clf", '{"sc":5}'],
+    ["lf8-fix-lady", '<img src=x onerror="window.__xss=1">'], ["lf8-fix-lady", "5"], ["lf8-fix-lady", "6/5"], ["lf8-fix-lady", "3/5 "], ["lf8-fix-lady", '"3/5"']];
   const left = await page.evaluate(BAD => BAD.filter(([k, v]) => { const r = window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { [k]: v } })); return !(r.err === "nothing" && r.skipped === 1); }).map(x => x.join("=")), BAD);
   ok(!left.length, "all " + BAD.length + " wrong shapes are left out" + (left.length ? ": " + left.join(", ") : ""));
-  const GOOD = { "lf-mine": SEED["lf-mine"], "lf-myx": SEED["lf-myx"], "lf-seen": "[1,\"a\"]", "lf5-days": "[20700,20701]", "lf9-ribbon": SEED["lf9-ribbon"], "lf3-clf": '{"sc":"1.1","ch":"","th":""}', "lf5-hs": '{"a":true}', "lf6-rs": '{}', "lf9-ko": '{"9:x":false}', "lf7-chk": SEED["lf7-chk"], "lf-conf": SEED["lf-conf"], "lf4-cxbest": '{"weave":4}', "lf9-ribbon-x": "x", "lf-mine-empty": "" };
+  const GOOD = { "lf-mine": SEED["lf-mine"], "lf-myx": SEED["lf-myx"], "lf-seen": "[1,\"a\"]", "lf5-days": "[20700,20701]", "lf9-ribbon": SEED["lf9-ribbon"], "lf3-clf": '{"sc":"1.1","ch":"","th":""}', "lf5-hs": '{"a":true}', "lf6-rs": '{}', "lf9-ko": '{"9:x":false}', "lf7-chk": SEED["lf7-chk"], "lf-conf": SEED["lf-conf"], "lf4-cxbest": '{"weave":4}', "lf9-ribbon-x": "x", "lf-mine-empty": "", "lf8-fix-lady": "3/5" };
   const acc = await page.evaluate(GOOD => Object.keys(window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: GOOD })).F || {}), GOOD);
-  ok(["lf-mine", "lf-myx", "lf-seen", "lf5-days", "lf9-ribbon", "lf3-clf", "lf5-hs", "lf6-rs", "lf9-ko", "lf7-chk", "lf-conf", "lf4-cxbest"].every(k => acc.includes(k)), "right shapes are kept (" + acc.length + " of " + Object.keys(GOOD).length + ")");
+  ok(["lf-mine", "lf-myx", "lf-seen", "lf5-days", "lf9-ribbon", "lf3-clf", "lf5-hs", "lf6-rs", "lf9-ko", "lf7-chk", "lf-conf", "lf4-cxbest", "lf8-fix-lady"].every(k => acc.includes(k)), "right shapes are kept (" + acc.length + " of " + Object.keys(GOOD).length + ")");
   ok(await page.evaluate(() => { const m = window.__sw.swMerge; return m("set", "[1]", '[2,{"a":1},null,"x"]') === '[1,2,"x"]' && m("days", "[3]", '[1,"z",null]') === "[1,3]" && m("mine", "[]", '[null,{"t":1},{"t":"a","sp":"b","ref":"c","sc":"d"}]') === '[{"t":"a","sp":"b","ref":"c","sc":"d"}]' && m("obj", '{"1":2}', '{"2":"x","3":1,"__proto__":{"p":1}}') === '{"1":2,"3":1}' && m("chk", '{"a":[true]}', '{"a":5,"b":[false]}') === '{"a":[true],"b":[false]}'; }), "merging skips entries of the wrong shape");
   ok(await page.evaluate(() => ['{"story":[null,true]}', '{"story":[null,null,null,true]}', '{"story":[true,false,true]}'].every(v => window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { "lf7-chk": v } })).F["lf7-chk"] === v) && !("lf7-chk" in (window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { "lf7-chk": '{"story":[null,"x"]}' } })).F || {}))), "Step by step ticks with gaps are kept; junk in them is not");
   ok(await page.evaluate(() => window.__sw.swMerge("chk", '{"story":[true]}', '{"story":[null,true]}') === '{"story":[true,true]}' && window.__sw.swMerge("chk", '{"story":[null,true]}', '{"story":[true]}') === '{"story":[true,true]}'), "ticks with gaps merge as either-ticked");
@@ -361,6 +362,113 @@ console.log("17. Review fixes: gaps in Step by step ticks, Undo under a tight qu
 { const { ctx, page } = await fresh(); await seed(page, { "lf-conf": "oops" }); await page.reload(); await page.waitForTimeout(300);
   const n = await page.evaluate(() => { const r = window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { "lf-conf": '{"1":3,"2":1,"3":2}' } })); return window.__sw.swPlan(r.F, { ticks: "file" }).things; });
   ok(n === 1, "a different key taken from the file counts as 1 thing (" + n + ")"); await ctx.close(); }
+console.log("18. Find and fix scores never become page code");
+{ const { ctx, page, errors } = await fresh({ hash: "#workshop-fix" });
+  await seed(page, { "lf8-fix-lady": '<img src=x onerror="window.__xss=1">', "lf8-fix-witch": "2/6" }); await page.reload(); await page.waitForTimeout(500);
+  const r = await page.evaluate(() => ({ xss: !!window.__xss, imgs: document.querySelectorAll(".w8chips img").length, witch: [...document.querySelectorAll(".w8chips [data-w8fxi]")].map(b => (b.querySelector(".w8tick") || {}).textContent || "") }));
+  ok(!r.xss && r.imgs === 0, "a doctored score is not run as page code");
+  ok(r.witch[1] === "2/6" && r.witch[0] === "", "a good score shows (" + r.witch.join("|") + ") and a bad one shows no tick");
+  ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+console.log("18b. Find and fix does not reward flagging every sentence");
+{ const { ctx, page, errors } = await fresh({ hash: "#workshop-fix" });
+  const flagAll = async ids => { for (const id of ids) { await page.click('[data-w8s="' + id + '"]'); await page.click('.w8pick [data-w8ft]:not([data-w8ft=""])'); } };
+  const ids = await page.$$eval("[data-w8s]", els => els.map(e => e.dataset.w8s));
+  await flagAll(ids); await page.click('[data-w8fx="check"]'); await page.waitForTimeout(200);
+  const c = await page.evaluate(() => ({ found: document.querySelectorAll(".w8s.found").length, wrong: document.querySelectorAll(".w8s.wrongflag").length, missed: document.querySelectorAll(".w8s.missed").length, fb: document.querySelector(".w8fb").textContent, got: localStorage.getItem("lf8-fix-lady"), ids: [...document.querySelectorAll(".w8s.found")].map(e => e.dataset.w8s) }));
+  const n = c.found + c.missed;
+  ok(c.wrong > 0 && c.got === Math.max(0, c.found - c.wrong) + "/" + n && c.got !== n + "/" + n, "flagging every sentence saves " + c.got + " (found " + c.found + ", fine ones flagged " + c.wrong + "), not " + n + "/" + n);
+  ok(/your score .* out of/.test(c.fb), "the feedback says how the score was worked out");
+  await page.click('[data-w8fx="again"]'); await flagAll(c.ids); await page.click('[data-w8fx="check"]'); await page.waitForTimeout(200);
+  const g = await page.evaluate(() => ({ got: localStorage.getItem("lf8-fix-lady"), fb: document.querySelector(".w8fb").textContent }));
+  ok(g.got === n + "/" + n && !/your score/.test(g.fb), "a clean run replaces the best (" + g.got + ")");
+  ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+console.log("18c. Show all the mistakes never earns or changes a score");
+{ const { ctx, page, errors } = await fresh({ hash: "#workshop-fix" });
+  const flag = async id => { await page.click('[data-w8s="' + id + '"]'); await page.click('.w8pick [data-w8ft]:not([data-w8ft=""])'); };
+  await page.click('[data-w8fx="show"]'); await page.waitForTimeout(200);
+  ok(!/your score/.test(await page.textContent(".w8fb")) && (await page.evaluate(() => localStorage.getItem("lf8-fix-lady"))) === null, "Show on its own saves nothing and gives no score");
+  await page.click('[data-w8fx="again"]'); await flag("0-0"); await flag("0-1"); await page.click('[data-w8fx="check"]'); await page.waitForTimeout(200);
+  const best = await page.evaluate(() => localStorage.getItem("lf8-fix-lady"));
+  ok(/your score/.test(await page.textContent(".w8fb")) && best === "0/5", "Check with a fine sentence flagged shows the score and saves it (" + best + ")");
+  await page.click('[data-w8fx="show"]'); await page.waitForTimeout(200);
+  ok(!/your score/.test(await page.textContent(".w8fb")) && (await page.evaluate(() => localStorage.getItem("lf8-fix-lady"))) === best, "Check then Show drops the score line and leaves the best alone");
+  ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+console.log("19. My quotations at 200");
+{ const mk = (n, from = 0) => JSON.stringify(Array.from({ length: n }, (_, i) => ({ t: "Line " + (from + i), sp: "X", ref: "1.1", sc: "1.1" })));
+  const saveLine = async page => { await page.click("#rd-text .rl .rt"); await page.waitForSelector('#rd-bar:not([hidden]) [data-rb="save"]'); await page.click('#rd-bar [data-rb="save"]'); await page.waitForTimeout(200); };
+  const mineLen = page => page.evaluate(() => JSON.parse(localStorage.getItem("lf-mine") || "[]").length);
+  { // the import
+    const { ctx, page, errors } = await fresh(); await seed(page, { "lf-mine": mk(195) }); await page.reload(); await page.waitForTimeout(300);
+    const doc = mkDoc({ "lf-mine": mk(10, 1000) });
+    const P = await page.evaluate(doc => { const r = window.__sw.swParse(doc); const p = window.__sw.swPlan(r.F, {}); return { over: p.over, w: JSON.parse(p.writes["lf-mine"]).map(x => x.t) }; }, doc);
+    ok(P.over === 5 && P.w.length === 200 && P.w[0] === "Line 0" && P.w[194] === "Line 194" && P.w[195] === "Line 1000", "a file with 10 new on a device of 195: 5 left out, the device’s 195 first, 200 written (" + P.over + ", " + P.w.length + ")");
+    await openSW(page); await pasteImport(page, doc);
+    ok(/5 saved quotations in the file won’t be added/.test(await page.textContent(".sw-prev")), "the preview says 5 won’t be added");
+    await page.click('[data-sw="cancel"]'); await page.evaluate(() => localStorage.setItem("lf-mine", JSON.stringify(Array.from({ length: 200 }, (_, i) => ({ t: "Line " + i, sp: "X", ref: "1.1", sc: "1.1" }))))); await page.reload(); await page.waitForTimeout(300);
+    await openSW(page); await pasteImport(page, doc);
+    ok(/Nothing will be added: My quotations is full\./.test(await page.textContent("#sw-sum")), "with 200 already here the summary says Nothing will be added: My quotations is full");
+    await page.click('[data-sw="cancel"]'); await page.evaluate(() => localStorage.setItem("lf-mine", JSON.stringify(Array.from({ length: 195 }, (_, i) => ({ t: "Line " + i, sp: "X", ref: "1.1", sc: "1.1" }))))); await page.reload(); await page.waitForTimeout(300);
+    await openSW(page); await pasteImport(page, doc);
+    await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(1500);
+    ok(/5 saved quotations from the file didn’t fit/.test(await page.textContent("#s7toast")) && await mineLen(page) === 200, "after the reload the note says 5 didn’t fit, and 200 are kept");
+    ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+  { // an empty device and a file of 205
+    const { ctx, page } = await fresh();
+    const P = await page.evaluate(doc => { const r = window.__sw.swParse(doc); const p = window.__sw.swPlan(r.F, {}); return { over: p.over, n: JSON.parse(p.writes["lf-mine"]).length }; }, mkDoc({ "lf-mine": mk(205) }));
+    ok(P.over === 5 && P.n === 200, "an empty device and a file of 205: 5 left out, 200 written (" + P.over + ", " + P.n + ")"); await ctx.close(); }
+  { // near the limit
+    const { ctx, page } = await fresh(); await seed(page, { "lf-mine": mk(179) }); await page.goto(URL_ + "#read-1.4"); await page.reload(); await page.waitForSelector("#rd-text .rl");
+    await saveLine(page);
+    ok((await page.textContent('#rd-bar [data-rb="save"]')).trim() === "Saved" && await mineLen(page) === 180, "the 180th save works and reads Saved");
+    ok(/180 of 200/.test(await page.textContent("#s7toast")) && !!(await page.$("#s7toast [data-sw-open]")), "and a note says 180 of 200, with Export a copy"); await ctx.close(); }
+  { // full
+    const { ctx, page } = await fresh(); await seed(page, { "lf-mine": mk(200) }); await page.goto(URL_ + "#read-1.4"); await page.reload(); await page.waitForSelector("#rd-text .rl");
+    await saveLine(page);
+    const m = await page.evaluate(() => JSON.parse(localStorage.getItem("lf-mine")));
+    ok((await page.textContent('#rd-bar [data-rb="save"]')).trim() === "Not saved: list full" && m.length === 200 && m[199].t === "Line 199", "at 200 the save is refused and the oldest is kept");
+    ok(/is full/.test(await page.textContent("#s7toast")), "and the note says the list is full");
+    await page.click("#s7toast [data-sw-open]"); await page.waitForSelector("#dlg-sw[open]", { timeout: 3000 }).catch(() => null);
+    ok(await page.evaluate(() => document.getElementById("dlg-sw").open), "Export a copy in the note opens Save or move my work"); await ctx.close(); }
+  { // the My quotations page, and the bank
+    const { ctx, page } = await fresh({ hash: "#quotes" }); await seed(page, { "lf-mine": mk(200) }); await page.reload(); await page.waitForSelector("[data-sv5]");
+    await page.click("[data-sv5]"); await page.waitForTimeout(200);
+    const q = await page.evaluate(() => ({ p: document.querySelector("[data-sv5]").getAttribute("aria-pressed"), n: JSON.parse(localStorage.getItem("lf-mine")).length }));
+    ok(q.p === "false" && q.n === 200, "the quotation bank cannot add a 201st (" + q.p + ", " + q.n + ")");
+    await page.click('[data-qv="mine"]'); await page.waitForSelector(".mine5-cap");
+    ok(/full/.test(await page.textContent(".mine5-cap")) && !!(await page.$(".mine5-cap [data-sw-open]")), "My quotations says it is full, with Export a copy");
+    await page.click("[data-mine-del]"); await page.waitForTimeout(200);
+    ok(/199 of 200/.test(await page.textContent(".mine5-cap")), "after one Remove it says 199 of 200"); await ctx.close(); }
+}
+console.log("20. A Save that fails says so");
+{ const { ctx, page, errors } = await fresh({ hash: "#read-1.4" }); await page.waitForSelector("#rd-text .rl");
+  await installQuota(page, {}); await page.evaluate(() => window.__qcap(window.__qsize()));
+  // (a) the whole-line bar
+  await page.click("#rd-text .rl .rt"); await page.waitForSelector("#rd-bar:not([hidden]) [data-rb=\"save\"]");
+  await page.click('#rd-bar [data-rb="save"]'); await page.waitForTimeout(150);
+  ok((await page.textContent('#rd-bar [data-rb="save"]')).trim() === "Couldn’t save" && (await page.evaluate(() => localStorage.getItem("lf-mine"))) === null, "the reader’s bar says Couldn’t save, and nothing was kept");
+  ok(await page.isVisible("#sw-warn"), "and the storage warning shows");
+  // (b) the selection toolbar
+  await page.evaluate(() => { const r0 = document.querySelector("#rd-bar [data-rb=\"clear\"]"); if (r0) r0.click(); });
+  const sel = await page.evaluate(phrase => {
+    const rt = [...document.querySelectorAll("#rd-text .rl .rt")].find(x => x.textContent.includes(phrase)); if (!rt) return false;
+    rt.scrollIntoView({ block: "center", behavior: "instant" });
+    const tw = document.createTreeWalker(rt, NodeFilter.SHOW_TEXT), nodes = []; let n, full = "";
+    while ((n = tw.nextNode())) { nodes.push([n, full.length]); full += n.nodeValue; }
+    const i = full.indexOf(phrase), j = i + phrase.length, find = (o, end) => nodes.find(([nd, st]) => end ? o > st && o <= st + nd.nodeValue.length : o >= st && o < st + nd.nodeValue.length);
+    const a = find(i, false), b = find(j, true), r = document.createRange(); r.setStart(a[0], i - a[1]); r.setEnd(b[0], j - b[1]);
+    const g = getSelection(); g.removeAllRanges(); g.addRange(r); return true;
+  }, "Stars, hide your fires");
+  await page.waitForSelector('#rd-pick:not([hidden]) [data-rdp="save"]', { timeout: 3000 }).catch(() => null);
+  ok(sel && !!(await page.$('#rd-pick [data-rdp="save"]')), "the selection toolbar shows for “Stars, hide your fires”");
+  await page.click('#rd-pick [data-rdp="save"]'); await page.waitForTimeout(150);
+  ok((await page.textContent('#rd-pick [data-rdp="save"]')).trim() === "Couldn’t save" && (await page.evaluate(() => localStorage.getItem("lf-mine"))) === null, "the selection toolbar says Couldn’t save, and nothing was kept");
+  ok(/isn’t in My quotations/.test(await page.textContent("#s7toast")), "a note says it is not in My quotations");
+  ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+{ const { ctx, page } = await fresh({ hash: "#quotes" }); await page.waitForSelector("[data-sv5]");
+  await installQuota(page, {}); await page.evaluate(() => window.__qcap(window.__qsize()));
+  await page.click("[data-sv5]"); await page.waitForTimeout(150);
+  const q = await page.evaluate(() => { const b = document.querySelector("[data-sv5]"); return { p: b.getAttribute("aria-pressed"), l: b.querySelector(".sv5-l").textContent.trim(), m: localStorage.getItem("lf-mine") }; });
+  ok(q.p === "false" && q.l === "Not saved" && q.m === null, "the quotation bank stays unpressed and its small button says Not saved (" + q.p + ", " + q.l + ")"); await ctx.close(); }
 await browser.close();
 console.log(failures ? `\n${failures} problem(s) found.` : "\nAll saved-work checks passed.");
 process.exit(failures ? 1 : 0);

@@ -167,9 +167,23 @@ function kept9(t){const k=$(".s9-kept");if(!k)return;k.textContent=t;k.classList
 function lay9(){const m=mark9();
  if(m&&m.h===location.hash&&S.view!=="home"){lsSet("lf9-ribbon","");kept9("Ribbon lifted");ribbon9(false);return}
  if(S.view==="home"){kept9("Open a page first, then lay the ribbon there");return}
+ if(!location.hash)setHash(false);   /* an empty address (Step by step resumed) gets its view's own, so the ribbon can find its way back */
  const isNew=!m;lsSet("lf9-ribbon",JSON.stringify({h:location.hash,l:place9(),y:Math.round(scrollY)}));ribbon9();kept9("Kept: "+place9());
  if(isNew)egg("ribbon","book","The yellow leaf","<blockquote>my way of life / Is fallen into the sere, the yellow leaf</blockquote><p>Macbeth, 5.3: his life is a leaf turning brown. Yours is marked. The bookplate on the title page will take you back to it.</p>")}
-function back9(){const m=mark9();if(!m)return;if(location.hash===m.h)return;location.hash=m.h;setTimeout(()=>scrollTo({top:m.y||0,behavior:"auto"}),350)}
+/* back to the ribbon: open its address, then scroll once that page has drawn and is tall enough (checked each frame, for up to 3 s; a pupil's own scroll or key press stops it) */
+function back9(){const m=mark9();if(!m)return;const y=+m.y||0,t0=performance.now();let routed=true,tv=null;
+ if(m.h&&location.hash!==m.h){routed=false;addEventListener("hashchange",()=>{routed=true},{once:true});location.hash=m.h}   /* init.js routes it on hashchange */
+ else{if(!m.h){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}routeHash()}   /* the same address (or an empty one): route it here */
+ let last=-1,still=0,gave=false;const KEYS=["wheel","touchstart","keydown","pointerdown"],stop=()=>{gave=true},off=()=>KEYS.forEach(t=>removeEventListener(t,stop));KEYS.forEach(t=>addEventListener(t,stop,{passive:true}));
+ const tick=()=>{if(gave){off();return}const v=S.view!=="home"&&$("#view-"+S.view),H=document.documentElement.scrollHeight,late=performance.now()-t0>3000;
+  if(!routed&&!late){requestAnimationFrame(tick);return}
+  if(v&&!v.hidden){if(tv==null)tv=S.view;else if(S.view!==tv){off();return}   /* the pupil went somewhere else */
+   if(H===last)still++;else{still=0;last=H}
+   /* tall enough: go. Still for about 60 frames (1 s) and not tall enough: the page is now shorter than it was, so go to its end */
+   if((still>=2&&H-innerHeight>=y)||still>=60||late){scrollTo({top:Math.min(y,Math.max(0,H-innerHeight)),behavior:"auto"});off();return}}
+  else if(late){off();return}
+  requestAnimationFrame(tick)};
+ requestAnimationFrame(tick)}
 
 const _setView9=setView;
 /* the phone menu: below 641px the masthead tabs fold into a Menu button. The panel is built once from the tabs, so the two cannot drift apart. */

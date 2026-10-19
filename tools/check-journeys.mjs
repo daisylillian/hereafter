@@ -199,10 +199,12 @@ async function j4(page) {
   // ribbon
   await page.evaluate(() => { location.hash = "#read-2.1"; }); await hashIs(page, "#read-2.1");
   const label = "2.1 · Banquo’s unease and the dagger";
-  await page.click(".s9-ribbon");
+  await page.evaluate(() => scrollTo(0, 1000)); await settle(page);
+  await page.evaluate(() => document.querySelector(".s9-ribbon").click());   // a script click, so the browser does not scroll to the button first
   ok(await page.getAttribute(".s9-ribbon", "aria-pressed") === "true", "ribbon laid");
   const rb = JSON.parse(await store(page, "lf9-ribbon") || "{}");
   ok(rb.h === "#read-2.1" && rb.l === label, "lf9-ribbon holds the place: " + rb.l);
+  ok(Math.abs(rb.y - 1000) <= 40, "and the height it was laid at: " + rb.y);
   ok(await page.isVisible("#egg"), "first-time note shown"); await page.click("#egg [data-eggclose]");
   await page.click("#home-btn"); await page.reload(); await page.waitForSelector("[data-s9back]");
   ok((await text(page, "[data-s9back]")) === label + " →", "home offers: " + await text(page, "[data-s9back]"));
@@ -210,6 +212,23 @@ async function j4(page) {
   ok(await hashIs(page, "#read-2.1"), "back to #read-2.1");
   ok(await until(page, () => !document.getElementById("view-read").hidden), "Play view shown");
   ok(await until(page, () => document.querySelector(".s9-ribbon")?.getAttribute("aria-pressed") === "true"), "ribbon still laid");
+  ok(await until(page, y => Math.abs(scrollY - y) <= 2, rb.y), "lands at the ribbon's place");
+  // a view that draws late (the scene is short for 800 ms, as on a slow device): the ribbon still waits for it
+  await page.click("#home-btn"); await page.reload(); await page.waitForSelector("[data-s9back]");
+  await page.evaluate(() => addEventListener("hashchange", () => { const t = document.getElementById("rd-text"); if (!t) return; t.style.display = "none"; setTimeout(() => { t.style.display = ""; }, 800); }, { once: true }));
+  await page.click("[data-s9back]");
+  ok(await until(page, y => Math.abs(scrollY - y) <= 2, rb.y), "after a late draw it still lands at the ribbon's place");
+  // the same address: the page is on #read-2.1 already (as when the ribbon was laid from an empty address)
+  await page.click("#home-btn");
+  await page.evaluate(() => { history.replaceState(null, "", "#read-2.1"); scrollTo(0, 0); });
+  await page.click("[data-s9back]");
+  ok(await until(page, () => !document.getElementById("view-read").hidden), "same address: the Play view shows");
+  ok(await until(page, y => Math.abs(scrollY - y) <= 2, rb.y), "same address: it lands at the ribbon's place");
+  // a page now shorter than the stored height: it goes to the end of the page within about 2 s, not after the 3 s limit
+  await page.evaluate(() => { const m = JSON.parse(localStorage.getItem("lf9-ribbon")); m.y = 99999; localStorage.setItem("lf9-ribbon", JSON.stringify(m)); });
+  await page.click("#home-btn"); await page.click("[data-s9back]"); const t0 = Date.now();
+  const atEnd = await page.waitForFunction(() => scrollY > 0 && Math.abs(scrollY - (document.documentElement.scrollHeight - innerHeight)) <= 2, null, { timeout: 2500 }).then(() => true, () => false);
+  ok(atEnd && Date.now() - t0 < 2500, "a page shorter than the ribbon’s height scrolls to its end without waiting out the limit (" + (Date.now() - t0) + " ms)");
   // quick starts (on the bookplate on wide screens, under the title below 981px)
   const qv = () => page.evaluate(() => document.querySelector(".s9-qs-plate")?.offsetParent ? ".s9-qs-plate" : ".s9-qs-mini");
   await page.click("#home-btn"); await page.waitForSelector(".s9-qs:visible"); let q = await qv();
@@ -386,8 +405,16 @@ async function j8(page) {
   // results in context
   const search = async q => {   // open search if needed, put q in the box, wait for the results
     if (!(await open(page)).length) await page.click("#t-search");
-    await page.evaluate(() => document.querySelectorAll("#srch-res .srch-n, #srch-res .srch-empty").forEach(e => e.remove()));   // so the wait below cannot be satisfied by the previous search
-    await page.fill("#srch", q);
+    // openSearch refocuses the box and moves the caret 30 ms after opening; filling before that timer fires can leave the old text in the box. Wait for the box to be focused, let the timer settle, then fill and confirm the value (retrying once more if it is not exactly q).
+    await until(page, () => document.activeElement && document.activeElement.id === "srch");
+    await page.waitForTimeout(80);
+    for (let i = 0; i < 3; i++) {
+      await page.evaluate(() => document.querySelectorAll("#srch-res .srch-n, #srch-res .srch-empty").forEach(e => e.remove()));   // so the wait below cannot be satisfied by the previous search
+      await page.fill("#srch", "");
+      await page.fill("#srch", q);
+      if (await page.inputValue("#srch") === q) break;
+      await page.waitForTimeout(80);
+    }
     await until(page, () => !!document.querySelector("#srch-res .srch-n, #srch-res .srch-empty"));
   };
   const lineResults = () => page.evaluate(() => [...document.querySelectorAll("#srch-res .srch-line")].map(e => ({ t: e.querySelector("b").textContent, s: e.querySelector(".srch-s").textContent, a: e.dataset.sgo, before: e.querySelector(".srch-before")?.textContent ?? null, after: e.querySelector(".srch-after")?.textContent ?? null })));
@@ -617,6 +644,7 @@ async function j10(page, calm) {
   let mine = JSON.parse(await store(page, "lf-mine") || "[]");
   ok(mine.length === 1 && mine[0].t === "Stars, hide your fires" && mine[0].ref === "1.4" && mine[0].sc === "1.4" && /macbeth/i.test(mine[0].sp), "lf-mine[0] is { t: Stars, hide your fires, ref 1.4 } " + JSON.stringify(mine[0]));
   await page.click('#rd-pick [data-rdp="save"]'); await page.waitForTimeout(100);
+  ok((await page.textContent('#rd-pick [data-rdp="save"]')).trim() === "Already saved", "saving the same words again says Already saved");
   ok(JSON.parse(await store(page, "lf-mine") || "[]").length === 1, "saving the same words again does not add a duplicate");
   // Collapse
   await collapse(); p = await pickState();
