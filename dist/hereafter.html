@@ -4087,7 +4087,7 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
  .pp-name{font-size:min(3rem,25cqi)}
  .rd-tools .rt-g,.kr-focus{flex-wrap:wrap;max-width:100%}
  .rd-tools select,.kr-focus select{max-width:100%}
- :root[data-present] .rd-text{font-size:1.06rem}
+ :root[data-present] .rd-text{font-size:min(1.5rem,6.2vw)}
  .ctx{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
  .s7head h1,.s7qhead h1{font-size:min(2.4rem,12.5vw)}
  .w8tab th,.w8tab td{padding:6px 4px}
@@ -4106,6 +4106,7 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
  .cx4-meter .cx4-dot.k3::before{background:var(--verdigris);border-color:var(--verdigris)}
  .cx4-meter .cx4-dot:focus-visible{outline:none}
  .cx4-meter .cx4-dot:focus-visible::before{outline:2px solid var(--blood);outline-offset:3px}
+ :root[data-contrast] .cx4-meter .cx4-dot:focus-visible::before{outline-width:3px}
 }
 @media (max-width:400px){.s9-spine{font-size:min(.82rem,calc((100vw - 120px) / 16.9))}}
 </style>
