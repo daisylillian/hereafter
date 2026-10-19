@@ -369,6 +369,19 @@ console.log("18. Find and fix scores never become page code");
   ok(!r.xss && r.imgs === 0, "a doctored score is not run as page code");
   ok(r.witch[1] === "2/6" && r.witch[0] === "", "a good score shows (" + r.witch.join("|") + ") and a bad one shows no tick");
   ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
+console.log("18b. Find and fix does not reward flagging every sentence");
+{ const { ctx, page, errors } = await fresh({ hash: "#workshop-fix" });
+  const flagAll = async ids => { for (const id of ids) { await page.click('[data-w8s="' + id + '"]'); await page.click('.w8pick [data-w8ft]:not([data-w8ft=""])'); } };
+  const ids = await page.$$eval("[data-w8s]", els => els.map(e => e.dataset.w8s));
+  await flagAll(ids); await page.click('[data-w8fx="check"]'); await page.waitForTimeout(200);
+  const c = await page.evaluate(() => ({ found: document.querySelectorAll(".w8s.found").length, wrong: document.querySelectorAll(".w8s.wrongflag").length, missed: document.querySelectorAll(".w8s.missed").length, fb: document.querySelector(".w8fb").textContent, got: localStorage.getItem("lf8-fix-lady"), ids: [...document.querySelectorAll(".w8s.found")].map(e => e.dataset.w8s) }));
+  const n = c.found + c.missed;
+  ok(c.wrong > 0 && c.got === Math.max(0, c.found - c.wrong) + "/" + n && c.got !== n + "/" + n, "flagging every sentence saves " + c.got + " (found " + c.found + ", fine ones flagged " + c.wrong + "), not " + n + "/" + n);
+  ok(/your score .* out of/.test(c.fb), "the feedback says how the score was worked out");
+  await page.click('[data-w8fx="again"]'); await flagAll(c.ids); await page.click('[data-w8fx="check"]'); await page.waitForTimeout(200);
+  const g = await page.evaluate(() => ({ got: localStorage.getItem("lf8-fix-lady"), fb: document.querySelector(".w8fb").textContent }));
+  ok(g.got === n + "/" + n && !/your score/.test(g.fb), "a clean run replaces the best (" + g.got + ")");
+  ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
 await browser.close();
 console.log(failures ? `\n${failures} problem(s) found.` : "\nAll saved-work checks passed.");
 process.exit(failures ? 1 : 0);
