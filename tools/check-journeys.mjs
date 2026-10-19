@@ -400,8 +400,16 @@ async function j8(page) {
   // results in context
   const search = async q => {   // open search if needed, put q in the box, wait for the results
     if (!(await open(page)).length) await page.click("#t-search");
-    await page.evaluate(() => document.querySelectorAll("#srch-res .srch-n, #srch-res .srch-empty").forEach(e => e.remove()));   // so the wait below cannot be satisfied by the previous search
-    await page.fill("#srch", q);
+    // openSearch refocuses the box and moves the caret 30 ms after opening; filling before that timer fires can leave the old text in the box. Wait for the box to be focused, let the timer settle, then fill and confirm the value (retrying once more if it is not exactly q).
+    await until(page, () => document.activeElement && document.activeElement.id === "srch");
+    await page.waitForTimeout(80);
+    for (let i = 0; i < 3; i++) {
+      await page.evaluate(() => document.querySelectorAll("#srch-res .srch-n, #srch-res .srch-empty").forEach(e => e.remove()));   // so the wait below cannot be satisfied by the previous search
+      await page.fill("#srch", "");
+      await page.fill("#srch", q);
+      if (await page.inputValue("#srch") === q) break;
+      await page.waitForTimeout(80);
+    }
     await until(page, () => !!document.querySelector("#srch-res .srch-n, #srch-res .srch-empty"));
   };
   const lineResults = () => page.evaluate(() => [...document.querySelectorAll("#srch-res .srch-line")].map(e => ({ t: e.querySelector("b").textContent, s: e.querySelector(".srch-s").textContent, a: e.dataset.sgo, before: e.querySelector(".srch-before")?.textContent ?? null, after: e.querySelector(".srch-after")?.textContent ?? null })));
