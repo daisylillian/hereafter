@@ -34,6 +34,8 @@ details.hs5[open]>.hs5-body{animation:tourin .35s ease-out both}
 .owl5 .glyph{width:54px;height:54px;transition:transform .2s}
 .owl5:hover .glyph{transform:rotate(-8deg)}
 .owl5-b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-family:var(--f-display);font-style:italic;font-size:1rem;background:var(--ink);color:var(--paper);padding:2px 8px;border-radius:2px;white-space:nowrap;opacity:0;pointer-events:none}
+/* the bubble is out of the layout until the owl shrieks (stage5.js takes the class off again after 1.9s): at Present's large root size it would otherwise end beyond the right edge and give a sideways scroll */
+.owl5:not(.shriek) .owl5-b{display:none}
 .owl5.shriek .glyph{animation:shriek5 .7s ease}
 .owl5.shriek .owl5-b{animation:bub5 1.8s ease}
 @keyframes shriek5{0%,100%{transform:none}20%{transform:scale(1.25) rotate(-10deg)}40%{transform:scale(1.2) rotate(9deg)}60%{transform:scale(1.15) rotate(-6deg)}}

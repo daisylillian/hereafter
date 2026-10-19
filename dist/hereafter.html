@@ -559,7 +559,8 @@ button.term:hover,button.term[aria-expanded="true"]{color:var(--madder)}
 
 /* ---------- plan ---------- */
 .plan-controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin-top:20px}
-.plan-controls label{display:flex;flex-direction:column;gap:5px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.plan-controls label{min-width:0;display:flex;flex-direction:column;gap:5px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+#plan-e{max-width:100%}
 select{font-family:var(--f-body);font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--leaf);border:1.5px solid var(--ink);border-radius:2px;padding:9px 10px;max-width:100%}
 .plan-q{margin-top:22px;padding:18px 22px;background:var(--leaf);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-6px;font-family:var(--f-display);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.3}
 .plan-q .mono{display:block;color:var(--blood);margin-bottom:4px}
@@ -2223,6 +2224,8 @@ details.hs5[open]>.hs5-body{animation:tourin .35s ease-out both}
 .owl5 .glyph{width:54px;height:54px;transition:transform .2s}
 .owl5:hover .glyph{transform:rotate(-8deg)}
 .owl5-b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-family:var(--f-display);font-style:italic;font-size:1rem;background:var(--ink);color:var(--paper);padding:2px 8px;border-radius:2px;white-space:nowrap;opacity:0;pointer-events:none}
+/* the bubble is out of the layout until the owl shrieks (stage5.js takes the class off again after 1.9s): at Present's large root size it would otherwise end beyond the right edge and give a sideways scroll */
+.owl5:not(.shriek) .owl5-b{display:none}
 .owl5.shriek .glyph{animation:shriek5 .7s ease}
 .owl5.shriek .owl5-b{animation:bub5 1.8s ease}
 @keyframes shriek5{0%,100%{transform:none}20%{transform:scale(1.25) rotate(-10deg)}40%{transform:scale(1.2) rotate(9deg)}60%{transform:scale(1.15) rotate(-6deg)}}
@@ -9576,7 +9579,7 @@ function thickEgg(){const d=$("#dusk5");if(d&&!calm()){d.hidden=false;d.classLis
 function loonEgg(){const r=document.documentElement;if(!calm()){r.classList.remove("pale5");void r.offsetWidth;r.classList.add("pale5");setTimeout(()=>r.classList.remove("pale5"),3600)}
  spawn("goose5",G("goose"),1,7000,()=>({}));
  egg("loon","goose","The cream-faced loon","<blockquote>The devil damn thee black, thou cream-faced loon: / Where got’st thou that goose look?</blockquote><p>Macbeth, 5.3, to a terrified servant bringing news of ten thousand soldiers. ‘Loon’ meant a fool; the boy is white with fear. The more frightened Macbeth is, the crueller his insults get.</p>")}
-function owlEgg(el){if(el&&!calm()){el.classList.remove("shriek");void el.offsetWidth;el.classList.add("shriek")}
+function owlEgg(el){if(el&&!calm()){el.classList.remove("shriek");void el.offsetWidth;el.classList.add("shriek");clearTimeout(el._shriek5);el._shriek5=setTimeout(()=>el.classList.remove("shriek"),1900)}
  egg("owl","owl","The fatal bellman","<blockquote>It was the owl that shrieked, the fatal bellman, / Which gives the stern’st good-night.</blockquote><p>Lady Macbeth, 2.2, while Macbeth is killing Duncan. The bellman rang a bell outside a condemned prisoner’s cell the night before execution. An owl calling by day was an omen of death.</p>")}
 let buf5="";document.addEventListener("keydown",ev=>{if(ev.key.length!==1||ev.metaKey||ev.ctrlKey||ev.altKey)return;buf5=(buf5+ev.key.toLowerCase()).slice(-40);const s=buf5.replace(/[^a-z]/g,"");
  if(s.endsWith("raven")){buf5="";ravenEgg()}else if(s.endsWith("lightthickens")){buf5="";thickEgg()}else if(s.endsWith("creamfacedloon")){buf5="";loonEgg()}});
