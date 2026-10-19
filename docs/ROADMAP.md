@@ -6,6 +6,8 @@
 
 *Added 18 Oct 2026: items R01 to R08, from Daisy's visual references (`docs/brief/07-visual-references.pdf`, described in `docs/brief/07-VISUAL-REFERENCES.md`), marked "from the visual references" below. They are all art or look-and-feel ideas; none changes the existing art.*
 
+*Added 19 Oct 2026: five fixes and one check from an outside code review (`hereafter-improvements.md`, Daisy's upload), each checked against the code first. Most of that review's other suggestions were already here or already built, so they were not added twice; its speed suggestions were left out because the 18 Oct measurements found nothing slow.*
+
 **Aim:** improve Hereafter as much as we can while keeping everything that already works. That means preserving, adding, changing, streamlining and improving, not rebuilding. Every phase keeps all 29 scene illustrations, their animations, the folio look and the existing tools. Daisy likes the current art: adjustments and additions are welcome, but don't replace it (Daisy, 17 Oct).
 
 **Status key:** ☐ to do · ◐ in progress · ☑ done · ✕ decided against or parked
@@ -81,6 +83,13 @@
 3. ☑ The Play tab forgot a scene reached by link, back/forward or deep link. Fixed: the linked scene is now saved (`lf-read`) when the route changes.
 4. ☑ Minor: an unknown Step by step sub-page stayed in the address bar and was saved as the last page. Fixed: a bad address is no longer kept or saved.
 
+**Found in an outside review, 19 Oct (checked against the code; fix next, as one small set):**
+1. ☐ **An imported score can carry page code.** Find and fix scores (`lf8-fix-…`, kind "frac") have no shape check in `swOk` (`src/features/savedwork.js`), and the essay chips put the stored value into the page unescaped (`w8fxInner`, `src/stages/stage8.js`). A doctored saved-work file could run a script when the Step by step page that holds Find and fix is shown. Check the "n/m" shape on import, `esc()` it on display, and add a check:savedwork case with markup in a score.
+2. ☐ **"Saved" even when nothing was saved.** The reader's Save (`src/core/09-whole-play.js`) and the selection toolbar's Save (`src/stages/stage10.js`) turn the button to "Saved" whatever happened, because `lsSet` swallows the error. The page-wide storage warning does appear, unless the pupil has hidden it. Have `lsSet` report success, and say "Couldn't save" on the button when it fails. The two Saves and the quotation bank's (`sv5Toggle`, `stage5.js`) also check for duplicates in different ways (by reference, by scene, by text); give them one shared save.
+3. ☐ **My quotations quietly stops at 200.** `setMine` (`src/core/09-whole-play.js`) keeps only the newest 200 and drops the oldest with no message; an import merge also cuts the joined list to 200 without saying so. Warn as the list nears 200 and before anything is dropped, with "Export a copy" beside it.
+4. ☐ **Find and fix rewards guessing.** The saved best score counts the mistakes found but ignores sentences flagged wrongly, so flagging every sentence saves a full score (the feedback on screen already lists the wrong flags). Save a best that takes wrong flags into account, or show both numbers.
+5. ☐ **The ribbon's "take me back" can land in the wrong place.** The bookplate's ribbon button calls `back9()` (`src/stages/stage9.js`), which scrolls after a fixed 350 ms; that can come before a slow view has drawn. It also stops early when the address already matches, so it would not scroll at all on the same page. Scroll once the view has rendered.
+
 ## Phase 5: Wayfinding and streamlining (P1) ◐
 *Partly done already: the Bindery groups the tabs into four, and the ribbon keeps your place.*
 - ☑ **Visible search everywhere.** The toolbar's Search button is now a search-box pill (hint and `/` key cap on wide screens), typing on it opens search with that character, and a result opens the exact scene and line or quotation (bank quotations open the Play tab at the line they start in). Built 18 Oct, in `src/`, not yet published.
@@ -94,7 +103,7 @@
 - ☐ **Scene index with the art:** small thumbnails of the existing illustrations as a visual way to pick a scene. (V06) *from the idea files, 17 Oct*
 - ☐ **Test the labels with pupils** (Trace, Arcs, Explode, AO guide, Organiser) and add a short subtitle where they stumble, keeping the names. (U12) *from the idea files, 17 Oct*
 - ☑ **Phone navigation:** a clearly labelled section menu instead of a faded, swipe-only row. *(built 18 Oct; live as version 65, 18 Oct: below 641px a Menu button shows the current page and opens the four groups plus Tools; closes on Escape, outside click and view change; journey J11. See HANDOFF.)*
-  - ☐ Follow-up: the menu on phones is an in-page list about 1000px tall; consider a shorter or two-column compact form.
+  - ☐ Follow-up: the menu on phones is an in-page list about 1000px tall; consider a shorter or two-column compact form. The outside review (19 Oct) suggested folding groups (Play / Revise / Write / Teach) that open on tap.
   - ☐ Follow-up: Present mode scrolls 11px sideways at phone width (`.s9-spine` and `.s9-endpaper` end at 401px at 390 width; this existed before the menu).
 - ☑ **Title page quick starts:** Continue reading, Begin the play, Revise for a test. *(built 17 Oct: a "Start here" list on the bookplate. Continue reading opens the last scene read in the Play tab; the ribbon keeps its own line below. Revise opens the knowledge organiser. Two catalogue tiles now say "timeline" so they aren't confused with the Play tab. Follow-up the same day, after Daisy's feedback that the opening should lead straight to learning: the first button (Continue, or Begin for a new reader) is filled red as the suggested step; Continue is left out when the last scene is 1.1; at 1280×800 the buttons sit above "Who's reading?" so all three show on the first screen; below 981px a compact copy sits under the title so it shows on a 390×844 phone's first screen. On shorter phones the masthead and toolbar (about 370px) still push it down; that belongs to the phone navigation item above. Live as version 61, 17 Oct.)*
 - ☑ **"I have a test soon":** a short, structured revision session (for example 15 minutes: a Do Now, then Cover and recall on the weakest scenes), offered from the quick starts. For now "Revise for a test" opens the knowledge organiser. *(from Daisy's feedback, 17 Oct; built 18 Oct; live as version 65, 18 Oct: "Test soon" is a mode in the Organiser hub with three steps (Do Now, Cover and recall, Next step), ranking the weakest scenes by `lf-conf` then `lf-kc`; new key `lf9-soon`; journey J12. The Start here button for it is in place.)*
@@ -137,7 +146,7 @@
 - ☐ Return focus after re-rendering, closing dialogues and checking quizzes. `Escape` closes everything.
 - ☐ A faster keyboard route through the full play text (it currently has many focusable lines).
 - ☐ "Hear it" reads whole speeches, not single verse lines.
-- ☐ "Hear it" highlights the line being spoken, so pupils can follow the words as they listen. *suggested by Claude, 17 Oct*
+- ☑ "Hear it" highlights the line being spoken, so pupils can follow the words as they listen. *suggested by Claude, 17 Oct* *(already built in the Play tab: the reader's Listen gives the line being read the `.rl.speaking` highlight and scrolls it into view, `src/core/09-whole-play.js`. The smaller "Hear it" buttons in Step by step and the Workshop speak without highlighting. Found in the outside review, 19 Oct.)*
 - ☐ Quieter screen-reader announcements; keyboard equivalents for hover-only effects.
 - ☐ A real test with a keyboard and a screen reader (NVDA/VoiceOver), done by a person.
 
@@ -184,6 +193,7 @@ The Museum of Macbeth, the Trial of Macbeth, a rhythm lab and a sound score. (Ex
 - ☐ **Art style note for new drawings (R08):** before any new illustration, emblem or card is built, a short write-up of the colours (`--ink`, `--blood`, `--paper`, with the dark theme), shapes, stroke weights and the Calm still version, so that additions sit next to the 29 existing scenes. CLAUDE.md rule 2a is the short form. *from the visual references, 18 Oct*
 - ☐ **Check saved data on read:** the page trusts what it reads from storage, so a bad stored value can break a view (see Known limits in `docs/HANDOFF.md`). Fall back to the default for any value that fails a simple check. *suggested by Claude, 17 Oct*
 - ☐ **Make two checks reliable:** the keyboard journey "Escape closes it and focus returns to Display" failed once in CI, and `npm run shots` differed on 2.3, 2.4 and 3.1 even against HEAD. Both should give the same answer every run. *suggested by Claude, 17 Oct*
+- ☐ **Make `npm run check` fail, not just count:** a view that doesn't open by its address, or fewer than 22 scenes animating, only changes the printed counts; and a quotation tagged with a scene id that doesn't exist is skipped rather than failed. Turn all three into failures. *from the outside review, 19 Oct*
 
 ---
 
