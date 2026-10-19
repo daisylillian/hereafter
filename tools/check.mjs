@@ -35,13 +35,16 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
     const t = norm(sc.r.filter(r => r[0] === "v" || r[0] === "t" || r[0] === "p").map(r => r[1]).join(" "));
     sceneText[sc.id] = t; whole += " " + t;
   }
+  const ids = T.PLAY.map(s => s.id);
+  // a scene id, or a range such as "1.3–1.4" (an event may span scenes)
+  const scText = sc => { const m = /^(\d\.\d)[–-](\d\.\d)$/.exec(sc); if (!m) return sceneText[sc]; const a = ids.indexOf(m[1]), z = ids.indexOf(m[2]); return a >= 0 && z >= a ? ids.slice(a, z + 1).map(i => sceneText[i]).join(" ") : undefined; };
   const items = [];
-  T.QB.forEach(q => items.push(["Quotation bank", q.q, q.sc]));
+  T.QB.forEach(q => items.push(["Quotation bank " + q.key, q.q && q.q.t, (T.EV.find(e => e.id === q.e) || {}).sc]));
   for (const y of Object.keys(T.KOQ)) T.KOQ[y].forEach(q => items.push(["Organiser Y" + y + " #" + q.n, q.q, q.sc]));
   T.S7Q.forEach(q => { items.push(["Step by step " + q.id, q.full, q.sc]); items.push(["Step by step " + q.id + " (short)", q.t, q.sc]); });
   for (const k of Object.keys(T.TR)) (T.TR[k] || []).forEach(th => (th.steps || []).forEach(s => { if (s.q && !/^\[/.test(s.q)) items.push(["Trace " + th.id, s.q, null]); }));
   T.W8PB.forEach(p => p.p.filter(x => x[0] === "q").forEach(x => items.push(["Paragraph builder " + p.id, x[1], p.sc])));
-  let bad = 0, wrongScene = 0;
+  let bad = 0, wrongScene = 0, noScene = 0;
   console.log("Quotations: checking " + items.length);
   for (const [where, q, sc] of items) {
     if (!q) continue;
@@ -49,11 +52,17 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
     const parts = String(q).split(/…|\.\.\./).map(norm).filter(p => p.split(" ").length >= 2 || p.length > 6);
     const missing = parts.filter(p => !whole.includes(p));
     if (missing.length) { bad++; fail(`${where}: not in the play text — “${q}”`); continue; }
-    if (sc && sceneText[sc] && parts.some(p => !sceneText[sc].includes(p)) && !/5\.[89]/.test(sc)) { wrongScene++; fail(`${where}: found in the play, but not in ${sc} — “${q}”`); }
+    if (sc) {
+      const st = scText(sc);
+      if (st == null) { noScene++; fail(`${where}: tagged with scene ${sc}, which is not in the play — “${q}”`); continue; }
+      if (parts.some(p => !st.includes(p)) && !/5\.[89]/.test(sc)) { wrongScene++; fail(`${where}: found in the play, but not in ${sc} — “${q}”`); }
+    }
   }
-  console.log(`  ${items.length - bad - wrongScene} fine, ${bad} not found, ${wrongScene} in a different scene`);
+  console.log(`  ${items.length - bad - wrongScene - noScene} fine, ${bad} not found, ${wrongScene} in a different scene, ${noScene} with a scene that doesn't exist`);
   await page.close();
 }
+
+const ANIM_MIN = 22;   // the baseline: 22 of the 29 scenes animate
 
 // ---------- 2. smoke test: every tab, desktop and phone ----------
 for (const [w, h] of [[1280, 900], [390, 844]]) {
@@ -66,16 +75,19 @@ for (const [w, h] of [[1280, 900], [390, 844]]) {
   await page.waitForTimeout(400);
   const tabs = await page.$$eval("header .tab[data-view], header [role=tab]", els => [...new Set(els.map(e => e.dataset.view || e.getAttribute("aria-controls") || e.textContent.trim()))]);
   const views = await page.$$eval(".view", els => els.map(e => e.id));
+  const ADDR = { timeline: "e" + (await page.evaluate(() => window.__t.EV[0].id)) };   // a view whose address is not its name
   const results = [];
   for (const v of views) {
     const name = v.replace(/^view-/, "");
-    await page.evaluate(n => { location.hash = n; }, name);
+    const addr = ADDR[name] || name;
+    await page.evaluate(n => { location.hash = n; }, addr);
     await page.waitForTimeout(250);
     const r = await page.evaluate(id => {
       const el = document.getElementById(id);
       return { shown: el && !el.hidden, text: el ? el.innerText.length : 0, scroll: document.documentElement.scrollWidth > innerWidth + 1 };
     }, v);
     results.push([name, r]);
+    if (!r.shown) fail(`${w}px · ${name}: does not open by its address #${addr}`);
     if (r.shown && r.scroll) fail(`${w}px · ${name}: horizontal scroll`);
   }
   const shown = results.filter(([, r]) => r.shown).map(([n]) => n);
@@ -95,6 +107,7 @@ for (const [w, h] of [[1280, 900], [390, 844]]) {
     if (r.art) vig++; if (r.anim) moving++;
     if (!r.art) fail(`${w}px: scene ${id} has no illustration`);
   }
+  if (moving < ANIM_MIN) fail(`${w}px: only ${moving} scenes animating, fewer than the baseline of ${ANIM_MIN}`);
   console.log(`  play scenes: ${vig} of ${scenes.length} show their illustration, ${moving} animating`);
   for (const e of [...new Set(errors)]) fail(`${w}px console error: ${e}`);
   await page.close();
