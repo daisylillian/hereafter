@@ -8,3 +8,35 @@
  .bar .tools .tog,.bar .seg button{min-height:40px}
  #clear-trace{min-width:44px;min-height:44px}
 }
+/* phones: no sideways scroll at the largest text sizes, and bigger tap targets */
+@media (max-width:820px){.colophon.s9-col{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.s7two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+ .s9-motto{white-space:normal;max-width:100%;text-wrap:balance}
+ .s9-cat h2{font-size:min(1.9rem,10vw)}
+ .s9-mr b{font-size:min(1.45rem,8.2vw)}
+ .pp-head>div{container-type:inline-size}
+ .pp-name{font-size:min(3rem,25cqi)}
+ .rd-tools .rt-g,.kr-focus{flex-wrap:wrap;max-width:100%}
+ .rd-tools select,.kr-focus select{max-width:100%}
+ :root[data-present] .rd-text{font-size:1.06rem}
+ .ctx{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+ .s7head h1,.s7qhead h1{font-size:min(2.4rem,12.5vw)}
+ .w8tab th,.w8tab td{padding:6px 4px}
+ .w8tab .w8bar{display:block;width:calc(var(--n) * 8px);max-width:48px;margin:0 0 4px}
+ :root[data-size="l"] .s9-kob,:root[data-size="xl"] .s9-kob,:root[data-present] .s9-kob,:root[data-read="clear"] .s9-kob{flex-wrap:wrap;row-gap:6px}
+ .s9-kob .hs5-tw{margin-left:auto}
+ .tr11-b,.tr11-x{min-height:44px}
+ .tr11-b{min-width:44px}
+ .act-lab{padding-bottom:16px}
+ .cx4-meter{gap:0;max-width:264px;margin:-14px}
+ .cx4-meter .cx4-dot{width:44px;height:44px;border:0;border-radius:0;background:none;display:grid;place-items:center}
+ .cx4-meter .cx4-dot::before{content:"";box-sizing:border-box;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink-3);background:var(--paper)}
+ .cx4-meter .cx4-dot.seen::before{border-color:var(--ink)}
+ .cx4-meter .cx4-dot.k1::before{background:var(--blood-fill);border-color:var(--blood-fill)}
+ .cx4-meter .cx4-dot.k2::before{background:var(--gilt);border-color:var(--gilt)}
+ .cx4-meter .cx4-dot.k3::before{background:var(--verdigris);border-color:var(--verdigris)}
+ .cx4-meter .cx4-dot:focus-visible{outline:none}
+ .cx4-meter .cx4-dot:focus-visible::before{outline:2px solid var(--blood);outline-offset:3px}
+}
+@media (max-width:400px){.s9-spine{font-size:min(.82rem,calc((100vw - 120px) / 16.9))}}
