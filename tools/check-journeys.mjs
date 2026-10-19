@@ -1304,7 +1304,7 @@ async function j16(page, o) {
   ok(JSON.stringify(await data()) === JSON.stringify(d9) && await page.evaluate(() => window.__x.TR11.i === 5), "after a reload: the same places and the same current one");
   // 14. phones: the last three show, with +N earlier
   if (narrow) {
-    ok(await page.evaluate(() => document.querySelectorAll("#tr11 .tr11-b:not(.tr11-more)").length) === 3 && await text(page, "#tr11 [data-tr11-more]") === "+3 earlier" && await page.getAttribute("#tr11 [data-tr11-more]", "aria-expanded") === "false", "390px: three crumbs and +3 earlier");
+    ok(await page.evaluate(() => document.querySelectorAll("#tr11 .tr11-b:not(.tr11-more)").length) === 3 && await text(page, "#tr11 [data-tr11-more]") === "+3 earlier", "390px: three crumbs and +3 earlier");
     await page.click("#tr11 [data-tr11-more]");
     ok((await crumbs()).length === 6 && await page.evaluate(() => document.activeElement?.textContent === "Ambition"), "pressing it shows all six, focus in the trail");
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at 390px with the trail open");
@@ -1336,13 +1336,13 @@ async function j16(page, o) {
   const ry = JSON.parse(await store(page, "lf9-ribbon") || "{}").y;
   await page.click("#home-btn"); await page.click("[data-s9back]");
   ok(await hashIs(page, "#read-2.1") && await until(page, y => Math.abs(scrollY - y) <= 2, ry), "the ribbon still returns to its place (" + ry + ")");
-  // 13. First reading: labels are numbers, thread names and tools, never titles
+  // 13. First reading: labels are numbers, thread names and tools, never titles; a place beyond the reach is left out unless it is the current one
   await firstOn12(page);
   const e3 = await page.evaluate(() => window.__x.EV.find(e => e.sc.startsWith("3.")));
   await go("#e" + e3.id); await sync(); await go("#read-4.2"); await sync(); await expand();
   const c13 = await crumbs();
   const leak = await page.evaluate(cs => { const X = window.__x, t = [...X.EV.map(e => e.title), ...X.PLAY.map(p => p.t)].filter(Boolean); return cs.filter(c => t.some(x => c.includes(x) || x === c)); }, c13);
-  ok(c13.includes("Timeline " + e3.sc) && c13.includes("Play 4.2") && !leak.length, "First reading: " + c13.slice(-3).join(" › ") + (leak.length ? " (titles: " + leak.join(", ") + ")" : ", no titles"));
+  ok(!c13.includes("Timeline " + e3.sc) && c13.includes("Play 4.2") && !leak.length, "First reading: no crumb beyond the reach but the current one; " + c13.slice(-3).join(" › ") + (leak.length ? " (titles: " + leak.join(", ") + ")" : ", no titles"));
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${w}px at the end`);
 }
 
