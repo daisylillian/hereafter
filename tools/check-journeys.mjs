@@ -495,6 +495,7 @@ async function j9(page, calm) {
       tVis: getComputedStyle(p.querySelector(".t")).display, hs: document.documentElement.scrollWidth > innerWidth, aria: w.getAttribute("aria-hidden"), z: getComputedStyle(w).zIndex };
   });
   ok(await page.evaluate(() => !!document.querySelector(".rd-page > .rd-where + #rd-text")), "the marker sits directly before the text, inside the leaf");
+  await page.waitForSelector(".rd-where .t", { state: "attached" });
   let m = await mk();
   ok(m.aria === "true" && !m.on && m.vis === "hidden", "at the top of the scene the marker is hidden from view and from screen readers");
   await to('#rd-text .rl[data-r="60"]'); m = await mk();
