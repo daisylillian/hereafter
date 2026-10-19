@@ -199,10 +199,12 @@ async function j4(page) {
   // ribbon
   await page.evaluate(() => { location.hash = "#read-2.1"; }); await hashIs(page, "#read-2.1");
   const label = "2.1 · Banquo’s unease and the dagger";
-  await page.click(".s9-ribbon");
+  await page.evaluate(() => scrollTo(0, 1000)); await settle(page);
+  await page.evaluate(() => document.querySelector(".s9-ribbon").click());   // a script click, so the browser does not scroll to the button first
   ok(await page.getAttribute(".s9-ribbon", "aria-pressed") === "true", "ribbon laid");
   const rb = JSON.parse(await store(page, "lf9-ribbon") || "{}");
   ok(rb.h === "#read-2.1" && rb.l === label, "lf9-ribbon holds the place: " + rb.l);
+  ok(Math.abs(rb.y - 1000) <= 40, "and the height it was laid at: " + rb.y);
   ok(await page.isVisible("#egg"), "first-time note shown"); await page.click("#egg [data-eggclose]");
   await page.click("#home-btn"); await page.reload(); await page.waitForSelector("[data-s9back]");
   ok((await text(page, "[data-s9back]")) === label + " →", "home offers: " + await text(page, "[data-s9back]"));
@@ -210,6 +212,18 @@ async function j4(page) {
   ok(await hashIs(page, "#read-2.1"), "back to #read-2.1");
   ok(await until(page, () => !document.getElementById("view-read").hidden), "Play view shown");
   ok(await until(page, () => document.querySelector(".s9-ribbon")?.getAttribute("aria-pressed") === "true"), "ribbon still laid");
+  ok(await until(page, y => Math.abs(scrollY - y) <= 2, rb.y), "lands at the ribbon's place");
+  // a view that draws late (the scene is short for 800 ms, as on a slow device): the ribbon still waits for it
+  await page.click("#home-btn"); await page.reload(); await page.waitForSelector("[data-s9back]");
+  await page.evaluate(() => addEventListener("hashchange", () => { const t = document.getElementById("rd-text"); if (!t) return; t.style.display = "none"; setTimeout(() => { t.style.display = ""; }, 800); }, { once: true }));
+  await page.click("[data-s9back]");
+  ok(await until(page, y => Math.abs(scrollY - y) <= 2, rb.y), "after a late draw it still lands at the ribbon's place");
+  // the same address: the page is on #read-2.1 already (as when the ribbon was laid from an empty address)
+  await page.click("#home-btn");
+  await page.evaluate(() => { history.replaceState(null, "", "#read-2.1"); scrollTo(0, 0); });
+  await page.click("[data-s9back]");
+  ok(await until(page, () => !document.getElementById("view-read").hidden), "same address: the Play view shows");
+  ok(await until(page, y => Math.abs(scrollY - y) <= 2, rb.y), "same address: it lands at the ribbon's place");
   // quick starts (on the bookplate on wide screens, under the title below 981px)
   const qv = () => page.evaluate(() => document.querySelector(".s9-qs-plate")?.offsetParent ? ".s9-qs-plate" : ".s9-qs-mini");
   await page.click("#home-btn"); await page.waitForSelector(".s9-qs:visible"); let q = await qv();
