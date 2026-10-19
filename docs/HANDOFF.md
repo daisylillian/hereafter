@@ -12,6 +12,9 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
+## 19 Oct 2026: Moments and scenes (wording only)
+The rule: the **Timeline** (its thread, leaf pages, tour, confidence marks, search results of kind Moment, and any button that opens `data-openev`) is made of 24 **moments**; the **Play** tab (and anything that opens `data-rsc`, `data-rscid` or `readsc`) is made of 29 **scenes**. Scene references such as "1.3" and "Act 1 · Scene 3" stay, because a moment is located in a scene. The thread dots, the live-region announcement and the tour now read "Moment 11 of 24 (2.3): title". Buttons that open a moment say "Open the moment"; the Organiser's button that opens a play scene says "Read the scene →". Not changed: Test soon, the witches' rhymes, the search hint "For a scene, type its number", Play's own previous/next scene and Plan's "from any scene". Beyond the first plan, the People page's quotation-card button (`data-openev`) also reads "Open the moment". Journeys J14 and J15 were updated for the new strings.
+
 ## 19 Oct 2026: Scene index pictures (Phase 5, V06)
 A **Choose by picture** button at the end of the numbered scene index on the Play tab opens a panel of small, still copies of the 29 scene pictures, one row per act, with the scene number under each. Tapping one opens that scene, closes the panel and puts focus on the scene title. The numbered buttons are unchanged. Nothing is stored (the panel closes on every pick), so there is no new storage key.
 - **Pieces.** `src/features/sceneindex.js` (before `savedwork.js`; function declarations only, with state behind `rdPicsS()`, because `renderRead` calls them), `src/styles/20-sceneindex.css`, and two exact edits in `sceneIndex()` (`src/core/09-whole-play.js`): the strip and the panel are wrapped in `<div id="rd-ix">`, and `rdPicsRedraw` replaces only that.

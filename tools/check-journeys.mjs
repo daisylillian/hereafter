@@ -1074,7 +1074,7 @@ async function j14(page, o) {
   ok(!/Banquo is murdered|murder/i.test(await inner("#leaf")), "no visible mention of the murder on the covered page");
   ok(await page.evaluate(() => [...document.querySelectorAll("#act-cards .acard")].every(c => c.querySelector("h3").textContent === "Not read yet")), "Act 3's cards all say Not read yet");
   ok(await page.evaluate(() => [...document.querySelectorAll(".node")].filter(n => +n.dataset.i >= 12 && +n.dataset.i <= 15).every(n => /: not read yet$/.test(n.getAttribute("aria-label")) && n.querySelector(".tip").textContent === "Not read yet")), "thread nodes for 3.1 to 3.4 are neutral in label and tip");
-  ok(await page.evaluate(() => document.querySelector('.node[data-i="10"]').getAttribute("aria-label") === "Scene 2.3: " + window.__x.EV[10].title), "a reached node keeps its title");
+  ok(await page.evaluate(() => document.querySelector('.node[data-i="10"]').getAttribute("aria-label") === "Moment 11 of " + window.__x.EV.length + " (2.3): " + window.__x.EV[10].title), "a reached node keeps its title");
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll on the covered page");
   await page.click("#leaf [data-fr9show]");
   ok(await page.isVisible("#leaf-title") && await activeId(page) === "leaf-title", "Show it anyway reveals the page and puts focus on its title");
@@ -1159,7 +1159,7 @@ async function j15(page, o) {
   const bank = async q => { await go("#quotes"); if (await page.getAttribute('[data-qv="bank"]', "aria-pressed") !== "true") await page.click('[data-qv="bank"]'); await page.fill("#qb-search", q); await page.waitForTimeout(150); return page.locator("#qb-results .qcard", { hasText: q }).first(); };
   // 1. a bank card: Stars, hide your fires
   let card = await bank("Stars, hide your fires");
-  ok(await card.locator("[data-qip]").count() === 1 && (await card.locator(".acts button").allTextContents()).join(" · ").startsWith("Explode · Read it in the play · Open scene"), "the bank card has Read it in the play, after Explode: " + (await card.locator(".acts button").allTextContents()).join(" · "));
+  ok(await card.locator("[data-qip]").count() === 1 && (await card.locator(".acts button").allTextContents()).join(" · ").startsWith("Explode · Read it in the play · Open the moment"), "the bank card has Read it in the play, after Explode: " + (await card.locator(".acts button").allTextContents()).join(" · "));
   await card.locator("[data-qip]").click();
   ok(await hashIs(page, "#read-1.4"), "it opens #read-1.4");
   ok(await waitLanded(), "the keyboard is on a line of the play");

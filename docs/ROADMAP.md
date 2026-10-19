@@ -114,7 +114,7 @@
 - ☐ **Optional content notes** for the most distressing scenes (for example 4.2), shown only when asked for and worded without spoilers. (U17) *from the idea files, 17 Oct*
 - ☑ **One Reading preferences panel.** Bring together Read at, Year 9/GCSE, Display, Clear, Calm and Present, with simple presets. Keep "how much help" separate from "how hard". *(built 18 Oct; live as version 68, 19 Oct: see `docs/HANDOFF.md`.)*
   - ☐ Follow-up for First reading: the title page (lede, Who's who, Context cards) and the Organiser, Games, Workshop, Context, Resources, Explosions, Flashcards and Word hunt still cover the whole play; extend the covers there.
-- ☐ Distinguish the 24 timeline "moments" from the 29 play "scenes" in labels.
+- ☑ Distinguish the 24 timeline "moments" from the 29 play "scenes" in labels. Built 19 Oct (see `docs/HANDOFF.md`, "Moments and scenes").
 - ☐ Bigger essential labels and tap targets (the 10–12px mono labels).
 - **Done when:** a new pupil can find, read, revise or write without help, on a phone too.
 
