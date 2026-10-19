@@ -34,6 +34,7 @@ A **Choose by picture** button at the end of the numbered scene index on the Pla
 - **First reading.** A scene not reached shows a blank hatched leaf, its number and the name "3.4 · Not read yet"; its picture is never drawn. The current scene always shows its picture.
 - **Accessibility.** Each button has `aria-label` and `title` "1.3 · title"; the SVG is `aria-hidden`; acts are labelled groups; the toggle has `aria-expanded` and `aria-controls`; Escape closes the panel and returns focus to the toggle. The Escape listener sits on `window` in the capture phase, so one Escape closes one layer: with a line selected and the picture panel open, it closes the panel first. Highlight shows a 4px bar (`--h`) under each picture. Hidden in print.
 - **Checks.** Journey J17 (1280px, 360x640, reduced motion and Calm, First reading). Journeys were 43 of 43 then; see the 19 Oct entry above for Undo (now 45 of 45). `npm run shots` should show no changed scenes, as the panel is closed by default.
+- **Checks.** Journey J17 (1280px, 360x640, reduced motion and Calm, First reading). Journeys are now 43 of 43. `npm run shots` should show no changed scenes, as the panel is closed by default.
 
 ## 19 Oct 2026: Read it in the play and Your trail (Phase 5; version 70, live 19 Oct)
 Two commits, `0e7059b` and `f361310`. Published to the test link, then live on 19 Oct 2026 after Daisy's go-ahead (downloads permission unchanged). No new saved-work keys. One new session key, `lf10-trail`, which is not saved work.
