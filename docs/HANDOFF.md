@@ -1,4 +1,4 @@
-# Hereafter: hand-off (current to version 73, 19 Oct 2026; 73 is on the test link and not yet live; 72 is live (19 Oct, after Daisy's go-ahead), and 71 was live before it)
+# Hereafter: hand-off (current to version 73, 19 Oct 2026; 73 is live (19 Oct, after Daisy's go-ahead); 72 was live before it, and 71 before that)
 
 This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bindery" of 11 Oct, and the repository note of 15 Oct). Newest changes come first; the reference sections follow.
 
@@ -12,7 +12,7 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
-## 19 Oct 2026: Phone Menu groups, Present without sideways scroll, bigger tap targets (Phase 5; version 73, on the test link, NOT yet live)
+## 19 Oct 2026: Phone Menu groups, Present without sideways scroll, bigger tap targets (Phase 5; version 73, live 19 Oct after Daisy's go-ahead)
 Three phone fixes, all at phone width (below 641px, or 390px for the scroll), from the outside review and from checking every view at 390px. Nothing is stored; no new keys.
 - **Phone Menu groups.** The group headings in the Menu (The play, Revise, Write, Teach, Tools) are buttons (`.s9-mh`, ids `s9-mh-<i>` and `s9-mh-t`, with `aria-expanded` and `aria-controls`) that fold their lists (`.s9-ml`, ids `s9-ml-*`, `hidden`). `grp9()` in `src/stages/stage9.js` opens or closes one group. `menuOpen9(true)` opens the group holding the current page, or The play if none; several groups can be open at once. The open menu is about 543px tall at 390px wide, down from about 1001px. The chevron is CSS only, with no transition.
 - **Present with no sideways scroll on phones.** The hidden owl bubble `.owl5-b` is now `display:none` unless it has the `.shriek` class (`src/styles/06-stage5.css`); `owlEgg` (`src/stages/stage5.js`) removes `shriek` after 1.9 s. `#plan-e` has `max-width:100%`, and `.plan-controls label` has `min-width:0` (`src/styles/01-base.css`). The page is 0px wider than the screen at 390px on every view.
