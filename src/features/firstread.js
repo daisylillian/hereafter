@@ -34,7 +34,7 @@ function frJumpBar(si){if(!frOn()||si<=frAt()||fr9S().keep[si])return"";const at
  return '<div class="fr9-jump" role="group" aria-label="You have jumped ahead"><p>You have jumped ahead to '+to+'. You had read up to '+at+'.</p><div class="q-actions"><button type="button" class="btn red" data-fr9count="'+si+'">Count '+to+' as read</button><button type="button" class="btn" data-fr9keep="'+si+'">Keep '+at+'</button></div></div>'}
 /* the thread's scene nodes and act names, kept neutral for what is not reached (the thread is built once, so it is updated in place) */
 function frThread(){const th=document.getElementById("thread");if(!th)return;
- th.querySelectorAll(".node").forEach(n=>{const e=EV[+n.dataset.i];if(!e)return;const t=frEvTitle(e);n.setAttribute("aria-label","Scene "+e.sc+": "+(t==="Not read yet"?"not read yet":t));const tip=n.querySelector(".tip");if(tip)tip.textContent=t});
+ th.querySelectorAll(".node").forEach(n=>{const e=EV[+n.dataset.i];if(!e)return;const t=frEvTitle(e);n.setAttribute("aria-label","Moment "+(+n.dataset.i+1)+" of "+EV.length+" ("+e.sc+"): "+(t==="Not read yet"?"not read yet":t));const tip=n.querySelector(".tip");if(tip)tip.textContent=t});
  th.querySelectorAll(".act-lab").forEach(l=>{const a=ACTS[+l.dataset.act-1];if(!a)return;const b=l.querySelector("b");if(b)b.nextSibling&&(b.nextSibling.nodeValue=frActDone(a.n)?a.name:"")})}
 /* search: which scene does a result belong to? null when it is not tied to one */
 function frItemOk(it){if(!frOn())return true;const a=String(it.a||""),p=a.split(":");let si=null;

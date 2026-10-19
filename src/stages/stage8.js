@@ -464,10 +464,10 @@ PRO5[2].push(["A quote misused, a tale retold: / find the fault, and fix it bold
 /* ---------- how to use it, condensed ---------- */
 GL.pencil=()=>'<g transform="rotate(-40 50 50)"><path class="ps" d="M27 41 L9 50 L27 59Z"/><path d="M15 47 L9 50 L15 53Z"/><path d="M27 40 H72 V60 H27Z"/><path class="sp" stroke-width="1.8" d="M30 46.5 H70 M30 53.5 H70"/><path class="g" d="M72 39 H83 V61 H72Z"/><path class="sp" stroke-width="1.6" d="M76 40 V60 M79.5 40 V60"/><path class="r" d="M83 40 H89 Q95 40 95 46 V54 Q95 60 89 60 H83Z"/></g><path class="sr" stroke-width="3.5" d="M10 88 q7 -9 14 0 t14 0 t14 0 t14 0"/>';
 HOWTO.splice(0,HOWTO.length,
- ["Read the play.","<em>Play</em> has every line, with glosses: tap a word for its meaning, colour the speakers, listen, or tap lines to copy, save or explode them. Move on with the red thread, the catchword at the foot of each page, or <kbd>←</kbd> <kbd>→</kbd>."],
+ ["Read the play.","<em>Play</em> has every line, with glosses: tap a word for its meaning, colour the speakers, listen, or tap lines to copy, save or explode them. Move on with the buttons at the foot of each scene, or <kbd>←</kbd> <kbd>→</kbd>."],
  ["Choose your depth.","<em>Story</em> tells you what happens. <em>Study</em> adds quotations, themes, methods, context and director’s choices. <em>Stretch</em> adds deeper readings and a question to argue about."],
  ["Go step by step.","A calmer route for grades 4 and 5: five steps with plain English, sentence starters and read-aloud. "+'<button type="button" class="linkish" data-s7go="start">Open Step by step →</button>'],
- ["Recap and track.","<em>The play in 90 seconds</em> runs every scene in order. Mark each scene <em>Not yet</em>, <em>Shaky</em> or <em>Confident</em>, and the title page tells you what to revise next."],
+ ["Recap and track.","<em>The play in 90 seconds</em> runs through the 24 key moments in order. Mark each moment <em>Not yet</em>, <em>Shaky</em> or <em>Confident</em>, and the title page tells you what to revise next."],
  ["Explode a quotation.","The red button on every scene, or <em>Quotes → Explode</em> for all of them: meaning, imagery, feeling, writer’s aims and links, with as much help as you want."],
  ["Learn and keep quotations.","<em>Quotes</em> has a searchable bank, <em>Flashcards</em> and <em>Word hunt</em>. Tap <em>Save</em> on any quotation to keep it in <em>My quotations</em>."],
  ["Meet the characters.","<em>People</em> has a relationship map and a page for each character: traits with evidence, two readings and a model sentence."],

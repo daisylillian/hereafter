@@ -115,7 +115,7 @@ function personPageHTML(){const id=S.person,P0=PEOPLE[id],T=TR.character.find(c=
  const count=EV.filter(e=>presentIn(id,e)).length;
  const inner=
   '<header class="pp-head">'+G(P0.glyph)+'<div><p class="lab">'+esc(T.role)+'</p><h2 class="pp-name" id="pp-name">'+esc(T.name)+'</h2><p class="pp-epi">'+esc(T.thesis)+'</p><p class="pp-sent">'+esc(P0.sentence)+'</p></div></header>'+
-  '<section class="pp-sec"><div class="pres-head"><p class="lab">On stage</p><span class="mono">In '+count+' of '+EV.length+' timeline pages · tap one to open it</span></div><div class="presence">'+pres+'</div></section>'+
+  '<section class="pp-sec"><div class="pres-head"><p class="lab">On stage</p><span class="mono">In '+count+' of '+EV.length+' timeline moments · tap one to open it</span></div><div class="presence">'+pres+'</div></section>'+
   '<div class="pp-grid"><div>'+
    '<section class="pp-sec"><p class="lab">What Shakespeare uses '+(id==="witches"?"them":"this character")+' for <span class="ao">AO2</span></p><p class="purpose">'+esc(P0.purpose)+'</p></section>'+
    '<section class="pp-sec"><p class="lab">Four key traits, with evidence</p><div class="traits">'+P0.traits.map(t=>'<div class="trait"><h4>'+esc(t[0])+'</h4><button type="button" class="tq" data-openev="'+t[2]+'">‘'+verse(t[1])+'’ <span class="mono">'+byId(t[2]).sc+'</span></button><p>'+esc(t[3])+'</p></div>').join("")+'</div></section>'+
@@ -127,7 +127,7 @@ function personPageHTML(){const id=S.person,P0=PEOPLE[id],T=TR.character.find(c=
    '<section class="pp-sec"><p class="lab">Avoid</p><ul class="avoid">'+P0.avoid.map(a=>'<li>'+esc(a)+'</li>').join("")+'</ul></section>'+
    '<section class="pp-sec try"><p class="lab">Try this question</p><p class="tryq">'+esc(P0.question)+'</p><button type="button" class="btn red" data-plan-person="'+id+'">Plan it →</button></section>'+
   '</div></div>'+
-  (quotes.length?'<section class="pp-sec"><p class="lab">In their own words</p><div class="pp-quotes">'+quotes.map(x=>'<div class="ppq"><blockquote>‘'+verse(x.q.t)+'’</blockquote><p class="who3">'+esc(x.q.s)+' · '+byId(x.e).sc+'</p><div class="acts">'+(EXPLODE[x.key]?'<button type="button" class="small-btn red" data-explode="'+x.key+'">Explode</button>':"")+'<button type="button" class="small-btn" data-openev="'+x.e+'">Open scene</button></div></div>').join("")+'</div></section>':"");
+  (quotes.length?'<section class="pp-sec"><p class="lab">In their own words</p><div class="pp-quotes">'+quotes.map(x=>'<div class="ppq"><blockquote>‘'+verse(x.q.t)+'’</blockquote><p class="who3">'+esc(x.q.s)+' · '+byId(x.e).sc+'</p><div class="acts">'+(EXPLODE[x.key]?'<button type="button" class="small-btn red" data-explode="'+x.key+'">Explode</button>':"")+'<button type="button" class="small-btn" data-openev="'+x.e+'">Open the moment</button></div></div>').join("")+'</div></section>':"");
  return '<article class="person-page" aria-labelledby="pp-name">'+(frMore()?frCover(inner,nm(id)+"’s page follows them through the whole play.","person:"+id):inner)+'</article>'}
 function renderPeople(){const id=S.person;
  $("#people-body").innerHTML=

@@ -1,4 +1,4 @@
-# Hereafter: hand-off (current to version 70, 19 Oct 2026; 70 is live (published 19 Oct, after Daisy's go-ahead))
+# Hereafter: hand-off (current to version 71, 19 Oct 2026; 71 is live (published 19 Oct, after Daisy's go-ahead); 70 was live before it)
 
 This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bindery" of 11 Oct, and the repository note of 15 Oct). Newest changes come first; the reference sections follow.
 
@@ -12,6 +12,20 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
+## 19 Oct 2026: Moments and scenes (wording only)
+The rule: the **Timeline** (its thread, leaf pages, tour, confidence marks, search results of kind Moment, and any button that opens `data-openev`) is made of 24 **moments**; the **Play** tab (and anything that opens `data-rsc`, `data-rscid` or `readsc`) is made of 29 **scenes**. Scene references such as "1.3" and "Act 1 · Scene 3" stay, because a moment is located in a scene. The thread dots, the live-region announcement and the tour now read "Moment 11 of 24 (2.3): title". Buttons that open a moment say "Open the moment"; the Organiser's button that opens a play scene says "Read the scene →". Not changed: Test soon, the witches' rhymes, the search hint "For a scene, type its number", Play's own previous/next scene and Plan's "from any scene". Beyond the first plan, the People page's quotation-card button (`data-openev`) also reads "Open the moment". Journeys J14 and J15 were updated for the new strings.
+- **Review follow-up (version 71).** The buttons that open a moment on a timeline page now say "Open the moment" everywhere, not only the earlier ones: the quiz feedback (`src/core/03-home-bank-quiz-plan.js`), the three game cards (`src/core/06-games-classroom.js`) and Equivocation (`src/stages/stage3.js`), as well as the People page's quotation card. Nothing else changed in the wording.
+
+## 19 Oct 2026: Scene index pictures (Phase 5, V06; version 71, live 19 Oct after Daisy's go-ahead)
+A **Choose by picture** button at the end of the numbered scene index on the Play tab opens a panel of small, still copies of the 29 scene pictures, one row per act, with the scene number under each. Tapping one opens that scene, closes the panel and puts focus on the scene title. The numbered buttons are unchanged. Nothing is stored (the panel closes on every pick), so there is no new storage key.
+- **Pieces.** `src/features/sceneindex.js` (before `savedwork.js`; function declarations only, with state behind `rdPicsS()`, because `renderRead` calls them), `src/styles/20-sceneindex.css`, and two exact edits in `sceneIndex()` (`src/core/09-whole-play.js`): the strip and the panel are wrapped in `<div id="rd-ix">`, and `rdPicsRedraw` replaces only that.
+- **Lazy and cached.** Closed, the panel is an empty hidden `<div id="rd-pics">`. Each copy is built once per visit from `VIG[id].d()` and kept as a string.
+- **Why the copies are not the real pictures.** `rdThumbSVG` strips the hidden-prop button (`<g class="vg-prop" …>`; otherwise the stage 3 capture handlers would act on 29 extra props), has no `.vig` or `.vig-svg` (so `padProps`, the off-screen pause, `tools/check.mjs` and `tools/shots.mjs` ignore them), drops the `#rough` filter, and uses `.rd-th-art *{animation:none!important}` in every mode. The crop is `viewBox="90 0 300 150"`.
+- **Click order.** Thumbnails use `data-rpic`, not `data-rsc`: the main Play click handler (`11-arcs-mine-events.js`) is a capture listener registered first and would take `data-rsc` clicks. Do not change this.
+- **First reading.** A scene not reached shows a blank hatched leaf, its number and the name "3.4 · Not read yet"; its picture is never drawn. The current scene always shows its picture.
+- **Accessibility.** Each button has `aria-label` and `title` "1.3 · title"; the SVG is `aria-hidden`; acts are labelled groups; the toggle has `aria-expanded` and `aria-controls`; Escape closes the panel and returns focus to the toggle. The Escape listener sits on `window` in the capture phase, so one Escape closes one layer: with a line selected and the picture panel open, it closes the panel first. Highlight shows a 4px bar (`--h`) under each picture. Hidden in print.
+- **Checks.** Journey J17 (1280px, 360x640, reduced motion and Calm, First reading). Journeys are now 43 of 43. `npm run shots` should show no changed scenes, as the panel is closed by default.
+
 ## 19 Oct 2026: Read it in the play and Your trail (Phase 5; version 70, live 19 Oct)
 Two commits, `0e7059b` and `f361310`. Published to the test link, then live on 19 Oct 2026 after Daisy's go-ahead (downloads permission unchanged). No new saved-work keys. One new session key, `lf10-trail`, which is not saved work.
 1. **Read it in the play (`src/stages/stage11.js`).** Each quotation bank card has a **Read it in the play** button (`button[data-qip]`, between Explode and Open scene). It opens the Play tab at the line the quotation starts in, flashed and focused like a search result. My quotations' existing "Read it in the play" uses the same resolver. `qipFind(text, sis, sp)` tries `qLine` first, then a whole-word match of the opening words in those scenes, else the top of the first scene; `qipGo` opens it through `sGo("read:si:ri")`, or says "Couldn’t find that line in the play." when no scene is known. Search results already did this, so they are unchanged. A selection toolbar outside the reader was judged unnecessary: a button per card does the job.
@@ -22,7 +36,7 @@ Two commits, `0e7059b` and `f361310`. Published to the test link, then live on 1
    - **Storage.** `lf10-trail` in sessionStorage, shaped `{c:[crumbs], i:index}`. `tr11Load` rejects anything malformed, and a crumb's address must match its own fields (`tr11H`). It is per tab and is not in the saved-work rules; a comment in `src/features/savedwork.js` says so.
 3. **Retrace your steps.** A How to use entry in the Start here group (`HOWTO`, placed after "Find anything" in `HT5`).
 4. **Ribbon (`src/stages/stage9.js`).** `back9` now calls a new `back9go(m)` with the ribbon's address (`m.h`, `m.y`). The trail uses the same function, so both go back in the same way. The ribbon's behaviour is unchanged.
-5. **Checks.** J15 (Read it in the play) and J16 (Your trail), each at 1280px and 390px, in `tools/check-journeys.mjs`. Journeys now 39 of 39.
+5. **Checks.** J15 (Read it in the play) and J16 (Your trail), each at 1280px and 390px, in `tools/check-journeys.mjs`. Journeys were 39 of 39 then; see the 19 Oct entry above for the current count.
 6. **Map.** `src/stages/stage11.js` (after `stage10.js`, before `init.js`) and `src/styles/19-trail.css`. The Phase 5 items "Open in play outside the reader" and "Research trail" are ticked in `docs/ROADMAP.md`.
 
 ## 19 Oct 2026: saving and Find and fix fixes (version 69; live, published 19 Oct)
@@ -362,7 +376,7 @@ The three rows above were added in Phase 3, so they have no line numbers in the 
 - **Routes:** `#e<id>` (timeline event), `#read-<1.1>` (play scene), `#people-<id>`, `#trace-<type>-<id>`, `#context-<sub>`, `#resources-<shelf>`, `#workshop…`, `#steps…`, and plain view names.
 - **Click handling:** Stage 7's capture listener matches `[data-s7…]` with `closest()`, so never put a `data-s7…` attribute on `<html>` or any ancestor element (the root uses `data-sbs`/`data-sbstier`). Avoid the existing class names `.gap`, `.tab` and `.acard`, and the data attributes `data-step`, `data-go`, `data-reveal` and `data-model`.
 - **Glyphs:** `.glyph .r` sets a CSS transform that overrides an SVG `transform` attribute, so wrap the red part in a transformed `<g>`.
-- **Art:** the scene vignettes are `.vig` / `.vig-svg`. An IntersectionObserver pauses animations that are off-screen (`vig-off`), and a ResizeObserver pads tap targets for hidden props (`padProps`).
+- **Art:** the scene index pictures (`.rd-th-art`, `src/features/sceneindex.js`) are still copies of the `VIG` drawings and are deliberately not `.vig` / `.vig-svg` (the checks, `padProps` and the off-screen pause would count them). The scene vignettes are `.vig` / `.vig-svg`. An IntersectionObserver pauses animations that are off-screen (`vig-off`), and a ResizeObserver pads tap targets for hidden props (`padProps`).
 - **Saved work** (per browser, per web address): confidence ratings, weave drafts, saved quotations, fulfilled prophecies, quiz and puzzle results, opened resources, Step by step notes, ticks and paragraphs, and Find and fix drafts. Export, import and the keys' rules are described in "16 Oct 2026: saved work" above.
 
 ## Known limits

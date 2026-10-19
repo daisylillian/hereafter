@@ -7,7 +7,7 @@ function renderHome(){
  const seen=getSeen(),nSeen=EV.filter(e=>seen.has(e.id)).length,last=+lsGet("lf-last")||0,lastEv=byId(last);
  const nEx=Object.keys(EXPLODE).length,nTh=TR.character.length+TR.theme.length+TR.motif.length;
  const ways=[
-  ["sunrise","The play in 90 seconds","Every scene, one after another","tour"],
+  ["sunrise","The play in 90 seconds","Every key moment, one after another","tour"],
   ["torch","Read the whole play","All 29 scenes, glossed, with Listen and Learn lines","view:read"],
   ["grid","Knowledge organiser","Year 9 or GCSE, with Cover and recall","view:know"],
   ["crownDotted","Begin at the beginning","The timeline, from 1.1 · Fair is foul","go:0"],
@@ -22,7 +22,7 @@ function renderHome(){
   ["letter","Plan an answer","Extract, focus, microscope, telescope","view:plan"],
   ["eclipse","For teachers","Run a lesson, Do Nows, plenaries, explosion boards, cold call","view:classroom"],
   ["door","Practise an extract","A key extract, an exam question, a clock","view:extract"],
-  ["cauldron","Surprise me","Open a random scene","rand"],
+  ["cauldron","Surprise me","Open a random moment","rand"],
   ["book","Resources","Videos, podcasts, guides and whole productions","view:resources"],
   ["pencil","Workshop","Build a paragraph, compare grades 4, 6 and 8, find and fix mistakes, own the words","view:workshop"],
   ["steps","Step by step","A calmer route for grades 4 and 5: five steps, more help","s7:start"]
@@ -30,12 +30,12 @@ function renderHome(){
  const rank=a=>{const i=WAYORDER.indexOf(a!=="go:0"&&/^go:/.test(a)?"go:*":a);return i<0?99:i};
  ways.sort((a,b)=>rank(a[3])-rank(b[3]));
  const conf=getConf(),cc=[0,0,0,0];EV.forEach(e=>cc[conf[e.id]||0]++);const nx0=nextToRevise(),nx=nx0&&frEvOk(nx0)?nx0:null;
- const prog='<div class="progress" aria-label="'+nSeen+' of '+EV.length+' timeline pages opened">'+EV.map(e=>'<i class="'+(conf[e.id]?"c"+conf[e.id]:seen.has(e.id)?"on":"")+'" title="'+esc(e.sc+(frEvOk(e)?" "+e.title:" · Not read yet"))+'"></i>').join("")+'</div><p class="tp-conf"><span><i class="k3"></i>'+cc[3]+' confident</span><span><i class="k2"></i>'+cc[2]+' shaky</span><span><i class="k1"></i>'+cc[1]+' not yet</span><span><i class="k0"></i>'+cc[0]+' unmarked</span></p>'+(nx?'<button type="button" class="btn" data-home="go:'+idx(nx.id)+'">Revise next: '+nx.sc+' · '+esc(nx.title)+' →</button>':nx0?"":'<p class="tp-conf">Every scene marked confident. ‘Thou hast it now.’</p>');
+ const prog='<div class="progress" aria-label="'+nSeen+' of '+EV.length+' timeline moments opened">'+EV.map(e=>'<i class="'+(conf[e.id]?"c"+conf[e.id]:seen.has(e.id)?"on":"")+'" title="'+esc(e.sc+(frEvOk(e)?" "+e.title:" · Not read yet"))+'"></i>').join("")+'</div><p class="tp-conf"><span><i class="k3"></i>'+cc[3]+' confident</span><span><i class="k2"></i>'+cc[2]+' shaky</span><span><i class="k1"></i>'+cc[1]+' not yet</span><span><i class="k0"></i>'+cc[0]+' unmarked</span></p>'+(nx?'<button type="button" class="btn" data-home="go:'+idx(nx.id)+'">Revise next: '+nx.sc+' · '+esc(nx.title)+' →</button>':nx0?"":'<p class="tp-conf">Every moment marked confident. ‘Thou hast it now.’</p>');
  $("#home-body").innerHTML=
  '<section class="title-page"><div class="tp-left"><p class="tp-kick">The Tragedie of Macbeth</p><h1 class="tp-title">Hereafter<span class="tp-stop" data-stop role="button" tabindex="0" aria-label="A red full stop">.</span></h1><p class="tp-sub">Every scene, line, quotation and thread of the play.</p></div>'+
  '<div class="tp-right">'+G("crownDotted","tp-glyph")+'<p class="tp-lede">The witches promise Macbeth he will be <q>king hereafter</q> (1.3). By 5.5 the same word brings only death: <q>She should have died hereafter.</q> This is a map of everything in between.</p>'+
  '<dl class="tp-stats"><div><dt>'+LINES.length.toLocaleString("en-GB")+'</dt><dd>lines of the play</dd></div><div><dt>'+nTh+'</dt><dd>threads to trace</dd></div><div><dt>'+nEx+'</dt><dd>quotations to explode</dd></div><div class="tp5-secrets"><dt>'+EGGS.length+'</dt><dd>secrets to find</dd></div></dl>'+
- '<div class="tp-prog"><span class="mono">You have opened '+nSeen+' of '+EV.length+' timeline pages</span>'+prog+'</div></div></section>'+
+ '<div class="tp-prog"><span class="mono">You have opened '+nSeen+' of '+EV.length+' timeline moments</span>'+prog+'</div></div></section>'+
  '<nav class="ways" aria-label="Ways in">'+ways.map(w=>'<button type="button" class="way" '+(w[3]==="s7:start"?'data-s7go="start"':'data-home="'+w[3]+'"')+'>'+G(w[0])+'<b>'+esc(w[1])+'</b><span>'+esc(w[2])+'</span></button>').join("")+'</nav>'+
  sistersHTML()+'<section class="home-sec h5-pair" id="hs-fun" data-hs="fun"><div id="h5-day">'+dayHTML()+'</div><div id="h5-cq">'+cqHTML()+'</div></section>'+
  '<section class="home-sec"><p class="lab">The whole play</p><h2>Five acts, five sentences.</h2><ol class="five">'+ACTS.map((a,k)=>'<li><button type="button" data-home="go:'+EV.findIndex(e=>e.act===a.n)+'"><span class="rn">'+a.r+'</span><span class="an">'+esc(frActLab(a))+'</span><p>'+esc(frActDone(a.n)?ACT_SUM[k]:"Read on to find out.")+'</p></button></li>').join("")+'</ol></section>'+
@@ -82,7 +82,7 @@ function renderQBResults(){
  const fq=frOn()&&!fr9S().all.qb,list=fq?list0.filter(x=>frIdOk(x.e)):list0,fqHid=list0.length-list.length;
  $("#qb-count").innerHTML=esc("Showing "+list.length+" of "+(fq?QB.filter(x=>frIdOk(x.e)).length:QB.length)+" quotations"+(S.recall?" · Recall is on: tap the gaps":""))+(fqHid?'<br><span class="fr9-more">'+fqHid+' more quotation'+(fqHid===1?' is':'s are')+' from scenes you have not read yet. <button type="button" class="small-btn" data-fr9all="qb">Show them</button></span>':"");
  $("#qb-results").innerHTML=list.length?list.map(x=>{const e=byId(x.e);const exKey=EXPLODE[x.key]?x.key:null;
-  return '<article class="qcard">'+(x.flex?'<span class="star" title="Flexible: works for many questions">★</span>':"")+'<blockquote>'+quoteHTML(x.q,true)+'</blockquote><p class="who3">'+esc(x.q.s)+' · '+e.sc+' · '+esc(e.title)+'</p><div class="tags">'+e.themes.map(id=>'<span class="tag small">'+esc(TR.theme.find(t=>t.id===id).name)+'</span>').join("")+'</div><div class="acts">'+(exKey?'<button type="button" class="small-btn red" data-explode="'+exKey+'">Explode</button>':"")+'<button type="button" class="small-btn" data-qip="'+QB.indexOf(x)+'" title="Open the Play tab at this line">Read it in the play</button><button type="button" class="small-btn" data-openev="'+e.id+'">Open scene</button><button type="button" class="small-btn" data-copy="'+esc("‘"+x.q.t+"’ ("+x.q.s+", "+e.sc+")")+'">Copy</button>'+sv5(x.q.t,x.q.s,e.sc.split("–")[0],exKey||"")+'</div></article>'}).join(""):'<p class="empty">No quotations match. Try fewer filters, or a different word.</p>';
+  return '<article class="qcard">'+(x.flex?'<span class="star" title="Flexible: works for many questions">★</span>':"")+'<blockquote>'+quoteHTML(x.q,true)+'</blockquote><p class="who3">'+esc(x.q.s)+' · '+e.sc+' · '+esc(e.title)+'</p><div class="tags">'+e.themes.map(id=>'<span class="tag small">'+esc(TR.theme.find(t=>t.id===id).name)+'</span>').join("")+'</div><div class="acts">'+(exKey?'<button type="button" class="small-btn red" data-explode="'+exKey+'">Explode</button>':"")+'<button type="button" class="small-btn" data-qip="'+QB.indexOf(x)+'" title="Open the Play tab at this line">Read it in the play</button><button type="button" class="small-btn" data-openev="'+e.id+'" title="Open this moment on the timeline">Open the moment</button><button type="button" class="small-btn" data-copy="'+esc("‘"+x.q.t+"’ ("+x.q.s+", "+e.sc+")")+'">Copy</button>'+sv5(x.q.t,x.q.s,e.sc.split("–")[0],exKey||"")+'</div></article>'}).join(""):'<p class="empty">No quotations match. Try fewer filters, or a different word.</p>';
 }
 
 /* ================= QUIZ ================= */
@@ -138,7 +138,7 @@ function renderQZ(){
    m.innerHTML='<div class="qz-card qz-end">'+dots+'<p class="qz-kind">Round complete</p><p class="qz-big">'+n+'<small>/10</small></p><blockquote class="qz-verdict">'+verse(v[0])+'</blockquote><p class="mono">'+esc(v[1])+' · Your best: '+best+'/10</p><div class="q-actions"><button type="button" class="btn red" data-qz-mode="round" data-restart>Play again</button><button type="button" class="btn" data-qz-mode="order">Try Put in order</button></div></div>';return}
   const q=QZ.qs[QZ.k];const p=QZ.picked;
   m.innerHTML='<div class="qz-card">'+dots+'<p class="qz-kind">'+esc(q.kind)+' · '+(QZ.k+1)+' of 10</p>'+(q.quote?'<blockquote class="qz-quote">'+q.quote+'</blockquote>':"")+'<p class="qz-ask">'+esc(q.ask)+'</p>'+optsHTML(q,p,"qz-opt")+
-   (p!=null?'<div class="qz-fb '+(q.opts[p]===q.ans?"good":"bad")+'"><p class="mono">'+(q.opts[p]===q.ans?"Correct":"Not quite · the answer is "+esc(q.ans))+'</p><p>'+esc(q.fb)+'</p><div class="q-actions"><button type="button" class="btn red" data-qz-next>'+(QZ.k===9?"See your score":"Next question")+' →</button><button type="button" class="btn" data-openev="'+q.ev+'">Open the scene</button></div></div>':"")+'</div>';
+   (p!=null?'<div class="qz-fb '+(q.opts[p]===q.ans?"good":"bad")+'"><p class="mono">'+(q.opts[p]===q.ans?"Correct":"Not quite · the answer is "+esc(q.ans))+'</p><p>'+esc(q.fb)+'</p><div class="q-actions"><button type="button" class="btn red" data-qz-next>'+(QZ.k===9?"See your score":"Next question")+' →</button><button type="button" class="btn" data-openev="'+q.ev+'">Open the moment</button></div></div>':"")+'</div>';
  }
  if(QZ.mode==="order"){
   const o=QZ.ord,done=o.picked.length===o.set.length;

@@ -5,7 +5,7 @@ function buildIndex(){const I=[],nq=s=>s.replace(/ \/ /g," / ");
  CTX.forEach(c=>I.push({k:"Context",t:c.t,s:c.one,h:c.t+" "+c.one+" "+c.x,a:"ctx:"+c.id}));
  AOG.aos.forEach(a=>I.push({k:"AO guide",t:a.ao+" · "+a.name,s:a.full,h:a.ao+" "+a.name+" "+a.full+" "+a.plain,a:"ao:"+a.ao}));
  XKEYS().forEach(k=>{const X=EXPLODE[k];I.push({k:"Explosion",t:"‘"+nq(X.q)+"’",s:X.s+(X.arg?" · "+X.arg:""),h:X.q+" "+X.s+" "+(X.p||""),a:"explode:"+k})});
- EV.forEach(e=>I.push({k:"Scene",t:e.sc+" · "+e.title,s:e.plot,h:e.sc+" "+e.title+" "+e.plot+" "+e.place,a:"go:"+idx(e.id)}));
+ EV.forEach(e=>I.push({k:"Moment",t:e.sc+" · "+e.title,s:e.plot,h:e.sc+" "+e.title+" "+e.plot+" "+e.place,a:"go:"+idx(e.id)}));
  Object.keys(PEOPLE).forEach(id=>{const T=TR.character.find(c=>c.id===id);I.push({k:"Character",t:T.name,s:T.thesis,h:T.name+" "+T.role+" "+T.thesis,a:"person:"+id})});
  ["theme","motif"].forEach(ty=>TR[ty].forEach(t=>I.push({k:ty==="theme"?"Theme":"Motif",t:t.name,s:t.thesis,h:t.name+" "+t.thesis+" "+(t.gloss||""),a:"trace:"+ty+":"+t.id})));
  const seen=new Set();const addQ=(q,sp,e)=>{if(seen.has(q))return;seen.add(q);const ev=byId(e),r=qLine(q,evScenes(ev),sp);I.push({k:"Quotation",t:"‘"+nq(q)+"’",s:(sp?sp+" · ":"")+ev.sc+" · "+ev.title,h:q+" "+(sp||""),a:r?"read:"+r.si+":"+r.ri:"go:"+idx(e)})};
@@ -55,7 +55,7 @@ function renderSearch(){if(!SINDEX)SINDEX=buildIndex();const raw=$("#srch").valu
  /* lines are searched from three letters, but three-letter searches match whole words only (so "sea" does not find every "season") */
  const wq=new RegExp("(^| )"+qq.replace(/[.]/g,"\\.")+"( |$)");
  let res=SINDEX.filter(it=>(!it.line||(q.length>=3&&(q.length>=4||wq.test(it.n))))&&!(y9&&y9Blocked(it.a))&&words.every(w=>it.n.includes(w)));
- const order=["Page","AO guide","Scene","Play scene","Character","Theme","Motif","Context","Workshop","Game","Quotation","Explosion","Term","Word","Resource","Gloss","Key extract","Key extract line","Line"],ord=k=>{const i=order.indexOf(k);return i<0?order.length:i};
+ const order=["Page","AO guide","Moment","Play scene","Character","Theme","Motif","Context","Workshop","Game","Quotation","Explosion","Term","Word","Resource","Gloss","Key extract","Key extract line","Line"],ord=k=>{const i=order.indexOf(k);return i<0?order.length:i};
  /* best match first: exact title, whole words in the title, title starts with it, title contains it, then anywhere; category breaks ties */
  const rank=it=>{const t=it.tn||(it.tn=snorm(it.t).replace(/\s+/g," ").trim());return t===qq?0:wq.test(t)?1:t.startsWith(qq)?2:t.includes(qq)?3:words.every(w=>t.includes(w))?4:it.n.includes(qq)?5:6};res.forEach(it=>it.rk=rank(it));res.sort((a,b)=>a.rk-b.rk||ord(a.k)-ord(b.k));
  const frAll=frOn()&&!fr9S().all.search;let frHid=0,frFoot="";if(frAll){const k=res.length;res=res.filter(frItemOk);frHid=k-res.length;res.forEach(it=>{if(it.k==="Character"||it.k==="Theme"||it.k==="Motif")it.fs=1});if(frHid)frFoot='<p class="fr9-more">'+frHid+' more result'+(frHid===1?' is':'s are')+' from scenes you have not read yet. <button type="button" class="small-btn" data-fr9all="search">Show them</button></p>'}
@@ -131,7 +131,7 @@ function eclipseEgg(){darkness("By th’ clock ’tis day,<br>And yet dark night
 function getConf(){try{return JSON.parse(lsGet("lf-conf")||"{}")}catch(e){return {}}}
 function setConf(id,v){const c=getConf();if(c[id]===v)delete c[id];else c[id]=v;lsSet("lf-conf",JSON.stringify(c))}
 const CONF=[[1,"Not yet"],[2,"Shaky"],[3,"Confident"]];
-function confHTML(ev){const c=getConf()[ev.id]||0;return '<div class="conf"><p class="lab">How well do you know this scene?</p><div class="conf-row">'+CONF.map(([v,l])=>'<button type="button" class="cf cf'+v+'" data-conf="'+ev.id+':'+v+'" aria-pressed="'+(c===v)+'">'+l+'</button>').join("")+'</div><p class="conf-note">Only saved in this browser. Your marks show on the thread and the title page.</p></div>'}
+function confHTML(ev){const c=getConf()[ev.id]||0;return '<div class="conf"><p class="lab">How well do you know this?</p><div class="conf-row">'+CONF.map(([v,l])=>'<button type="button" class="cf cf'+v+'" data-conf="'+ev.id+':'+v+'" aria-pressed="'+(c===v)+'">'+l+'</button>').join("")+'</div><p class="conf-note">Only saved in this browser. Your marks show on the thread and the title page.</p></div>'}
 function nextToRevise(){const c=getConf();for(const lv of [2,1,0]){const e=EV.find(x=>(c[x.id]||0)===lv);if(e)return e}return null}
 
 /* ================= HEREAFTER IN 90 SECONDS ================= */
@@ -140,8 +140,8 @@ function openTour(){TOUR.i=0;TOUR.run=true;const t=$("#tour");t.hidden=false;doc
 function closeTour(){TOUR.run=false;clearTimeout(TOUR.h);$("#tour").hidden=true;document.documentElement.classList.remove("touring")}
 function tourTimer(){clearTimeout(TOUR.h);if(TOUR.run)TOUR.h=setTimeout(()=>{if(TOUR.i<EV.length-1){TOUR.i++;renderTour();tourTimer()}else{TOUR.run=false;renderTour()}},3800)}
 function renderTour(){const e=EV[TOUR.i],a=ACTS[e.act-1],last=TOUR.i===EV.length-1;
- $("#tour").innerHTML='<div class="tour-in"><div class="tour-top"><span class="mono">Hereafter in 90 seconds · '+(TOUR.i+1)+' of '+EV.length+'</span><div class="q-actions"><button type="button" class="btn" data-tour="prev" aria-label="Previous scene">←</button><button type="button" class="btn red" data-tour="play">'+(TOUR.run?"Pause":"Play")+'</button><button type="button" class="btn" data-tour="next" aria-label="Next scene">→</button><button type="button" class="x" data-tour="close">Close</button></div></div>'+
- '<div class="tour-card"><p class="tour-act">Act '+a.r+' · '+esc(a.name)+'</p><div class="tour-glyph">'+G(e.glyph)+'</div><p class="mono tour-sc">'+e.sc+'</p><h2 class="tour-title">'+esc(e.title)+'</h2><p class="tour-plot">'+esc(e.plot)+'</p><blockquote class="tour-q">‘'+verse(e.q.t)+'’ <span class="mono">'+esc(e.q.s)+'</span></blockquote>'+(last&&!TOUR.run?'<p class="tour-end">Finis. <button type="button" class="btn red" data-tour="open">Open this scene</button> <button type="button" class="btn" data-tour="again">Watch again</button></p>':"")+'</div>'+
+ $("#tour").innerHTML='<div class="tour-in"><div class="tour-top"><span class="mono">Hereafter in 90 seconds · '+(TOUR.i+1)+' of '+EV.length+'</span><div class="q-actions"><button type="button" class="btn" data-tour="prev" aria-label="Previous moment">←</button><button type="button" class="btn red" data-tour="play">'+(TOUR.run?"Pause":"Play")+'</button><button type="button" class="btn" data-tour="next" aria-label="Next moment">→</button><button type="button" class="x" data-tour="close">Close</button></div></div>'+
+ '<div class="tour-card"><p class="tour-act">Act '+a.r+' · '+esc(a.name)+'</p><div class="tour-glyph">'+G(e.glyph)+'</div><p class="mono tour-sc">'+e.sc+'</p><h2 class="tour-title">'+esc(e.title)+'</h2><p class="tour-plot">'+esc(e.plot)+'</p><blockquote class="tour-q">‘'+verse(e.q.t)+'’ <span class="mono">'+esc(e.q.s)+'</span></blockquote>'+(last&&!TOUR.run?'<p class="tour-end">Finis. <button type="button" class="btn red" data-tour="open">Open this moment</button> <button type="button" class="btn" data-tour="again">Watch again</button></p>':"")+'</div>'+
  '<div class="tour-thread" aria-hidden="true">'+EV.map((x,k)=>'<i class="'+(k<TOUR.i?"done":k===TOUR.i?"now":"")+(k&&EV[k-1].act!==x.act?" gap":"")+'"></i>').join("")+'</div></div>'}
 
 /* ================= ASK THE WEÏRD SISTERS ================= */

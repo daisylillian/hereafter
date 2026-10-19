@@ -1074,7 +1074,7 @@ async function j14(page, o) {
   ok(!/Banquo is murdered|murder/i.test(await inner("#leaf")), "no visible mention of the murder on the covered page");
   ok(await page.evaluate(() => [...document.querySelectorAll("#act-cards .acard")].every(c => c.querySelector("h3").textContent === "Not read yet")), "Act 3's cards all say Not read yet");
   ok(await page.evaluate(() => [...document.querySelectorAll(".node")].filter(n => +n.dataset.i >= 12 && +n.dataset.i <= 15).every(n => /: not read yet$/.test(n.getAttribute("aria-label")) && n.querySelector(".tip").textContent === "Not read yet")), "thread nodes for 3.1 to 3.4 are neutral in label and tip");
-  ok(await page.evaluate(() => document.querySelector('.node[data-i="10"]').getAttribute("aria-label") === "Scene 2.3: " + window.__x.EV[10].title), "a reached node keeps its title");
+  ok(await page.evaluate(() => document.querySelector('.node[data-i="10"]').getAttribute("aria-label") === "Moment 11 of " + window.__x.EV.length + " (2.3): " + window.__x.EV[10].title), "a reached node keeps its title");
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll on the covered page");
   await page.click("#leaf [data-fr9show]");
   ok(await page.isVisible("#leaf-title") && await activeId(page) === "leaf-title", "Show it anyway reveals the page and puts focus on its title");
@@ -1159,7 +1159,7 @@ async function j15(page, o) {
   const bank = async q => { await go("#quotes"); if (await page.getAttribute('[data-qv="bank"]', "aria-pressed") !== "true") await page.click('[data-qv="bank"]'); await page.fill("#qb-search", q); await page.waitForTimeout(150); return page.locator("#qb-results .qcard", { hasText: q }).first(); };
   // 1. a bank card: Stars, hide your fires
   let card = await bank("Stars, hide your fires");
-  ok(await card.locator("[data-qip]").count() === 1 && (await card.locator(".acts button").allTextContents()).join(" · ").startsWith("Explode · Read it in the play · Open scene"), "the bank card has Read it in the play, after Explode: " + (await card.locator(".acts button").allTextContents()).join(" · "));
+  ok(await card.locator("[data-qip]").count() === 1 && (await card.locator(".acts button").allTextContents()).join(" · ").startsWith("Explode · Read it in the play · Open the moment"), "the bank card has Read it in the play, after Explode: " + (await card.locator(".acts button").allTextContents()).join(" · "));
   await card.locator("[data-qip]").click();
   ok(await hashIs(page, "#read-1.4"), "it opens #read-1.4");
   ok(await waitLanded(), "the keyboard is on a line of the play");
@@ -1346,6 +1346,61 @@ async function j16(page, o) {
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${w}px at the end`);
 }
 
+// ---------- J17: Choose a scene by picture (V06) ----------
+async function j17(page, o) {
+  const w = page.viewportSize().width;
+  if (o.calm) { await page.click("#t-display"); await page.click("#t-calm"); await page.click("[data-rp9-close]"); ok(await page.evaluate(() => document.documentElement.dataset.calm) === "1", "Calm is on"); }
+  if (o.first) { await firstOn12(page); await page.waitForSelector("[data-rpics]"); }
+  await page.waitForSelector("[data-rpics]");
+  // 1. closed: nothing drawn
+  ok(await page.evaluate(() => document.querySelectorAll(".rd-sc").length) === 29, "the 29 numbered scene buttons are still there");
+  ok(await page.getAttribute("[data-rpics]", "aria-expanded") === "false" && await page.getAttribute("[data-rpics]", "aria-controls") === "rd-pics", "Choose by picture: aria-expanded is false and it controls #rd-pics");
+  ok(await page.evaluate(() => { const p = document.getElementById("rd-pics"); return !!p && p.hidden && p.querySelectorAll("svg").length === 0; }), "closed: #rd-pics is hidden and holds no drawing");
+  // 2. open by keyboard
+  await page.focus("[data-rpics]"); await page.keyboard.press("Enter");
+  ok(await page.getAttribute("[data-rpics]", "aria-expanded") === "true" && await page.evaluate(() => document.activeElement.matches("[data-rpics]")), "Enter opens the panel and focus stays on the button");
+  ok(await page.evaluate(() => document.querySelectorAll("#rd-pics .rd-th[data-rpic]").length) === 29, "29 pictures in the panel");
+  // 3. what is inside
+  const I = await page.evaluate(() => { const P = document.getElementById("rd-pics"), ths = [...P.querySelectorAll(".rd-th")]; return {
+    bad: P.querySelectorAll(".vg-prop,[tabindex],.vig,.vig-svg").length,
+    anim: P.getAnimations({ subtree: true }).length,
+    svgs: [...P.querySelectorAll("svg")].length, hid: [...P.querySelectorAll("svg")].every(s => s.getAttribute("aria-hidden") === "true"),
+    names: ths.every(t => /^[1-5]\.[1-9] · ./.test(t.getAttribute("aria-label")) && t.getAttribute("aria-label") === t.title),
+    cur: ths.filter(t => t.getAttribute("aria-current") === "true").map(t => t.dataset.rpic),
+    unread: ths.filter(t => t.classList.contains("unread")).map(t => ({ n: +t.dataset.rpic, svg: t.querySelectorAll("svg").length, lab: t.getAttribute("aria-label") })),
+    groups: P.querySelectorAll('[role="group"][aria-labelledby]').length }; });
+  ok(I.bad === 0, "no hidden-prop button, tab stop, .vig or .vig-svg inside the panel");
+  ok(I.anim === 0, "nothing in the panel animates (" + I.anim + " animations)");
+  ok(I.hid && I.svgs > 0, "every drawing is aria-hidden (" + I.svgs + " drawings)");
+  ok(I.names, "every button's aria-label is \"1.3 · title\" and equals its title");
+  ok(I.groups === 5, "five act groups, each labelled");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll with the panel open at ${w}px`);
+  if (!o.first) {
+    ok(I.cur.length === 1 && I.cur[0] === "0" && I.svgs === 29 && I.unread.length === 0, "the current scene (1.1) is marked aria-current, and all 29 have a drawing");
+    // 4. pick 1.3
+    const props0 = await store(page, "lf-props");
+    await page.click('.rd-th[data-rpic="2"]');
+    ok(await hashIs(page, "#read-1.3") && await until(page, () => document.getElementById("rd-title")?.textContent.trim() === "The witches greet Macbeth and Banquo"), "picking the 1.3 picture opens #read-1.3");
+    ok(await page.evaluate(() => document.getElementById("rd-pics").hidden) && await page.getAttribute("[data-rpics]", "aria-expanded") === "false", "the panel closes");
+    ok(await activeId(page) === "rd-title", "focus goes to the scene title");
+    ok(await store(page, "lf-props") === props0, "picking a picture does not touch the props game (lf-props)");
+    ok(await page.evaluate(() => { const v = document.querySelector(".view:not([hidden]) .vig-svg"); return !!v && !!v.closest("figure.vig") && !v.closest("#rd-pics"); }), "the real, animated picture is still the scene's first .vig-svg");
+    // 5. Escape returns to the button
+    await page.focus("[data-rpics]"); await page.keyboard.press("Enter");
+    await page.focus('.rd-th[data-rpic="0"]'); await page.keyboard.press("Escape");
+    ok(await page.evaluate(() => document.getElementById("rd-pics").hidden) && await page.evaluate(() => document.activeElement.matches("[data-rpics]")), "Escape closes the panel and focus returns to Choose by picture");
+    // 6. Highlight bars
+    await page.selectOption("#rd-mot", await page.evaluate(() => document.querySelector("#rd-mot option:not([value=''])").value));
+    await page.focus("[data-rpics]"); await page.keyboard.press("Enter");
+    ok(await page.evaluate(() => { const b = [...document.querySelectorAll("#rd-pics .rd-th i")]; return b.length === 29 && b.every(i => /--h/.test(i.getAttribute("style"))); }), "Highlight on: each picture has a bar with --h");
+  } else {
+    // First reading, read up to 1.2
+    ok(I.unread.length === 27 && I.unread.every(u => u.svg === 0 && /· Not read yet$/.test(u.lab) && !/[a-z]{5}/.test(u.lab.replace("Not read yet", ""))), "First reading: " + I.unread.length + " pictures not reached are blank leaves named Not read yet");
+    ok(I.svgs === 2, "only the two reached scenes have a drawing (" + I.svgs + ")");
+  }
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${w}px at the end`);
+}
+
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
@@ -1392,6 +1447,11 @@ await run("J16 Your trail (1280px)", { hash: "#quotes" }, p => j16(p, {}));
 await run("J16 Your trail (390px)", { hash: "#quotes", viewport: { width: 390, height: 844 } }, p => j16(p, {}));
 await run("J16 Your trail (1280px, reduced motion and Calm)", { hash: "#quotes", rm: "reduce" }, p => j16(p, { calm: true }));
 await run("J16 Your trail (1280px, dark)", { hash: "#quotes", colorScheme: "dark" }, p => j16(p, { dark: true }));
+
+await run("J17 Choose by picture (1280px)", { hash: "#read-1.1" }, p => j17(p, {}));
+await run("J17 Choose by picture (360x640)", { hash: "#read-1.1", viewport: { width: 360, height: 640 } }, p => j17(p, {}));
+await run("J17 Choose by picture (1280px, reduced motion and Calm)", { hash: "#read-1.1", rm: "reduce" }, p => j17(p, { calm: true }));
+await run("J17 Choose by picture, First reading (1280px)", { hash: "#read-1.1" }, p => j17(p, { first: true }));
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));
