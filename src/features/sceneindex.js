@@ -19,4 +19,5 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!t||!t.closest)retur
  if((b=t.closest("[data-rpics]"))){ev.stopImmediatePropagation();rdPicsS().open=!rdPicsS().open;rdPicsRedraw("[data-rpics]");return}
  if((b=t.closest(".rd-th[data-rpic]"))){ev.stopImmediatePropagation();rdPicsS().open=false;setScene(+b.dataset.rpic);const h=document.getElementById("rd-title");if(h)try{h.focus({preventScroll:true})}catch(e){}}
 },true);
-document.addEventListener("keydown",ev=>{if(ev.key!=="Escape"||!rdPicsS().open)return;const p=document.getElementById("rd-pics");if(!p||!p.contains(document.activeElement))return;rdPicsS().open=false;rdPicsRedraw("[data-rpics]")});
+/* on window in the capture phase, so it runs before the Play handler's Escape (which clears a line selection and redraws): one Escape closes one layer */
+window.addEventListener("keydown",ev=>{if(ev.key!=="Escape"||!rdPicsS().open)return;const p=document.getElementById("rd-pics");if(!p||!p.contains(document.activeElement))return;ev.stopPropagation();rdPicsS().open=false;rdPicsRedraw("[data-rpics]")},true);

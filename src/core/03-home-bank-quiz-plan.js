@@ -138,7 +138,7 @@ function renderQZ(){
    m.innerHTML='<div class="qz-card qz-end">'+dots+'<p class="qz-kind">Round complete</p><p class="qz-big">'+n+'<small>/10</small></p><blockquote class="qz-verdict">'+verse(v[0])+'</blockquote><p class="mono">'+esc(v[1])+' · Your best: '+best+'/10</p><div class="q-actions"><button type="button" class="btn red" data-qz-mode="round" data-restart>Play again</button><button type="button" class="btn" data-qz-mode="order">Try Put in order</button></div></div>';return}
   const q=QZ.qs[QZ.k];const p=QZ.picked;
   m.innerHTML='<div class="qz-card">'+dots+'<p class="qz-kind">'+esc(q.kind)+' · '+(QZ.k+1)+' of 10</p>'+(q.quote?'<blockquote class="qz-quote">'+q.quote+'</blockquote>':"")+'<p class="qz-ask">'+esc(q.ask)+'</p>'+optsHTML(q,p,"qz-opt")+
-   (p!=null?'<div class="qz-fb '+(q.opts[p]===q.ans?"good":"bad")+'"><p class="mono">'+(q.opts[p]===q.ans?"Correct":"Not quite · the answer is "+esc(q.ans))+'</p><p>'+esc(q.fb)+'</p><div class="q-actions"><button type="button" class="btn red" data-qz-next>'+(QZ.k===9?"See your score":"Next question")+' →</button><button type="button" class="btn" data-openev="'+q.ev+'">Open the scene</button></div></div>':"")+'</div>';
+   (p!=null?'<div class="qz-fb '+(q.opts[p]===q.ans?"good":"bad")+'"><p class="mono">'+(q.opts[p]===q.ans?"Correct":"Not quite · the answer is "+esc(q.ans))+'</p><p>'+esc(q.fb)+'</p><div class="q-actions"><button type="button" class="btn red" data-qz-next>'+(QZ.k===9?"See your score":"Next question")+' →</button><button type="button" class="btn" data-openev="'+q.ev+'">Open the moment</button></div></div>':"")+'</div>';
  }
  if(QZ.mode==="order"){
   const o=QZ.ord,done=o.picked.length===o.set.length;
