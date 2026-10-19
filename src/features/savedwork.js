@@ -9,6 +9,7 @@ const swAllowed=k=>typeof k==="string"&&/^lf[3-9]?-./.test(k)&&!/^lf-(sw-|ver$)/
 const SW_CATS=[["notes","Notes and drafts"],["quotes","Saved quotations and extracts"],["ticks","Ticks and progress"],["scores","Scores and best results"],["secrets","Secrets and collections"],["settings","Settings and bookmarks"],["class","Classroom tools (for teachers)"],["other","Other saved items"]];
 /* each key: [category, how two different values are combined]. Kinds: text (the pupil chooses), set, days, mine, myx,
    obj (sub-keys joined; a clash follows the pupil's choice), chk (ticks: either), objmax, hi, lo, frac, fours, flag ("1" wins) */
+/* lf10-trail (Your trail, stage 11) is sessionStorage (this tab only) and is deliberately not saved work */
 const SW_EXACT={
  "lf-mine":["quotes","mine"],"lf-myx":["quotes","myx"],
  "lf-seen":["ticks","set"],"lf-conf":["ticks","obj"],"lf-kc-9":["ticks","obj"],"lf-kc-10":["ticks","obj"],"lf7-chk":["ticks","chk"],

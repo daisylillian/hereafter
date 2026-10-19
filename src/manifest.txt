@@ -51,6 +51,7 @@ src/styles/15-pick.css
 src/styles/16-soon.css
 src/styles/17-prefs.css
 src/styles/18-firstread.css
+src/styles/19-trail.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -83,6 +84,7 @@ src/stages/stage7.js
 src/stages/stage8.js
 src/stages/stage9.js
 src/stages/stage10.js
+src/stages/stage11.js
 src/features/testsoon.js
 src/features/prefs.js
 src/features/firstread.js

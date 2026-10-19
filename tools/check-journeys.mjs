@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH};\n" + MARK);
+html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
 const FILE = join(dir, "test.html");
@@ -55,7 +55,7 @@ const year = async (page, y) => {
 async function run(name, opts, fn) {
   runs++; const before = failures;
   console.log(`\n${name}`);
-  const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1280, height: 900 }, reducedMotion: opts.rm || "no-preference", permissions: opts.permissions || [] });
+  const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1280, height: 900 }, reducedMotion: opts.rm || "no-preference", colorScheme: opts.colorScheme || "light", permissions: opts.permissions || [] });
   ctx.setDefaultTimeout(5000);   // fail quickly: a missing element should not hold the run for 30 s
   if (opts.init) await ctx.addInitScript(opts.init);
   const page = await ctx.newPage(); const errors = [];
@@ -1133,6 +1133,219 @@ async function j14(page, o) {
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${w}px at the end`);
 }
 
+// ---------- J15: Read it in the play, from a bank card and from My quotations ----------
+const MINE15 = [
+  { t: "hide your fires", sp: "MACBETH", ref: "1.4", sc: "1.4" },
+  { t: "Is this a dagger which I see before me", sp: "MACBETH", ref: "2.1.33" },
+  { t: "Stars, hide your fires, / Let not light see my black and deep desires.", sp: "Macbeth, aside", ref: "1.3", sc: "1.3" },
+  { t: "Stars", sp: "MACBETH", ref: "1.4", sc: "1.4" },
+  { t: "xyzzy plugh", sp: "MACBETH", ref: "1.4", sc: "1.4" },
+  { t: "xyzzy nothing", sp: "", ref: "", sc: "" },
+];
+const MINE15INIT = `try { if (!localStorage.getItem("lf-mine")) localStorage.setItem("lf-mine", ${JSON.stringify(JSON.stringify(MINE15))}); } catch (e) {}`;
+// First reading on, read up to 1.2, through the Settings panel (as a pupil would)
+const firstOn12 = async page => {
+  await page.click("#t-display"); await page.click('[data-fr9="toggle"]'); await page.selectOption("#fr9-at", "1.2"); await page.click("[data-rp9-close]");
+  ok(await store(page, "lf9-first") === "1" && await store(page, "lf9-reach") === "1.2", "First reading is on, read up to 1.2");
+};
+const fold15 = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
+async function j15(page, o) {
+  const w = page.viewportSize().width;
+  const go = async h => { await page.evaluate(h => { location.hash = h; }, h); await hashIs(page, h); await page.waitForTimeout(200); };
+  // the line that has keyboard focus: its row text (folded), and whether it is clear of the toolbar
+  const landed = () => page.evaluate(() => { const a = document.activeElement, rl = a && a.closest && a.closest("#rd-text .rl"); if (!rl) return null; const barh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barh")) || 0, r = rl.getBoundingClientRect(); return { t: rl.textContent, top: r.top, barh, r: rl.dataset.r }; });
+  // the jump scrolls smoothly a moment after the scene draws: wait for the focused line to be in view and the page to be still
+  const waitLanded = async () => { const f = await until(page, () => { const a = document.activeElement, rl = a && a.closest && a.closest("#rd-text .rl"); return !!rl && rl.getBoundingClientRect().top < innerHeight; }); await settle(page); await page.waitForTimeout(150); return f; };
+  const bank = async q => { await go("#quotes"); if (await page.getAttribute('[data-qv="bank"]', "aria-pressed") !== "true") await page.click('[data-qv="bank"]'); await page.fill("#qb-search", q); await page.waitForTimeout(150); return page.locator("#qb-results .qcard", { hasText: q }).first(); };
+  // 1. a bank card: Stars, hide your fires
+  let card = await bank("Stars, hide your fires");
+  ok(await card.locator("[data-qip]").count() === 1 && (await card.locator(".acts button").allTextContents()).join(" · ").startsWith("Explode · Read it in the play · Open scene"), "the bank card has Read it in the play, after Explode: " + (await card.locator(".acts button").allTextContents()).join(" · "));
+  await card.locator("[data-qip]").click();
+  ok(await hashIs(page, "#read-1.4"), "it opens #read-1.4");
+  ok(await waitLanded(), "the keyboard is on a line of the play");
+  let L = await landed();
+  ok(L && fold15(L.t).includes("stars hide your fires"), "the focused line holds the quotation: " + (L ? L.t.trim().slice(0, 60) : "none"));
+  ok(L && L.top >= L.barh + 30 - 1 && L.top < page.viewportSize().height - 20, `and it is on screen, clear of the toolbar and place marker (top ${L ? Math.round(L.top) : "?"}, needs ${L ? Math.round(L.barh + 30) : "?"})`);
+  // 2. a quotation over two lines opens at its first
+  card = await bank("Is this a dagger");
+  await card.locator("[data-qip]").click();
+  ok(await hashIs(page, "#read-2.1") && await waitLanded(), "Is this a dagger… opens #read-2.1 at a line");
+  L = await landed(); ok(L && fold15(L.t).includes("is this a dagger which i see before me") && !fold15(L.t).includes("the handle toward"), "the focused line is the first of the two: " + (L ? L.t.trim().slice(0, 60) : "none"));
+  // 3. a bank quotation from an event over two scenes, whose words are in the second
+  const rg = await page.evaluate(() => { const X = window.__x, f = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
+    for (const x of X.QB) { const e = X.EV.find(v => v.id === x.e); if (!e || !e.sc.includes("–")) continue; const [a, b] = e.sc.split("–"); const k = f(x.q.t.split(" / ")[0].split("…")[0]); if (k.length < 12) continue;
+      const has = sc => X.LBS[X.SCI[sc]].some(L => f(L.p).includes(k.slice(0, 24))); if (!has(a) && has(b)) return { q: x.q.t.split(" / ")[0].slice(0, 24), sc: b, ev: e.sc, k: k.slice(0, 24) }; } return null; });
+  ok(!!rg, "found a bank quotation from a two-scene event whose words are in the second scene" + (rg ? ": " + rg.ev + ", ‘" + rg.q + "’" : ""));
+  if (rg) { card = await bank(rg.q); await card.locator("[data-qip]").click();
+    ok(await hashIs(page, "#read-" + rg.sc) && await waitLanded() && fold15((await landed()).t).includes(rg.k), "it opens the second scene, " + rg.sc + ", at that line"); }
+  // 4. keyboard: focus the button and press Enter
+  card = await bank("Stars, hide your fires");
+  await card.locator("[data-qip]").focus(); await page.keyboard.press("Enter");
+  ok(await hashIs(page, "#read-1.4") && await waitLanded() && fold15((await landed()).t).includes("stars hide your fires"), "Enter on the button: the same landing, with focus on the line");
+  // 5. My quotations
+  await go("#quotes"); await page.click('[data-qv="mine"]');
+  const mine = async i => { await go("#quotes"); if (await page.getAttribute('[data-qv="mine"]', "aria-pressed") !== "true") await page.click('[data-qv="mine"]'); await page.click(`[data-mine-read="${i}"]`); };
+  await mine(0);
+  ok(await hashIs(page, "#read-1.4") && await waitLanded() && fold15((await landed()).t).includes("stars hide your fires"), "a part-line save (‘hide your fires’) lands on its line, with focus");
+  await mine(1);
+  ok(await hashIs(page, "#read-2.1") && await waitLanded() && fold15((await landed()).t).includes("is this a dagger which i see before me"), "a save with no scene (ref 2.1.33) lands in 2.1 on its line");
+  await mine(2);
+  ok(await hashIs(page, "#read-1.4") && await waitLanded() && fold15((await landed()).t).includes("stars hide your fires"), "a bank save stored under 1.3 (event 1.3–1.4) lands in 1.4 on its line");
+  await mine(3);
+  ok(await hashIs(page, "#read-1.4") && await until(page, () => !document.getElementById("view-read").hidden), "a one-word save (‘Stars’) opens 1.4");
+  ok(await waitLanded() && /stars/.test(fold15((await landed()).t)), "on the first line in 1.4 holding the word: " + ((await landed())?.t || "").trim().slice(0, 50));
+  await mine(4);
+  ok(await hashIs(page, "#read-1.4") && await until(page, () => !document.getElementById("view-read").hidden && scrollY < 400), "words not in the scene open 1.4 at the top");
+  await page.evaluate(() => { document.getElementById("announce").textContent = ""; });
+  await mine(5); await page.waitForTimeout(250);
+  ok(await page.evaluate(() => location.hash) === "#quotes" && await page.evaluate(() => !document.getElementById("view-quotes").hidden), "words with no scene that cannot be found: the page stays on My quotations");
+  ok(await text(page, "#announce") === "Couldn’t find that line in the play.", "and says: " + await text(page, "#announce"));
+  // 7. no sideways scroll with every card shown
+  await go("#quotes"); await page.click('[data-qv="bank"]'); await page.fill("#qb-search", ""); await page.waitForTimeout(150);
+  const more = page.locator("#qb-results ~ * button, .s9-more button").filter({ hasText: /Show all|more/i });
+  if (await more.count()) await more.first().click().catch(() => {});
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll on the quotation bank at ${w}px (${await page.evaluate(() => document.querySelectorAll("#qb-results .qcard").length)} cards)`);
+  // 6. First reading: a later quotation opens with the jump bar, and the reach stays
+  await firstOn12(page);
+  const q3 = await page.evaluate(() => { const X = window.__x, x = X.QB.find(x => X.EV.find(e => e.id === x.e).sc.startsWith("3.")); return x.q.t.split(" / ")[0].slice(0, 20); });
+  await go("#quotes"); await page.click('[data-qv="bank"]'); await page.fill("#qb-search", q3);
+  await until(page, () => !!document.querySelector('#qb-count [data-fr9all="qb"]') && !document.querySelector("#qb-results .qcard"));
+  ok(!(await page.locator("#qb-results .qcard [data-qip]").count()) && await page.isVisible('#qb-count [data-fr9all="qb"]'), "First reading: the 3.x quotation ‘" + q3 + "’ is behind Show them");
+  await page.click('#qb-count [data-fr9all="qb"]');
+  await page.locator("#qb-results .qcard [data-qip]").first().click();
+  ok(await until(page, () => /^#read-3\./.test(location.hash)), "First reading: a 3.x quotation opens " + await page.evaluate(() => location.hash));
+  ok(await until(page, () => { const j = document.querySelector(".fr9-jump"); return !!j && !!j.offsetParent; }), "the jump bar shows");
+  ok(await store(page, "lf9-reach") === "1.2", "and lf9-reach is still 1.2");
+}
+
+// ---------- J16: Your trail (#tr11) ----------
+async function j16(page, o) {
+  const w = page.viewportSize().width, narrow = w <= 640;
+  const go = async h => { await page.evaluate(h => { location.hash = h; }, h); await hashIs(page, h); await page.waitForTimeout(200); };
+  const shown = () => page.evaluate(() => { const n = document.getElementById("tr11"); return !!n && !n.hidden && !!n.offsetParent; });
+  const crumbs = () => page.evaluate(() => [...document.querySelectorAll("#tr11 .tr11-b:not(.tr11-more)")].map(e => e.textContent));
+  const cur = () => page.evaluate(() => document.querySelector('#tr11 [aria-current="location"]')?.textContent ?? null);
+  const data = () => page.evaluate(() => window.__x.TR11.c.map(c => c.k));
+  const expand = async () => { if (await page.locator("#tr11 [data-tr11-more]").count()) await page.click("#tr11 [data-tr11-more]"); };
+  const sync = () => page.waitForTimeout(120);
+  if (o.calm) { await page.click("#t-display"); await page.click("#t-calm"); await page.click("[data-rp9-close]"); ok(await page.evaluate(() => document.documentElement.dataset.calm) === "1", "Calm is on"); }
+  // 1. a fresh tab: no trail; Read it in the play makes two places
+  await page.waitForSelector("#qb-results .qcard"); await sync();
+  ok(!(await shown()), "fresh, on the quotation bank: the trail is hidden (one place)");
+  await page.fill("#qb-search", "Stars, hide your fires"); await page.waitForTimeout(150);
+  await page.locator("#qb-results .qcard", { hasText: "Stars, hide your fires" }).first().locator("[data-qip]").click();
+  await hashIs(page, "#read-1.4"); await sync();
+  ok(await shown(), "after Read it in the play the trail shows");
+  ok(JSON.stringify(await crumbs()) === JSON.stringify(["Quotation bank", "Play 1.4"]), "crumbs: " + (await crumbs()).join(" › "));
+  ok(await page.evaluate(() => { const b = [...document.querySelectorAll("#tr11 .tr11-b")]; return b[b.length - 1].getAttribute("aria-current") === "location" && b[b.length - 1].tagName === "SPAN"; }), "the last is the current place (aria-current, not a button)");
+  ok(await page.evaluate(() => !!sessionStorage.getItem("lf10-trail") && !Object.keys(localStorage).some(k => k.startsWith("lf10-"))), "it is kept in sessionStorage (lf10-trail), and nothing lf10- is in localStorage");
+  // 2. scroll in 1.4, then the timeline from On the timeline
+  await page.evaluate(() => scrollTo({ top: Math.min(1200, document.documentElement.scrollHeight - innerHeight), behavior: "instant" })); await settle(page); await page.waitForTimeout(150);
+  const yRead = await page.evaluate(() => Math.round(scrollY));
+  await page.evaluate(() => document.querySelector(".rd-links .sclink").click());   // a script click, so the browser does not scroll to the link first
+  await until(page, () => /^#e\d+$/.test(location.hash)); await sync();
+  const tlLab = await page.evaluate(() => "Timeline " + window.__x.EV[window.__x.S.i].sc);
+  const yKept = await page.evaluate(() => window.__x.TR11.c.find(c => c.k === "read-1.4")?.y);
+  ok(Math.abs(yKept - yRead) <= 2, `the Play 1.4 crumb keeps its scroll position (${yKept}, scrolled to ${yRead})`);
+  // 3. a thread, 4. Plan
+  if (await page.locator('#view-timeline [data-trace="motif:dark"]:visible').count()) await page.locator('#view-timeline [data-trace="motif:dark"]:visible').first().click(); else await go("#trace-motif-dark");
+  await hashIs(page, "#trace-motif-dark"); await sync();
+  await nav(page, "plan"); await hashIs(page, "#plan"); await sync();
+  const five = ["Quotation bank", "Play 1.4", tlLab, "Darkness & light", "Plan"];
+  await expand();
+  ok(JSON.stringify(await crumbs()) === JSON.stringify(five), "five places: " + (await crumbs()).join(" › "));
+  // 5. back to Play 1.4, at the same height
+  await expand();
+  await page.click('#tr11 [data-tr11="1"]');
+  ok(await hashIs(page, "#read-1.4"), "the Play 1.4 crumb opens #read-1.4");
+  ok(await until(page, y => Math.abs(scrollY - y) <= 60, yRead), `at the same place on the page (${await page.evaluate(() => Math.round(scrollY))}, was ${yRead})`);
+  await sync(); await expand();
+  ok(JSON.stringify(await crumbs()) === JSON.stringify(five) && await cur() === "Play 1.4", "the trail keeps all five, Plan still last; current is Play 1.4");
+  ok(await page.evaluate(() => document.activeElement?.getAttribute("aria-current") === "location" && document.activeElement.closest("#tr11")), "focus is on the current crumb");
+  ok(await text(page, "#announce") === "Back to Play 1.4", "it says: " + await text(page, "#announce"));
+  // 6. forward to Plan again
+  await expand(); await page.click('#tr11 [data-tr11="4"]');
+  ok(await hashIs(page, "#plan"), "the Plan crumb opens #plan"); await sync(); await expand();
+  ok(JSON.stringify(await crumbs()) === JSON.stringify(five) && await cur() === "Plan", "still five, current Plan");
+  // 7. browser Back moves the marker
+  await page.goBack(); await hashIs(page, "#read-1.4"); await sync(); await expand();
+  ok(JSON.stringify(await crumbs()) === JSON.stringify(five) && await cur() === "Play 1.4", "Back: the marker moves to Play 1.4, still five");
+  // 12. keyboard: from the top of the page, Tab reaches the trail first; Enter routes and focus is on the current crumb
+  await page.evaluate(() => { scrollTo(0, 0); document.getElementById("main").focus(); });
+  await page.keyboard.press("Tab");
+  if (await page.evaluate(() => document.activeElement?.hasAttribute("data-tr11-more"))) { await page.keyboard.press("Enter"); await sync(); }
+  const kb = await page.evaluate(() => ({ in: !!document.activeElement?.closest("#tr11"), t: document.activeElement?.textContent }));
+  ok(kb.in && kb.t === "Quotation bank", "Tab from the top of the page reaches the trail first: " + kb.t);
+  await page.keyboard.press("Enter");
+  ok(await hashIs(page, "#quotes"), "Enter on the Quotation bank crumb opens #quotes");
+  ok(await until(page, () => document.activeElement?.getAttribute("aria-current") === "location" && document.activeElement.textContent === "Quotation bank"), "and focus is on the current crumb");
+  ok(await page.getAttribute('[data-qv="bank"]', "aria-pressed") === "true", "in the bank");
+  // 8. reading on does not flood the trail; another tool on the same page updates the crumb
+  await go("#read-1.4"); await sync();
+  await page.click("#tr11 [data-tr11-x]"); await sync();
+  ok(!(await shown()) && JSON.stringify(await data()) === JSON.stringify(["read-1.4"]) && await text(page, "#announce") === "Trail cleared", "Clear: one place left, the row hides, and it says Trail cleared");
+  await page.click(".rd-turn .red"); await hashIs(page, "#read-1.5"); await sync();
+  await page.click(".rd-turn .red"); await hashIs(page, "#read-1.6"); await sync();
+  ok(JSON.stringify(await data()) === JSON.stringify(["read-1.6"]) && !(await shown()), "Next scene twice: still one place (Play 1.6), the row hidden");
+  await nav(page, "quotes"); await hashIs(page, "#quotes"); await sync();
+  await page.click('[data-qv="mine"]'); await sync();
+  ok(JSON.stringify(await crumbs()) === JSON.stringify(["Play 1.6", "My quotations"]), "Quotes, then My quotations: " + (await crumbs()).join(" › "));
+  await page.click('[data-qv="bank"]'); await sync();
+  ok(JSON.stringify(await crumbs()) === JSON.stringify(["Play 1.6", "Quotation bank"]), "and the bank in the same view: " + (await crumbs()).join(" › "));
+  // 9. at most six places
+  for (const h of ["#e5", "#arcs", "#trace-theme-ambition", "#know", "#prophecies", "#people-banquo", "#aos", "#workshop-words"]) { await go(h); await sync(); }
+  const d9 = await data();
+  ok(d9.length === 6 && !d9.includes("read-1.6") && !d9.includes("quotes:bank") && d9[5] === "workshop-words" && await page.evaluate(() => window.__x.TR11.i === 5), "eight more places: six kept, the oldest gone, the current last (" + d9.join(", ") + ")");
+  await expand();
+  const c9 = await crumbs();
+  ok(c9[0] === "Ambition" && c9[3] === "Banquo" && c9[5] === "Workshop: Word explorer" && await cur() === c9[5], "labels: " + c9.join(" › "));
+  // 10. a reload keeps it
+  await page.reload(); await page.waitForSelector("#t-help", { state: "attached" }); await sync(); await sync();
+  ok(JSON.stringify(await data()) === JSON.stringify(d9) && await page.evaluate(() => window.__x.TR11.i === 5), "after a reload: the same places and the same current one");
+  // 14. phones: the last three show, with +N earlier
+  if (narrow) {
+    ok(await page.evaluate(() => document.querySelectorAll("#tr11 .tr11-b:not(.tr11-more)").length) === 3 && await text(page, "#tr11 [data-tr11-more]") === "+3 earlier" && await page.getAttribute("#tr11 [data-tr11-more]", "aria-expanded") === "false", "390px: three crumbs and +3 earlier");
+    await page.click("#tr11 [data-tr11-more]");
+    ok((await crumbs()).length === 6 && await page.evaluate(() => document.activeElement?.textContent === "Ambition"), "pressing it shows all six, focus in the trail");
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at 390px with the trail open");
+    const ov = await page.evaluate(() => { const a = document.querySelector("#tr11 [data-tr11-x]").getBoundingClientRect(), r = document.querySelector(".s9-ribbon")?.getBoundingClientRect(); if (!r) return false; return !(a.right <= r.left || r.right <= a.left || a.bottom <= r.top || r.bottom <= a.top); });
+    ok(!ov, "Clear is not under the ribbon");
+    await page.setViewportSize({ width: 320, height: 640 }); await sync();
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at 320px");
+    await page.setViewportSize({ width: 390, height: 844 }); await sync();
+  } else {
+    ok((await crumbs()).length === 6 && !(await page.locator("#tr11 [data-tr11-more]").count()), "wide screens show all six, with no +N earlier");
+    ok(await page.evaluate(() => { const n = document.getElementById("tr11").getBoundingClientRect(), b = document.querySelector(".bar").getBoundingClientRect(); return n.top >= b.bottom - 1; }), "the trail sits below the toolbar");
+  }
+  if (o.dark) ok(await page.evaluate(() => { const c = document.querySelector('#tr11 [aria-current="location"]'); return getComputedStyle(c).color !== getComputedStyle(document.body).backgroundColor && getComputedStyle(c).color === getComputedStyle(document.documentElement).getPropertyValue("--blood").trim().replace(/^#(..)(..)(..)$/, (m, r, g, b) => `rgb(${parseInt(r, 16)}, ${parseInt(g, 16)}, ${parseInt(b, 16)})`); }), "dark: the current crumb is in the dark blood red");
+  // 11. where it hides: the title page, Step by step, Present
+  await go("#home"); await sync();
+  ok(!(await shown()), "the title page hides it");
+  await go("#steps"); await sync();
+  ok(!(await shown()) && !(await data()).some(k => k.startsWith("steps")), "Step by step hides it and is not recorded");
+  await go("#arcs"); await sync();
+  ok(await shown(), "back on Arcs it shows");
+  await page.click("#t-display"); await page.click('#display-panel [data-rp9t="t-present"]'); await page.click("[data-rp9-close]");
+  ok(await page.evaluate(() => document.documentElement.dataset.present === "1") && !(await shown()), "Present hides it");
+  await page.click("#t-display"); await page.click('#display-panel [data-rp9t="t-present"]'); await page.click("[data-rp9-close]");
+  ok(await shown(), "Present off: it shows again");
+  // 15. the ribbon still takes the pupil back (its return is shared with the trail)
+  await go("#read-2.1"); await page.evaluate(() => scrollTo({ top: 900, behavior: "instant" })); await settle(page);
+  await page.evaluate(() => document.querySelector(".s9-ribbon").click());
+  if (await page.isVisible("#egg")) await page.click("#egg [data-eggclose]");
+  const ry = JSON.parse(await store(page, "lf9-ribbon") || "{}").y;
+  await page.click("#home-btn"); await page.click("[data-s9back]");
+  ok(await hashIs(page, "#read-2.1") && await until(page, y => Math.abs(scrollY - y) <= 2, ry), "the ribbon still returns to its place (" + ry + ")");
+  // 13. First reading: labels are numbers, thread names and tools, never titles
+  await firstOn12(page);
+  const e3 = await page.evaluate(() => window.__x.EV.find(e => e.sc.startsWith("3.")));
+  await go("#e" + e3.id); await sync(); await go("#read-4.2"); await sync(); await expand();
+  const c13 = await crumbs();
+  const leak = await page.evaluate(cs => { const X = window.__x, t = [...X.EV.map(e => e.title), ...X.PLAY.map(p => p.t)].filter(Boolean); return cs.filter(c => t.some(x => c.includes(x) || x === c)); }, c13);
+  ok(c13.includes("Timeline " + e3.sc) && c13.includes("Play 4.2") && !leak.length, "First reading: " + c13.slice(-3).join(" › ") + (leak.length ? " (titles: " + leak.join(", ") + ")" : ", no titles"));
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${w}px at the end`);
+}
+
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
@@ -1172,6 +1385,13 @@ await run("J13 Settings panel (1280px, reduced motion and Calm)", { hash: "#home
 await run("J14 First reading (1280px)", { hash: "#read-2.2" }, p => j14(p, {}));
 await run("J14 First reading (390px)", { hash: "#read-2.2", viewport: { width: 390, height: 844 } }, p => j14(p, {}));
 await run("J14 First reading (1280px, reduced motion and Calm)", { hash: "#read-2.2", rm: "reduce" }, p => j14(p, { calm: true }));
+
+await run("J15 Read it in the play (1280px)", { hash: "#home", init: MINE15INIT }, p => j15(p, {}));
+await run("J15 Read it in the play (390px)", { hash: "#home", viewport: { width: 390, height: 844 }, init: MINE15INIT }, p => j15(p, {}));
+await run("J16 Your trail (1280px)", { hash: "#quotes" }, p => j16(p, {}));
+await run("J16 Your trail (390px)", { hash: "#quotes", viewport: { width: 390, height: 844 } }, p => j16(p, {}));
+await run("J16 Your trail (1280px, reduced motion and Calm)", { hash: "#quotes", rm: "reduce" }, p => j16(p, { calm: true }));
+await run("J16 Your trail (1280px, dark)", { hash: "#quotes", colorScheme: "dark" }, p => j16(p, { dark: true }));
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));
