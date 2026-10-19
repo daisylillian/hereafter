@@ -47,8 +47,8 @@ function swOk(k,v){const t=SW_SHAPE[k]||SW_SHAPE[swRule(k)[1]];if(!t||v==="")ret
 const swArr=s=>{const v=swJ(s);return Array.isArray(v)?v:null};
 const swObj=s=>{const v=swJ(s);return v&&typeof v==="object"&&!Array.isArray(v)?v:null};
 function swNum(s){if(s==null||String(s).trim()==="")return null;const n=+String(s).split("/")[0];return isNaN(n)?null:n}
-/* saved quotations: this device's, then the file's that are new here (same words and reference); not yet cut to MINE_MAX */
-function swMineJoin(h,f){const A=h==null||h===""?[]:swArr(h),B=swArr(f);if(!A||!B)return null;const id=o=>o&&typeof o==="object"?o.t+"|"+o.ref:JSON.stringify(o),seen=new Set(A.map(id)),r=A.slice();
+/* saved quotations: this device's, then the file's that are new here (same words and scene); not yet cut to MINE_MAX */
+function swMineJoin(h,f){const A=h==null||h===""?[]:swArr(h),B=swArr(f);if(!A||!B)return null;const id=o=>o&&typeof o==="object"?mineKey(o):JSON.stringify(o),seen=new Set(A.map(id)),r=A.slice();
  B.forEach(o=>{const i=id(o);if(SW_SHAPE.mine[1](o)&&!seen.has(i)){seen.add(i);r.push(o)}});return r}
 const swMineLen=h=>{const a=h==null||h===""?null:swArr(h);return a?a.length:0};
 /* two different values for one key → the combined value, or null when the pupil must choose */
@@ -140,7 +140,8 @@ const SW_PASTEHINT=" If you can, choose the saved file instead.";
 function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0,things:0,over:0};SW_CATS.forEach(([c])=>{P.cats[c]={new:0,joined:0,differ:[],same:0,here:0}});
  for(const k of Object.keys(F)){const [c,kind]=swRule(k),C=P.cats[c],h=H[k],pick=(picks&&picks[c])||"here";let f=F[k];
   if(f==="")continue;   /* a box the pupil emptied counts as nothing: never written, never "different" */
-  if(kind==="mine"){const j=swMineJoin(h,f);if(j&&j.length>MINE_MAX){P.over=Math.max(0,j.length-Math.max(MINE_MAX,swMineLen(h)));if(h==null||h==="")f=JSON.stringify(j.slice(0,MINE_MAX))}}   /* more than My quotations holds: say so; on an empty device write only what fits */
+  if(kind==="mine"){const j=swMineJoin(h,f);if(j&&j.length>MINE_MAX){P.over=Math.max(0,j.length-Math.max(MINE_MAX,swMineLen(h)));if(h==null||h==="")f=JSON.stringify(j.slice(0,MINE_MAX))}
+   else if(j&&(h==null||h==="")&&j.length!==(swArr(f)||[]).length)f=JSON.stringify(j.slice(0,MINE_MAX))}   /* more than My quotations holds: say so; on an empty device write only what fits, and each quotation once */
   if(h===undefined||h===""||SW_DEFAULTS[k]===h){if(f!==h){const n=Math.max(1,swCount(k,f));P.writes[k]=f;C.new+=n;P.things+=n}else C.same+=swCount(k,f);continue}
   if(h===f){C.same+=swCount(k,h);continue}
   const m=swMerge(kind,h,f,pick);

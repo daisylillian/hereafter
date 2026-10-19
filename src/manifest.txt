@@ -90,6 +90,7 @@ src/features/testsoon.js
 src/features/prefs.js
 src/features/firstread.js
 src/features/sceneindex.js
+src/features/undo.js
 src/features/savedwork.js
 src/init.js
 > </script>

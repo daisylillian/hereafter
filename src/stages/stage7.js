@@ -768,7 +768,9 @@ function s7go(dest,opt){opt=opt||{};let [pg,anc]=String(dest||"start").split(":"
  if(S.view!=="steps")setView("steps");else{renderS7();setHash(true)}
  if(anc)requestAnimationFrame(()=>{let el=$("#s7-"+anc);const need=el&&el.dataset.t==="x"?3:el&&el.dataset.t==="u"?2:1;if(S7.tier<need){S7.tier=need;lsSet("lf7-tier",String(need));renderS7();el=$("#s7-"+anc)}s7scrollTo(el)});else{window.scrollTo({top:0});const h=$("#s7h1");if(h)try{h.focus({preventScroll:true})}catch(e){}}}
 function s7rerender(id,fn){const el=$("#"+id);if(el)el.innerHTML=fn()}
-function s7toast(html){const t=$("#s7toast");if(!t)return;t.innerHTML='<div class="s7toastg">'+G("witches")+'</div><div>'+html+'</div>';t.hidden=false;t.classList.remove("in");void t.offsetWidth;t.classList.add("in");clearTimeout(s7toast.h);s7toast.h=setTimeout(()=>{t.hidden=true},6500)}
+/* o (optional): {ms: how long it stays, hold: wait while the pointer is over it or focus is inside it} */
+function s7toast(html,o){const t=$("#s7toast");if(!t)return;t.innerHTML='<div class="s7toastg">'+G("witches")+'</div><div>'+html+'</div>';t.hidden=false;t.classList.remove("in");void t.offsetWidth;t.classList.add("in");clearTimeout(s7toast.h);
+ const ms=o&&o.ms||6500,arm=()=>{clearTimeout(s7toast.h);s7toast.h=setTimeout(()=>{if(o&&o.hold&&(t.matches(":hover")||t.contains(document.activeElement)))arm();else t.hidden=true},ms)};arm()}
 function s7setTier(n){S7.tier=n;lsSet("lf7-tier",String(n));S7.qz=null;const y=window.scrollY;renderS7();window.scrollTo({top:y})}
 function s7copy(key){let txt;if(key.startsWith("pb-")){const F=S7PB.find(x=>"pb-"+x.id===key),R=S7ROUNDS[S7.round-1];txt=S7JOBS.map((J,i)=>R[2][i]?s7n(key+"-"+J.k):F.p[i]).filter(Boolean).join(" ")}else txt=S7JOBS.map(J=>s7n(key+"-"+J.k)).filter(Boolean).join(" ");if(S7.tier>=3&&s7n(key+"-d"))txt+=" "+s7n(key+"-d");return txt.trim()}
 function s7t90(){const b=$("#s7t90b");if(S7.t90){clearInterval(S7.t90.h);S7.t90=null;if(b)b.textContent="Time me: 90 seconds";const c=$("#s7t90");if(c)c.textContent="";document.querySelectorAll("#s7n90 li").forEach(l=>l.classList.remove("now","past"));return}
