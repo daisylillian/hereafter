@@ -53,6 +53,8 @@ src/styles/17-prefs.css
 src/styles/18-firstread.css
 src/styles/19-trail.css
 src/styles/20-sceneindex.css
+src/styles/22-nextstep.css
+src/styles/23-contentnotes.css
 src/styles/21-legible.css
 > </style>
 src/markup/02-header.html
@@ -74,6 +76,8 @@ src/core/06-games-classroom.js
 src/core/07-search-display.js
 src/core/08-dialogs-control.js
 src/content/05-play.js
+src/content/06-scene-steps.js
+src/content/07-content-notes.js
 src/core/09-whole-play.js
 src/core/10-organiser.js
 src/core/11-arcs-mine-events.js
@@ -92,6 +96,8 @@ src/features/prefs.js
 src/features/firstread.js
 src/features/sceneindex.js
 src/features/undo.js
+src/features/nextstep.js
+src/features/contentnotes.js
 src/features/savedwork.js
 src/init.js
 > </script>

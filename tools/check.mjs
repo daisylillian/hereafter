@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -47,6 +47,11 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   T.S7Q.forEach(q => { items.push(["Step by step " + q.id, q.full, q.sc]); items.push(["Step by step " + q.id + " (short)", q.t, q.sc]); });
   for (const k of Object.keys(T.TR)) (T.TR[k] || []).forEach(th => (th.steps || []).forEach(s => { if (s.q && !/^\[/.test(s.q)) items.push(["Trace " + th.id, s.q, null]); }));
   T.W8PB.forEach(p => p.p.filter(x => x[0] === "q").forEach(x => items.push(["Paragraph builder " + p.id, x[1], p.sc])));
+  // Next step (src/content/06-scene-steps.js): the Remember lines go through the same check
+  const NS = T.NS12 || {};
+  for (const sc of Object.keys(NS)) { const n = NS[sc];
+    if (n.r) items.push(["Next step " + sc + " (Remember)", n.r[0], sc]);
+    if (n.r9) items.push(["Next step " + sc + " (Remember, Year 9)", n.r9[0], sc]); }
   let bad = 0, wrongScene = 0, noScene = 0;
   console.log("Quotations: checking " + items.length);
   for (const [where, q, sc] of items) {
@@ -62,6 +67,72 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
     }
   }
   console.log(`  ${items.length - bad - wrongScene - noScene} fine, ${bad + bankBad} not found, ${wrongScene} in a different scene, ${noScene} with a scene that doesn't exist`);
+
+  // ---------- 1b. Next step data: stricter rules ----------
+  {
+    const before = failures;
+    const rowsOf = (sc, kinds) => sc.r.filter(r => kinds.includes(r[0])).map(r => r[1]);
+    const exactText = {}, upTo = {};
+    T.PLAY.forEach((sc, i) => { exactText[sc.id] = rowsOf(sc, ["v", "p"]).join(" / "); upTo[sc.id] = norm(T.PLAY.slice(0, i + 1).map(s => rowsOf(s, ["d", "v", "p"]).join(" ")).join(" ")); });
+    const keys = Object.keys(NS);
+    if (keys.length !== ids.length || keys.some((k, i) => k !== ids[i])) fail("Next step: NS12 must have one entry for each of the " + ids.length + " scenes, in play order");
+    const FR_SAFE = ["ev", "tr", "mot", "pr"];
+    const evLast = e => ids.indexOf(String(e.sc).split(/[–-]/).pop());
+    const target = (sc, g, label, isFallback) => {
+      if (!g) return;
+      const [k, v] = g, si = ids.indexOf(sc), n = NS[sc];
+      if (isFallback && !FR_SAFE.includes(k)) fail(`Next step ${sc}: the fallback kind ${k} is not safe in First reading`);
+      if (k === "ex") { if (!T.EXPLODE[v]) fail(`Next step ${sc}: ${label} Explode key ${v} does not exist`); }
+      else if (k === "xp") { const x = T.EXTRACTS.find(e => e.id === v); if (!x) fail(`Next step ${sc}: ${label} extract ${v} does not exist`); else { if (x.sc !== sc) fail(`Next step ${sc}: extract ${v} is in ${x.sc}`); if (!String(n.l).includes(x.ln)) fail(`Next step ${sc}: the label "${n.l}" does not name the extract's lines (${x.ln})`); } }
+      else if (k === "ev") { const e = T.EV.find(x => x.id === v); if (!e) fail(`Next step ${sc}: ${label} moment ${v} does not exist`); else if (evLast(e) > si) fail(`Next step ${sc}: the moment ${v} ends after this scene`); }
+      else if (k === "tr") { const [t, id] = String(v).split(":"); if (!(T.TR[t] || []).some(x => x.id === id)) fail(`Next step ${sc}: ${label} trace ${v} does not exist`); }
+      else if (k === "mot") { /* checked in the page below */ }
+      else if (k === "pr") { /* the Prophecies page */ }
+      else fail(`Next step ${sc}: unknown kind ${k}`);
+    };
+    for (const sc of keys) { const n = NS[sc]; if (!n) continue; const si = ids.indexOf(sc);
+      if (si < 0) { fail(`Next step ${sc}: not a scene in the play`); continue; }
+      target(sc, n.go, "go", false); target(sc, n.f, "fallback", true);
+      if (n.go && (n.go[0] === "ex" || n.go[0] === "xp") && !n.f) fail(`Next step ${sc}: an ${n.go[0]} step needs a fallback (First reading)`);
+      for (const g of [n.go, n.f]) if (g && g[0] === "mot" && !(await page.evaluate(([id, i]) => window.__tmot(id, i), [g[1], si]))) fail(`Next step ${sc}: the motif ${g[1]} has no match in this scene`);
+      for (const r of [n.r, n.r9].filter(Boolean)) if (!exactText[sc].includes(r[0])) fail(`Next step ${sc}: the Remember line is not an exact quotation of the scene — “${r[0]}”`);
+      // the speaker named for the Remember line must be the speaker of the row where its first words are spoken
+      for (const r of [n.r, n.r9].filter(Boolean)) {
+        const sp = x => String(x).replace(/[\[(].*$/, "").toLowerCase().replace(/^the /, "").trim();
+        const first = r[0].split(" / ")[0], keys = [norm(first), norm(first).split(" ").slice(0, 3).join(" ")];
+        const rows = T.PLAY[si].r; let cur = "", found = null;
+        for (const key of keys) { cur = ""; for (const row of rows) { if (row[0] === "s") cur = row[1]; else if ((row[0] === "v" || row[0] === "p") && (" " + norm(row[1]) + " ").includes(" " + key + " ")) { found = cur; break; } } if (found != null) break; }
+        if (found == null) fail(`Next step ${sc}: cannot find where “${r[0]}” starts, to check its speaker`);
+        else if (!(sp(found) === sp(r[1]) || (sp(found) === "all" && sp(r[1]) === "witches"))) fail(`Next step ${sc}: the Remember line is spoken by ${found}, not ${r[1]}`);
+      }
+      // every phrase in ‘single quotation marks’ must be in the play, no later than this scene; no later scene number
+      const texts = [n.l, n.w, n.k, ...(n.u || [])].filter(Boolean);
+      for (const t of texts) {
+        for (let a = t.indexOf("‘"); a >= 0; a = t.indexOf("‘", a + 1)) {
+          const stop = t.indexOf("‘", a + 1), end = stop < 0 ? t.length : stop;
+          let best = null;
+          for (let c = t.indexOf("’", a + 1); c >= 0 && c < end; c = t.indexOf("’", c + 1)) {
+            if (/[A-Za-z]/.test(t[c + 1] || " ")) continue;
+            const ph = norm(t.slice(a + 1, c));
+            if (ph && (" " + upTo[sc] + " ").includes(" " + ph + " ")) best = c;
+          }
+          if (best == null) fail(`Next step ${sc}: a quoted phrase is not in the play up to this scene — “${t.slice(a + 1, Math.min(end, a + 60))}…”`);
+        }
+        for (const m of t.matchAll(/\b(\d\.\d)\b/g)) { const j = ids.indexOf(m[1]); if (j > si) fail(`Next step ${sc}: names a later scene (${m[1]})`); }
+      }
+    }
+    // Content notes (src/content/07-content-notes.js): the kind of content only, never a name, a place, a scene number or an outcome
+    const CN = T.CN12 || {}, names = [...new Set(Object.values(T.SPNAME).map(n => n.replace(/^(The|A) /, "").toLowerCase()))], places = ["fife", "inverness", "dunsinane", "birnam", "scotland", "england", "forres", "scone"];
+    for (const sc of Object.keys(CN)) { const t = CN[sc];
+      if (!ids.includes(sc)) fail(`Content note ${sc}: not a scene in the play`);
+      if (typeof t !== "string" || !t.trim()) { fail(`Content note ${sc}: empty`); continue; }
+      if (t.length >= 160) fail(`Content note ${sc}: ${t.length} characters, not under 160`);
+      const low = t.toLowerCase();
+      for (const n of [...names, ...places]) if (new RegExp("(^|[^a-z])" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z]|$)").test(low)) fail(`Content note ${sc}: names “${n}”`);
+      if (/\b\d\.\d\b/.test(t)) fail(`Content note ${sc}: contains a scene number`);
+    }
+    console.log(failures === before ? "  Next step data: 29 scenes, all targets, quotations and phrases fine" + (Object.keys(CN).length ? "; " + Object.keys(CN).length + " content notes fine" : "") : `  Next step data: ${failures - before} problem(s)`);
+  }
   await page.close();
 }
 
