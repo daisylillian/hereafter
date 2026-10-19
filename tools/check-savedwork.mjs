@@ -416,6 +416,21 @@ console.log("19. My quotations at 200");
     const { ctx, page } = await fresh();
     const P = await page.evaluate(doc => { const r = window.__sw.swParse(doc); const p = window.__sw.swPlan(r.F, {}); return { over: p.over, n: JSON.parse(p.writes["lf-mine"]).length }; }, mkDoc({ "lf-mine": mk(205) }));
     ok(P.over === 5 && P.n === 200, "an empty device and a file of 205: 5 left out, 200 written (" + P.over + ", " + P.n + ")"); await ctx.close(); }
+  { // the same words in the same scene are one quotation, whatever the reference says
+    const { ctx, page } = await fresh();
+    const dev = JSON.stringify([{ t: "Stars, hide your fires", sp: "MACBETH", ref: "1.4", sc: "1.4" }]);
+    const file = JSON.stringify([{ t: "Stars, hide your fires", sp: "MACBETH", ref: "1.4.50", sc: "1.4" }, { t: "Stars, hide your fires", sp: "MACBETH", ref: "5.5", sc: "5.5" }]);
+    const R = await page.evaluate(([dev, file, doc]) => { const S = window.__sw, m = JSON.parse(S.swMerge("mine", dev, file)); const r = S.swParse(doc), p = S.swPlan(r.F, {}); return { n: m.length, scs: m.map(x => x.sc), joined: p.cats[S.swRule("lf-mine")[0]].joined }; }, [dev, file, mkDoc({ "lf-mine": file })]);
+    ok(R.n === 2 && R.scs.join() === "1.4,5.5", "the same words and scene with a different reference are not added again: 2 kept, not 3 (" + R.n + ")");
+    await seed(page, { "lf-mine": dev }); await page.reload(); await page.waitForTimeout(300);
+    const R2 = await page.evaluate(doc => { const S = window.__sw, p = S.swPlan(S.swParse(doc).F, {}); return p.cats[S.swRule("lf-mine")[0]].joined; }, mkDoc({ "lf-mine": file }));
+    ok(R2 === 1, "the plan counts 1 quotation joined (" + R2 + ")");
+    await ctx.close(); }
+  { // an empty device: a file that holds one quotation twice writes it once
+    const { ctx, page } = await fresh();
+    const file = JSON.stringify([{ t: "Out, damned spot", sp: "LADY MACBETH", ref: "5.1.33", sc: "5.1" }, { t: "Out, damned spot", sp: "LADY MACBETH", ref: "5.1", sc: "5.1" }]);
+    const n = await page.evaluate(doc => { const S = window.__sw, p = S.swPlan(S.swParse(doc).F, {}); return JSON.parse(p.writes["lf-mine"]).length; }, mkDoc({ "lf-mine": file }));
+    ok(n === 1, "an empty device and a file with the same quotation twice in one scene: 1 written (" + n + ")"); await ctx.close(); }
   { // near the limit
     const { ctx, page } = await fresh(); await seed(page, { "lf-mine": mk(179) }); await page.goto(URL_ + "#read-1.4"); await page.reload(); await page.waitForSelector("#rd-text .rl");
     await saveLine(page);

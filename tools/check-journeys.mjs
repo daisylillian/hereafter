@@ -52,7 +52,9 @@ const year = async (page, y) => {
 };
 
 // One fresh context per journey run, so no saved work leaks between them.
+const ONLY = process.env.JOURNEY;   // e.g. JOURNEY=J18 runs only the journeys whose name starts with it (a quick look; the full run has no filter)
 async function run(name, opts, fn) {
+  if (ONLY && !name.startsWith(ONLY)) return;
   runs++; const before = failures;
   console.log(`\n${name}`);
   const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1280, height: 900 }, reducedMotion: opts.rm || "no-preference", colorScheme: opts.colorScheme || "light", permissions: opts.permissions || [] });
@@ -64,6 +66,7 @@ async function run(name, opts, fn) {
   await page.route("**/fonts.googleapis.com/**", r => r.abort());
   await page.route("**/fonts.gstatic.com/**", r => r.abort());
   try {
+    if (opts.clock) await page.clock.install();   // the page's timers can then be moved by hand (page.clock.runFor, pauseAt)
     await page.goto(URL_ + (opts.hash || "")); await page.waitForSelector("#t-help", { state: "attached" });
     await fn(page, ctx);
   } catch (e) { ok(false, "stopped early: " + String(e.message).split("\n")[0]); }
@@ -1401,6 +1404,120 @@ async function j17(page, o) {
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${w}px at the end`);
 }
 
+// ---------- J18: Undo a removed quotation ----------
+const MINE18 = [
+  { t: "Out, damned spot: out, I say.", sp: "Lady Macbeth", ref: "5.1.35", sc: "5.1", k: "20" },
+  { t: "Is this a dagger which I see before me, / The handle toward my hand?", sp: "Macbeth", ref: "2.1.33", sc: "2.1", k: "8" },
+  { t: "Stars, hide your fires, / Let not light see my black and deep desires.", sp: "Macbeth, aside", ref: "1.4.50", sc: "1.4", k: "4" },
+];
+const MINE18INIT = `try { if (!localStorage.getItem("lf-mine")) localStorage.setItem("lf-mine", ${JSON.stringify(JSON.stringify(MINE18))}); } catch (e) {}`;
+async function j18(page) {
+  const w = page.viewportSize().width;
+  const mineList = () => page.evaluate(() => JSON.parse(localStorage.getItem("lf-mine") || "[]").map(x => x.t.slice(0, 8)));
+  const names = a => a.map(x => x.t.slice(0, 8));
+  const tabCount = async () => (await text(page, '[data-qv="mine"]')).replace(/\D+/g, "");
+  const toast = () => page.evaluate(() => { const t = document.getElementById("s7toast"); return { hidden: t.hidden, text: t.textContent, hasUndo: !!t.querySelector("[data-ud12]"), undoFocused: document.activeElement?.matches?.("[data-ud12]") || false }; });
+  const lis = () => page.evaluate(() => [...document.querySelectorAll("#qv-main .mine li")].map(l => l.querySelector("blockquote").textContent.slice(1, 9)));
+  const focusedLi = () => page.evaluate(() => { const a = document.activeElement, li = a && a.closest && a.closest("#qv-main .mine li"); return li ? [...li.parentNode.children].indexOf(li) : -1; });
+  const notBody = () => page.evaluate(() => !!document.activeElement && document.activeElement !== document.body && document.activeElement !== document.documentElement);
+  const inside = () => page.evaluate(() => { const r = document.getElementById("s7toast").getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; });
+  const noSide = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  const toMine = async () => { await page.evaluate(() => { location.hash = "#quotes"; }); await hashIs(page, "#quotes"); if (await page.getAttribute('[data-qv="mine"]', "aria-pressed") !== "true") await page.click('[data-qv="mine"]'); await page.waitForSelector("#qv-main .mine li"); };
+  // Remove from the keyboard (focus the button, press Enter) or with the mouse
+  const kbRemove = async i => { await page.focus(`[data-mine-del="${i}"]`); await page.keyboard.press("Enter"); };
+  // the page's clock is faked (see the run options): time passes as usual until we ask for more, so the 8 s are not left to a slow runner
+  await toMine();
+  ok(await tabCount() === "3" && (await lis()).length === 3, "three saved quotations, tab counts 3");
+  // 1. Remove the second from the keyboard: two left, the toast offers Undo and the button has focus
+  await kbRemove(1);
+  let T = await toast();
+  ok((await mineList()).join() === names([MINE18[0], MINE18[2]]).join(), "Remove: lf-mine holds the other two");
+  ok(!T.hidden && T.text.includes("Quotation removed.") && T.hasUndo, "the toast says Quotation removed. and offers Undo");
+  ok(T.undoFocused, "Remove from the keyboard: Undo has focus");
+  ok(await tabCount() === "2" && (await lis()).length === 2, "the tab count and the list both say 2");
+  await page.waitForTimeout(700);   // the toast slides in
+  ok(await inside() && await noSide(), `the toast is inside the screen and the page does not scroll sideways at ${w}px`);
+  if (w < 641) ok(await page.evaluate(() => document.querySelector("#s7toast [data-ud12]").getBoundingClientRect().height >= 43.5), "the Undo button is at least 44px tall");
+  await page.clock.runFor(30000);
+  T = await toast();
+  ok(!T.hidden && T.hasUndo && T.undoFocused, "with keyboard focus on Undo the offer waits (30 s later it is still there)");
+  // 2. Undo: the same list in the same order, focus on the restored item, and a moment's confirmation
+  await page.click("#s7toast [data-ud12]");
+  ok(JSON.stringify(await page.evaluate(() => JSON.parse(localStorage.getItem("lf-mine")))) === JSON.stringify(MINE18), "Undo: lf-mine is exactly what it was, in the same order");
+  T = await toast();
+  ok(!T.hidden && /Put back in My quotations\./.test(T.text) && !T.hasUndo, "the toast says Put back in My quotations., without another Undo");
+  ok(await focusedLi() === 1 && await tabCount() === "3" && (await lis()).length === 3, "focus is on the restored quotation (second), and the tab count is 3 again");
+  // 3. Remove two with the mouse, Undo: only the last one comes back
+  await page.click('[data-mine-del="0"]');
+  T = await toast();
+  ok(T.hasUndo && !T.undoFocused && await notBody(), "Remove with the mouse: focus stays in the list, not on Undo or the body");
+  await page.click('[data-mine-del="0"]');
+  ok((await mineList()).join() === names([MINE18[2]]).join(), "two removed, one left");
+  await page.click("#s7toast [data-ud12]");
+  ok((await mineList()).join() === names([MINE18[1], MINE18[2]]).join(), "Undo brings back only the second one removed, in its place");
+  // 4. Remove, save the same quotation again from the bank, then Undo: no duplicate. The clock is paused so a slow runner cannot lose the offer.
+  await page.click('[data-mine-del="0"]');
+  ok((await mineList()).length === 1, "removed again, one left");
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 100));
+  await page.click('[data-qv="bank"]'); await page.fill("#qb-search", "Is this a dagger"); await page.clock.runFor(500); await page.waitForTimeout(250);
+  await page.locator("#qb-results .qcard", { hasText: "Is this a dagger" }).first().locator("[data-sv5]").click();
+  ok((await mineList()).length === 2, "saved again from the bank: two");
+  ok(!(await toast()).hidden && (await toast()).hasUndo, "the Undo is still on offer");
+  await page.click("#s7toast [data-ud12]");
+  T = await toast();
+  ok(/already back/.test(T.text) && (await mineList()).length === 2 && (await mineList()).filter(x => x === "Is this ").length === 1, "Undo says it is already back, and there is no duplicate");
+  ok(await notBody(), "pressed from the bank tab, focus is not left on the page body");
+  // 4b. Remove again with an Undo waiting, then save and remove the same quotation in the bank: the Undo is gone, so it cannot bring back what was removed last
+  await page.click('[data-qv="mine"]'); await page.waitForSelector("#qv-main .mine li");
+  await page.click('[data-mine-del="0"]');
+  ok((await toast()).hasUndo && (await mineList()).length === 1, "removed again: Undo on offer, one left");
+  await page.click('[data-qv="bank"]'); await page.fill("#qb-search", "Is this a dagger"); await page.clock.runFor(500); await page.waitForTimeout(250);
+  const dagger = () => page.locator("#qb-results .qcard", { hasText: "Is this a dagger" }).first().locator("[data-sv5]");
+  await dagger().click(); await dagger().click();
+  T = await toast();
+  ok((await mineList()).length === 1 && (T.hidden || !T.hasUndo), "saved and removed again in the bank: the earlier Undo is gone");
+  await page.clock.resume();
+  // 5. The browser refuses to keep it: Undo says so and the list is unchanged. (Back to three, then remove one.)
+  await page.evaluate(v => localStorage.setItem("lf-mine", v), JSON.stringify(MINE18)); await page.reload(); await page.waitForSelector("#t-help", { state: "attached" });
+  await toMine();
+  await page.click('[data-mine-del="0"]');
+  const before = await store(page, "lf-mine");
+  await page.evaluate(() => { Storage.prototype.setItem = function () { throw new Error("quota"); }; });
+  await page.click("#s7toast [data-ud12]");
+  T = await toast();
+  ok(/Couldn’t put it back/.test(T.text) && await store(page, "lf-mine") === before && (await lis()).length === (await mineList()).length, "storage refuses: Undo says Couldn’t put it back, and the list is as it was");
+  ok(await focusedLi() >= 0 || await page.evaluate(() => !!document.activeElement?.closest?.("#qv-main")), "focus stays in the list");
+  await page.click('[data-mine-del="0"]');
+  T = await toast();
+  ok(/Couldn’t remove it/.test(T.text) && !T.hasUndo && await store(page, "lf-mine") === before && (await lis()).length === (await mineList()).length, "storage refuses: Remove says Couldn’t remove it, with no Undo, and the quotation stays");
+  // 6. After a mouse Remove the offer closes by itself, and waits while the pointer is over it. Escape elsewhere (the Settings panel) leaves it alone.
+  await page.reload(); await page.waitForSelector("#t-help", { state: "attached" });
+  await page.evaluate(v => localStorage.setItem("lf-mine", v), JSON.stringify(MINE18)); await page.reload(); await page.waitForSelector("#t-help", { state: "attached" });
+  await toMine();
+  await page.click('[data-mine-del="0"]'); await page.mouse.move(2, 2);
+  ok(!(await toast()).hidden, "the toast is up after a mouse Remove");
+  await page.click("#t-display"); await page.keyboard.press("Escape");
+  ok(!(await toast()).hidden && (await toast()).hasUndo, "Escape in the Settings panel does not dismiss the Undo");
+  await page.mouse.move(2, 2);
+  await page.clock.runFor(6000);
+  ok(!(await toast()).hidden, "6 s on, it is still there");
+  await page.clock.runFor(3000);
+  ok((await toast()).hidden, "9 s on, with nothing holding it, the toast has closed by itself");
+  // 7. Escape dismisses from the keyboard, and focus stays in the list
+  await page.keyboard.press("Escape");   // closes the Settings panel if it is still open
+  await page.evaluate(v => localStorage.setItem("lf-mine", v), JSON.stringify(MINE18)); await page.reload(); await page.waitForSelector("#t-help", { state: "attached" });
+  await toMine();
+  const n0 = (await lis()).length;
+  await kbRemove(0);
+  ok((await toast()).undoFocused, "Undo is focused after a keyboard Remove");
+  await page.keyboard.press("Escape");
+  T = await toast();
+  ok(T.hidden, "Escape closes the toast");
+  ok(await page.evaluate(() => !!document.activeElement?.closest?.("#qv-main")) && await notBody(), "and focus is in the list, not on the page body");
+  ok((await lis()).length === n0 - 1, "the quotation stays removed");
+  ok(await noSide(), `no sideways scroll at ${w}px at the end`);
+}
+
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
@@ -1452,6 +1569,9 @@ await run("J17 Choose by picture (1280px)", { hash: "#read-1.1" }, p => j17(p, {
 await run("J17 Choose by picture (360x640)", { hash: "#read-1.1", viewport: { width: 360, height: 640 } }, p => j17(p, {}));
 await run("J17 Choose by picture (1280px, reduced motion and Calm)", { hash: "#read-1.1", rm: "reduce" }, p => j17(p, { calm: true }));
 await run("J17 Choose by picture, First reading (1280px)", { hash: "#read-1.1" }, p => j17(p, { first: true }));
+
+await run("J18 Undo a removed quotation (1280px)", { hash: "#quotes", init: MINE18INIT, clock: true }, p => j18(p));
+await run("J18 Undo a removed quotation (390px)", { hash: "#quotes", viewport: { width: 390, height: 844 }, init: MINE18INIT, clock: true }, p => j18(p));
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));

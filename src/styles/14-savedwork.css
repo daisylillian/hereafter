@@ -9,6 +9,8 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
 .sw-alert b{color:var(--blood)}
 .s7toast .small-btn{border-color:var(--paper);color:var(--paper);margin-top:6px}
 .s7toast .small-btn:hover{background:var(--paper);color:var(--ink)}
+.s7toast .small-btn:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+@media (max-width:640px){.s7toast .small-btn{min-height:44px}}
 .sw-sec{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule)}
 .sw-sec h3{font-family:var(--f-display);font-weight:400;font-size:1.4rem;line-height:1.1;margin:0 0 6px}
 .sw-sec p{margin:6px 0 0;max-width:62ch}

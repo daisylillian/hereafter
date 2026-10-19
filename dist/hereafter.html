@@ -3875,6 +3875,8 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
 .sw-alert b{color:var(--blood)}
 .s7toast .small-btn{border-color:var(--paper);color:var(--paper);margin-top:6px}
 .s7toast .small-btn:hover{background:var(--paper);color:var(--ink)}
+.s7toast .small-btn:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+@media (max-width:640px){.s7toast .small-btn{min-height:44px}}
 .sw-sec{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule)}
 .sw-sec h3{font-family:var(--f-display);font-weight:400;font-size:1.4rem;line-height:1.1;margin:0 0 6px}
 .sw-sec p{margin:6px 0 0;max-width:62ch}
@@ -6495,7 +6497,8 @@ function setMine(M){return lsSet("lf-mine",JSON.stringify(M.slice(0,MINE_MAX)))}
 /* the one save behind every "Save to my quotations" (the reader's bar, the selection toolbar, the quotation bank):
    the same words from the same scene are kept once; a full list refuses a new one rather than dropping an old one.
    Returns "saved", "have", "full" or "fail" (the browser didn't keep it). */
-function mineSave(o){const M=getMine();if(M.some(m=>m.t===o.t&&m.sc===o.sc))return "have";if(M.length>=MINE_MAX)return "full";M.unshift(o);return setMine(M)?"saved":"fail"}
+function mineKey(o){return o.t+"|"+(o.sc||String(o.ref||"").split(".").slice(0,2).join("."))}   /* one saved quotation: its words and its scene (a save with no scene takes it from its reference) */
+function mineSave(o){const M=getMine();if(M.some(m=>mineKey(m)===mineKey(o)))return "have";if(M.length>=MINE_MAX)return "full";M.unshift(o);return setMine(M)?"saved":"fail"}
 /* a note after a save: when it failed, when the list is full, and from MINE_WARN on how full it is */
 function mineNote(r){const n=getMine().length;
  if(r==="fail")return "Couldn’t save: this browser didn’t keep it, so it isn’t in My quotations.";
@@ -6770,6 +6773,19 @@ function renderMine(){const M=getMine(),m=$("#qv-main");
    :'<b>'+M.length+' of '+MINE_MAX+' saved.</b> When My quotations is full, new ones can’t be saved, so export a copy and remove any you no longer need.')
   +' <button type="button" class="small-btn" data-sw-open>Export a copy</button></p>':'')+'<div id="mine5-test"></div><ol class="mine">'+M.map((x,i)=>'<li><blockquote>‘'+verse(x.t)+'’</blockquote><p class="mono">'+esc(x.sp)+' · '+esc(x.ref)+'</p><div class="kq-acts"><button type="button" class="small-btn" data-mine-read="'+i+'">Read it in the play</button><button type="button" class="small-btn" data-mine-exp="'+i+'">'+(x.k&&EXPLODE[x.k]?"Open its explosion":"Explode it")+'</button><button type="button" class="small-btn" data-copy="'+esc(refCopy(x.t,tc5(x.sp),String(x.ref||"").split(".").slice(0,2).join(".")))+'">Copy</button><button type="button" class="small-btn" data-mine-del="'+i+'">Remove</button></div></li>').join("")+'</ol>':'<div class="empty-card"><p class="empty">No saved quotations yet.</p><p>Tap <b>Save</b> on any key quotation: in the <button type="button" class="linkish" data-sgo="qv:bank">quotation bank</button>, the <button type="button" class="linkish" data-sgo="qv:explode">explosions</button>, the flashcards or a scene page. Or open <button type="button" class="linkish" data-view-go="read">the play</button>, tap a line (or two, to take several) and choose <b>Save to my quotations</b>. They stay on this device.</p></div>'}
 
+/* Remove from My quotations, with an Undo for the last one removed (undoOffer is in src/features/undo.js) */
+function mineRemove(i,kb){const M=getMine(),item=M[i];if(!item)return;M.splice(i,1);
+ if(!setMine(M)){s7toast('<p class="mono">My quotations</p><p>Couldn’t remove it: this browser didn’t keep the change.</p>');announce("Couldn’t remove it: this browser didn’t keep the change.");return}   /* the list stays as it was */
+ renderMine();sv5Count();
+ const li=()=>{if(S.view!=="quotes"||QV.mode!=="mine")return null;const ol=$("#qv-main .mine"),el=ol&&ol.children[Math.min(i,ol.children.length-1)];return el||ol||$("#qv-main .empty-card")||$("#qv-main")};
+ undoOffer("Quotation removed.",()=>{const N=getMine();
+   if(N.some(m=>mineKey(m)===mineKey(item)))return "have";if(N.length>=MINE_MAX)return "full";
+   N.splice(Math.min(i,N.length),0,item);if(!setMine(N))return "fail";
+   if(S.view==="quotes"&&QV.mode==="mine"&&$("#qv-main"))renderMine();sv5Count();
+   document.querySelectorAll("[data-sv5]").forEach(x=>{if(x.dataset.t===item.t){x.setAttribute("aria-pressed","true");x.title="Remove from my quotations";const l=x.querySelector(".sv5-l");if(l)l.textContent=sv5Lab(true,x.classList.contains("big"))}});
+   return "ok"},
+  ()=>{const el=li();if(el&&!el.hasAttribute("tabindex"))el.setAttribute("tabindex","-1");return el},kb)}
+
 /* ================= CLASSROOM: cold read ================= */
 function coldHTML(){if(!CL.cold)clCold();const C=CL.cold,s=PLAY[C.si];let rows="";for(let i=C.a;i<=C.b;i++){const r=s.r[i];if(r[0]==="s")rows+='<p class="rs">'+esc(r[1])+'</p>';else if(r[0]==="d")rows+='<p class="rd-d">['+esc(r[1])+']</p>';else rows+='<p class="cold-l">'+inl(r[1])+'</p>'}
  const txt=fold(s.r.slice(C.a,C.b+1).map(r=>r[1]).join(" "));const g=s.g.filter(x=>{const f=fold(x[0].split(/…|\//)[0].trim());return f.length>1&&txt.includes(f)}).slice(0,8);
@@ -6834,7 +6850,7 @@ document.addEventListener("click",ev=>{const t=ev.target;
  const whs=t.closest("[data-whs]");if(whs){ev.stopImmediatePropagation();QV.scope=whs.dataset.whs;renderHunt(true);return}
  const mr=t.closest("[data-mine-read]");if(mr){ev.stopImmediatePropagation();const x=getMine()[+mr.dataset.mineRead];if(x)qipGo(x.t,qipMineSis(x),x.sp);return}
  const me=t.closest("[data-mine-exp]");if(me){ev.stopImmediatePropagation();const x=getMine()[+me.dataset.mineExp];if(x)explodeOwn(x.t,x.sp+" · "+x.ref);return}
- const md=t.closest("[data-mine-del]");if(md){ev.stopImmediatePropagation();const M=getMine();M.splice(+md.dataset.mineDel,1);setMine(M);renderMine();return}
+ const md=t.closest("[data-mine-del]");if(md){ev.stopImmediatePropagation();mineRemove(+md.dataset.mineDel,ev.detail===0);return}
  if(t.closest("[data-cold-new]")){ev.stopImmediatePropagation();clCold();renderCL();return}
  if(t.closest("[data-cold-gl]")){ev.stopImmediatePropagation();CL.cold.gl=!CL.cold.gl;renderCL();return}
  if(t.closest("[data-cold-where]")){ev.stopImmediatePropagation();CL.cold.where=!CL.cold.where;renderCL();return}
@@ -9368,7 +9384,7 @@ const isSaved5=t=>getMine().some(m=>m.t===t);
 function sv5(t,sp,sc,k,cls,big){const on=isSaved5(t);return '<button type="button" class="'+(cls||"small-btn")+' sv5'+(big?" big":"")+'" data-sv5 data-t="'+esc(t)+'" data-sp="'+esc(sp||"")+'" data-sc="'+esc(sc||"")+'" data-k="'+esc(k||"")+'" aria-pressed="'+on+'" title="'+(on?"Remove from":"Save to")+' my quotations"><span class="sv5-i" aria-hidden="true"></span><span class="sv5-l">'+sv5Lab(on,big)+'</span></button>'}
 const sv5Lab=(on,big)=>on?(big?"In my quotations":"Saved"):(big?"Save to my quotations":"Save");
 function sv5Toggle(b){const t=b.dataset.t;const M=getMine();const i=M.findIndex(m=>m.t===t);let on;
- if(i>=0){M.splice(i,1);setMine(M);on=false}
+ if(i>=0){M.splice(i,1);setMine(M);on=false;undoCancel()}   /* removed again here: the Undo for an earlier removal must not bring it back */
  else{const r=q5Ref(t,b.dataset.sc);const o={t,sp:b.dataset.sp,ref:r.ref,sc:r.sc};if(b.dataset.k)o.k=b.dataset.k;const res=mineSave(o);
   if(res==="full"||res==="fail"){const l=b.querySelector(".sv5-l");mineSaid(res,l,sv5Lab(false,b.classList.contains("big")),!b.classList.contains("big"));return}   /* pressed state unchanged */
   on=true}
@@ -10495,7 +10511,9 @@ function s7go(dest,opt){opt=opt||{};let [pg,anc]=String(dest||"start").split(":"
  if(S.view!=="steps")setView("steps");else{renderS7();setHash(true)}
  if(anc)requestAnimationFrame(()=>{let el=$("#s7-"+anc);const need=el&&el.dataset.t==="x"?3:el&&el.dataset.t==="u"?2:1;if(S7.tier<need){S7.tier=need;lsSet("lf7-tier",String(need));renderS7();el=$("#s7-"+anc)}s7scrollTo(el)});else{window.scrollTo({top:0});const h=$("#s7h1");if(h)try{h.focus({preventScroll:true})}catch(e){}}}
 function s7rerender(id,fn){const el=$("#"+id);if(el)el.innerHTML=fn()}
-function s7toast(html){const t=$("#s7toast");if(!t)return;t.innerHTML='<div class="s7toastg">'+G("witches")+'</div><div>'+html+'</div>';t.hidden=false;t.classList.remove("in");void t.offsetWidth;t.classList.add("in");clearTimeout(s7toast.h);s7toast.h=setTimeout(()=>{t.hidden=true},6500)}
+/* o (optional): {ms: how long it stays, hold: wait while the pointer is over it or keyboard focus is inside it} */
+function s7toast(html,o){const t=$("#s7toast");if(!t)return;t.innerHTML='<div class="s7toastg">'+G("witches")+'</div><div>'+html+'</div>';t.hidden=false;t.classList.remove("in");void t.offsetWidth;t.classList.add("in");clearTimeout(s7toast.h);
+ const ms=o&&o.ms||6500,arm=()=>{clearTimeout(s7toast.h);s7toast.h=setTimeout(()=>{if(o&&o.hold&&(t.matches(":hover")||t.querySelector(":focus-visible")))arm();else t.hidden=true},ms)};arm()}
 function s7setTier(n){S7.tier=n;lsSet("lf7-tier",String(n));S7.qz=null;const y=window.scrollY;renderS7();window.scrollTo({top:y})}
 function s7copy(key){let txt;if(key.startsWith("pb-")){const F=S7PB.find(x=>"pb-"+x.id===key),R=S7ROUNDS[S7.round-1];txt=S7JOBS.map((J,i)=>R[2][i]?s7n(key+"-"+J.k):F.p[i]).filter(Boolean).join(" ")}else txt=S7JOBS.map(J=>s7n(key+"-"+J.k)).filter(Boolean).join(" ");if(S7.tier>=3&&s7n(key+"-d"))txt+=" "+s7n(key+"-d");return txt.trim()}
 function s7t90(){const b=$("#s7t90b");if(S7.t90){clearInterval(S7.t90.h);S7.t90=null;if(b)b.textContent="Time me: 90 seconds";const c=$("#s7t90");if(c)c.textContent="";document.querySelectorAll("#s7n90 li").forEach(l=>l.classList.remove("now","past"));return}
@@ -11679,6 +11697,35 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!t||!t.closest)retur
 },true);
 /* on window in the capture phase, so it runs before the Play handler's Escape (which clears a line selection and redraws): one Escape closes one layer */
 window.addEventListener("keydown",ev=>{if(ev.key!=="Escape"||!rdPicsS().open)return;const p=document.getElementById("rd-pics");if(!p||!p.contains(document.activeElement))return;ev.stopPropagation();rdPicsS().open=false;rdPicsRedraw("[data-rpics]")},true);
+/* ================= UNDO after removing a quotation ================= */
+/* The one destructive delete in the site is Remove in My quotations. It offers Undo in the toast (#s7toast) for a few seconds.
+   Memory only: nothing is stored, and only the last removal can be undone. Joined after stage7.js (where s7toast is) and before savedwork.js. */
+const UD12={cur:null};
+const UD12MSG={ok:"Put back in My quotations.",have:"It’s already back in My quotations.",full:"Couldn’t put it back: My quotations is full.",fail:"Couldn’t put it back: this browser didn’t keep it."};
+/* any other toast takes the place of the offer, so its Undo is gone */
+const _s7toast_ud12=s7toast;
+s7toast=function(html,o){if(!(o&&o.ud12))UD12.cur=null;return _s7toast_ud12(html,o)};
+/* msg: what happened. restore(): puts it back and returns "ok", "have", "full" or "fail". back(): the element focus returns to afterwards.
+   kb: Remove was pressed from the keyboard. Then focus goes to Undo and the offer waits while it has focus; after a mouse or tap it stays on the list and the offer only waits while the pointer is over it. */
+function undoOffer(msg,restore,back,kb){UD12.cur={restore,back};
+ s7toast('<p class="mono">My quotations</p><p>'+esc(msg)+'</p><p><button type="button" class="small-btn" data-ud12>Undo</button></p>',{ms:8000,hold:true,ud12:true});
+ const b=$("#s7toast [data-ud12]");if(kb&&b)b.focus({preventScroll:true});else undoFocus(back)}
+function undoClose(){const t=$("#s7toast");if(t)t.hidden=true;clearTimeout(s7toast.h);UD12.cur=null}
+/* a pending Undo that no longer makes sense (the quotation was removed again from the bank) */
+function undoCancel(){if(!UD12.cur)return;const open=$("#s7toast [data-ud12]");UD12.cur=null;if(open)undoClose()}
+/* focus goes to back(); when that gives nothing (the pupil has moved to another tab), to the My quotations tab, then to the heading of the view. Never left on the page body. */
+function undoFocus(back){let el=back&&back();
+ if(!el||!el.isConnected){el=$('[data-qv="mine"]');if(!el||!el.offsetParent)el=document.querySelector(".view:not([hidden]) h1,.view:not([hidden]) h2")}
+ if(el){if(!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)&&!el.hasAttribute("tabindex"))el.setAttribute("tabindex","-1");el.focus({preventScroll:true})}}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ud12]");if(!b)return;
+ const c=UD12.cur;if(!c)return;UD12.cur=null;
+ const r=c.restore(),msg=UD12MSG[r]||UD12MSG.fail;
+ s7toast('<p class="mono">My quotations</p><p>'+esc(msg)+'</p>');   /* shown for a moment, and read out: the toast is a live region */
+ undoFocus(c.back)});
+document.addEventListener("keydown",ev=>{if(ev.key!=="Escape"||!UD12.cur)return;
+ const t=$("#s7toast");if(!t||t.hidden||document.querySelector("dialog[open]"))return;
+ if(!t.contains(document.activeElement))return;   /* only from inside the toast: Escape elsewhere belongs to the menu or panel that is open */
+ const c=UD12.cur;undoClose();undoFocus(c.back)});
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
@@ -11728,8 +11775,8 @@ function swOk(k,v){const t=SW_SHAPE[k]||SW_SHAPE[swRule(k)[1]];if(!t||v==="")ret
 const swArr=s=>{const v=swJ(s);return Array.isArray(v)?v:null};
 const swObj=s=>{const v=swJ(s);return v&&typeof v==="object"&&!Array.isArray(v)?v:null};
 function swNum(s){if(s==null||String(s).trim()==="")return null;const n=+String(s).split("/")[0];return isNaN(n)?null:n}
-/* saved quotations: this device's, then the file's that are new here (same words and reference); not yet cut to MINE_MAX */
-function swMineJoin(h,f){const A=h==null||h===""?[]:swArr(h),B=swArr(f);if(!A||!B)return null;const id=o=>o&&typeof o==="object"?o.t+"|"+o.ref:JSON.stringify(o),seen=new Set(A.map(id)),r=A.slice();
+/* saved quotations: this device's, then the file's that are new here (same words and scene); not yet cut to MINE_MAX */
+function swMineJoin(h,f){const A=h==null||h===""?[]:swArr(h),B=swArr(f);if(!A||!B)return null;const id=o=>o&&typeof o==="object"?mineKey(o):JSON.stringify(o),seen=new Set(A.map(id)),r=A.slice();
  B.forEach(o=>{const i=id(o);if(SW_SHAPE.mine[1](o)&&!seen.has(i)){seen.add(i);r.push(o)}});return r}
 const swMineLen=h=>{const a=h==null||h===""?null:swArr(h);return a?a.length:0};
 /* two different values for one key → the combined value, or null when the pupil must choose */
@@ -11821,7 +11868,8 @@ const SW_PASTEHINT=" If you can, choose the saved file instead.";
 function swPlan(F,picks){const H=swCollect(),P={cats:{},writes:{},total:0,things:0,over:0};SW_CATS.forEach(([c])=>{P.cats[c]={new:0,joined:0,differ:[],same:0,here:0}});
  for(const k of Object.keys(F)){const [c,kind]=swRule(k),C=P.cats[c],h=H[k],pick=(picks&&picks[c])||"here";let f=F[k];
   if(f==="")continue;   /* a box the pupil emptied counts as nothing: never written, never "different" */
-  if(kind==="mine"){const j=swMineJoin(h,f);if(j&&j.length>MINE_MAX){P.over=Math.max(0,j.length-Math.max(MINE_MAX,swMineLen(h)));if(h==null||h==="")f=JSON.stringify(j.slice(0,MINE_MAX))}}   /* more than My quotations holds: say so; on an empty device write only what fits */
+  if(kind==="mine"){const j=swMineJoin(h,f);if(j&&j.length>MINE_MAX){P.over=Math.max(0,j.length-Math.max(MINE_MAX,swMineLen(h)));if(h==null||h==="")f=JSON.stringify(j.slice(0,MINE_MAX))}
+   else if(j&&(h==null||h==="")&&j.length!==(swArr(f)||[]).length)f=JSON.stringify(j.slice(0,MINE_MAX))}   /* more than My quotations holds: say so; on an empty device write only what fits, and each quotation once */
   if(h===undefined||h===""||SW_DEFAULTS[k]===h){if(f!==h){const n=Math.max(1,swCount(k,f));P.writes[k]=f;C.new+=n;P.things+=n}else C.same+=swCount(k,f);continue}
   if(h===f){C.same+=swCount(k,h);continue}
   const m=swMerge(kind,h,f,pick);

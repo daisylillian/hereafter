@@ -25,7 +25,7 @@ const isSaved5=t=>getMine().some(m=>m.t===t);
 function sv5(t,sp,sc,k,cls,big){const on=isSaved5(t);return '<button type="button" class="'+(cls||"small-btn")+' sv5'+(big?" big":"")+'" data-sv5 data-t="'+esc(t)+'" data-sp="'+esc(sp||"")+'" data-sc="'+esc(sc||"")+'" data-k="'+esc(k||"")+'" aria-pressed="'+on+'" title="'+(on?"Remove from":"Save to")+' my quotations"><span class="sv5-i" aria-hidden="true"></span><span class="sv5-l">'+sv5Lab(on,big)+'</span></button>'}
 const sv5Lab=(on,big)=>on?(big?"In my quotations":"Saved"):(big?"Save to my quotations":"Save");
 function sv5Toggle(b){const t=b.dataset.t;const M=getMine();const i=M.findIndex(m=>m.t===t);let on;
- if(i>=0){M.splice(i,1);setMine(M);on=false}
+ if(i>=0){M.splice(i,1);setMine(M);on=false;undoCancel()}   /* removed again here: the Undo for an earlier removal must not bring it back */
  else{const r=q5Ref(t,b.dataset.sc);const o={t,sp:b.dataset.sp,ref:r.ref,sc:r.sc};if(b.dataset.k)o.k=b.dataset.k;const res=mineSave(o);
   if(res==="full"||res==="fail"){const l=b.querySelector(".sv5-l");mineSaid(res,l,sv5Lab(false,b.classList.contains("big")),!b.classList.contains("big"));return}   /* pressed state unchanged */
   on=true}

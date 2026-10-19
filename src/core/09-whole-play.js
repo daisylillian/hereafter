@@ -191,7 +191,8 @@ function setMine(M){return lsSet("lf-mine",JSON.stringify(M.slice(0,MINE_MAX)))}
 /* the one save behind every "Save to my quotations" (the reader's bar, the selection toolbar, the quotation bank):
    the same words from the same scene are kept once; a full list refuses a new one rather than dropping an old one.
    Returns "saved", "have", "full" or "fail" (the browser didn't keep it). */
-function mineSave(o){const M=getMine();if(M.some(m=>m.t===o.t&&m.sc===o.sc))return "have";if(M.length>=MINE_MAX)return "full";M.unshift(o);return setMine(M)?"saved":"fail"}
+function mineKey(o){return o.t+"|"+(o.sc||String(o.ref||"").split(".").slice(0,2).join("."))}   /* one saved quotation: its words and its scene (a save with no scene takes it from its reference) */
+function mineSave(o){const M=getMine();if(M.some(m=>mineKey(m)===mineKey(o)))return "have";if(M.length>=MINE_MAX)return "full";M.unshift(o);return setMine(M)?"saved":"fail"}
 /* a note after a save: when it failed, when the list is full, and from MINE_WARN on how full it is */
 function mineNote(r){const n=getMine().length;
  if(r==="fail")return "Couldn’t save: this browser didn’t keep it, so it isn’t in My quotations.";
