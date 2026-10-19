@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12};\n" + MARK);
+html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
 const FILE = join(dir, "test.html");
@@ -1648,6 +1648,76 @@ async function j19b(page) {
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at the end");
 }
 
+// ---------- J20: Content notes (optional, off unless turned on) ----------
+async function j20(page, o) {
+  const w = page.viewportSize().width;
+  const settingsToggle = async () => { await page.click("#t-display"); await page.click('[data-cn12="toggle"]'); await page.click("[data-rp9-close]"); };
+  const goScene = async id => { await page.evaluate(h => { location.hash = h; }, "#read-" + id); await hashIs(page, "#read-" + id); await until(page, id => document.getElementById("rd-title") && location.hash === "#read-" + id && !!document.querySelector(".ns12"), id); await page.waitForTimeout(150); };
+  const note = () => page.evaluate(() => { const n = document.querySelector(".cn12"); return n ? { text: n.querySelector(".cn12-t")?.textContent, role: n.getAttribute("role"), btns: [...n.querySelectorAll("button")].map(b => b.textContent.trim()) } : null; });
+  await page.waitForSelector(".ns12");
+  if (o.calm) { await page.click("#t-display"); await page.click("#t-calm"); await page.click("[data-rp9-close]"); ok(await page.evaluate(() => document.documentElement.dataset.calm) === "1", "Calm is on"); }
+  if (o.first) return j20b(page, settingsToggle, goScene, note);
+  // 1. default: nothing
+  const base = await page.evaluate(() => ({ svg: document.querySelectorAll(".vig-svg").length, rl: document.querySelectorAll("#rd-text .rl").length, svgHTML: document.querySelector(".vig-svg")?.outerHTML.length }));
+  ok(await page.evaluate(() => !document.querySelector(".cn12") && !/Content note/.test(document.getElementById("read-body").textContent)), "default: no note, and no mention of a note in the Play page");
+  ok(await store(page, "lf9-cn") === null, "lf9-cn is not written yet");
+  await page.click("#t-display");
+  ok(await page.getAttribute('[data-cn12="toggle"]', "aria-pressed") === "false", "the Settings toggle is not pressed");
+  // 2. turn it on
+  await page.click('[data-cn12="toggle"]');
+  ok(await store(page, "lf9-cn") === "1" && await page.getAttribute('[data-cn12="toggle"]', "aria-pressed") === "true", "turned on: lf9-cn is 1 and the toggle is pressed");
+  ok(await text(page, "#announce") === "Content notes on.", "the live region says: " + await text(page, "#announce"));
+  await page.click("[data-rp9-close]");
+  const N = await page.evaluate(() => { const n = document.querySelector(".cn12[role=note]"); return n ? { after: n.previousElementSibling?.matches("header.rd-top"), before: n.nextElementSibling?.matches("figure.vig"), t: n.querySelector(".cn12-t").textContent, want: window.__x.CN12["4.2"], svg: document.querySelectorAll(".vig-svg").length, rl: document.querySelectorAll("#rd-text .rl").length, svgHTML: document.querySelector(".vig-svg").outerHTML.length } : null; });
+  ok(!!N && N.after && N.before, "the note is straight after header.rd-top and before the picture");
+  ok(!!N && N.t === N.want, "its text is CN12[4.2]: " + (N && N.t));
+  ok(!!N && N.svg === base.svg && N.rl === base.rl && N.svgHTML === base.svgHTML, "the scene picture and text are unchanged");
+  ok((await note()).btns.join("|") === "Read on|Skip to 4.3", "buttons (First reading off): " + (await note()).btns.join("|"));
+  // 3. which scenes
+  await goScene("1.1"); ok(await note() === null, "1.1 has no note");
+  await goScene("4.3"); ok((await note()) !== null, "4.3 has a note");
+  await goScene("5.9"); const n59 = await note(); ok(n59 !== null && !n59.btns.some(b => /^Skip/.test(b)), "5.9 has a note and no Skip button");
+  // 4. Read on
+  await goScene("4.2");
+  await page.click('[data-cn12="on"]');
+  ok(await page.evaluate(() => !document.querySelector(".cn12")), "Read on removes the note");
+  ok(await page.evaluate(() => document.activeElement === document.querySelector("#rd-text .rl")), "focus is on the first line of the scene");
+  await goScene("4.3"); await goScene("4.2");
+  ok(await note() === null, "back at 4.2 in the same visit: still no note");
+  await page.reload(); await page.waitForSelector(".ns12");
+  ok((await note()) !== null, "after a reload the note is back");
+  // 7. phone
+  await page.click('[data-cn12="skip"]', { trial: true });
+  if (w < 641) {
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll with the note open (${w}px)`);
+    ok(await page.evaluate(() => [...document.querySelectorAll(".cn12 .btn")].every(b => b.getBoundingClientRect().height >= 43.5)), "the note's buttons are at least 44px high");
+  }
+  if (o.calm) ok(await page.evaluate(() => document.querySelector(".cn12").getAnimations({ subtree: true }).length) === 0, "Calm and reduced motion: nothing in the note animates");
+  // 5. Skip
+  await page.click('[data-cn12="skip"]');
+  ok(await hashIs(page, "#read-4.3") && await page.evaluate(() => document.activeElement?.id) === "rd-title", "Skip to 4.3 opens it with focus on the scene title");
+  // 8. off
+  await goScene("4.2");
+  ok((await note()) !== null, "the note shows at 4.2 again (a fresh scene visit after Skip)") ;
+  await settingsToggle();
+  ok(await note() === null && await store(page, "lf9-cn") === "0", "turned off: no note at 4.2, lf9-cn is 0");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at the end (${w}px)`);
+}
+async function j20b(page, settingsToggle, goScene, note) {
+  // First reading, read up to 4.1, then open 4.2 with the Next button
+  await goScene("4.1");
+  await page.click("#t-display"); await page.click('[data-fr9="toggle"]'); await page.click('[data-cn12="toggle"]'); await page.click("[data-rp9-close]");
+  ok(await store(page, "lf9-first") === "1" && await store(page, "lf9-reach") === "4.1" && await store(page, "lf9-cn") === "1", "First reading is on (read up to 4.1) and content notes are on");
+  await page.locator("nav.rd-turn .btn.red").scrollIntoViewIfNeeded(); await page.click("nav.rd-turn .btn.red");
+  ok(await hashIs(page, "#read-4.2") && await until(page, () => !!document.querySelector(".cn12")), "Next opens 4.2 with its note");
+  ok((await note()).btns.join("|") === "Read on|What happens, in brief|Skip to 4.3", "buttons: " + (await note()).btns.join("|"));
+  await page.click('[data-cn12="sum"]');
+  ok(await page.evaluate(() => document.querySelector(".rd-top details.fr9-sum").open && document.activeElement === document.querySelector(".rd-top details.fr9-sum summary")), "What happens, in brief opens the summary and focuses it");
+  await page.click('[data-cn12="skip"]');
+  ok(await hashIs(page, "#read-4.3") && await store(page, "lf9-reach") === "4.3", "Skip moves the reach on to 4.3");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at the end");
+}
+
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
@@ -1708,6 +1778,11 @@ await run("J19 Next step (390px)", { hash: "#read-1.4", viewport: { width: 390, 
 await run("J19 Next step (360x640, reduced motion and Calm)", { hash: "#read-1.4", viewport: { width: 360, height: 640 }, rm: "reduce" }, p => j19(p, { calm: true }));
 await run("J19 Next step (1280px, dark)", { hash: "#read-1.4", colorScheme: "dark" }, p => j19(p, { dark: true }));
 await run("J19 Next step, Year 9 and First reading (1280px)", { hash: "#read-1.4" }, p => j19(p, { second: true }));
+
+await run("J20 Content notes (1280px)", { hash: "#read-4.2" }, p => j20(p, {}));
+await run("J20 Content notes (390px)", { hash: "#read-4.2", viewport: { width: 390, height: 844 } }, p => j20(p, {}));
+await run("J20 Content notes (1280px, reduced motion and Calm)", { hash: "#read-4.2", rm: "reduce" }, p => j20(p, { calm: true }));
+await run("J20 Content notes, First reading (1280px)", { hash: "#read-4.1" }, p => j20(p, { first: true }));
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));

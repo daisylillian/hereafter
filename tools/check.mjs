@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,EXPLODE,EXTRACTS};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -112,7 +112,17 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
         for (const m of t.matchAll(/\b(\d\.\d)\b/g)) { const j = ids.indexOf(m[1]); if (j > si) fail(`Next step ${sc}: names a later scene (${m[1]})`); }
       }
     }
-    console.log(failures === before ? "  Next step data: 29 scenes, all targets, quotations and phrases fine" : `  Next step data: ${failures - before} problem(s)`);
+    // Content notes (src/content/07-content-notes.js): the kind of content only, never a name, a place, a scene number or an outcome
+    const CN = T.CN12 || {}, names = [...new Set(Object.values(T.SPNAME).map(n => n.replace(/^(The|A) /, "").toLowerCase()))], places = ["fife", "inverness", "dunsinane", "birnam", "scotland", "england", "forres", "scone"];
+    for (const sc of Object.keys(CN)) { const t = CN[sc];
+      if (!ids.includes(sc)) fail(`Content note ${sc}: not a scene in the play`);
+      if (typeof t !== "string" || !t.trim()) { fail(`Content note ${sc}: empty`); continue; }
+      if (t.length >= 160) fail(`Content note ${sc}: ${t.length} characters, not under 160`);
+      const low = t.toLowerCase();
+      for (const n of [...names, ...places]) if (new RegExp("(^|[^a-z])" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z]|$)").test(low)) fail(`Content note ${sc}: names “${n}”`);
+      if (/\b\d\.\d\b/.test(t)) fail(`Content note ${sc}: contains a scene number`);
+    }
+    console.log(failures === before ? "  Next step data: 29 scenes, all targets, quotations and phrases fine" + (Object.keys(CN).length ? "; " + Object.keys(CN).length + " content notes fine" : "") : `  Next step data: ${failures - before} problem(s)`);
   }
   await page.close();
 }

@@ -276,6 +276,18 @@ console.log("11c. First reading: its two keys");
 { const { ctx, page } = await fresh({ hash: "#read-2.3" }); await seed(page, { "lf9-first": "1", "lf9-reach": "9.9", "lf-read": "2.3" }); await page.reload(); await page.waitForTimeout(500);
   ok((await page.evaluate(() => document.querySelector(".rd-turn .red")?.innerText.trim())) === "Next: 2.4 →", "a bad reach (9.9) falls back to the last scene read (2.3)"); await ctx.close(); }
 
+console.log("11d. Content notes: its one key");
+{ const { ctx, page } = await fresh();
+  ok(await page.evaluate(() => window.__sw.swRule("lf9-cn").join()) === "settings,text", "lf9-cn is a setting, plain text (Settings and bookmarks)");
+  await seed(page, { "lf9-cn": "1" }); await page.reload(); await page.waitForTimeout(300);
+  const ex = await page.evaluate(() => JSON.parse(window.__sw.swExportText()).data || {});
+  ok(ex["lf9-cn"] === "1", "it is exported: " + JSON.stringify(ex["lf9-cn"]));
+  await openSW(page); await pasteImport(page, mkDoc({ "lf9-cn": "0" }));
+  const prev = await page.textContent(".sw-prev"); ok(/Settings and bookmarks/.test(prev) && /Content notes before scenes/.test(prev) && !/lf9-cn/.test(prev), "labelled as Content notes before scenes, not by its key: " + prev.replace(/\s+/g, " ").slice(0, 140));
+  await page.check('input[name="sw-r-settings"][value="file"]'); await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(800);
+  ok((await snap(page))["lf9-cn"] === "0", "'Use the file’s' brings 0 in");
+  await ctx.close(); }
+
 console.log("12. Explosion ids with underscores");
 { const { ctx, page } = await fresh(); const ids = ["x3_5", "x3_6", "x4_2", "x5_4", "x5_6", "x5_7"];
   const rules = await page.evaluate(ids => ids.flatMap(id => ["m", "i", "f", "a", "l", "solo"].map(l => window.__sw.swRule("lf-" + id + "-" + l).join())), ids);

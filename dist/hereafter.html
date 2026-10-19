@@ -4059,6 +4059,13 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 @media (prefers-reduced-motion:reduce){.ns12 *{transition:none;animation:none}}
 :root[data-calm="1"] .ns12 *{transition:none;animation:none}
 @media print{.ns12{display:none!important}}
+.cn12{border:1.5px solid var(--ink-3);border-left:4px solid var(--blood);background:var(--paper-2);padding:12px 16px;margin:0 0 16px}
+.cn12-h{margin:0 0 6px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.cn12-t{margin:0;font-family:var(--f-display);font-size:1.05rem;color:var(--ink)}
+.cn12 .q-actions{margin-top:10px}
+@media (max-width:640px){.cn12-h{font-size:.74rem}.cn12 .btn{flex:1 1 100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.cn12{transition:none;animation:none}}
+@media print{.cn12{display:none!important}}
 /* bigger labels and tap targets on phones; loads last, after the scene index. The all-width rules come first so the phone sizes below win at equal specificity. */
 .lrow .links button,#clear-trace,.linkish{min-height:24px}
 .rs6-b,.rs6-kind,.rs6-acc .mono,.step .sc-no small{font-size:.64rem}
@@ -4125,7 +4132,7 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
       <span class="disp-row rp9-g rp9-g1" role="group" aria-labelledby="rp9-h1"><span class="rp9-h" id="rp9-h1">Quick set-ups</span><span class="rp9-presets"><button type="button" class="small-btn" data-rp9="first" title="Year 9, Read at Story, First reading on">First time through</button><button type="button" class="small-btn" data-rp9="gcse" title="GCSE, Read at Study, First reading off">Revising for GCSE</button><button type="button" class="small-btn" data-rp9="plain" title="Clear reading, calmer motion, wide spacing">Plain and steady</button><button type="button" class="small-btn" data-rp9="board" title="Present on, calmer motion">On the board</button></span><span class="rp9-note">Each one changes only what it names. You can change anything afterwards.</span></span>
       <span class="disp-row rp9-g rp9-g2" role="group" aria-labelledby="rp9-h2"><span class="rp9-h" id="rp9-h2">Who’s reading</span><span class="seg"><button type="button" data-yr="9" aria-pressed="false">Year 9</button><button type="button" data-yr="10" aria-pressed="true">GCSE</button></span></span>
       <span class="disp-row rp9-g rp9-g3 rp9-hard" role="group" aria-labelledby="rp9-h3"><span class="rp9-h" id="rp9-h3">How hard: Read at</span><span class="seg"><button type="button" data-depth="1" aria-pressed="true">Story</button><button type="button" data-depth="2" aria-pressed="false">Study</button><button type="button" data-depth="3" aria-pressed="false">Stretch</button></span><span class="rp9-note">Changes the notes on the title page, Timeline, Context and Quotes.</span></span>
-      <span class="disp-row rp9-g rp9-g4 rp9-help" role="group" aria-labelledby="rp9-h4"><span class="rp9-h" id="rp9-h4">How much help</span><button type="button" class="tog" data-rp9t="t-recall" aria-pressed="false" title="Hide answers so you can test yourself">Recall</button><button type="button" class="tog" data-fr9="toggle" aria-pressed="false" title="Keep the later events of the play hidden until you have read them">First reading (no spoilers)</button><label class="fr9-atw" id="fr9-atw" for="fr9-at" hidden><span>I have read up to</span><select id="fr9-at"></select></label><span class="rp9-note">First reading hides later events in the Play, Timeline, People, Quotes bank, Trace, Prophecies, Arcs and Search. Revision tools still cover the whole play.</span></span>
+      <span class="disp-row rp9-g rp9-g4 rp9-help" role="group" aria-labelledby="rp9-h4"><span class="rp9-h" id="rp9-h4">How much help</span><button type="button" class="tog" data-rp9t="t-recall" aria-pressed="false" title="Hide answers so you can test yourself">Recall</button><button type="button" class="tog" data-fr9="toggle" aria-pressed="false" title="Keep the later events of the play hidden until you have read them">First reading (no spoilers)</button><label class="fr9-atw" id="fr9-atw" for="fr9-at" hidden><span>I have read up to</span><select id="fr9-at"></select></label><button type="button" class="tog" data-cn12="toggle" aria-pressed="false" title="Before the few most distressing scenes, a short note on what kind of content is coming, without giving away what happens">Content notes</button><span class="rp9-note">First reading hides later events in the Play, Timeline, People, Quotes bank, Trace, Prophecies, Arcs and Search. Revision tools still cover the whole play.</span><span class="rp9-note">Content notes: a short note before the few most distressing scenes, saying what kind of content is coming. Off unless you turn it on.</span></span>
       <span class="mono rp9-h5">How it looks</span>
       <span class="disp-row"><span>Text size</span><span class="seg" role="group" aria-label="Text size"><button type="button" data-size="s" aria-pressed="false">A−</button><button type="button" data-size="m" aria-pressed="true">A</button><button type="button" data-size="l" aria-pressed="false">A+</button><button type="button" data-size="xl" aria-pressed="false">A++</button></span></span>
       <span class="disp-row"><span id="ov-lab">Colour overlay</span><span class="ov-sw" role="group" aria-labelledby="ov-lab"><button type="button" data-ov="off" aria-pressed="true" aria-label="Off overlay" title="Off" style="--sw:transparent"></button><button type="button" data-ov="cream" aria-pressed="false" aria-label="Cream overlay" title="Cream" style="--sw:#FFF1BF"></button><button type="button" data-ov="peach" aria-pressed="false" aria-label="Peach overlay" title="Peach" style="--sw:#FFD2AE"></button><button type="button" data-ov="rose" aria-pressed="false" aria-label="Rose overlay" title="Rose" style="--sw:#FFC3D0"></button><button type="button" data-ov="mint" aria-pressed="false" aria-label="Mint overlay" title="Mint" style="--sw:#C4EFD2"></button><button type="button" data-ov="blue" aria-pressed="false" aria-label="Blue overlay" title="Blue" style="--sw:#BCDDF7"></button><button type="button" data-ov="lavender" aria-pressed="false" aria-label="Lavender overlay" title="Lavender" style="--sw:#DCCAF5"></button><button type="button" data-ov="grey" aria-pressed="false" aria-label="Grey overlay" title="Grey" style="--sw:#CFCFCF"></button></span><label class="ov-str" for="ov-str"><span>Strength</span><input type="range" id="ov-str" min="10" max="100" step="5" value="45" disabled><output id="ov-out" for="ov-str">45%</output></label></span>
@@ -6473,6 +6480,17 @@ const NS12={
  k:"Malcolm calls Macbeth ‘this dead butcher’. Is that the whole truth about him?",
  r:["this dead butcher, and his fiend-like queen","Malcolm"]}
 };
+/* ================= CONTENT NOTES (data) ================= */
+/* CN12: an optional note before the few most distressing scenes, shown only when Settings > Content notes is on (lf9-cn = "1").
+   Each says what kind of content is coming, never who, never what follows: no character names, no scene numbers, no outcomes.
+   Read by src/features/contentnotes.js; tools/check.mjs tests these rules. */
+const CN12={
+"1.2":"This scene includes vivid descriptions of battlefield violence and wounds, and of a severed head put on display.",
+"3.3":"This scene includes a sudden, violent ambush and a killing on stage.",
+"4.2":"This scene includes a violent attack on a family in their own home, and the killing of a child on stage.",
+"4.3":"This scene includes news of a family’s violent deaths, children among them, and a parent’s grief.",
+"5.9":"This scene includes a severed head brought on stage, and a brief mention of a possible suicide."
+};
 const SCI={};PLAY.forEach((s,i)=>{SCI[s.id]=i});
 const SPK=[
  [/^(FIRST|SECOND|THIRD) WITCH|^HECATE/,"witches"],[/^LADY MACBETH/,"lady"],[/^LADY MACDUFF/,"ladymacduff"],[/^MACBETH, LENNOX/,"macbeth"],[/^MACBETH/,"macbeth"],
@@ -6576,7 +6594,7 @@ function renderRead(){
  const cueN=cueRows.size,cueDone=[...cueRows].filter(ri=>R.cueShown.has(ri)).length;R.cueTotal=cueN;
  $("#read-body").innerHTML=readHead()+sceneIndex()+
  '<div class="rd-wrap"><article class="rd-page" aria-labelledby="rd-title">'+frJumpBar(R.si)+
-  '<header class="rd-top"><div><p class="lat">'+esc("Act "+ACTS[s.a-1].r+" · Scene "+s.s)+'</p><h3 id="rd-title" tabindex="-1">'+esc(s.t)+'</h3>'+(frOn()?'<details class="rd-sum fr9-sum"><summary>What happens in this scene</summary><p>'+esc(s.sum)+'</p></details>':'<p class="rd-sum">'+esc(s.sum)+'</p>')+'</div><div class="leafglyph" data-egg="'+scGlyph(s.id)+'">'+G(scGlyph(s.id))+'</div></header>'+vigHTML(s.id,"read")+(s.id==="5.1"?'<button type="button" class="spot" data-spot aria-label="A spot of blood on the page. Rub it out."></button>':"")+
+  '<header class="rd-top"><div><p class="lat">'+esc("Act "+ACTS[s.a-1].r+" · Scene "+s.s)+'</p><h3 id="rd-title" tabindex="-1">'+esc(s.t)+'</h3>'+(frOn()?'<details class="rd-sum fr9-sum"><summary>What happens in this scene</summary><p>'+esc(s.sum)+'</p></details>':'<p class="rd-sum">'+esc(s.sum)+'</p>')+'</div><div class="leafglyph" data-egg="'+scGlyph(s.id)+'">'+G(scGlyph(s.id))+'</div></header>'+cnHTML(R.si)+vigHTML(s.id,"read")+(s.id==="5.1"?'<button type="button" class="spot" data-spot aria-label="A spot of blood on the page. Rub it out."></button>':"")+
   readTools(s)+
   (R.cue?'<div class="cue-bar"><p><b>'+esc(SPNAME[R.cue]||R.cue)+'</b>: '+cueDone+' of '+cueN+' lines revealed. Say each line aloud from its cue, then check.</p><div class="q-actions"><button type="button" class="btn red" data-cue-next>Reveal the next line</button><button type="button" class="btn" data-cue-all>Show all</button><button type="button" class="btn" data-cue-reset>Hide all again</button></div></div>':'')+
   '<div class="rd-where" aria-hidden="true"><p></p></div>'+
@@ -11941,6 +11959,26 @@ document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.
 document.addEventListener("toggle",ev=>{const d=ev.target;if(d instanceof Element&&d.classList.contains("ns12-more"))ns12S().open=d.open},true);
 /* choosing the other class on the Play tab: the Year 9 lines and the allowed tools differ, so redraw just this block */
 {const _ns12Year=applyYear;applyYear=function(){const r=_ns12Year.apply(this,arguments);const n=S.view==="read"&&document.querySelector(".ns12");if(n)n.outerHTML=nsHTML(R.si);return r}}
+/* ================= CONTENT NOTES (optional, off unless turned on) ================= */
+/* Key: lf9-cn ("1" on, "0" off; not written at start-up). Data: CN12 (src/content/07-content-notes.js).
+   cnHTML(si) is called by renderRead after header.rd-top. "Read on" lasts for this visit only (cn12S). */
+function cn12S(){return cn12S.s||(cn12S.s={ok:{}})}
+function cnOn(){return lsGet("lf9-cn")==="1"}
+function cnHTML(si){const s=PLAY[si],t=CN12[s.id];if(!t||!cnOn()||cn12S().ok[s.id])return"";const nx=PLAY[si+1];
+ return '<aside class="cn12" role="note" aria-labelledby="cn12-h"><p class="cn12-h" id="cn12-h">Content note</p><p class="cn12-t">'+esc(t)+'</p><div class="q-actions">'+
+  '<button type="button" class="btn red" data-cn12="on">Read on</button>'+
+  (frOn()?'<button type="button" class="btn" data-cn12="sum">What happens, in brief</button>':'')+
+  (nx?'<button type="button" class="btn" data-cn12="skip">Skip to '+nx.id+'</button>':'')+'</div></aside>'}
+function cnSync(){const b=document.querySelector('[data-cn12="toggle"]');if(b)b.setAttribute("aria-pressed",cnOn()?"true":"false")}
+document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.target.closest("[data-cn12]");if(!b)return;const k=b.dataset.cn12;
+ if(k==="toggle"){const on=!cnOn();lsSet("lf9-cn",on?"1":"0");cn12S.s=null;cnSync();if(S.view==="read")renderRead();announce(on?"Content notes on.":"Content notes off.");return}
+ const id=PLAY[R.si].id;
+ if(k==="on"){cn12S().ok[id]=1;const n=b.closest(".cn12");if(n)n.remove();const l=document.querySelector("#rd-text .rl");if(l)l.focus();return}
+ if(k==="sum"){const d=document.querySelector(".rd-top details.fr9-sum");if(d){d.open=true;const s=d.querySelector("summary");if(s)s.focus()}return}
+ if(k==="skip"){setScene(R.si+1);const h=$("#rd-title");if(h)try{h.focus({preventScroll:true})}catch(e){}return}});
+cnSync();
+HOWTO.push(["Choose content notes.","A few scenes include violence that some readers find distressing. Under <em>Settings</em>, <em>Content notes</em> shows a short note at the start of those scenes, saying what kind of content is coming without giving away what happens. You can read on, or skip to the next scene. It is off unless you turn it on."]);
+{const g=HT5.find(x=>x[0]==="Start here");if(g){const k=g[1].indexOf("Read the play");g[1].splice(k<0?g[1].length:k+1,0,"Choose content notes")}}
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
@@ -11961,7 +11999,7 @@ const SW_EXACT={
  "lf3-layon-best":["scores","lo"],"lf8-gw-best":["scores","lo"],"lf4-cxbest":["scores","objmax"],
  "lf-eggs":["secrets","set"],"lf-props":["secrets","set"],"lf3-fam":["secrets","set"],"lf-witch":["secrets","flag"],"lf5-cq":["secrets","text"],
  "lf9-soon":["notes","text"],"lf9-reach":["ticks","hi"],"lf3-clf":["class","text"],"lf3-clim":["class","text"],"lf3-dnt":["class","text"],"lf3-names":["class","text"]};
-const SW_SETTINGS=new Set(["lf-size","lf-calm","lf-candle","lf-ov","lf-ov-a","lf-spacing","lf-contrast","lf-clear","lf-ruler","lf-witch-on","lf-depth","lf-year","lf-rgl","lf-rcol","lf-kfocus","lf-last","lf-read","lf5-hs","lf6-rs","lf6-lv","lf9-ko","lf9-ribbon","lf9-first","lf4-cxsub","lf4-cxmode","lf4-cxcur","lf4-cxgame","lf8-tool","lf7-on","lf7-last","lf7-aim","lf7-tier","lf7-help","lf7-x","lf7-focus","lf7-round","lf7-plan"]);
+const SW_SETTINGS=new Set(["lf-size","lf-calm","lf-candle","lf-ov","lf-ov-a","lf-spacing","lf-contrast","lf-clear","lf-ruler","lf-witch-on","lf-depth","lf-year","lf-rgl","lf-rcol","lf-kfocus","lf-last","lf-read","lf5-hs","lf6-rs","lf6-lv","lf9-ko","lf9-ribbon","lf9-first","lf9-cn","lf4-cxsub","lf4-cxmode","lf4-cxcur","lf4-cxgame","lf8-tool","lf7-on","lf7-last","lf7-aim","lf7-tier","lf7-help","lf7-x","lf7-focus","lf7-round","lf7-plan"]);
 const SW_PAT=[
  [/^lf-x-.*-ck\d+$/,"ticks","flag"],[/^lf-aock-/,"ticks","flag"],[/^lf8-pb-/,"ticks","flag"],
  [/^lf-x-/,"notes","text"],[/^lf-plan-/,"notes","text"],[/^lf-dec-/,"notes","text"],[/^lf4-cxw-/,"notes","text"],[/^lf7-n-/,"notes","text"],[/^lf8-fixta-/,"notes","text"],
@@ -12125,7 +12163,7 @@ function swReload(m,n,o){try{localStorage.setItem("lf-sw-return",JSON.stringify(
 
 /* ---------- the dialogue ---------- */
 const SW_LENS={m:"Meaning",i:"Imagery",f:"Feeling",a:"Writer’s aims",l:"Link",solo:"On your own"};
-const SW_NAMES={"lf-size":"Text size","lf-calm":"Calmer motion","lf-candle":"Candlelight","lf-ov":"Colour overlay","lf-ov-a":"Overlay strength","lf-spacing":"Line and letter spacing","lf-contrast":"High contrast","lf-clear":"Clear reading","lf-ruler":"Reading ruler","lf-witch-on":"Witching hour","lf-depth":"Read at","lf-year":"Class (Year 9 or GCSE)","lf-rgl":"Play: how glosses show","lf-rcol":"Play: speaker colours","lf-kfocus":"Organiser: test focus","lf-last":"Last timeline moment","lf-read":"Last scene read","lf9-ribbon":"Your ribbon","lf9-ko":"Organiser: open sections","lf5-hs":"Title page: open sections","lf6-rs":"Resources: open shelves","lf6-lv":"Resources: level","lf4-cxsub":"Context: part","lf4-cxmode":"Context: one card or all","lf4-cxcur":"Context: card","lf4-cxgame":"Context: game","lf8-tool":"Workshop: tool","lf7-on":"Step by step: on or off","lf7-last":"Step by step: where you were","lf7-aim":"Step by step: your target grade","lf7-tier":"Step by step: Show","lf7-help":"Step by step: help","lf7-x":"Step by step: extract","lf7-focus":"Step by step: paragraph focus","lf7-round":"Step by step: round","lf7-plan":"Step by step: plan","lf5-cq":"Which character art thou?","lf3-names":"Classroom: class list","lf9-soon":"Test soon: your note for next time","lf9-first":"First reading (no spoilers)","lf9-reach":"First reading: read up to","lf3-clf":"Classroom: filters","lf3-clim":"Classroom: read up to","lf3-dnt":"Classroom: Do Now type"};
+const SW_NAMES={"lf-size":"Text size","lf-calm":"Calmer motion","lf-candle":"Candlelight","lf-ov":"Colour overlay","lf-ov-a":"Overlay strength","lf-spacing":"Line and letter spacing","lf-contrast":"High contrast","lf-clear":"Clear reading","lf-ruler":"Reading ruler","lf-witch-on":"Witching hour","lf-depth":"Read at","lf-year":"Class (Year 9 or GCSE)","lf-rgl":"Play: how glosses show","lf-rcol":"Play: speaker colours","lf-kfocus":"Organiser: test focus","lf-last":"Last timeline moment","lf-read":"Last scene read","lf9-ribbon":"Your ribbon","lf9-ko":"Organiser: open sections","lf5-hs":"Title page: open sections","lf6-rs":"Resources: open shelves","lf6-lv":"Resources: level","lf4-cxsub":"Context: part","lf4-cxmode":"Context: one card or all","lf4-cxcur":"Context: card","lf4-cxgame":"Context: game","lf8-tool":"Workshop: tool","lf7-on":"Step by step: on or off","lf7-last":"Step by step: where you were","lf7-aim":"Step by step: your target grade","lf7-tier":"Step by step: Show","lf7-help":"Step by step: help","lf7-x":"Step by step: extract","lf7-focus":"Step by step: paragraph focus","lf7-round":"Step by step: round","lf7-plan":"Step by step: plan","lf5-cq":"Which character art thou?","lf3-names":"Classroom: class list","lf9-soon":"Test soon: your note for next time","lf9-first":"First reading (no spoilers)","lf9-cn":"Content notes before scenes","lf9-reach":"First reading: read up to","lf3-clf":"Classroom: filters","lf3-clim":"Classroom: read up to","lf3-dnt":"Classroom: Do Now type"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k){if(SW_NAMES[k])return SW_NAMES[k];let m;
  if((m=k.match(/^lf-x-(\d+)-/))){const x=EXTRACTS.find(e=>String(e.id)===m[1]);const f=/-essay$/.test(k)?"your essay":/-thesis$/.test(k)?"your argument":/-q\d+$/.test(k)?"quotation note":"lens note";return "Extract practice · "+(x?swShort(x.t,40):"extract "+m[1])+" · "+f}
