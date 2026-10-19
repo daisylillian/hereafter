@@ -106,7 +106,7 @@ function renderRead(){
   (R.cue?'<div class="cue-bar"><p><b>'+esc(SPNAME[R.cue]||R.cue)+'</b>: '+cueDone+' of '+cueN+' lines revealed. Say each line aloud from its cue, then check.</p><div class="q-actions"><button type="button" class="btn red" data-cue-next>Reveal the next line</button><button type="button" class="btn" data-cue-all>Show all</button><button type="button" class="btn" data-cue-reset>Hide all again</button></div></div>':'')+
   '<div class="rd-where" aria-hidden="true"><p></p></div>'+
   '<div class="rd-text'+(R.colour?" colour":"")+(R.gloss==="off"?" nogl":"")+'" id="rd-text">'+html+'</div>'+
-  '<nav class="rd-turn" aria-label="Previous and next scene">'+(pv?'<button type="button" class="btn" data-rsc="'+(R.si-1)+'">← '+pv.id+(frSiOk(R.si-1)?' · '+esc(pv.t):'')+'</button>':'<span></span>')+(nx?'<button type="button" class="btn red" data-rsc="'+(R.si+1)+'">'+(frOn()&&!frSiOk(R.si+1)?'Next: '+nx.id:nx.id+' · '+esc(nx.t))+' →</button>':'<button type="button" class="btn" data-view-go="home">The end. Back to the title page</button>')+'</nav>'+
+  nsHTML(R.si)+'<nav class="rd-turn" aria-label="Previous and next scene">'+(pv?'<button type="button" class="btn" data-rsc="'+(R.si-1)+'">← '+pv.id+(frSiOk(R.si-1)?' · '+esc(pv.t):'')+'</button>':'<span></span>')+(nx?'<button type="button" class="btn red" data-rsc="'+(R.si+1)+'">'+(frOn()&&!frSiOk(R.si+1)?'Next: '+nx.id:nx.id+' · '+esc(nx.t))+' →</button>':'<button type="button" class="btn" data-view-go="home">The end. Back to the title page</button>')+'</nav>'+
  '</article><aside class="rd-side">'+
   '<div class="note"><h4>'+esc(s.lk)+' lens</h4><p>'+esc(s.lens)+'</p></div>'+
   (evs.length?'<div class="rd-links"><p class="lab">On the timeline</p>'+evs.map(e=>'<button type="button" class="sclink" data-openev="'+e.id+'">'+G(e.glyph)+'<span><b>'+e.sc+' · '+esc(e.title)+'</b><span>'+esc(e.short)+'</span></span></button>').join("")+'</div>':"")+
@@ -128,7 +128,7 @@ function rdWhere(){
  const w=document.querySelector(".rd-where"),box=$("#rd-text");if(!w||!box)return;
  const p=w.firstElementChild;if(!p)return;
  const top=parseFloat(getComputedStyle(w).top),probe=(isNaN(top)?0:top)+(p.getBoundingClientRect().height||30);
- const turn=document.querySelector(".rd-turn");
+ const turn=document.querySelector(".ns12")||document.querySelector(".rd-turn");
  const on=w.getBoundingClientRect().top<=(isNaN(top)?0:top)+.5&&box.getBoundingClientRect().top<probe&&!(turn&&turn.getBoundingClientRect().top<probe);
  let sp="";
  if(on){const rs=box.querySelectorAll(".rs");let lo=0,hi=rs.length-1,f=-1;
