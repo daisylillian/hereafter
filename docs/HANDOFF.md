@@ -1,4 +1,4 @@
-# Hereafter: hand-off (current to version 70, 19 Oct 2026; 69 is live (published 19 Oct); 70 is on the test link, not yet live)
+# Hereafter: hand-off (current to version 70, 19 Oct 2026; 70 is live (published 19 Oct, after Daisy's go-ahead))
 
 This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bindery" of 11 Oct, and the repository note of 15 Oct). Newest changes come first; the reference sections follow.
 
@@ -12,8 +12,8 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
-## 19 Oct 2026: Read it in the play and Your trail (Phase 5; version 70, on the test link, not yet live)
-Two commits, `0e7059b` and `f361310`. Published to the test link only on 19 Oct 2026; not yet live (waits for Daisy's go-ahead). No new saved-work keys. One new session key, `lf10-trail`, which is not saved work.
+## 19 Oct 2026: Read it in the play and Your trail (Phase 5; version 70, live 19 Oct)
+Two commits, `0e7059b` and `f361310`. Published to the test link, then live on 19 Oct 2026 after Daisy's go-ahead (downloads permission unchanged). No new saved-work keys. One new session key, `lf10-trail`, which is not saved work.
 1. **Read it in the play (`src/stages/stage11.js`).** Each quotation bank card has a **Read it in the play** button (`button[data-qip]`, between Explode and Open scene). It opens the Play tab at the line the quotation starts in, flashed and focused like a search result. My quotations' existing "Read it in the play" uses the same resolver. `qipFind(text, sis, sp)` tries `qLine` first, then a whole-word match of the opening words in those scenes, else the top of the first scene; `qipGo` opens it through `sGo("read:si:ri")`, or says "Couldn’t find that line in the play." when no scene is known. Search results already did this, so they are unchanged. A selection toolbar outside the reader was judged unnecessary: a button per card does the job.
 2. **Your trail (`#tr11`).** A row under the toolbar at the top of `<main>`, after `#sw-warn` (`tr11Nav`, `tr11Render`, styles in `src/styles/19-trail.css`). It lists up to six places visited in this tab, newest on the right. Labels come from `tr11Lab`: Play 1.4, Timeline 1.3–1.4, thread names, people, tool names, never scene or event titles. Tapping a crumb goes back at the same scroll position through `tr11Go`, which calls `back9go`, the ribbon's return. Revisiting moves the marker; a new place goes at the end, and the oldest drops off past six. The next or previous scene, a neighbouring event or another tool on the same page updates the current crumb in place (`sameStop11`). Clear empties the trail.
    - **Recording.** A `setView` wrapper and a rAF-debounced MutationObserver on `#main` call `tr11Soon()` (which runs `tr11Sync`). The observer ignores changes inside `#tr11`. The scroll position of the current place is saved on scroll, debounced by 500 ms.
