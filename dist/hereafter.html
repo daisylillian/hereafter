@@ -4005,6 +4005,30 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 @media (pointer:coarse){.tr11-b,.tr11-x{min-height:44px}}
 :root[data-present] .tr11,:root[data-sbs] .tr11{display:none!important}
 @media print{.tr11{display:none!important}}
+/* Scene index pictures (V06): still copies of the scene pictures, a way to pick a scene. The real pictures are untouched. */
+.rd-picbtn{align-self:center;margin-left:auto}
+.rd-picbtn[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+.rd-pics{padding:12px 0 14px;border-bottom:3px double var(--ink)}
+.rd-pics[hidden]{display:none!important}
+.rd-pa+.rd-pa{margin-top:10px}
+.rd-pan{margin:0 0 6px;font-family:var(--f-sc);font-size:1.05rem;letter-spacing:.1em;color:var(--ink-2)}
+.rd-pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px}
+.rd-th{display:block;min-width:0;padding:3px;border:1.5px solid var(--rule);border-radius:2px;background:var(--paper);text-align:left}
+.rd-th:hover{border-color:var(--ink)}
+.rd-th.on{border-color:var(--blood-fill);box-shadow:0 0 0 1.5px var(--blood-fill)}
+.rd-th-pic{position:relative;display:block;aspect-ratio:2/1;overflow:hidden;background:var(--paper)}
+.rd-th.unread .rd-th-pic{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--rule) 6px 7px)}
+.rd-th-art{display:block;width:100%;height:100%;overflow:hidden!important}
+.rd-th-art *{animation:none!important}   /* still in every mode, not only Calm */
+.rd-th i{position:absolute;left:0;bottom:0;height:4px;width:var(--h);background:var(--mc,var(--blood))}
+.rd-th-n{display:block;margin-top:3px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;color:var(--ink-2)}
+.rd-th.on .rd-th-n{color:var(--blood)}
+/* the three night pictures, as .vig.night does for the real ones (03-stage3.css) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rd-th.night .glyph rect:not([class]),:root:not([data-theme="light"]) .rd-th.night .glyph>g>path:first-child:not([class]),:root:not([data-theme="light"]) .rd-th.night .glyph .vg-ink{fill:#0b0907}:root:not([data-theme="light"]) .rd-th.night .glyph .p{fill:var(--ink-2)}}
+:root[data-theme="dark"] .rd-th.night .glyph rect:not([class]),:root[data-theme="dark"] .rd-th.night .glyph .vg-ink{fill:#0b0907}
+:root[data-theme="dark"] .rd-th.night .glyph .p{fill:var(--ink-2)}
+@media (pointer:coarse){.rd-picbtn{min-height:44px}}
+@media print{.rd-picbtn,.rd-pics{display:none!important}}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -6350,7 +6374,7 @@ function sceneStats(si){const L=LBS[si];const words=L.reduce((a,x)=>a+x.w,0);con
  const by={};L.forEach(x=>{if(x.sp==="all")return;by[x.sp]=(by[x.sp]||0)+x.w});return {words,verse:vs,proseW:pw,by:Object.entries(by).sort((a,b)=>b[1]-a[1])}}
 function readHead(){return '<div class="arc-top"><div><h2>Every line, glossed.</h2><p>All '+PLAY.length+' scenes with glosses. Tap an underlined word for its meaning. Tap a line to copy it, hear it, explode it or turn it into an exam extract.</p></div></div>'}
 function sceneIndex(){const mm=R.motif?motMap()[MOT.findIndex(m=>m.id===R.motif)]:null,mx=mm?Math.max(1,...mm):1;
- return '<nav class="rd-index" aria-label="Scenes">'+ACTS.map(a=>'<div class="rd-act"><span class="rd-actn">'+a.r+'</span><div class="rd-scs">'+PLAY.map((s,si)=>s.a!==a.n?"":'<button type="button" class="rd-sc'+(si===R.si?" on":"")+'" data-rsc="'+si+'" title="'+esc(s.id+" · "+(frSiOk(si)||si===R.si?s.t:"Not read yet"))+'"'+(si===R.si?' aria-current="true"':"")+'>'+s.s+(mm?'<i style="--h:'+(mm[si]/mx*100).toFixed(0)+'%" aria-hidden="true"></i>':"")+'</button>').join("")+'</div></div>').join("")+'</nav>'}
+ return '<div class="rd-ix" id="rd-ix"><nav class="rd-index" aria-label="Scenes">'+ACTS.map(a=>'<div class="rd-act"><span class="rd-actn">'+a.r+'</span><div class="rd-scs">'+PLAY.map((s,si)=>s.a!==a.n?"":'<button type="button" class="rd-sc'+(si===R.si?" on":"")+'" data-rsc="'+si+'" title="'+esc(s.id+" · "+(frSiOk(si)||si===R.si?s.t:"Not read yet"))+'"'+(si===R.si?' aria-current="true"':"")+'>'+s.s+(mm?'<i style="--h:'+(mm[si]/mx*100).toFixed(0)+'%" aria-hidden="true"></i>':"")+'</button>').join("")+'</div></div>').join("")+rdPicsBtn()+'</nav>'+rdPicsHTML(mm,mx)+'</div>'}
 function readTools(s){const sps=[...new Set(LBS[R.si].filter(x=>x.sp!=="all").map(x=>x.sp))];
  const tts="speechSynthesis" in window;
  return '<div class="rd-tools" role="group" aria-label="Reading tools">'+
@@ -11632,6 +11656,28 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Eleme
  if(t.closest("[data-fr9=toggle]")){fr9Set(!frOn());return}
 },true);
 document.addEventListener("change",ev=>{if(ev.target.id!=="fr9-at")return;const si=SCI[ev.target.value];if(si==null)return;frSet(si);renderAll(false);fr9Sync()});
+/* ================= SCENE INDEX PICTURES (V06) ================= */
+/* "Choose by picture" on the Play tab's scene index opens small, still copies of the 29 scene pictures (VIG, stage3.js).
+   Drawn only when opened; each copy is built once per visit and kept as a string. The copies are not the real pictures:
+   no .vig or .vig-svg (the checks, padProps and the off-screen pause ignore them), no hidden-prop buttons, no rough filter,
+   no motion. First reading: a scene not reached shows a blank leaf, never its picture. Thumbnails use data-rpic, not data-rsc:
+   the main Play click handler (11-arcs-mine-events.js) runs first in the capture phase and would take data-rsc clicks.
+   Nothing is stored: the panel closes on every pick. */
+function rdPicsS(){return rdPicsS.s||(rdPicsS.s={open:false,svg:{}})}
+function rdThumbSVG(id){const st=rdPicsS();if(st.svg[id]!=null)return st.svg[id];const V=VIG[id];if(!V)return st.svg[id]="";
+ const d=V.d().replace(/<g class="vg-prop" data-prop="[^"]*" tabindex="0" role="button" aria-label="[^"]*">/g,"<g>");
+ return st.svg[id]='<svg class="glyph rd-th-art" viewBox="90 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g>'+d+'</g></svg>'}
+function rdPicsBtn(){return '<button type="button" class="small-btn rd-picbtn" data-rpics aria-expanded="'+rdPicsS().open+'" aria-controls="rd-pics">Choose by picture</button>'}
+function rdPicsHTML(mm,mx){if(!rdPicsS().open)return '<div class="rd-pics" id="rd-pics" hidden></div>';
+ return '<div class="rd-pics" id="rd-pics">'+ACTS.map(a=>'<div class="rd-pa" role="group" aria-labelledby="rd-pa'+a.n+'"><p class="rd-pan" id="rd-pa'+a.n+'">Act '+a.r+'</p><div class="rd-pg">'+PLAY.map((s,si)=>{if(s.a!==a.n)return "";const ok=frSiOk(si)||si===R.si,lab=s.id+" · "+(ok?s.t:"Not read yet"),V=VIG[s.id];
+  return '<button type="button" class="rd-th'+(si===R.si?" on":"")+(ok?"":" unread")+(ok&&V&&["storm","night","cave"].includes(V.m)?" night":"")+'" data-rpic="'+si+'" aria-label="'+esc(lab)+'" title="'+esc(lab)+'"'+(si===R.si?' aria-current="true"':"")+'><span class="rd-th-pic">'+(ok?rdThumbSVG(s.id):"")+(mm?'<i style="--h:'+(mm[si]/mx*100).toFixed(0)+'%" aria-hidden="true"></i>':"")+'</span><span class="rd-th-n" aria-hidden="true">'+s.id+'</span></button>'}).join("")+'</div></div>').join("")+'</div>'}
+/* redraw only the index (strip + panel), not the scene, and keep focus where it belongs */
+function rdPicsRedraw(sel){const ix=document.getElementById("rd-ix");if(!ix)return;ix.outerHTML=sceneIndex();const f=sel&&document.querySelector(sel);if(f)try{f.focus({preventScroll:true})}catch(e){}}
+document.addEventListener("click",ev=>{const t=ev.target;if(!t||!t.closest)return;let b;
+ if((b=t.closest("[data-rpics]"))){ev.stopImmediatePropagation();rdPicsS().open=!rdPicsS().open;rdPicsRedraw("[data-rpics]");return}
+ if((b=t.closest(".rd-th[data-rpic]"))){ev.stopImmediatePropagation();rdPicsS().open=false;setScene(+b.dataset.rpic);const h=document.getElementById("rd-title");if(h)try{h.focus({preventScroll:true})}catch(e){}}
+},true);
+document.addEventListener("keydown",ev=>{if(ev.key!=="Escape"||!rdPicsS().open)return;const p=document.getElementById("rd-pics");if(!p||!p.contains(document.activeElement))return;rdPicsS().open=false;rdPicsRedraw("[data-rpics]")});
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
