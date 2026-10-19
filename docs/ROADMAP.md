@@ -101,7 +101,7 @@
 - ☑ **Open in play outside the reader:** a Read it in the play button on each quotation bank card opens the exact scene and line in the Play tab; My quotations use the same resolver, and search results already did. A selection toolbar was judged unnecessary, as one button per card does the job. *follow-up, 18 Oct*. Built 19 Oct; live as version 70, 19 Oct (see `docs/HANDOFF.md`).
 - ☑ **Copy with reference:** any line or quotation can be copied with its act and scene, for example "Stars, hide your fires" (1.4), ready to paste into notes. Act and scene only, as line numbers can be one out. *suggested by Claude, 17 Oct*. Built 18 Oct; live as version 64, 18 Oct: copies ‘text’ (Speaker, 1.4), as the quotation bank does (see `docs/HANDOFF.md`).
 - ☐ **Undo** after deleting a note, clearing a draft or reordering a plan. (U07) *from the idea files, 17 Oct*
-- ☑ **Scene index with the art:** small thumbnails of the existing illustrations as a visual way to pick a scene. (V06) *from the idea files, 17 Oct*. Built 19 Oct: a Choose by picture button on the Play tab's scene index (see `docs/HANDOFF.md`, "Scene index pictures").
+- ☑ **Scene index with the art:** small thumbnails of the existing illustrations as a visual way to pick a scene. (V06) *from the idea files, 17 Oct*. Built 19 Oct; on the test link as version 71, 19 Oct (see `docs/HANDOFF.md`).
 - ☐ **Test the labels with pupils** (Trace, Arcs, Explode, AO guide, Organiser) and add a short subtitle where they stumble, keeping the names. (U12) *from the idea files, 17 Oct*
 - ☑ **Phone navigation:** a clearly labelled section menu instead of a faded, swipe-only row. *(built 18 Oct; live as version 65, 18 Oct: below 641px a Menu button shows the current page and opens the four groups plus Tools; closes on Escape, outside click and view change; journey J11. See HANDOFF.)*
   - ☐ Follow-up: the menu on phones is an in-page list about 1000px tall; consider a shorter or two-column compact form. The outside review (19 Oct) suggested folding groups (Play / Revise / Write / Teach) that open on tap.
@@ -114,7 +114,7 @@
 - ☐ **Optional content notes** for the most distressing scenes (for example 4.2), shown only when asked for and worded without spoilers. (U17) *from the idea files, 17 Oct*
 - ☑ **One Reading preferences panel.** Bring together Read at, Year 9/GCSE, Display, Clear, Calm and Present, with simple presets. Keep "how much help" separate from "how hard". *(built 18 Oct; live as version 68, 19 Oct: see `docs/HANDOFF.md`.)*
   - ☐ Follow-up for First reading: the title page (lede, Who's who, Context cards) and the Organiser, Games, Workshop, Context, Resources, Explosions, Flashcards and Word hunt still cover the whole play; extend the covers there.
-- ☑ Distinguish the 24 timeline "moments" from the 29 play "scenes" in labels. Built 19 Oct (see `docs/HANDOFF.md`, "Moments and scenes").
+- ☑ Distinguish the 24 timeline "moments" from the 29 play "scenes" in labels. Built 19 Oct; on the test link as version 71, 19 Oct (see `docs/HANDOFF.md`).
 - ☐ Bigger essential labels and tap targets (the 10–12px mono labels).
 - **Done when:** a new pupil can find, read, revise or write without help, on a phone too.
 
