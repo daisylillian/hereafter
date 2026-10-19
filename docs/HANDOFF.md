@@ -1,4 +1,4 @@
-# Hereafter: hand-off (current to version 69, 19 Oct 2026; 68 is live, 69 is on the test link only)
+# Hereafter: hand-off (current to version 69, 19 Oct 2026; 69 is live (published 19 Oct))
 
 This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bindery" of 11 Oct, and the repository note of 15 Oct). Newest changes come first; the reference sections follow.
 
@@ -12,8 +12,8 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
-## 19 Oct 2026: saving and Find and fix fixes (version 69; built, on the test link, not yet live)
-The outside review's five items plus the check-tooling item, as eight commits (`c536330` to `44318a5`). Nothing here is on the live link until Daisy says so. No new storage keys; one new field `o` inside the reserved `lf-sw-return` value.
+## 19 Oct 2026: saving and Find and fix fixes (version 69; live, published 19 Oct)
+The outside review's five items plus the check-tooling item, as eight commits (`c536330` to `44318a5`). Published live on 19 Oct 2026 after Daisy's go-ahead. No new storage keys; one new field `o` inside the reserved `lf-sw-return` value.
 1. **Check tooling (`tools/check.mjs`).** The quotation bank is now really checked (it was read as an object, so its 74 quotations were skipped); the scene comes from the event, and ranges such as 1.3–1.4 are allowed. A tagged scene that is not in the play fails; a bank item with no text or no event fails; a view that does not open by its own address fails (timeline is `#e<id>`); fewer than 22 animating scenes fails.
 2. **Imported Find and fix score (`savedwork.js`, `stage8.js`).** `swOk` has a new container type `"s"` (the raw string, not JSON); `frac` is `["s", …]` and accepts only `score/total` with the score no more than the total. The page reads a saved best through `w8fxBest(id)` (same test; anything else counts as no best) and shows it through `esc()`. An unused variable in `w8fxInner` was dropped. check:savedwork has a section for markup in a score.
 3. **Find and fix score.** `w8fxScore(F,S)` is mistakes found less fine sentences flagged, never below 0, stored as `n/m` (so `swMerge`'s `frac` still keeps the higher). Feedback says how the score was worked out when a fine sentence was flagged. Show all the mistakes gives no score line, and only flags with a kind chosen count. Bests saved before this fix (possibly guessed full scores) are kept.
