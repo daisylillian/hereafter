@@ -213,7 +213,7 @@ function thickEgg(){const d=$("#dusk5");if(d&&!calm()){d.hidden=false;d.classLis
 function loonEgg(){const r=document.documentElement;if(!calm()){r.classList.remove("pale5");void r.offsetWidth;r.classList.add("pale5");setTimeout(()=>r.classList.remove("pale5"),3600)}
  spawn("goose5",G("goose"),1,7000,()=>({}));
  egg("loon","goose","The cream-faced loon","<blockquote>The devil damn thee black, thou cream-faced loon: / Where got’st thou that goose look?</blockquote><p>Macbeth, 5.3, to a terrified servant bringing news of ten thousand soldiers. ‘Loon’ meant a fool; the boy is white with fear. The more frightened Macbeth is, the crueller his insults get.</p>")}
-function owlEgg(el){if(el&&!calm()){el.classList.remove("shriek");void el.offsetWidth;el.classList.add("shriek")}
+function owlEgg(el){if(el&&!calm()){el.classList.remove("shriek");void el.offsetWidth;el.classList.add("shriek");clearTimeout(el._shriek5);el._shriek5=setTimeout(()=>el.classList.remove("shriek"),1900)}
  egg("owl","owl","The fatal bellman","<blockquote>It was the owl that shrieked, the fatal bellman, / Which gives the stern’st good-night.</blockquote><p>Lady Macbeth, 2.2, while Macbeth is killing Duncan. The bellman rang a bell outside a condemned prisoner’s cell the night before execution. An owl calling by day was an omen of death.</p>")}
 let buf5="";document.addEventListener("keydown",ev=>{if(ev.key.length!==1||ev.metaKey||ev.ctrlKey||ev.altKey)return;buf5=(buf5+ev.key.toLowerCase()).slice(-40);const s=buf5.replace(/[^a-z]/g,"");
  if(s.endsWith("raven")){buf5="";ravenEgg()}else if(s.endsWith("lightthickens")){buf5="";thickEgg()}else if(s.endsWith("creamfacedloon")){buf5="";loonEgg()}});

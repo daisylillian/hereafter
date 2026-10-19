@@ -110,8 +110,12 @@
   .s9-menu button{font-family:var(--f-display);color:var(--ink);text-align:left;cursor:pointer}
   .s9-top{display:block;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:2px;margin-bottom:6px}
   .s9-top b,.s9-menu li button b{font-weight:400;font-size:1.05rem;display:block}
-  .s9-mg{margin-top:10px}
-  .s9-mh{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 5px}
+  .s9-mg{margin-top:6px}
+  .s9-menu .s9-mh{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 12px;border:1px solid var(--rule);border-radius:2px;background:none;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .s9-menu .s9-mh::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+  .s9-menu .s9-mh[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
+  .s9-menu .s9-mh:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+  .s9-ml{margin-top:6px}
   .s9-menu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:6px}
   .s9-menu li button{display:block;width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--rule);border-radius:2px}
   .s9-menu li button span{display:block;font-family:var(--f-body);font-size:.78rem;line-height:1.25;color:var(--ink-3);font-style:italic}

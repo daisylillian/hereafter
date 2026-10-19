@@ -53,6 +53,7 @@ src/styles/17-prefs.css
 src/styles/18-firstread.css
 src/styles/19-trail.css
 src/styles/20-sceneindex.css
+src/styles/21-legible.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html

@@ -553,7 +553,8 @@ button.term:hover,button.term[aria-expanded="true"]{color:var(--madder)}
 
 /* ---------- plan ---------- */
 .plan-controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin-top:20px}
-.plan-controls label{display:flex;flex-direction:column;gap:5px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.plan-controls label{min-width:0;display:flex;flex-direction:column;gap:5px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+#plan-e{max-width:100%}
 select{font-family:var(--f-body);font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--leaf);border:1.5px solid var(--ink);border-radius:2px;padding:9px 10px;max-width:100%}
 .plan-q{margin-top:22px;padding:18px 22px;background:var(--leaf);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-6px;font-family:var(--f-display);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.3}
 .plan-q .mono{display:block;color:var(--blood);margin-bottom:4px}
