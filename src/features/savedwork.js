@@ -27,20 +27,21 @@ const SW_PAT=[
  [/^lf-[0-9a-z_]+-(m|i|f|a|l|solo)$/,"notes","text"]];   /* explosion lens notes: lf-<quotation id>-<lens>; keep last */
 /* values the page writes for itself at start-up: on this device they count as "not set", so a file's choice wins */
 const SW_DEFAULTS={"lf-size":"m","lf-calm":"0","lf-candle":"0","lf-ov":"off","lf-ov-a":"45","lf-spacing":"normal","lf-contrast":"0","lf-ruler":"0","lf-depth":"1","lf-year":"10","lf-clear":"0","lf-rcol":"0","lf-witch-on":"0"};
-/* the JSON each key needs, as its reader in src/ uses it: [container, test for one entry]. Container: a = array, o = object, x = the whole value.
+/* the JSON each key needs, as its reader in src/ uses it: [container, test for one entry]. Container: a = array, o = object, x = the whole value, s = the raw string (not JSON).
    Looked up by key, then by kind. A file value of the wrong shape is left out (it would stop the page loading). "" (a cleared box) is always fine. */
 const swIsO=v=>!!v&&typeof v==="object"&&!Array.isArray(v),swS=x=>typeof x==="string",swN=x=>typeof x==="number"&&isFinite(x),swB=x=>typeof x==="boolean",swHas=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const SW_SHAPE={
  set:["a",x=>swS(x)||swN(x)],days:["a",swN],obj:["o",swN],objmax:["o",swN],chk:["o",a=>Array.isArray(a)&&a.every(x=>x==null||swB(x))],
  mine:["a",o=>swIsO(o)&&swS(o.t)&&swS(o.sp)&&swS(o.ref)&&swS(o.sc)],
  myx:["a",m=>Array.isArray(m)&&(m.length===3||m.length===4)&&swS(m[0])&&SCI[m[0]]!=null&&Number.isInteger(m[1])&&Number.isInteger(m[2])&&m[1]>=0&&m[1]<=m[2]&&m[2]<PLAY[SCI[m[0]]].r.length&&(m.length<4||swN(m[3]))],
+ frac:["s",v=>/^\d{1,3}\/\d{1,3}$/.test(v)&&+v.split("/")[0]<=+v.split("/")[1]],
  "lf5-hs":["o",swB],"lf6-rs":["o",swB],"lf9-ko":["o",swB],
  "lf9-ribbon":["x",m=>swIsO(m)&&swS(m.h)&&swS(m.l)&&(m.y==null||swN(m.y))],
  "lf3-clf":["x",o=>swIsO(o)&&["sc","ch","th"].every(f=>o[f]==null||swS(o[f]))]};
 const SW_MAXMYX=30;   /* the page's own cap on pupil extracts (makeExtract) */
 function swRule(k){if(SW_EXACT[k])return SW_EXACT[k];if(SW_SETTINGS.has(k))return ["settings","text"];for(const [re,c,m] of SW_PAT)if(re.test(k))return [c,m];return ["other","text"]}
 function swJ(s){try{return JSON.parse(s)}catch(e){return undefined}}
-function swOk(k,v){const t=SW_SHAPE[k]||SW_SHAPE[swRule(k)[1]];if(!t||v==="")return true;const j=swJ(v);
+function swOk(k,v){const t=SW_SHAPE[k]||SW_SHAPE[swRule(k)[1]];if(!t||v==="")return true;if(t[0]==="s")return t[1](v);const j=swJ(v);
  return t[0]==="a"?Array.isArray(j)&&j.every(t[1]):t[0]==="o"?swIsO(j)&&Object.values(j).every(t[1]):t[1](j)}
 const swArr=s=>{const v=swJ(s);return Array.isArray(v)?v:null};
 const swObj=s=>{const v=swJ(s);return v&&typeof v==="object"&&!Array.isArray(v)?v:null};

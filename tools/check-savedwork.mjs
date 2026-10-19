@@ -232,12 +232,13 @@ console.log("11. Files with values of the wrong shape");
   const BAD = [["lf-mine", '{"x":1}'], ["lf-mine", '[1,null]'], ["lf-mine", '[{"t":1}]'], ["lf-mine", "garbage"], ["lf-myx", '{"a":1}'], ["lf-myx", '[[1]]'], ["lf-myx", '[["9.9",1,2,3]]'], ["lf-myx", '[["2.1",5,2,3]]'],
     ["lf-seen", '"str"'], ["lf-eggs", "{}"], ["lf-props", "5"], ["lf3-fam", "3"], ["lf-conf", "[1]"], ["lf-kc-9", "[]"], ["lf-kc-10", '{"1":"x"}'], ["lf5-fulfilled", "7"], ["lf5-fulfilled", "{}"], ["lf5-days", '{"a":1}'], ["lf5-days", '["a"]'],
     ["lf4-cxseen", "5"], ["lf4-cxseen", "{}"], ["lf4-cxconf", '"x"'], ["lf4-cxbest", "5"], ["lf6-seen", "{}"], ["lf6-seen", "5"], ["lf7-chk", "5"], ["lf7-chk", '{"story":5}'], ["lf7-chk", '{"story":"abc"}'],
-    ["lf5-hs", "5"], ["lf5-hs", "[]"], ["lf6-rs", "5"], ["lf6-rs", "[]"], ["lf9-ko", "3"], ["lf9-ko", '{"a":"x"}'], ["lf9-ribbon", "[1]"], ["lf9-ribbon", '{"h":5}'], ["lf3-clf", "[1]"], ["lf3-clf", '{"sc":5}']];
+    ["lf5-hs", "5"], ["lf5-hs", "[]"], ["lf6-rs", "5"], ["lf6-rs", "[]"], ["lf9-ko", "3"], ["lf9-ko", '{"a":"x"}'], ["lf9-ribbon", "[1]"], ["lf9-ribbon", '{"h":5}'], ["lf3-clf", "[1]"], ["lf3-clf", '{"sc":5}'],
+    ["lf8-fix-lady", '<img src=x onerror="window.__xss=1">'], ["lf8-fix-lady", "5"], ["lf8-fix-lady", "6/5"], ["lf8-fix-lady", "3/5 "], ["lf8-fix-lady", '"3/5"']];
   const left = await page.evaluate(BAD => BAD.filter(([k, v]) => { const r = window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { [k]: v } })); return !(r.err === "nothing" && r.skipped === 1); }).map(x => x.join("=")), BAD);
   ok(!left.length, "all " + BAD.length + " wrong shapes are left out" + (left.length ? ": " + left.join(", ") : ""));
-  const GOOD = { "lf-mine": SEED["lf-mine"], "lf-myx": SEED["lf-myx"], "lf-seen": "[1,\"a\"]", "lf5-days": "[20700,20701]", "lf9-ribbon": SEED["lf9-ribbon"], "lf3-clf": '{"sc":"1.1","ch":"","th":""}', "lf5-hs": '{"a":true}', "lf6-rs": '{}', "lf9-ko": '{"9:x":false}', "lf7-chk": SEED["lf7-chk"], "lf-conf": SEED["lf-conf"], "lf4-cxbest": '{"weave":4}', "lf9-ribbon-x": "x", "lf-mine-empty": "" };
+  const GOOD = { "lf-mine": SEED["lf-mine"], "lf-myx": SEED["lf-myx"], "lf-seen": "[1,\"a\"]", "lf5-days": "[20700,20701]", "lf9-ribbon": SEED["lf9-ribbon"], "lf3-clf": '{"sc":"1.1","ch":"","th":""}', "lf5-hs": '{"a":true}', "lf6-rs": '{}', "lf9-ko": '{"9:x":false}', "lf7-chk": SEED["lf7-chk"], "lf-conf": SEED["lf-conf"], "lf4-cxbest": '{"weave":4}', "lf9-ribbon-x": "x", "lf-mine-empty": "", "lf8-fix-lady": "3/5" };
   const acc = await page.evaluate(GOOD => Object.keys(window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: GOOD })).F || {}), GOOD);
-  ok(["lf-mine", "lf-myx", "lf-seen", "lf5-days", "lf9-ribbon", "lf3-clf", "lf5-hs", "lf6-rs", "lf9-ko", "lf7-chk", "lf-conf", "lf4-cxbest"].every(k => acc.includes(k)), "right shapes are kept (" + acc.length + " of " + Object.keys(GOOD).length + ")");
+  ok(["lf-mine", "lf-myx", "lf-seen", "lf5-days", "lf9-ribbon", "lf3-clf", "lf5-hs", "lf6-rs", "lf9-ko", "lf7-chk", "lf-conf", "lf4-cxbest", "lf8-fix-lady"].every(k => acc.includes(k)), "right shapes are kept (" + acc.length + " of " + Object.keys(GOOD).length + ")");
   ok(await page.evaluate(() => { const m = window.__sw.swMerge; return m("set", "[1]", '[2,{"a":1},null,"x"]') === '[1,2,"x"]' && m("days", "[3]", '[1,"z",null]') === "[1,3]" && m("mine", "[]", '[null,{"t":1},{"t":"a","sp":"b","ref":"c","sc":"d"}]') === '[{"t":"a","sp":"b","ref":"c","sc":"d"}]' && m("obj", '{"1":2}', '{"2":"x","3":1,"__proto__":{"p":1}}') === '{"1":2,"3":1}' && m("chk", '{"a":[true]}', '{"a":5,"b":[false]}') === '{"a":[true],"b":[false]}'; }), "merging skips entries of the wrong shape");
   ok(await page.evaluate(() => ['{"story":[null,true]}', '{"story":[null,null,null,true]}', '{"story":[true,false,true]}'].every(v => window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { "lf7-chk": v } })).F["lf7-chk"] === v) && !("lf7-chk" in (window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { "lf7-chk": '{"story":[null,"x"]}' } })).F || {}))), "Step by step ticks with gaps are kept; junk in them is not");
   ok(await page.evaluate(() => window.__sw.swMerge("chk", '{"story":[true]}', '{"story":[null,true]}') === '{"story":[true,true]}' && window.__sw.swMerge("chk", '{"story":[null,true]}', '{"story":[true]}') === '{"story":[true,true]}'), "ticks with gaps merge as either-ticked");
@@ -361,6 +362,13 @@ console.log("17. Review fixes: gaps in Step by step ticks, Undo under a tight qu
 { const { ctx, page } = await fresh(); await seed(page, { "lf-conf": "oops" }); await page.reload(); await page.waitForTimeout(300);
   const n = await page.evaluate(() => { const r = window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { "lf-conf": '{"1":3,"2":1,"3":2}' } })); return window.__sw.swPlan(r.F, { ticks: "file" }).things; });
   ok(n === 1, "a different key taken from the file counts as 1 thing (" + n + ")"); await ctx.close(); }
+console.log("18. Find and fix scores never become page code");
+{ const { ctx, page, errors } = await fresh({ hash: "#workshop-fix" });
+  await seed(page, { "lf8-fix-lady": '<img src=x onerror="window.__xss=1">', "lf8-fix-witch": "2/6" }); await page.reload(); await page.waitForTimeout(500);
+  const r = await page.evaluate(() => ({ xss: !!window.__xss, imgs: document.querySelectorAll(".w8chips img").length, witch: [...document.querySelectorAll(".w8chips [data-w8fxi]")].map(b => (b.querySelector(".w8tick") || {}).textContent || "") }));
+  ok(!r.xss && r.imgs === 0, "a doctored score is not run as page code");
+  ok(r.witch[1] === "2/6" && r.witch[0] === "", "a good score shows (" + r.witch.join("|") + ") and a bad one shows no tick");
+  ok(!errors.length, "no console errors " + errors.join("; ")); await ctx.close(); }
 await browser.close();
 console.log(failures ? `\n${failures} problem(s) found.` : "\nAll saved-work checks passed.");
 process.exit(failures ? 1 : 0);

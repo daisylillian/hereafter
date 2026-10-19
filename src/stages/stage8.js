@@ -302,8 +302,10 @@ function w8modInner(){const M=W8.md,Q=W8MOD[M.i];
 /* ================= FIND AND FIX ================= */
 function w8fxLoad(i){W8.fx={i,flag:{},act:null,checked:false}}
 function w8fxSents(E){const L=[];E.p.forEach((para,pi)=>para.forEach((s,si)=>L.push({id:pi+"-"+si,s})));return L}
-function w8fxInner(){if(!W8.fx)w8fxLoad(0);const F=W8.fx,E=W8FIX[F.i],S=w8fxSents(E),errs=S.filter(x=>x.s[1]),best=lsGet("lf8-fix-"+E.id);
- let h='<div class="w8chips" role="group" aria-label="Choose an essay">'+W8FIX.map((x,k)=>'<button type="button" data-w8fxi="'+k+'" aria-pressed="'+(k===F.i)+'">'+esc(x.n)+(lsGet("lf8-fix-"+x.id)?' <span class="w8tick">'+lsGet("lf8-fix-"+x.id)+'</span>':'')+'</button>').join("")+'</div>';
+/* a saved best is "score/total"; anything else (a doctored file, a hand edit) counts as no best */
+function w8fxBest(id){const v=lsGet("lf8-fix-"+id);return v&&/^\d{1,3}\/\d{1,3}$/.test(v)?v:""}
+function w8fxInner(){if(!W8.fx)w8fxLoad(0);const F=W8.fx,E=W8FIX[F.i],S=w8fxSents(E),errs=S.filter(x=>x.s[1]);
+ let h='<div class="w8chips" role="group" aria-label="Choose an essay">'+W8FIX.map((x,k)=>'<button type="button" data-w8fxi="'+k+'" aria-pressed="'+(k===F.i)+'">'+esc(x.n)+(w8fxBest(x.id)?' <span class="w8tick">'+esc(w8fxBest(x.id))+'</span>':'')+'</button>').join("")+'</div>';
  h+='<p class="w8q"><span class="lab">The question</span>'+esc(E.q)+'</p>';
  h+='<p class="w8do">This answer has <b>'+errs.length+' mistakes</b>. Tap a sentence you think is wrong, then choose the kind of mistake. When you have found them all, press <b>Check</b>.</p>';
  h+='<details class="w8types"><summary>The kinds of mistake</summary><ul>'+Object.keys(W8FT).map(k=>'<li><b>'+W8FT[k][0]+'.</b> '+W8FT[k][1]+'</li>').join("")+'</ul></details>';
@@ -420,7 +422,7 @@ window.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;let 
  if((el=t.closest("[data-w8s]"))){stop();const F=W8.fx,id=el.dataset.w8s;if(F.checked)return;if(F.act===id&&F.flag[id]!=null){F.act=null}else{if(F.flag[id]==null)F.flag[id]="";F.act=id}w8re("w8fix");const p=w8box("w8fix")&&w8box("w8fix").querySelector(".w8pick");if(p&&p.getBoundingClientRect().bottom>innerHeight)p.scrollIntoView({block:"nearest",behavior:calm()?"auto":"smooth"});return}
  if((el=t.closest("[data-w8ft]"))){stop();const F=W8.fx,k=el.dataset.w8ft;if(!F.act)return;if(k==="")delete F.flag[F.act];else F.flag[F.act]=k;F.act=null;w8re("w8fix");return}
  if((el=t.closest("[data-w8fx]"))){stop();const F=W8.fx,a=el.dataset.w8fx,E=W8FIX[F.i];
-  if(a==="check"){F.checked=true;F.act=null;const errs=w8fxSents(E).filter(x=>x.s[1]),found=errs.filter(x=>F.flag[x.id]!=null).length,prev=lsGet("lf8-fix-"+E.id),pn=prev?+prev.split("/")[0]:-1;if(found>pn)lsSet("lf8-fix-"+E.id,found+"/"+errs.length)}
+  if(a==="check"){F.checked=true;F.act=null;const errs=w8fxSents(E).filter(x=>x.s[1]),found=errs.filter(x=>F.flag[x.id]!=null).length,prev=w8fxBest(E.id),pn=prev?+prev.split("/")[0]:-1;if(found>pn)lsSet("lf8-fix-"+E.id,found+"/"+errs.length)}
   else if(a==="again")w8fxLoad(F.i);else if(a==="show"){w8fxSents(E).forEach(x=>{if(x.s[1]&&F.flag[x.id]==null)F.flag[x.id]=""});F.checked=true;F.act=null}
   w8re("w8fix");return}
  /* words */
