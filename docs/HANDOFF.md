@@ -22,7 +22,7 @@ Two features, built as two commits, `49d6b3a` (next step) and `ebc2c1e` (content
 - **Known limit.** A pupil who lands mid-scene (through search, Find or a saved quotation) does not pass the note. That fits "shown only when asked for". No per-scene link is offered: a link on some scenes would itself hint that something hard happens there.
 - **Checks.** `tools/check.mjs` checks every Remember quotation and its speaker against `PLAY`, that each quoted phrase occurs by that scene, and the content-note wording rules. Journeys J19 and J20 are in `tools/check-journeys.mjs`. `npm run check:savedwork` has section 11d for `lf9-cn`. Journeys are now 54 of 54.
 
-## 19 Oct 2026: No sideways scroll at 360px on phones, bigger tap targets (Phase 5; version 75, on the test link, not yet live)
+## 19 Oct 2026: No sideways scroll at 360px on phones, bigger tap targets (Phase 5; version 75, published live 20 Oct 2026 after Daisy's go-ahead)
 Phone fixes in `src/styles/21-legible.css`, checked at 360px and 320px at the largest text sizes (Text size XL and Present). Nothing is stored; no new keys.
 - **No sideways scroll at the largest sizes.** The masthead motto, the title-page catalogue heading and stat, People names (sized to their box), reader tools and selects (they wrap), the Context grid, quotation-page headings, the Word hunt table, the Organiser top bar (it wraps at large sizes), the colophon and the `.s7two` grids, and the phone spine label.
 - **Present reading text on phones** is `min(1.5rem,6.2vw)`, so it shrinks only where needed.
