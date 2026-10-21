@@ -60,12 +60,12 @@ function xTick(){if(!X.timer.run)return;X.timer.left=Math.max(0,X.timer.left-1);
 const EGGS=[
  ["name","The name","Type his name where players dwell, / and bring the playhouse curse as well."],
  ["knock","Knock, knock","Knock three times upon the gate; / the porter wakes, however late."],
- ["dagger","The air-drawn dagger","Reach to clutch the blade in air; / touch it, and it is not there."],
- ["cauldron","Double, double","Touch the pot where visions brew, / and hear the sisters chant for you."],
- ["ghost","The guest at the feast","At the feast an empty chair: / touch it, and a guest is there."],
- ["spot","The damnèd spot","Where the candle burns all night, / rub the stain with all your might."],
- ["birnam","The wood that walks","Type the wood that cannot walk, / and watch it march while tyrants talk."],
- ["crown","The giant’s robe","Tap the crown five times, and see / how loose a stolen crown can be."],
+ ["dagger","The air-drawn dagger","Reach to clutch the blade in air; / touch it, and it is not there.","2.1"],
+ ["cauldron","Double, double","Touch the pot where visions brew, / and hear the sisters chant for you.","4.1"],
+ ["ghost","The guest at the feast","At the feast an empty chair: / touch it, and a guest is there.","3.4"],
+ ["spot","The damnèd spot","Where the candle burns all night, / rub the stain with all your might.","5.1"],
+ ["birnam","The wood that walks","Type the wood that cannot walk, / and watch it march while tyrants talk.","5.4"],
+ ["crown","The giant’s robe","Tap the crown five times, and see / how loose a stolen crown can be.","2.4"],
  ["sleep","Sleep no more","Study past the midnight bell, / and one will bid you sleep, and well."],
  ["hail","All hail","Answer ten and miss not one, / and all shall hail what you have done."]
 ];
@@ -81,7 +81,7 @@ function egg(id,glyph,title,html){
  checkAllEggs();
 }
 function spawn(cls,html,n,life,style){if(calm())return;for(let k=0;k<n;k++){const d=document.createElement("div");d.className=cls;d.innerHTML=html;d.setAttribute("aria-hidden","true");const st=style(k);Object.assign(d.style,st);$("#fx").appendChild(d);setTimeout(()=>d.remove(),life)}}
-function porterList(){const f=eggsFound();return '<div class="porter"><p class="lab">The Porter’s list</p><h3>'+f.size+' of '+EGGS.length+' secrets found</h3><p class="porter-intro">‘Knock, knock. Who’s there?’ '+EGGS.length+' secrets are hidden in these pages. Each riddle points to one.</p><ol>'+EGGS.map(e=>'<li class="'+(f.has(e[0])?"got":"")+'"><span class="pl-t">'+(f.has(e[0])?"✓ "+esc(e[1]):"?")+'</span><span class="pl-r">'+verse(e[2])+'</span></li>').join("")+'</ol></div>'}
+function porterList(){const f=eggsFound();return '<div class="porter"><p class="lab">The Porter’s list</p><h3>'+f.size+' of '+EGGS.length+' secrets found</h3><p class="porter-intro">‘Knock, knock. Who’s there?’ '+EGGS.length+' secrets are hidden in these pages. Each riddle points to one.</p><ol>'+EGGS.map(e=>'<li class="'+(f.has(e[0])?"got":"")+'"><span class="pl-t">'+(f.has(e[0])?"✓ "+esc(e[1]):"?")+'</span><span class="pl-r">'+(frEggOk(e,f.has(e[0]))?verse(e[2]):"Not read yet")+'</span></li>').join("")+'</ol></div>'}
 
 /* the curse: typing the name */
 function curse(){

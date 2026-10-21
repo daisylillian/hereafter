@@ -948,7 +948,7 @@ EGGS.push(
  ["familiars","The familiars","A toad, a rat, a Harpier too: / they hide in Organiser, Arcs and Quotes from you."],
  ["pace","Petty pace","Type ‘tomorrow, and tomorrow’ out, / and see what petty pace is about."],
  ["equivocator","The equivocator","Stake three crowns, and swear it true, / five times running, as equivocators do."],
- ["untimely","Untimely ripped","Defeat the tyrant, sword in hand, / with all three lives, as Macduff planned."],
+ ["untimely","Untimely ripped","Defeat the tyrant, sword in hand, / with all three lives, as Macduff planned.","5.8"],
  ["curtain","Curtain call","Find the prop in every scene, / and take your bow where the players have been."]
 );
 GL.snail=()=>'<path d="M10 80 Q30 70 60 74 L90 80 Q92 86 84 86 L14 86Z"/><circle cx="50" cy="56" r="22"/><path class="sp" stroke-width="3" d="M50 56 m-12 0 a12 12 0 1 0 12 -12 a7 7 0 1 0 6 7"/><path class="s" stroke-width="3" d="M80 74 l6 -18 M86 76 l10 -14"/><circle class="r" cx="86" cy="55" r="3"/><circle class="r" cx="96" cy="61" r="3"/>';

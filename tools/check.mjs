@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -52,6 +52,12 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   for (const sc of Object.keys(NS)) { const n = NS[sc];
     if (n.r) items.push(["Next step " + sc + " (Remember)", n.r[0], sc]);
     if (n.r9) items.push(["Next step " + sc + " (Remember, Year 9)", n.r9[0], sc]); }
+  // Which character art thou (stage5.js): each result's quotation and its First reading stand-in, and the quoted mottos
+  for (const [k, R] of Object.entries(T.CQRES || {})) {
+    items.push(["Character quiz " + k, R[2], String(R[3]).split(" · ")[1]]);
+    if (R[8] && R[8][2]) items.push(["Character quiz " + k + " (First reading)", R[8][2], String(R[8][3] || R[3]).split(" · ")[1]]);
+  }
+  (T.CQ5 || []).forEach((q, n) => q[1].forEach(o => [o[0], o[3]].forEach(t => { const m = /^‘(.*)’$/.exec(t || ""); if (m) items.push(["Character quiz question " + (n + 1), m[1], null]); })));
   let bad = 0, wrongScene = 0, noScene = 0;
   console.log("Quotations: checking " + items.length);
   for (const [where, q, sc] of items) {

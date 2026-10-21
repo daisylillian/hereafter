@@ -45,20 +45,20 @@ function mineTest(){const M=getMine(),box=$("#mine5-test");if(!box)return;if(!MT
 const SIS5=[["First Witch","Thunder","Scenes and reading","witchA"],["Second Witch","Lightning","Quotations and words","witchB"],["Third Witch","Rain","People, threads and games","witchC"]];
 const PRO5=[
  [["All hail! Thou shalt be greater than thou art / when ‘Tomorrow’ thou hast learned by heart.","go:21"],
-  ["Beware the question on the queen: / revise the sleepwalking scene.","go:19"],
+  ["Beware the question on the queen: / revise the sleepwalking scene.","go:19","","5.1"],
   ["Fear not the extract, great or small, / till thou hast practised one at all.","view:extract","g"],
-  ["None of woman born shall make thee fail, / save one: whoever skips 4.3’s tale.","go:18"],
+  ["None of woman born shall make thee fail, / save one: whoever skips 4.3’s tale.","go:18","","4.3"],
   ["When shall we three meet again? / Begin where we began, and then…","go:0"],
   ["A knocking! Knocking! Who is there? / The porter, drunk, with jokes to spare.","readsc:2.3"],
   ["Thou shalt see a dagger, though none is there: / open 2.1, and clutch the air.","go:7"],
-  ["The feast is laid, the thanes are met; / one chair is filled that should be empty yet.","go:15"],
+  ["The feast is laid, the thanes are met; / one chair is filled that should be empty yet.","go:15","","3.4"],
   ["Ninety seconds, five short acts: / watch the whole, then learn the facts.","tour"],
   ["Inside the castle, by the fire, / read the letter, and the lady’s fierce desire.","readsc:1.5"],
-  ["The light grows thick upon the road: / read 3.3, where Banquo’s debt is owed.","readsc:3.3"],
-  ["A wren will fight to guard her nest: / read 4.2, and grieve the rest.","readsc:4.2"],
+  ["The light grows thick upon the road: / read 3.3, where Banquo’s debt is owed.","readsc:3.3","","3.3"],
+  ["A wren will fight to guard her nest: / read 4.2, and grieve the rest.","readsc:4.2","","4.2"],
   ["What thou hast marked as ‘Not yet’ known / revisit now, and make it all thine own.","next"],
   ["The wheel of fortune spins for thee: / a scene at random, there to see.","rand"],
-  ["When Birnam Wood to Dunsinane is come, / read 5.5, and hear the distant drum.","readsc:5.5"],
+  ["When Birnam Wood to Dunsinane is come, / read 5.5, and hear the distant drum.","readsc:5.5","","5.5"],
   ["An old man and a thane shall speak / of owls and horses: 2.4 thou’lt seek.","go:11"],
   ["Cover the page, recall, and test: / the Organiser shall do the rest.","view:know"],
   ["Thou shalt read the play from first to last, / with every old word glossed, and not too fast.","view:read"]],
@@ -66,31 +66,31 @@ const PRO5=[
   ["Thou shalt be king of quotation lore / once thou hast learned a dozen more.","qv:flash"],
   ["Double, double, less of trouble: / rebuild a speech, and learn it double.","game:speech"],
   ["A thread of blood runs through the play: / count each drop, and find its way.","hunt:blood"],
-  ["‘Sleep no more!’ a voice did cry: / count every ‘sleep’, and find out why.","hunt:sleep"],
-  ["Who said it? Thane or queen or ghost? / Name the speaker; score the most.","game:whosaid"],
+  ["‘Sleep no more!’ a voice did cry: / count every ‘sleep’, and find out why.","hunt:sleep","","2.2"],
+  ["Who said it? Thane or queen or ghost? / Name the speaker; score the most.","game:whosaid","","3.4"],
   ["Finish the line, and finish well: / the true line shall break the spell.","game:finish"],
   ["Old words, strange words, ‘thane’ and ‘seeled’: / learn what they mean, and they shall yield.","game:oldwords"],
-  ["Out, damned spot! One line can tell / a whole essay: explode it well.","explode:20"],
+  ["Out, damned spot! One line can tell / a whole essay: explode it well.","explode:20","","5.1"],
   ["Stars, hide your fires! Yet hear our claim: / explode this line, and learn its aim.","explode:4"],
   ["Thy own collection waits for thee: / the lines thou savest, there to see.","qv:mine"],
-  ["A tale told by an idiot? No: / explode ‘Tomorrow’, and let its meaning show.","explode:22"],
+  ["A tale told by an idiot? No: / explode ‘Tomorrow’, and let its meaning show.","explode:22","","5.5"],
   ["Pairs and pairs and double, double: / match them up, and spare thy trouble.","game:pairs"],
-  ["These hands shall ne’er be clean, they say: / count every ‘hand’ that comes thy way.","hunt:hand"],
+  ["These hands shall ne’er be clean, they say: / count every ‘hand’ that comes thy way.","hunt:hand","","5.1"],
   ["The bank is full of starry lines: / learn the flexible ones, and use them many times.","qv:bank"],
   ["Look like the innocent flower, they say; / explode the serpent under it today.","explode:6"],
   ["Fair is foul, and foul is fair: / explode the first line, if thou dare.","explode:1"],
   ["Diagnose the line, good doctor, try: / what ails the speaker, and say why.","game:diagnose"]],
- [["Beware Macduff! Beware the thane of Fife: / trace him to the ending of a life.","trace:character:macduff"],
+ [["Beware Macduff! Beware the thane of Fife: / trace him to the ending of a life.","trace:character:macduff","","5.8"],
   ["Lesser than Macbeth, and greater: / meet Banquo now, and not much later.","person:banquo"],
   ["‘Unsex me here!’ the spirits hear: / meet the lady, and her fear.","person:lady"],
   ["Thou shalt get marks, though fear be near, / if thou plan first and write it clear.","view:plan","g"],
-  ["When the wood begins to move, / the prophecies are there to prove.","view:prophecies"],
+  ["When the wood begins to move, / the prophecies are there to prove.","view:prophecies","","5.5"],
   ["A king once wrote a book on us: / read why our scenes caused such a fuss.","ctx:witch"],
   ["Remember, remember the powder and plot: / equivocators swear to what is not.","ctx:plot"],
   ["Thou shalt not sleep, thou shalt not rest, / till sleep’s own thread is traced: that’s best.","trace:motif:sleep"],
   ["By the pricking of my thumbs, / a quiz of ten this way comes.","game:round"],
-  ["Be Macbeth, and choose thy fate: / the dagger’s there; it is not too late.","game:be"],
-  ["Lay on, Macduff! Three lives to spare: / defeat the tyrant, if thou dare.","game:layon"],
+  ["Be Macbeth, and choose thy fate: / the dagger’s there; it is not too late.","game:be","","2.1"],
+  ["Lay on, Macduff! Three lives to spare: / defeat the tyrant, if thou dare.","game:layon","","5.8"],
   ["The equivocator swears it true: / stake thy crowns, and see it through.","game:equiv"],
   ["Fate or freedom? Who can say? / Trace fate’s own thread, and have thy say.","trace:theme:fate"],
   ["What makes a man? The lady knows, / or thinks she does: trace how it grows.","trace:motif:manhood"],
@@ -104,9 +104,12 @@ const SISNOTE5=["Like all their prophecies, it is true, and slightly misleading.
 const SIS={w:-1,i:-1,bags:[[],[],[]],seq:[],note:0};
 const sisTotal=()=>PRO5.reduce((n,p)=>n+p.filter(x=>!(isY9()&&x[2]==="g")).length,0);
 const fulfilled5=()=>new Set(lj5("lf5-fulfilled",[]));
-function sisDraw(w){if(w<0)w=rnd(3);for(let t=0;t<40;t++){if(!SIS.bags[w].length){SIS.bags[w]=shuffle(PRO5[w].map((_,i)=>i));if(SIS.w===w&&SIS.bags[w][0]===SIS.i)SIS.bags[w].push(SIS.bags[w].shift())}const i=SIS.bags[w].shift();if(isY9()&&PRO5[w][i][2]==="g")continue;SIS.w=w;SIS.i=i;break}
+/* First reading: only prophecies that give nothing away (frSisOk); a sister with none left says so (SIS.i -1) */
+const sisOk5=(w,i)=>!(isY9()&&PRO5[w][i][2]==="g")&&frSisOk(PRO5[w][i]);
+function sisDraw(w){if(w<0)w=rnd(3);const pw=SIS.w,pi=SIS.i;SIS.w=w;SIS.i=-1;if(PRO5[w].some((_,i)=>sisOk5(w,i)))for(let t=0;t<80;t++){if(!SIS.bags[w].length){SIS.bags[w]=shuffle(PRO5[w].map((_,i)=>i));if(pw===w&&SIS.bags[w][0]===pi)SIS.bags[w].push(SIS.bags[w].shift())}const i=SIS.bags[w].shift();if(!sisOk5(w,i))continue;SIS.i=i;break}
  SIS.note=rnd(SISNOTE5.length);SIS.seq=(SIS.seq.concat(w)).slice(-3);return w}
-function sisCardHTML(){if(SIS.w<0)return '<div class="sis5-wait"><p>Three voices on the heath are waiting.</p><p class="mono">Ask one sister, or any, and she will tell thy revision future.</p></div>';
+function sisCardHTML(){if(SIS.w>=0&&(SIS.i<0||!frSisOk(PRO5[SIS.w][SIS.i])))return '<div class="sis5-card" data-w="'+SIS.w+'"><p class="mono">'+SIS5[SIS.w][0]+' · '+SIS5[SIS.w][1]+'</p><blockquote>‘'+verse("Thou hast not read so far as I can see: / read on a little, then come back to me.")+'’</blockquote><p class="sis-note">Her counsel waits for scenes you have not read yet.</p><div class="q-actions">'+frReadOn()+'<button type="button" class="btn" data-h5ask="'+SIS.w+'">Ask her again</button></div></div>';
+ if(SIS.w<0)return '<div class="sis5-wait"><p>Three voices on the heath are waiting.</p><p class="mono">Ask one sister, or any, and she will tell thy revision future.</p></div>';
  const s=SIS5[SIS.w],p=PRO5[SIS.w][SIS.i],done=fulfilled5().has(SIS.w+"-"+SIS.i);
  return '<div class="sis5-card" data-w="'+SIS.w+'"><p class="mono">'+s[0]+' · '+s[1]+'</p><blockquote>‘'+verse(p[0])+'’</blockquote><p class="sis-note">'+SISNOTE5[SIS.note]+'</p><div class="q-actions"><button type="button" class="btn red" data-h5go="'+esc(p[1])+'">Fulfil the prophecy →</button><button type="button" class="btn" data-h5ask="'+SIS.w+'">Ask her again</button></div>'+(done?'<p class="mono sis5-done">✓ Already fulfilled once</p>':'')+'</div>'}
 function sistersHTML(){const f=fulfilled5(),tot=sisTotal();
@@ -115,7 +118,7 @@ function sistersHTML(){const f=fulfilled5(),tot=sisTotal();
  '<div class="sis5-r" id="sis5-out" aria-live="polite">'+sisCardHTML()+'</div></div></section>'}
 function sisAsk(w,btn){const got=sisDraw(w);const o=$("#sis5-out");if(o)o.innerHTML=sisCardHTML();
  document.querySelectorAll(".sis5-w").forEach((b,k)=>{b.setAttribute("aria-pressed",k===got);b.classList.remove("speak");if(k===got&&!calm()){void b.offsetWidth;b.classList.add("speak")}});
- announce(SIS5[got][0]+": "+PRO5[got][SIS.i][0].replace(/ \/ /g," "));
+ announce(SIS5[got][0]+": "+(SIS.i<0?"Thou hast not read so far as I can see. Read on a little, then come back to me.":PRO5[got][SIS.i][0].replace(/ \/ /g," ")));
  if(w>=0&&SIS.seq.join()==="0,1,2"){SIS.seq=[];const t=document.querySelector(".sis5-three");if(t&&!calm()){t.classList.remove("dance");void t.offsetWidth;t.classList.add("dance")}
   setTimeout(()=>egg("thrice","witches","Thrice to thine","<blockquote>Thrice to thine, and thrice to mine, / And thrice again, to make up nine. / Peace, the charm’s wound up.</blockquote><p>The witches, 1.3, dancing in a ring just before Macbeth arrives. Three, and three times three, are the magic numbers of the whole scene.</p>"),calm()?0:1300)}}
 function sisFulfil(dest){const f=fulfilled5();f.add(SIS.w+"-"+SIS.i);sj5("lf5-fulfilled",[...f]);
@@ -140,26 +143,26 @@ const CQ5=[
  ["A friend says you will be head of the school one day. You…",[["Start quietly picturing how it might happen.","macbeth"],["Tell them exactly what you will both do to make it happen.","lady"],["Smile, and wonder what the catch is.","banquo"],["Laugh, and suggest a celebration first.","porter"]]],
  ["Your favourite time of day?",[["Deep night. Nobody watches; anything seems possible.","macbeth"],["Dawn, when the hard work is done and the day is yours.","malcolm"],["Whenever there is thunder.","witches"],["Two in the morning, still celebrating.","porter"]]],
  ["In a group project, you are…",[["The one with the plan, and the nerve.","lady"],["The one who checks it is actually honest.","banquo"],["The one who wants the credit, then panics.","macbeth"],["The one who says the deadline isn’t what it seems.","witches"]]],
- ["Someone wrongs your family. You…",[["Grieve properly, then go after them.","macduff"],["Test your allies’ loyalty before you act.","malcolm"],["Wash your hands of it, and say no more.","lady"],["Leave them a riddle. Let them work it out.","witches"]]],
- ["Choose a prop.",[["A dagger.","macbeth"],["A candle, kept burning all night.","lady"],["A bough from Birnam Wood.","malcolm"],["The key to the castle gate.","porter"]]],
- ["Choose a motto.",[["‘I dare do all that may become a man.’","macbeth"],["‘What’s done, is done.’","lady"],["‘I must also feel it as a man.’","macduff"],["‘Fair is foul, and foul is fair.’","witches"]]],
- ["How do you sleep?",[["Badly. You may have murdered it.","macbeth"],["You walk about in it, talking.","lady"],["Uneasily, after strange dreams you keep to yourself.","banquo"],["Like a log, after a very long night.","porter"]]],
- ["When bad news comes, you…",[["Feel it first, then act on it.","macduff"],["Stay calm, and ask who gains from it.","malcolm"],["Say it should have come later, and keep going.","macbeth"],["Remember the warnings, and keep watching.","banquo"]]]
+ ["Someone wrongs your family. You…",[["Grieve properly, then go after them.","macduff","4.3","Refuse to pretend that nothing has happened."],["Test your allies’ loyalty before you act.","malcolm","4.3","Get somewhere safe first, then think it through."],["Wash your hands of it, and say no more.","lady","2.2","Smile sweetly, and plan something terrible."],["Leave them a riddle. Let them work it out.","witches"]]],
+ ["Choose a prop.",[["A dagger.","macbeth","2.1","A sword, still warm from the battle."],["A candle, kept burning all night.","lady","5.1","A letter with news that cannot wait."],["A bough from Birnam Wood.","malcolm","5.4","A chessboard. You are three moves ahead."],["The key to the castle gate.","porter"]]],
+ ["Choose a motto.",[["‘I dare do all that may become a man.’","macbeth"],["‘What’s done, is done.’","lady","3.2","‘Leave all the rest to me.’"],["‘I must also feel it as a man.’","macduff","4.3","‘Well, may you see things well done there.’"],["‘Fair is foul, and foul is fair.’","witches"]]],
+ ["How do you sleep?",[["Badly. You may have murdered it.","macbeth","2.2","Badly. Your imagination will not switch off."],["You walk about in it, talking.","lady","5.1","Briefly. There is always a plan to finish first."],["Uneasily, after strange dreams you keep to yourself.","banquo"],["Like a log, after a very long night.","porter"]]],
+ ["When bad news comes, you…",[["Feel it first, then act on it.","macduff","4.3","Say what you think, and stand by it."],["Stay calm, and ask who gains from it.","malcolm"],["Say it should have come later, and keep going.","macbeth","5.5","Picture every outcome, then wish you hadn’t."],["Remember the warnings, and keep watching.","banquo"]]]
 ];
 const CQRES={
  macbeth:["Macbeth","crown","I dare do all that may become a man; / Who dares do more is none.","Macbeth · 1.7","Brave, imaginative and far too good at picturing the future. You see every consequence in vivid detail, and then you do it anyway.","‘Vaulting ambition, which o’er-leaps itself’.","person:macbeth"],
- lady:["Lady Macbeth","candle","look like the innocent flower, / But be the serpent under’t.","Lady Macbeth · 1.5","Decisive, persuasive and ten steps ahead. When everyone else hesitates, you have already made the plan.","You bury what you feel, and it comes back at night.","person:lady"],
+ lady:["Lady Macbeth","candle","look like the innocent flower, / But be the serpent under’t.","Lady Macbeth · 1.5","Decisive, persuasive and ten steps ahead. When everyone else hesitates, you have already made the plan.","You bury what you feel, and it comes back at night.","person:lady","5.1",{5:"You push everyone else on, and forget to look after yourself."}],
  banquo:["Banquo","torch","oftentimes, to win us to our harm, / The instruments of darkness tell us truths","Banquo · 1.3","Watchful and honest. You hear the same promises as everyone else, and ask what they will cost.","You keep your suspicions to yourself a little too long.","person:banquo"],
- macduff:["Macduff","swords","I shall do so: / But I must also feel it as a man.","Macduff · 4.3","Loyal, plain-speaking and fierce in grief. You feel things fully, and then you act on them.","You leave home at the worst possible moment.","person:macduff"],
- malcolm:["Malcolm","sunrise","The night is long that never finds the day.","Malcolm · 4.3","Careful, clever and patient. You test people before you trust them, and you play the long game.","So cautious that people mistake you for cold.","person:malcolm"],
+ macduff:["Macduff","swords","I shall do so: / But I must also feel it as a man.","Macduff · 4.3","Loyal, plain-speaking and fierce in grief. You feel things fully, and then you act on them.","You leave home at the worst possible moment.","person:macduff","4.3",{2:"I’ll make so bold to call, for ’tis my limited service.",3:"Macduff · 2.3",4:"Loyal, plain-speaking and hard to fool. You say what you think, and you stand by it.",5:"You speak your mind when silence would be safer."}],
+ malcolm:["Malcolm","sunrise","The night is long that never finds the day.","Malcolm · 4.3","Careful, clever and patient. You test people before you trust them, and you play the long game.","So cautious that people mistake you for cold.","person:malcolm","4.3",{2:"Nothing in his life / Became him like the leaving it.",3:"Malcolm · 1.4",4:"Careful, clever and patient. You watch people closely before you trust them, and you play the long game."}],
  porter:["The Porter","door","Knock, knock, knock. Who’s there i’th’ name of Belzebub?","The Porter · 2.3","The comic relief, with more insight than anyone gives you credit for. You make people laugh at exactly the moment they most need it.","You keep the gate, but not the hours.","readsc:2.3"],
  witches:["A weïrd sister","witches","Fair is foul, and foul is fair","The witches · 1.1","Mysterious, rhyming and always one step ahead. You never lie, exactly.","Nobody is ever quite sure whose side you are on.","person:witches"]
 };
 const CQ={k:-1,a:[],ord:[]};
 function cqHTML(){const last=lsGet("lf5-cq");
  if(CQ.k<0)return '<div class="h5-panel cq5"><h2>Which character art thou?</h2><p class="h5-sub">Eight questions. No wrong answers, only tragic ones.</p>'+(last&&CQRES[last]?'<p class="mono cq5-last">Last time, thou wert '+esc(CQRES[last][0])+'</p>':'')+'<div class="cq5-glass" aria-hidden="true">'+G("eye")+'</div><div class="q-actions"><button type="button" class="btn red" data-h5cq="start">Look in the glass</button></div></div>';
- if(CQ.k<CQ5.length){const q=CQ5[CQ.k];return '<div class="h5-panel cq5"><p class="lab">Which character art thou? · '+(CQ.k+1)+' of '+CQ5.length+'</p><div class="cq5-dots" aria-hidden="true">'+CQ5.map((_,i)=>'<i class="'+(i<CQ.k?"on":i===CQ.k?"cur":"")+'"></i>').join("")+'</div><h3 class="cq5-q">'+esc(q[0])+'</h3><div class="cq5-opts">'+CQ.ord[CQ.k].map(i=>'<button type="button" class="cq5-o" data-h5cq="'+i+'">'+esc(q[1][i][0])+'</button>').join("")+'</div><button type="button" class="linkish cq5-quit" data-h5cq="quit">Start again</button></div>'}
- const key=cqResult(),R=CQRES[key];
+ if(CQ.k<CQ5.length){const q=CQ5[CQ.k];return '<div class="h5-panel cq5"><p class="lab">Which character art thou? · '+(CQ.k+1)+' of '+CQ5.length+'</p><div class="cq5-dots" aria-hidden="true">'+CQ5.map((_,i)=>'<i class="'+(i<CQ.k?"on":i===CQ.k?"cur":"")+'"></i>').join("")+'</div><h3 class="cq5-q">'+esc(q[0])+'</h3><div class="cq5-opts">'+CQ.ord[CQ.k].map(i=>'<button type="button" class="cq5-o" data-h5cq="'+i+'">'+esc(frCqOpt(q[1][i]))+'</button>').join("")+'</div><button type="button" class="linkish cq5-quit" data-h5cq="quit">Start again</button></div>'}
+ const key=cqResult(),R=frCqRes(CQRES[key]);
  return '<div class="h5-panel cq5 cq5-done"><p class="lab">The glass shows</p><div class="cq5-res">'+G(R[1],"cq5-g")+'<div><p class="mono">Thou art</p><h2>'+esc(R[0])+'</h2></div></div><blockquote class="cq5-line">‘'+verse(R[2])+'’</blockquote><p class="mono">'+esc(R[3])+'</p><p class="cq5-txt">'+esc(R[4])+'</p><p class="cq5-txt"><b>Beware:</b> '+esc(R[5])+'</p><div class="q-actions"><button type="button" class="btn red" data-h5go2="'+R[6]+'">'+(R[6].startsWith("person")?"Meet thyself":"Find thyself in the play")+' →</button>'+sv5(R[2],R[3].split(" · ")[0],R[3].split(" · ")[1],"","small-btn")+'<button type="button" class="small-btn" data-h5cq="start">Ask the glass again</button></div></div>'}
 function cqResult(){const c={};CQ.a.forEach(k=>c[k]=(c[k]||0)+1);const mx=Math.max(...Object.values(c));const tied=Object.keys(c).filter(k=>c[k]===mx);const lastK=CQ.a[CQ.a.length-1];return tied.includes(lastK)?lastK:tied[0]}
 function cqClick(v){const box=$("#h5-cq");
