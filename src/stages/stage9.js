@@ -102,7 +102,7 @@ function frey9(){const P=[[80,152,"I","Exposition","the prophecy","1.3"],[200,10
  P.map(p=>'<g class="fr-p"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="6"/><text class="fr-a" x="'+p[0]+'" y="'+(p[1]-14)+'">'+p[2]+'</text><text class="fr-t" x="'+p[0]+'" y="208">'+p[3]+'</text><text class="fr-m" x="'+p[0]+'" y="225">'+p[4]+'</text><text class="fr-r" x="'+p[0]+'" y="241">'+p[5]+'</text></g>').join("")+
  '</svg></div><figcaption>Gustav Freytag (1863) drew five-act tragedy as a pyramid. This is one way to map Macbeth onto it, with the turning point as a failure: Fleance escapes in 3.3, the one murder that does not work. Others would put the turning point at Duncan’s murder (2.2) or the banquet (3.4). Which would you choose, and why?</figcaption></figure>'}
 const _renderHome9=renderHome;
-renderHome=function(){const r=_renderHome9.apply(this,arguments);try{bind9();const ab=document.querySelector("#hs-acts .hs5-body");if(ab&&!ab.querySelector(".s9-frey"))ab.insertAdjacentHTML("afterbegin",frey9());
+renderHome=function(){const r=_renderHome9.apply(this,arguments);try{bind9();const ab=document.querySelector("#hs-acts .hs5-body");if(ab&&!ab.querySelector(".s9-frey"))ab.insertAdjacentHTML("afterbegin",frMore()?frCover(frey9(),"The pyramid maps the whole play, to the last scene.","frey"):frey9());
  const det=document.querySelector("#hs-acts details.hs5");if(det)det.addEventListener("toggle",()=>{const f=det.querySelector(".s9-frey");if(det.open&&f){f.classList.remove("go");void f.getBoundingClientRect();f.classList.add("go")}})}catch(e){console.warn("bind9",e)}return r};
 
 /* woodcut initials: one per page, on the page's own title, set in a red block.

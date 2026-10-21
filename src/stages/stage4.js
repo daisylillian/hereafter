@@ -95,13 +95,15 @@ function cx4All(){const y9=isY9();return CTX.filter(c=>!(y9&&c.id==="readings"&&
 function cx4Kinds(){const s=new Set();CTX.forEach(c=>c.k.split(" and ").forEach(w=>s.add(w.charAt(0).toUpperCase()+w.slice(1))));return ["all",...s]}
 function cx4List(){const q=CX4.q.trim().toLowerCase();
  return cx4All().filter(c=>(CV.kind==="all"||c.k.toLowerCase().includes(CV.kind.toLowerCase()))&&(CX4.th==="all"||(c.th||[]).includes(CX4.th))&&
-  (!q||[c.t,c.k,c.d,c.one,c.x,c.why,c.good,c.st,CX4DYK[c.id]||""].join(" ").toLowerCase().includes(q)))}
+  (!q||(frMore()&&!frCtxOk(c)&&!fr9S().show["ctx:"+c.id]?[c.t,c.k,c.d,c.one]:[c.t,c.k,c.d,c.one,c.x,c.why,c.good,c.st,CX4DYK[c.id]||""]).join(" ").toLowerCase().includes(q)))}
 function cx4Hl(t){const s=esc(t),q=CX4.q.trim();if(q.length<2)return s;const e=esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return s.replace(new RegExp("("+e+")","gi"),'<mark class="cx4-hit">$1</mark>')}
 const cx4First=t=>(t.match(/^.*?[.!?](\s|$)/)||[t])[0].trim();
 const CX4K=[[1,"Not yet"],[2,"Shaky"],[3,"Got it"]];
 
 /* ---------- one card ---------- */
 /* First reading: a card that cites moments not yet read keeps its header and summary; the rest sits behind a cover */
+/* the How to use it and Practise panels draw on every card, so they are covered whole while something is unread */
+function cx4Fr9(html,label,key){return frMore()?frCover(html,label,key,frReadOn()):html}
 function cx4Fr(c,html){return frMore()&&!frCtxOk(c)?frCover(html,"This card looks across the whole play.","ctx:"+c.id,frReadOn()):html}
 function cx4Card(c,i,n,mode,prev,next){
  const y9=isY9(),conf=cx4Conf()[c.id]||0,evs=c.ev.map(byId).filter(Boolean),xs=c.qs.filter(k=>EXPLODE[k]);
@@ -203,7 +205,7 @@ function cx4ProgHTML(){const all=cx4All(),conf=cx4Conf(),seen=cx4Seen(),got=all.
 const CX4SUBS=[["explore","Cards","letter"],["timeline","Timeline","sunrise"],["method","How to use it","quill"],["practise","Practise","swords"]];
 function renderContext(){const y9=isY9();cx4Hush();
  const sub=CX4.sub,n=cx4All().length,meta={explore:n+" cards",timeline:"1040 to now",method:"Three steps",practise:"Three games"};
- const panel=sub==="timeline"?cx4TimelineHTML():sub==="method"?cx4MethodHTML():sub==="practise"?cx4PractiseHTML():cx4ExploreHTML();
+ const panel=sub==="timeline"?cx4TimelineHTML():sub==="method"?cx4Fr9(cx4MethodHTML(),"The examples here are drawn from the whole play.","ctxm"):sub==="practise"?cx4Fr9(cx4PractiseHTML(),"These games use moments from the whole play.","ctxp"):cx4ExploreHTML();
  $("#context-body").innerHTML='<div class="arc-top cx4-top"><div><p class="lab">AO3 · '+(y9?"Year 9":"15% of GCSE Literature · 6 marks on Macbeth")+'</p><h2>Why it mattered then.</h2><p>'+(y9?"Life in 1606: kings, God, witches, men and women. Use it to explain the play, and to answer our enquiry question.":"Context should change the reading, not decorate it. Every card shows a fact, what it changes, and how to weave it into a sentence.")+'</p></div>'+
  '<div class="cx4-prog"><div id="cx4-prog">'+cx4ProgHTML()+'</div>'+aoChip("AO3","AO3 in the AO guide →")+'</div></div>'+
  '<div class="cx4-nav" role="tablist" aria-label="Context sections">'+CX4SUBS.map(s=>'<button type="button" role="tab" class="cx4-tab" id="cx4t-'+s[0]+'" aria-controls="cx4p" aria-selected="'+(sub===s[0])+'" tabindex="'+(sub===s[0]?0:-1)+'" data-cx4sub="'+s[0]+'">'+G(s[2])+'<span><b>'+s[1]+'</b><span class="mono">'+meta[s[0]]+'</span></span></button>').join("")+'</div>'+
