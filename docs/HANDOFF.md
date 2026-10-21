@@ -12,7 +12,7 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
-## 21 Oct 2026: First reading for the title-page games (Phase 5; built 21 Oct, on the test link, not live yet)
+## 21 Oct 2026: First reading for the title-page games (Phase 5; live as version 78, 21 Oct 2026, a combined build with PRs #45 and #46)
 
 - **Helpers (`src/features/firstread.js`).** `frTagOk(sc)` (a giveaway-scene tag passes once that scene is reached; no tag, or a tag that is not a scene id, always passes), `frSisOk(p)`, `frCqOpt(o)`, `frCqRes(R)`, `frEggOk(e,found)`.
 - **Ask the weïrd sisters (stage5.js, plus pushes in stage6.js).** A `PRO5` entry may carry a giveaway scene at index 3 (index 2 stays the GCSE-only `"g"`). `frSisOk` checks that tag, then the destination: `go:` by `frEvOk`, `readsc:` by the reach, `explode:` by `frItemOk`, `ctx:` by `frCtxOk`; `trace:`, `person:`, `tour`, `rand`, `view:arcs`, `view:prophecies`, `view:know` and `view:extract` are unsafe while `frMore()`. Games, word hunts and Resources count as safe. If a sister has nothing safe, her card says "Thou hast not read so far as I can see…" with Read on (`SIS.i` is -1); turning First reading off clears it. The tally is unchanged.

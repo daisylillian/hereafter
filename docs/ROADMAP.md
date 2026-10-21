@@ -114,7 +114,7 @@
 - ☑ **Optional content notes** for the most distressing scenes (for example 4.2), shown only when asked for and worded without spoilers. (U17) *from the idea files, 17 Oct*. Built 19 Oct; live as version 74, 19 Oct (see `docs/HANDOFF.md`).
 - ☑ **One Reading preferences panel.** Bring together Read at, Year 9/GCSE, Display, Clear, Calm and Present, with simple presets. Keep "how much help" separate from "how hard". *(built 18 Oct; live as version 68, 19 Oct: see `docs/HANDOFF.md`.)*
   - ☑ Follow-up for First reading: the title page (lede, Who's who, Context cards, line of the day, the pyramid) and the Context tab. Live as version 77, 21 Oct (see `docs/HANDOFF.md`).
-  - ☑ Follow-up for First reading: the title page's Ask the weïrd sisters, Which character art thou and the Porter's list riddles. Built 21 Oct, on the test link; not live yet (see `docs/HANDOFF.md`).
+  - ☑ Follow-up for First reading: the title page's Ask the weïrd sisters, Which character art thou and the Porter's list riddles. Live as version 78, 21 Oct (see `docs/HANDOFF.md`).
   - ☐ Follow-up for First reading: the Organiser, Games, Workshop, Resources, Explosions, Flashcards and Word hunt still cover the whole play, as do the secret pop-ups themselves; extend the covers there.
 - ☑ Distinguish the 24 timeline "moments" from the 29 play "scenes" in labels. Built 19 Oct; live as version 71, 19 Oct (see `docs/HANDOFF.md`).
 - ☑ Bigger essential labels and tap targets (the 10–12px mono labels). Built 19 Oct; live as version 73, 19 Oct (see `docs/HANDOFF.md`).
