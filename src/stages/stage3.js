@@ -946,7 +946,7 @@ document.addEventListener("keydown",ev=>{if(S.view!=="classroom"||ev.metaKey||ev
 Object.keys(X3).forEach(k=>{EXPLODE[k]=X3[k]});
 EGGS.push(
  ["familiars","The familiars","A toad, a rat, a Harpier too: / they hide in Organiser, Arcs and Quotes from you."],
- ["pace","Petty pace","Type ‘tomorrow, and tomorrow’ out, / and see what petty pace is about."],
+ ["pace","Petty pace","Type ‘tomorrow, and tomorrow’ out, / and see what petty pace is about.","5.5"],
  ["equivocator","The equivocator","Stake three crowns, and swear it true, / five times running, as equivocators do."],
  ["untimely","Untimely ripped","Defeat the tyrant, sword in hand, / with all three lives, as Macduff planned.","5.8"],
  ["curtain","Curtain call","Find the prop in every scene, / and take your bow where the players have been."]

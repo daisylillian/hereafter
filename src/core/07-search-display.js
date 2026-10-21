@@ -114,7 +114,7 @@ function renderSpeech(){
 /* ================= FOUR MORE SECRETS ================= */
 EGGS.push(
  ["letter","The letter","Open the letter at Inverness; / read what the husband would confess.","1.5"],
- ["seyton","The servant’s name","Tap the servant at the end / whose name sounds like a darker friend."],
+ ["seyton","The servant’s name","Tap the servant at the end / whose name sounds like a darker friend.","5.3"],
  ["kings","The line of kings","Where the prophecies are kept in rows, / tap the line of kings, and watch it grow.","4.1"],
  ["eclipse","Darkness at noon","Tap the sun the morning after: / day goes dark, and night comes faster.","2.4"]
 );

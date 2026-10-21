@@ -1163,7 +1163,7 @@ async function j14(page, o) {
   // 5c. the title-page games at 1.1: the sisters, the character quiz and the Porter's list give nothing away
   const reachTo = async sc => { await page.click("#t-display"); await page.selectOption("#fr9-at", sc); await page.click("[data-rp9-close]"); ok(await reach() === sc, "read up to " + sc); };
   await reachTo("1.1"); await go("#home");
-  const sisSpoil = /\b(1\.[2-9]|[2-5]\.\d)\b|Banquo’s debt|grieve|chair is filled|Lay on|ending of a life|woman born|Birnam|wood begins|sleepwalking|Sleep no more|ghost|hands shall|damned spot|idiot|dagger/i;
+  const sisSpoil = /\b(1\.[2-9]|[2-5]\.\d)\b|Banquo’s debt|grieve|chair is filled|Lay on|ending of a life|woman born|Birnam|wood begins|sleepwalking|Sleep no more|ghost|hands shall|damned spot|idiot|dagger|poor player|pricking|Double, double, less/i;
   const drawn = new Set(); let spoilt = "";
   for (const w of ["0", "1", "2", "-1"]) for (let k = 0; k < 22; k++) {
     await page.click(w === "-1" ? '.sis5-foot [data-h5ask="-1"]' : '.sis5-three [data-h5ask="' + w + '"]');
@@ -1179,9 +1179,10 @@ async function j14(page, o) {
   const pl = async () => page.evaluate(() => [...document.querySelectorAll("#home-body .porter li")].map(l => l.textContent.replace(/\s+/g, " ")));
   let rows = await pl();
   ok(rows.filter(t => /Not read yet/.test(t)).length >= 6 && !rows.some(t => /a guest is there|damnèd|rub the stain|march while tyrants/.test(t)), "the Porter's list at 1.1: " + rows.filter(t => /Not read yet/.test(t)).length + " riddles say Not read yet, the ghost's among them");
+  const eggs0 = await page.evaluate(() => localStorage.getItem("lf-eggs"));
   await page.evaluate(() => localStorage.setItem("lf-eggs", JSON.stringify(["ghost"]))); await go("#read-1.1"); await go("#home");
   ok((await pl()).some(t => /✓ The guest at the feast/.test(t) && /a guest is there/.test(t)), "a secret already found shows as found, riddle and all");
-  await page.evaluate(() => localStorage.removeItem("lf-eggs"));
+  await page.evaluate(v => v == null ? localStorage.removeItem("lf-eggs") : localStorage.setItem("lf-eggs", v), eggs0);
   await reachTo(await page.evaluate(() => window.__x.PLAY[window.__x.PLAY.length - 1].id)); await go("#home");
   rows = await pl();
   ok(!rows.some(t => /Not read yet/.test(t)) && rows.some(t => /a guest is there/.test(t)), "at the last scene the Porter's list shows every riddle");

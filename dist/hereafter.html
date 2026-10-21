@@ -6037,7 +6037,7 @@ function renderSpeech(){
 /* ================= FOUR MORE SECRETS ================= */
 EGGS.push(
  ["letter","The letter","Open the letter at Inverness; / read what the husband would confess.","1.5"],
- ["seyton","The servant’s name","Tap the servant at the end / whose name sounds like a darker friend."],
+ ["seyton","The servant’s name","Tap the servant at the end / whose name sounds like a darker friend.","5.3"],
  ["kings","The line of kings","Where the prophecies are kept in rows, / tap the line of kings, and watch it grow.","4.1"],
  ["eclipse","Darkness at noon","Tap the sun the morning after: / day goes dark, and night comes faster.","2.4"]
 );
@@ -9250,7 +9250,7 @@ document.addEventListener("keydown",ev=>{if(S.view!=="classroom"||ev.metaKey||ev
 Object.keys(X3).forEach(k=>{EXPLODE[k]=X3[k]});
 EGGS.push(
  ["familiars","The familiars","A toad, a rat, a Harpier too: / they hide in Organiser, Arcs and Quotes from you."],
- ["pace","Petty pace","Type ‘tomorrow, and tomorrow’ out, / and see what petty pace is about."],
+ ["pace","Petty pace","Type ‘tomorrow, and tomorrow’ out, / and see what petty pace is about.","5.5"],
  ["equivocator","The equivocator","Stake three crowns, and swear it true, / five times running, as equivocators do."],
  ["untimely","Untimely ripped","Defeat the tyrant, sword in hand, / with all three lives, as Macduff planned.","5.8"],
  ["curtain","Curtain call","Find the prop in every scene, / and take your bow where the players have been."]
@@ -9650,7 +9650,7 @@ const PRO5=[
   ["Thou shalt read the play from first to last, / with every old word glossed, and not too fast.","view:read"]],
  [["All hail! Thou shalt explode a quote, / and find in it a hidden note.","explode:10"],
   ["Thou shalt be king of quotation lore / once thou hast learned a dozen more.","qv:flash"],
-  ["Double, double, less of trouble: / rebuild a speech, and learn it double.","game:speech"],
+  ["Double, double, less of trouble: / rebuild a speech, and learn it double.","game:speech","","4.1"],
   ["A thread of blood runs through the play: / count each drop, and find its way.","hunt:blood"],
   ["‘Sleep no more!’ a voice did cry: / count every ‘sleep’, and find out why.","hunt:sleep","","2.2"],
   ["Who said it? Thane or queen or ghost? / Name the speaker; score the most.","game:whosaid","","3.4"],
@@ -9674,7 +9674,7 @@ const PRO5=[
   ["A king once wrote a book on us: / read why our scenes caused such a fuss.","ctx:witch"],
   ["Remember, remember the powder and plot: / equivocators swear to what is not.","ctx:plot"],
   ["Thou shalt not sleep, thou shalt not rest, / till sleep’s own thread is traced: that’s best.","trace:motif:sleep"],
-  ["By the pricking of my thumbs, / a quiz of ten this way comes.","game:round"],
+  ["By the pricking of my thumbs, / a quiz of ten this way comes.","game:round","","4.1"],
   ["Be Macbeth, and choose thy fate: / the dagger’s there; it is not too late.","game:be","","2.1"],
   ["Lay on, Macduff! Three lives to spare: / defeat the tyrant, if thou dare.","game:layon","","5.8"],
   ["The equivocator swears it true: / stake thy crowns, and see it through.","game:equiv"],
@@ -9694,7 +9694,7 @@ const fulfilled5=()=>new Set(lj5("lf5-fulfilled",[]));
 const sisOk5=(w,i)=>!(isY9()&&PRO5[w][i][2]==="g")&&frSisOk(PRO5[w][i]);
 function sisDraw(w){if(w<0)w=rnd(3);const pw=SIS.w,pi=SIS.i;SIS.w=w;SIS.i=-1;if(PRO5[w].some((_,i)=>sisOk5(w,i)))for(let t=0;t<80;t++){if(!SIS.bags[w].length){SIS.bags[w]=shuffle(PRO5[w].map((_,i)=>i));if(pw===w&&SIS.bags[w][0]===pi)SIS.bags[w].push(SIS.bags[w].shift())}const i=SIS.bags[w].shift();if(!sisOk5(w,i))continue;SIS.i=i;break}
  SIS.note=rnd(SISNOTE5.length);SIS.seq=(SIS.seq.concat(w)).slice(-3);return w}
-function sisCardHTML(){if(SIS.w>=0&&(SIS.i<0||!frSisOk(PRO5[SIS.w][SIS.i])))return '<div class="sis5-card" data-w="'+SIS.w+'"><p class="mono">'+SIS5[SIS.w][0]+' · '+SIS5[SIS.w][1]+'</p><blockquote>‘'+verse("Thou hast not read so far as I can see: / read on a little, then come back to me.")+'’</blockquote><p class="sis-note">Her counsel waits for scenes you have not read yet.</p><div class="q-actions">'+frReadOn()+'<button type="button" class="btn" data-h5ask="'+SIS.w+'">Ask her again</button></div></div>';
+function sisCardHTML(){if(SIS.i<0&&!frOn())SIS.w=-1;if(SIS.w>=0&&(SIS.i<0||!frSisOk(PRO5[SIS.w][SIS.i])))return '<div class="sis5-card" data-w="'+SIS.w+'"><p class="mono">'+SIS5[SIS.w][0]+' · '+SIS5[SIS.w][1]+'</p><blockquote>‘'+verse("Thou hast not read so far as I can see: / read on a little, then come back to me.")+'’</blockquote><p class="sis-note">Her counsel waits for scenes you have not read yet.</p><div class="q-actions">'+frReadOn()+'<button type="button" class="btn" data-h5ask="'+SIS.w+'">Ask her again</button></div></div>';
  if(SIS.w<0)return '<div class="sis5-wait"><p>Three voices on the heath are waiting.</p><p class="mono">Ask one sister, or any, and she will tell thy revision future.</p></div>';
  const s=SIS5[SIS.w],p=PRO5[SIS.w][SIS.i],done=fulfilled5().has(SIS.w+"-"+SIS.i);
  return '<div class="sis5-card" data-w="'+SIS.w+'"><p class="mono">'+s[0]+' · '+s[1]+'</p><blockquote>‘'+verse(p[0])+'’</blockquote><p class="sis-note">'+SISNOTE5[SIS.note]+'</p><div class="q-actions"><button type="button" class="btn red" data-h5go="'+esc(p[1])+'">Fulfil the prophecy →</button><button type="button" class="btn" data-h5ask="'+SIS.w+'">Ask her again</button></div>'+(done?'<p class="mono sis5-done">✓ Already fulfilled once</p>':'')+'</div>'}
@@ -9731,14 +9731,14 @@ const CQ5=[
  ["In a group project, you are…",[["The one with the plan, and the nerve.","lady"],["The one who checks it is actually honest.","banquo"],["The one who wants the credit, then panics.","macbeth"],["The one who says the deadline isn’t what it seems.","witches"]]],
  ["Someone wrongs your family. You…",[["Grieve properly, then go after them.","macduff","4.3","Refuse to pretend that nothing has happened."],["Test your allies’ loyalty before you act.","malcolm","4.3","Get somewhere safe first, then think it through."],["Wash your hands of it, and say no more.","lady","2.2","Smile sweetly, and plan something terrible."],["Leave them a riddle. Let them work it out.","witches"]]],
  ["Choose a prop.",[["A dagger.","macbeth","2.1","A sword, still warm from the battle."],["A candle, kept burning all night.","lady","5.1","A letter with news that cannot wait."],["A bough from Birnam Wood.","malcolm","5.4","A chessboard. You are three moves ahead."],["The key to the castle gate.","porter"]]],
- ["Choose a motto.",[["‘I dare do all that may become a man.’","macbeth"],["‘What’s done, is done.’","lady","3.2","‘Leave all the rest to me.’"],["‘I must also feel it as a man.’","macduff","4.3","‘Well, may you see things well done there.’"],["‘Fair is foul, and foul is fair.’","witches"]]],
+ ["Choose a motto.",[["‘I dare do all that may become a man.’","macbeth"],["‘What’s done, is done.’","lady","3.2","‘Leave all the rest to me.’"],["‘I must also feel it as a man.’","macduff","4.3","‘Well may you see things well done there.’"],["‘Fair is foul, and foul is fair.’","witches"]]],
  ["How do you sleep?",[["Badly. You may have murdered it.","macbeth","2.2","Badly. Your imagination will not switch off."],["You walk about in it, talking.","lady","5.1","Briefly. There is always a plan to finish first."],["Uneasily, after strange dreams you keep to yourself.","banquo"],["Like a log, after a very long night.","porter"]]],
  ["When bad news comes, you…",[["Feel it first, then act on it.","macduff","4.3","Say what you think, and stand by it."],["Stay calm, and ask who gains from it.","malcolm"],["Say it should have come later, and keep going.","macbeth","5.5","Picture every outcome, then wish you hadn’t."],["Remember the warnings, and keep watching.","banquo"]]]
 ];
 const CQRES={
  macbeth:["Macbeth","crown","I dare do all that may become a man; / Who dares do more is none.","Macbeth · 1.7","Brave, imaginative and far too good at picturing the future. You see every consequence in vivid detail, and then you do it anyway.","‘Vaulting ambition, which o’er-leaps itself’.","person:macbeth"],
- lady:["Lady Macbeth","candle","look like the innocent flower, / But be the serpent under’t.","Lady Macbeth · 1.5","Decisive, persuasive and ten steps ahead. When everyone else hesitates, you have already made the plan.","You bury what you feel, and it comes back at night.","person:lady","5.1",{5:"You push everyone else on, and forget to look after yourself."}],
- banquo:["Banquo","torch","oftentimes, to win us to our harm, / The instruments of darkness tell us truths","Banquo · 1.3","Watchful and honest. You hear the same promises as everyone else, and ask what they will cost.","You keep your suspicions to yourself a little too long.","person:banquo"],
+ lady:["Lady Macbeth","candle","look like the innocent flower, / But be the serpent under’t.","Lady Macbeth · 1.5","Decisive, persuasive and ten steps ahead. When everyone else hesitates, you have already made the plan.","You bury what you feel, and it comes back at night.","person:lady","5.1",{1:"raven",5:"You push everyone else on, and forget to look after yourself."}],
+ banquo:["Banquo","torch","oftentimes, to win us to our harm, / The instruments of darkness tell us truths","Banquo · 1.3","Watchful and honest. You hear the same promises as everyone else, and ask what they will cost.","You keep your suspicions to yourself a little too long.","person:banquo","3.3",{5:"You notice everything, and say very little."}],
  macduff:["Macduff","swords","I shall do so: / But I must also feel it as a man.","Macduff · 4.3","Loyal, plain-speaking and fierce in grief. You feel things fully, and then you act on them.","You leave home at the worst possible moment.","person:macduff","4.3",{2:"I’ll make so bold to call, for ’tis my limited service.",3:"Macduff · 2.3",4:"Loyal, plain-speaking and hard to fool. You say what you think, and you stand by it.",5:"You speak your mind when silence would be safer."}],
  malcolm:["Malcolm","sunrise","The night is long that never finds the day.","Malcolm · 4.3","Careful, clever and patient. You test people before you trust them, and you play the long game.","So cautious that people mistake you for cold.","person:malcolm","4.3",{2:"Nothing in his life / Became him like the leaving it.",3:"Malcolm · 1.4",4:"Careful, clever and patient. You watch people closely before you trust them, and you play the long game."}],
  porter:["The Porter","door","Knock, knock, knock. Who’s there i’th’ name of Belzebub?","The Porter · 2.3","The comic relief, with more insight than anyone gives you credit for. You make people laugh at exactly the moment they most need it.","You keep the gate, but not the hours.","readsc:2.3"],
@@ -9754,7 +9754,7 @@ function cqResult(){const c={};CQ.a.forEach(k=>c[k]=(c[k]||0)+1);const mx=Math.m
 function cqClick(v){const box=$("#h5-cq");
  if(v==="start"){CQ.k=0;CQ.a=[];CQ.ord=CQ5.map(q=>shuffle(q[1].map((_,i)=>i)))}
  else if(v==="quit"){CQ.k=-1;CQ.a=[]}
- else{CQ.a.push(CQ5[CQ.k][1][+v][1]);CQ.k++;if(CQ.k>=CQ5.length){const r=cqResult();lsSet("lf5-cq",r);setTimeout(()=>egg("glass","eye","Know thyself","<blockquote>To know my deed, ’twere best not know myself.</blockquote><p>Macbeth, 2.2, minutes after the murder. You have looked in the glass and lived. He could not.</p>"),900)}}
+ else{CQ.a.push(CQ5[CQ.k][1][+v][1]);CQ.k++;if(CQ.k>=CQ5.length){const r=cqResult();lsSet("lf5-cq",r);setTimeout(()=>egg("glass","eye","Know thyself",(frTagOk("2.2")?"<blockquote>To know my deed, ’twere best not know myself.</blockquote><p>Macbeth, 2.2, minutes after the murder. You have looked in the glass and lived. He could not.</p>":"<blockquote>Stars, hide your fires, / Let not light see my black and deep desires.</blockquote><p>Macbeth, 1.4. You have looked in the glass and liked what you saw. He would rather nobody looked at all, himself included.</p>")),900)}}
  if(box){box.innerHTML=cqHTML();const f=box.querySelector(".cq5-o,.btn.red");if(f&&v!=="quit")try{f.focus({preventScroll:true})}catch(e){}}}
 
 /* ---------- the title page: collapsible sections, a contents strip, grouped help ---------- */
@@ -9784,10 +9784,10 @@ function hsJump(id){const sec=$("#hs-"+id);if(!sec)return;const d=sec.querySelec
 
 /* ---------- secrets: birds, a goose, and the sisters’ ring ---------- */
 EGGS.push(
- ["raven","The raven","Type the bird that croaked the king / beneath her battlements, and watch it wing."],
- ["thickens","Light thickens","Type what the light does when the crow / makes wing to the rooky wood, and so…"],
- ["loon","The cream-faced loon","Call the servant what the tyrant cried: / a cream-faced something, with goose look beside."],
- ["owl","The fatal bellman","Find the bellman where the help is kept; / tap the bird that shrieked while Duncan slept."],
+ ["raven","The raven","Type the bird that croaked the king / beneath her battlements, and watch it wing.","1.5"],
+ ["thickens","Light thickens","Type what the light does when the crow / makes wing to the rooky wood, and so…","3.2"],
+ ["loon","The cream-faced loon","Call the servant what the tyrant cried: / a cream-faced something, with goose look beside.","5.3"],
+ ["owl","The fatal bellman","Find the bellman where the help is kept; / tap the bird that shrieked while Duncan slept.","2.2"],
  ["thrice","Thrice to thine","Ask each sister, first, then second, then third, / and the charm’s wound up at the final word."],
  ["instruments","The instruments of darkness","Fulfil five prophecies, and find / what kind of truth the sisters had in mind."],
  ["glass","Know thyself","Ask the glass which part is thine; / answer all eight, and read the sign."],
@@ -9954,7 +9954,7 @@ function rs6Mark(id,re){const s=rs6Seen();if(s.has(id))return;s.add(id);sj5("lf6
 PRO5[0].push(
  ["A stage, a cast, a crown, a knife: / watch the play, and see it come to life.","res:stage"],
  ["Fear not the words, though old and strange: / read them side by side, and watch them change.","res:item:nofear"],
- ["A poor player struts and frets his hour: / press play, and feel the poet’s power.","res:watch"]);
+ ["A poor player struts and frets his hour: / press play, and feel the poet’s power.","res:watch","","5.5"]);
 PRO5[1].push(
  ["Ten thousand lines? Thou needest few: / the Bitesize cards shall see thee through.","res:item:bb-flash","g"],
  ["Lend thine ear, and hear us speak: / the podcasts wait for those who seek.","res:listen"]);
