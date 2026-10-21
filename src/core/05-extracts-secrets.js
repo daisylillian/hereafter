@@ -74,12 +74,14 @@ const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches||document.
 let eggTimer=null;
 function egg(id,glyph,title,html){
  const f=eggsFound(),isNew=!f.has(id);f.add(id);lsSet("lf-eggs",JSON.stringify([...f]));
- const box=$("#egg");box.innerHTML='<div class="egg-g">'+G(glyph)+'</div><div class="egg-t"><p class="mono">'+(isNew?"Secret found · "+f.size+" of "+EGGS.length:"Found again")+'</p><h3>'+esc(title)+'</h3><div class="egg-x">'+html+'</div></div><button type="button" class="x" data-eggclose aria-label="Close">×</button>';
+ const box=$("#egg");box.innerHTML='<div class="egg-g">'+G(glyph)+'</div><div class="egg-t"><p class="mono">'+(isNew?"Secret found · "+f.size+" of "+EGGS.length:"Found again")+'</p>'+eggFr(id,'<h3>'+esc(title)+'</h3><div class="egg-x">'+html+'</div>')+'</div><button type="button" class="x" data-eggclose aria-label="Close">×</button>';
  box.hidden=false;box.classList.remove("in");void box.offsetWidth;box.classList.add("in");
  clearTimeout(eggTimer);eggTimer=setTimeout(()=>{box.hidden=true},9000);
  if(S.view==="home"&&isNew)renderHome();
  checkAllEggs();
 }
+/* First reading: a secret tied to a scene not read yet (EGGS, 4th field) keeps its name and note under a cover */
+function eggFr(id,h){const e=EGGS.find(e=>e[0]===id);return e&&!frTagOk(e[3])?frCover(h,"This secret belongs to "+e[3]+", which you have not read yet.","egg:"+id):h}
 function spawn(cls,html,n,life,style){if(calm())return;for(let k=0;k<n;k++){const d=document.createElement("div");d.className=cls;d.innerHTML=html;d.setAttribute("aria-hidden","true");const st=style(k);Object.assign(d.style,st);$("#fx").appendChild(d);setTimeout(()=>d.remove(),life)}}
 function porterList(){const f=eggsFound();return '<div class="porter"><p class="lab">The Porter’s list</p><h3>'+f.size+' of '+EGGS.length+' secrets found</h3><p class="porter-intro">‘Knock, knock. Who’s there?’ '+EGGS.length+' secrets are hidden in these pages. Each riddle points to one.</p><ol>'+EGGS.map(e=>'<li class="'+(f.has(e[0])?"got":"")+'"><span class="pl-t">'+(f.has(e[0])?"✓ "+esc(e[1]):"?")+'</span><span class="pl-r">'+(frEggOk(e,f.has(e[0]))?verse(e[2]):"Not read yet")+'</span></li>').join("")+'</ol></div>'}
 

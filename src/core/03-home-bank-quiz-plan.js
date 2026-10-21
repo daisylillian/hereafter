@@ -112,7 +112,9 @@ function newOrder(){const set=sample(EV.map((e,i)=>i),5).sort((a,b)=>a-b);QZ.ord
 function newDoNow(){QZ.dn=shuffle(["who","gap","next","whoami","first"]).map(k=>GEN[k]());QZ.shown=false}
 function verdict(n){if(n===10)return["‘Thou hast it now, King, Cawdor, Glamis, all.’","Banquo, 3.1"];if(n>=7)return["‘I have bought / Golden opinions from all sorts of people.’","Macbeth, 1.7"];if(n>=4)return["‘Screw your courage to the sticking place, / And we’ll not fail.’","Lady Macbeth, 1.7"];return["‘What’s done cannot be undone.’ But a new round can.","after Lady Macbeth, 5.1"]}
 function renderQuiz(){
- $("#quiz-body").innerHTML=gameHead()+'<div id="qz-main" class="qz-main"></div>';
+ const qm='<div id="qz-main" class="qz-main"></div>';
+ /* First reading: the games draw on the whole play, so the game area sits under a cover until the play is read */
+ $("#quiz-body").innerHTML=gameHead()+(frMore()?frCover(qm,"The games draw on the whole play, to the last scene.","games",frReadOn()):qm);
  if(QZ.mode==="round"&&!QZ.qs.length)newRound();
  if(QZ.mode==="order"&&!QZ.ord)newOrder();
  if(QZ.mode==="donow"&&!QZ.dn)newDoNow();
