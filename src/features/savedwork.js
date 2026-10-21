@@ -258,6 +258,9 @@ function swWarn(){const w=$("#sw-warn");if(!w||SWS.warnHidden||!w.hidden)return;
   :'<b>Your work isn’t being saved.</b> This browser isn’t letting Hereafter keep anything, so ticks, notes and scores will be lost when you close the page. Try a normal window (not a private one), or another browser. <button type="button" class="small-btn" data-sw="hide">Hide this</button>';
  w.hidden=false}
 
+/* one plain line beside the places pupils write (My quotations, Plan, Extract practice, Step by step: Write) */
+function swHereNote(){return '<p class="sw-here">Kept on this device only. A shared school computer may not keep it. <button type="button" class="small-btn" data-sw-open>Export a copy</button></p>'}
+
 /* ---------- wiring ---------- */
 HOWTO.push(["Keep your work safe.","Your ticks, notes, saved quotations and scores stay in this browser, at this web address only. <em>Save or move my work</em> (on the title page, and under <em>Settings</em>) saves them all to one file, so you can bring them back here or onto another computer. <button type=\"button\" class=\"small-btn\" data-sw-open>Save or move my work</button>"]);
 {const g=HT5.find(x=>x[0]==="Start here");if(g)g[1].push("Keep your work safe")}
