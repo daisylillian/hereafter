@@ -8,6 +8,7 @@
     "build": "node tools/build.mjs",
     "verify": "node tools/build.mjs --verify",
     "check": "node tools/build.mjs && node tools/check.mjs && node tools/check-journeys.mjs",
+    "check:views": "node tools/build.mjs && node tools/check.mjs",
     "check:savedwork": "node tools/build.mjs && node tools/check-savedwork.mjs",
     "check:journeys": "node tools/build.mjs && node tools/check-journeys.mjs",
     "shots": "node tools/build.mjs && node tools/shots.mjs"
