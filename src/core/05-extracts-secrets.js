@@ -51,7 +51,7 @@ function renderExtract(){
   '<li class="xstep" id="xstep1">'+xStep1HTML(x)+'</li>'+
   '<li class="xstep"><p class="lab">Step 2 · Telescope</p><h3>Connect it to the whole play</h3><p class="xhint">These moments come before and after this extract on the '+esc(T.name)+' thread. Pick at least two to use.</p><div class="xtele"><div><p class="mono">Before the extract</p>'+(pickB.length?pickB.map(mom).join(""):'<p class="plan-warn">Nothing on this thread comes earlier. Your argument can begin here.</p>')+'</div><div><p class="mono">After the extract</p>'+(pickA.length?pickA.map(mom).join(""):'<p class="plan-warn">Nothing on this thread comes later. Ask what the ending does to it.</p>')+'</div></div></li>'+
   '<li class="xstep"><p class="lab">Step 3 · Argument</p><h3>Answer the question in one or two sentences</h3><ul class="frames">'+frames.map(f=>'<li>'+esc(f)+'</li>').join("")+'</ul><label class="sr-only" for="x-thesis">Your argument</label><textarea id="x-thesis" class="xbig" data-xfield="thesis" placeholder="My argument…">'+esc(lsGet(xKey()+"-thesis")||"")+'</textarea></li>'+
-  '<li class="xstep"><p class="lab">Step 4 · Write</p><h3>About 50 minutes in the exam</h3><div class="timer"><span class="t-face" id="t-face">'+fmtTime(X.timer.left)+'</span><button type="button" class="btn red" data-xtimer="go">'+(X.timer.run?"Pause":"Start the clock")+'</button><button type="button" class="btn" data-xtimer="reset">Reset</button></div><label class="sr-only" for="x-essay">Your answer</label><textarea id="x-essay" class="xessay" data-xfield="essay" placeholder="Write your answer here. Start with your argument, not a stock opening.">'+esc(essay)+'</textarea><p class="mono wc" id="x-wc">'+wc+' words</p><div class="checks">'+["The extract","The whole play","The question answered in every paragraph","Short, precise references","Accurate spelling and punctuation (AO4)"].map((c,k)=>'<label><input type="checkbox" id="xc-'+k+'" data-ck="'+xKey()+'-ck'+k+'"'+(lsGet(xKey()+"-ck"+k)==="1"?" checked":"")+'> '+esc(c)+'</label>').join("")+'</div></li>'+
+  '<li class="xstep"><p class="lab">Step 4 · Write</p><h3>About 50 minutes in the exam</h3><div class="timer"><span class="t-face" id="t-face">'+fmtTime(X.timer.left)+'</span><button type="button" class="btn red" data-xtimer="go">'+(X.timer.run?"Pause":"Start the clock")+'</button><button type="button" class="btn" data-xtimer="reset">Reset</button></div><label class="sr-only" for="x-essay">Your answer</label><textarea id="x-essay" class="xessay" data-xfield="essay" placeholder="Write your answer here. Start with your argument, not a stock opening.">'+esc(essay)+'</textarea><p class="mono wc" id="x-wc">'+wc+' words</p>'+swHereNote()+'<div class="checks">'+["The extract","The whole play","The question answered in every paragraph","Short, precise references","Accurate spelling and punctuation (AO4)"].map((c,k)=>'<label><input type="checkbox" id="xc-'+k+'" data-ck="'+xKey()+'-ck'+k+'"'+(lsGet(xKey()+"-ck"+k)==="1"?" checked":"")+'> '+esc(c)+'</label>').join("")+'</div></li>'+
  '</ol>'+aoStrip("How this will be marked");
 }
 function xTick(){if(!X.timer.run)return;X.timer.left=Math.max(0,X.timer.left-1);const f=$("#t-face");if(f){f.textContent=X.timer.left?fmtTime(X.timer.left):"Time";f.classList.toggle("low",X.timer.left<=300)}if(!X.timer.left){X.timer.run=false;clearInterval(X.timer.h);const b=document.querySelector('[data-xtimer="go"]');if(b)b.textContent="Start the clock"}}
@@ -60,12 +60,12 @@ function xTick(){if(!X.timer.run)return;X.timer.left=Math.max(0,X.timer.left-1);
 const EGGS=[
  ["name","The name","Type his name where players dwell, / and bring the playhouse curse as well."],
  ["knock","Knock, knock","Knock three times upon the gate; / the porter wakes, however late."],
- ["dagger","The air-drawn dagger","Reach to clutch the blade in air; / touch it, and it is not there."],
- ["cauldron","Double, double","Touch the pot where visions brew, / and hear the sisters chant for you."],
- ["ghost","The guest at the feast","At the feast an empty chair: / touch it, and a guest is there."],
- ["spot","The damnèd spot","Where the candle burns all night, / rub the stain with all your might."],
- ["birnam","The wood that walks","Type the wood that cannot walk, / and watch it march while tyrants talk."],
- ["crown","The giant’s robe","Tap the crown five times, and see / how loose a stolen crown can be."],
+ ["dagger","The air-drawn dagger","Reach to clutch the blade in air; / touch it, and it is not there.","2.1"],
+ ["cauldron","Double, double","Touch the pot where visions brew, / and hear the sisters chant for you.","4.1"],
+ ["ghost","The guest at the feast","At the feast an empty chair: / touch it, and a guest is there.","3.4"],
+ ["spot","The damnèd spot","Where the candle burns all night, / rub the stain with all your might.","5.1"],
+ ["birnam","The wood that walks","Type the wood that cannot walk, / and watch it march while tyrants talk.","5.4"],
+ ["crown","The giant’s robe","Tap the crown five times, and see / how loose a stolen crown can be.","2.4"],
  ["sleep","Sleep no more","Study past the midnight bell, / and one will bid you sleep, and well."],
  ["hail","All hail","Answer ten and miss not one, / and all shall hail what you have done."]
 ];
@@ -81,7 +81,7 @@ function egg(id,glyph,title,html){
  checkAllEggs();
 }
 function spawn(cls,html,n,life,style){if(calm())return;for(let k=0;k<n;k++){const d=document.createElement("div");d.className=cls;d.innerHTML=html;d.setAttribute("aria-hidden","true");const st=style(k);Object.assign(d.style,st);$("#fx").appendChild(d);setTimeout(()=>d.remove(),life)}}
-function porterList(){const f=eggsFound();return '<div class="porter"><p class="lab">The Porter’s list</p><h3>'+f.size+' of '+EGGS.length+' secrets found</h3><p class="porter-intro">‘Knock, knock. Who’s there?’ '+EGGS.length+' secrets are hidden in these pages. Each riddle points to one.</p><ol>'+EGGS.map(e=>'<li class="'+(f.has(e[0])?"got":"")+'"><span class="pl-t">'+(f.has(e[0])?"✓ "+esc(e[1]):"?")+'</span><span class="pl-r">'+verse(e[2])+'</span></li>').join("")+'</ol></div>'}
+function porterList(){const f=eggsFound();return '<div class="porter"><p class="lab">The Porter’s list</p><h3>'+f.size+' of '+EGGS.length+' secrets found</h3><p class="porter-intro">‘Knock, knock. Who’s there?’ '+EGGS.length+' secrets are hidden in these pages. Each riddle points to one.</p><ol>'+EGGS.map(e=>'<li class="'+(f.has(e[0])?"got":"")+'"><span class="pl-t">'+(f.has(e[0])?"✓ "+esc(e[1]):"?")+'</span><span class="pl-r">'+(frEggOk(e,f.has(e[0]))?verse(e[2]):"Not read yet")+'</span></li>').join("")+'</ol></div>'}
 
 /* the curse: typing the name */
 function curse(){
