@@ -553,7 +553,8 @@ async function j9(page, calm) {
   await page.selectOption("#rd-cue", ""); await settle(page);
   // the next scene
   await to('#rd-text .rl:nth-of-type(20)'); await to(".rd-turn", 10);
-  m = await mk(); const tt = await page.evaluate(() => document.querySelector(".rd-turn").getBoundingClientRect().top);
+  // the marker gives way to whichever comes first: the Next step block (.ns12) or the Next scene buttons
+  m = await mk(); const tt = await page.evaluate(() => (document.querySelector(".ns12") || document.querySelector(".rd-turn")).getBoundingClientRect().top);
   // on a tall window the page ends before the buttons can pass the marker: then it must at least stay clear of them
   ok(tt < m.bottom ? !m.on : m.on && m.bottom <= tt + 1, `at the foot the marker is gone or clear of the Next scene buttons (buttons ${Math.round(tt)}, marker ends ${Math.round(m.bottom)}, ${m.on ? "on" : "off"})`);
   await page.click(".rd-turn .btn.red"); await settle(page);
