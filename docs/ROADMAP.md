@@ -122,7 +122,7 @@
 - **Done when:** a new pupil can find, read, revise or write without help, on a phone too.
 
 ## Phase 6: Teaching repairs (P1) ☐
-- ☑ Every game ends with a short **transfer task** ("Now use what you noticed in one sentence"). Built 21 Oct, on the test link, not yet live: a "Now use it" block under each finished game (`src/features/transfer.js`, `src/styles/24-transfer.css`), one prompt per game, optional, Skip, Copy, nothing saved. Games that never end (Who said it?, Finish the line, Where in the play?, Old words, Insult machine) offer it every fifth answer or third insult.
+- ☑ Every game ends with a short **transfer task** ("Now use what you noticed in one sentence"). Built 21 Oct; live as version 79, 21 Oct: a "Now use it" block under each finished game (`src/features/transfer.js`, `src/styles/24-transfer.css`), one prompt per game, optional, Skip, Copy, nothing saved. Games that never end (Who said it?, Finish the line, Where in the play?, Old words, Insult machine) offer it every fifth answer or third insult.
 - ☐ **Rival readings** at a few scenes (1.2 heroic or troubling; 1.5 authority or insecurity; 3.1 power or fear; 5.5 nihilism or exhaustion), with evidence for each.
 - ☐ **Find evidence against your claim** and **best evidence of three**, in Quotes.
 - ☐ **Interpretation clinic:** repair an over-confident claim ("Lady Macbeth controls Macbeth") with evidence for and against it.
