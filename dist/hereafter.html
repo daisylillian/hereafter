@@ -12124,9 +12124,9 @@ function tr12End(k){
  return null}
 function tr12HTML(k){const t=TR12[k],s=tr12S();
  return '<section class="tr12" aria-labelledby="tr12-h"><h4 id="tr12-h"><span class="tr12-pil" aria-hidden="true">¶</span>Now use it</h4>'+
-  '<p class="tr12-lead">Now use what you noticed in one sentence.</p><p class="tr12-p">'+esc(t[0])+'</p>'+
-  '<label class="sr-only" for="tr12-in">Your sentence (optional)</label><textarea id="tr12-in" data-tr12-in rows="2" placeholder="'+esc(t[1])+'">'+esc(s.txt)+'</textarea>'+
-  '<div class="tr12-row"><button type="button" class="btn" data-tr12="copy">Copy</button><button type="button" class="btn" data-tr12="skip">Skip</button><span class="tr12-note">Optional. Nothing is saved or marked.</span></div></section>'}
+  '<p class="tr12-lead">Now use what you noticed in one sentence.</p><p class="tr12-p" id="tr12-p">'+esc(t[0])+'</p>'+
+  '<label class="sr-only" for="tr12-in">Your sentence (optional)</label><textarea id="tr12-in" data-tr12-in rows="2" aria-describedby="tr12-p" placeholder="'+esc(t[1])+'">'+esc(s.txt)+'</textarea>'+
+  '<div class="tr12-row"><button type="button" class="btn" data-tr12="copy">Copy</button><button type="button" class="btn" data-tr12="skip" aria-label="Skip this task">Skip</button><span class="tr12-note">Optional. Nothing is saved or marked.</span></div></section>'}
 function tr12Sync(){if(typeof S==="undefined"||S.view!=="quiz")return;const m=document.getElementById("qz-main");if(!m)return;
  const k=QZ.mode,s=tr12S(),old=m.querySelector(":scope > .tr12");let tok=TR12[k]?tr12End(k):null;
  if(tok&&s.skip===tok)tok=null;
@@ -12140,7 +12140,7 @@ document.addEventListener("input",ev=>{const t=ev.target;if(t instanceof Element
 document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.target.closest("[data-tr12]");if(!b)return;const s=tr12S(),box=b.closest(".tr12");
  if(b.dataset.tr12==="copy"){const ta=box&&box.querySelector("textarea"),v=(ta?ta.value:s.txt).trim();if(!v){if(ta)ta.focus();return}copyText(v,b);return}
  if(b.dataset.tr12==="skip"){s.skip=box?box.tr12tok:s.tok;s.txt="";const m=document.getElementById("qz-main");if(box)box.remove();
-  const f=m&&m.querySelector(".qz-card .btn.red,.qz-card .btn");if(f)f.focus()}});
+  const f=m&&(m.querySelector(".qz-card .btn.red:not(:disabled)")||m.querySelector(".qz-card .btn:not(:disabled)"));if(f)f.focus();else if(m){m.setAttribute("tabindex","-1");m.focus()}}});
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
