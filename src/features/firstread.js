@@ -61,8 +61,10 @@ function frSisOk(p){if(!frOn())return true;if(!frTagOk(p[3]))return false;
 /* Which character art thou: an option [text, key, giveaway scene?, safe text?] and a result (CQRES: 8th field the giveaway scene, 9th the safe fields by index) */
 function frCqOpt(o){return o[2]&&o[3]&&!frTagOk(o[2])?o[3]:o[0]}
 function frCqRes(R){return R[7]&&R[8]&&!frTagOk(R[7])?R.map((x,i)=>R[8][i]!=null?R[8][i]:x):R}
-/* the Porter's list: a riddle tagged with a scene (4th field) is not shown until that scene is reached, unless the secret is found */
+/* the Porter's list: a riddle tagged with a scene (4th field), and a found secret's name, are not shown until that scene is reached (pass found to let a found secret through) */
 function frEggOk(e,found){return found||frTagOk(e[3])}
+/* the Organiser's own Test me and Test soon open its cover first (for this visit), so they never draw into hidden content */
+function frKnowOpen(){if(!frMore()||fr9S().show.know)return;fr9S().show.know=1;if(document.querySelector("#know-body .fr9-cv"))renderKnow()}
 /* the panel: the toggle, and "I have read up to" while it is on */
 function fr9Sync(){const b=document.querySelector("[data-fr9=toggle]"),w=document.getElementById("fr9-atw"),s=document.getElementById("fr9-at");if(!b||!w||!s)return;
  const on=frOn();b.setAttribute("aria-pressed",on?"true":"false");w.hidden=!on;

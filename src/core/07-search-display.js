@@ -82,7 +82,7 @@ function sGo(a){const [k,v,w]=String(a).split(":");const ds=$("#dlg-search"),shu
  if(k==="tour"){openTour();return}
  if(k==="rand"){top();go(rnd(EV.length),false);return}
  if(k==="next"){const e=nextToRevise();top();go(e?idx(e.id):0,false);return}
- if(k==="readsc"){top();readTo(v,0,w||null);return}
+ if(k==="readsc"){[...document.querySelectorAll("dialog[open]")].forEach(closeDlg);top();readTo(v,0,w||null);return}
  if(k==="qv"){top();QV.mode=v;S.view==="quotes"?renderQuotes():setView("quotes");return}
  if(k==="hunt"){shut();top();QV.mode="word";QV.word=v;QV.scope="play";S.view==="quotes"?renderQuotes():setView("quotes");return}
  if(k==="cx4"){top();cx4SetSub(v);return}

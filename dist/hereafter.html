@@ -5737,7 +5737,7 @@ function egg(id,glyph,title,html){
 /* First reading: a secret tied to a scene not read yet (EGGS, 4th field) keeps its name and note under a cover */
 function eggFr(id,h){const e=EGGS.find(e=>e[0]===id);return e&&!frTagOk(e[3])?frCover(h,"This secret belongs to "+e[3]+", which you have not read yet.","egg:"+id):h}
 function spawn(cls,html,n,life,style){if(calm())return;for(let k=0;k<n;k++){const d=document.createElement("div");d.className=cls;d.innerHTML=html;d.setAttribute("aria-hidden","true");const st=style(k);Object.assign(d.style,st);$("#fx").appendChild(d);setTimeout(()=>d.remove(),life)}}
-function porterList(){const f=eggsFound();return '<div class="porter"><p class="lab">The Porter’s list</p><h3>'+f.size+' of '+EGGS.length+' secrets found</h3><p class="porter-intro">‘Knock, knock. Who’s there?’ '+EGGS.length+' secrets are hidden in these pages. Each riddle points to one.</p><ol>'+EGGS.map(e=>'<li class="'+(f.has(e[0])?"got":"")+'"><span class="pl-t">'+(f.has(e[0])?"✓ "+esc(e[1]):"?")+'</span><span class="pl-r">'+(frEggOk(e,f.has(e[0]))?verse(e[2]):"Not read yet")+'</span></li>').join("")+'</ol></div>'}
+function porterList(){const f=eggsFound();return '<div class="porter"><p class="lab">The Porter’s list</p><h3>'+f.size+' of '+EGGS.length+' secrets found</h3><p class="porter-intro">‘Knock, knock. Who’s there?’ '+EGGS.length+' secrets are hidden in these pages. Each riddle points to one.</p><ol>'+EGGS.map(e=>'<li class="'+(f.has(e[0])?"got":"")+'"><span class="pl-t">'+(f.has(e[0])?(frEggOk(e,false)?"✓ "+esc(e[1]):"✓ Found (from a scene you have not read yet)"):"?")+'</span><span class="pl-r">'+(frEggOk(e,false)?verse(e[2]):"Not read yet")+'</span></li>').join("")+'</ol></div>'}
 
 /* the curse: typing the name */
 function curse(){
@@ -6021,7 +6021,7 @@ function sGo(a){const [k,v,w]=String(a).split(":");const ds=$("#dlg-search"),shu
  if(k==="tour"){openTour();return}
  if(k==="rand"){top();go(rnd(EV.length),false);return}
  if(k==="next"){const e=nextToRevise();top();go(e?idx(e.id):0,false);return}
- if(k==="readsc"){top();readTo(v,0,w||null);return}
+ if(k==="readsc"){[...document.querySelectorAll("dialog[open]")].forEach(closeDlg);top();readTo(v,0,w||null);return}
  if(k==="qv"){top();QV.mode=v;S.view==="quotes"?renderQuotes():setView("quotes");return}
  if(k==="hunt"){shut();top();QV.mode="word";QV.word=v;QV.scope="play";S.view==="quotes"?renderQuotes():setView("quotes");return}
  if(k==="cx4"){top();cx4SetSub(v);return}
@@ -7087,7 +7087,7 @@ document.addEventListener("click",ev=>{const t=ev.target;
  const ke=t.closest("[data-koexp]");if(ke){ev.stopImmediatePropagation();const q=koQ(+ke.dataset.koexp);const xk=koXKey(q.q);if(xk)renderExplode(xk);else explodeOwn(q.q,q.sp+" · "+q.sc);return}
  if(t.closest("[data-korecall]")){ev.stopImmediatePropagation();$("#t-recall").click();if(S.view==="know"){renderKnow();const b=document.querySelector("[data-korecall]");if(b)b.focus({preventScroll:true})}return}
  const cv=t.closest("[data-cover]");if(cv){ev.stopImmediatePropagation();const n=cv.nextElementSibling;if(n)n.hidden=false;cv.remove();return}
- if(t.closest("[data-koquiz]")){ev.stopImmediatePropagation();KON.quiz=koQuizGen();$("#ko-quiz").innerHTML=koQuizHTML();$("#ko-quiz").scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});return}
+ if(t.closest("[data-koquiz]")){ev.stopImmediatePropagation();frKnowOpen();KON.quiz=koQuizGen();$("#ko-quiz").innerHTML=koQuizHTML();$("#ko-quiz").scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});return}
  if(t.closest("[data-koquiz-close]")){ev.stopImmediatePropagation();KON.quiz=null;$("#ko-quiz").innerHTML="";return}
  const ko=t.closest("[data-koopt]");if(ko){ev.stopImmediatePropagation();const Z=KON.quiz,q=Z.qs[Z.k];Z.picked=+ko.dataset.koopt;Z.res[Z.k]=q.opts[Z.picked]===q.ans;$("#ko-quiz").innerHTML=koQuizHTML();return}
  if(t.closest("[data-konext]")){ev.stopImmediatePropagation();KON.quiz.k++;KON.quiz.picked=null;$("#ko-quiz").innerHTML=koQuizHTML();return}
@@ -11834,7 +11834,7 @@ function soonHTML(){if(!KR.soon||KR.soon.y!==YR.get())soonNew();const Z=KR.soon,
    '<p class="s9-soon-in"><label for="s9-soon-in">One line for next time: what will you do first?</label><span class="mono" id="s9-soon-keep">Kept only in this browser</span><input type="text" id="s9-soon-in" maxlength="140" autocomplete="off" aria-describedby="s9-soon-keep" value="'+esc(Z.note)+'"></p>'}
  return '<div class="qz-card s9-soon"><p class="qz-kind">Test soon · about 15 minutes · weakest scenes first</p>'+dots+'<h3 class="cl-title s9-sh" id="s9-soon-h" tabindex="-1">'+(Z.step+1)+'. '+st[0]+' <small>about '+st[1]+' min</small></h3><div class="ls-body">'+body+'</div>'+
   '<div class="q-actions ls-nav"><button type="button" class="btn" data-s9t="prev"'+(Z.step?"":" disabled")+'>← Back</button>'+(Z.step<2?'<button type="button" class="btn red" data-s9t="next">Next: '+SOON_STEPS[Z.step+1][0]+' →</button>':'<button type="button" class="btn red" data-krmode="soon">Back to the organiser</button>')+'</div></div>'}
-function soonStart(){KR.soon=null;KR.mode="soon";KON.quiz=null;setView("know");const q=$("#ko-quiz");if(q)q.innerHTML="";rerenderKR();
+function soonStart(){KR.soon=null;KR.mode="soon";KON.quiz=null;setView("know");frKnowOpen();const q=$("#ko-quiz");if(q)q.innerHTML="";rerenderKR();
  const m=$("#kr-main"),h=$("#s9-soon-h");if(m)m.scrollIntoView({block:"start",behavior:"auto"});if(h)h.focus({preventScroll:true})}
 /* capture phase, before the shared handlers redraw or stop the click: note which Test soon mark was pressed (and which question it sits in), and give a revealed cover focus */
 let SOONCF=null;
@@ -11946,8 +11946,10 @@ function frSisOk(p){if(!frOn())return true;if(!frTagOk(p[3]))return false;
 /* Which character art thou: an option [text, key, giveaway scene?, safe text?] and a result (CQRES: 8th field the giveaway scene, 9th the safe fields by index) */
 function frCqOpt(o){return o[2]&&o[3]&&!frTagOk(o[2])?o[3]:o[0]}
 function frCqRes(R){return R[7]&&R[8]&&!frTagOk(R[7])?R.map((x,i)=>R[8][i]!=null?R[8][i]:x):R}
-/* the Porter's list: a riddle tagged with a scene (4th field) is not shown until that scene is reached, unless the secret is found */
+/* the Porter's list: a riddle tagged with a scene (4th field), and a found secret's name, are not shown until that scene is reached (pass found to let a found secret through) */
 function frEggOk(e,found){return found||frTagOk(e[3])}
+/* the Organiser's own Test me and Test soon open its cover first (for this visit), so they never draw into hidden content */
+function frKnowOpen(){if(!frMore()||fr9S().show.know)return;fr9S().show.know=1;if(document.querySelector("#know-body .fr9-cv"))renderKnow()}
 /* the panel: the toggle, and "I have read up to" while it is on */
 function fr9Sync(){const b=document.querySelector("[data-fr9=toggle]"),w=document.getElementById("fr9-atw"),s=document.getElementById("fr9-at");if(!b||!w||!s)return;
  const on=frOn();b.setAttribute("aria-pressed",on?"true":"false");w.hidden=!on;

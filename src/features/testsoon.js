@@ -33,7 +33,7 @@ function soonHTML(){if(!KR.soon||KR.soon.y!==YR.get())soonNew();const Z=KR.soon,
    '<p class="s9-soon-in"><label for="s9-soon-in">One line for next time: what will you do first?</label><span class="mono" id="s9-soon-keep">Kept only in this browser</span><input type="text" id="s9-soon-in" maxlength="140" autocomplete="off" aria-describedby="s9-soon-keep" value="'+esc(Z.note)+'"></p>'}
  return '<div class="qz-card s9-soon"><p class="qz-kind">Test soon · about 15 minutes · weakest scenes first</p>'+dots+'<h3 class="cl-title s9-sh" id="s9-soon-h" tabindex="-1">'+(Z.step+1)+'. '+st[0]+' <small>about '+st[1]+' min</small></h3><div class="ls-body">'+body+'</div>'+
   '<div class="q-actions ls-nav"><button type="button" class="btn" data-s9t="prev"'+(Z.step?"":" disabled")+'>← Back</button>'+(Z.step<2?'<button type="button" class="btn red" data-s9t="next">Next: '+SOON_STEPS[Z.step+1][0]+' →</button>':'<button type="button" class="btn red" data-krmode="soon">Back to the organiser</button>')+'</div></div>'}
-function soonStart(){KR.soon=null;KR.mode="soon";KON.quiz=null;setView("know");const q=$("#ko-quiz");if(q)q.innerHTML="";rerenderKR();
+function soonStart(){KR.soon=null;KR.mode="soon";KON.quiz=null;setView("know");frKnowOpen();const q=$("#ko-quiz");if(q)q.innerHTML="";rerenderKR();
  const m=$("#kr-main"),h=$("#s9-soon-h");if(m)m.scrollIntoView({block:"start",behavior:"auto"});if(h)h.focus({preventScroll:true})}
 /* capture phase, before the shared handlers redraw or stop the click: note which Test soon mark was pressed (and which question it sits in), and give a revealed cover focus */
 let SOONCF=null;
