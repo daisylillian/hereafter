@@ -1797,6 +1797,11 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .dg-ask{font-family:var(--f-display);font-size:1.5rem;margin-top:4px}
 .dg-ask b{font-weight:400;color:var(--blood)}
 .dg-def{color:var(--ink-2);font-size:.95rem}
+.dg-eff-q{display:block;margin:6px 0 6px;font-weight:600}
+.dg-eff{display:block;width:100%;min-height:58px;resize:vertical;font:inherit;font-size:.95rem;background:var(--paper-2);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
+.dg-opt{font-size:.84rem;color:var(--ink-2);font-style:italic}
+.dg-mine{padding:6px 10px;border:1px dashed var(--ink-3)}
+.bq-clk{margin:4px 0 10px}
 .dg-line{margin-top:18px;font-family:var(--f-display);font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.6}
 .dg-w{font:inherit;padding:0 .08em;border-bottom:2px dotted var(--rule);border-radius:2px}
 .dg-w:not([disabled]):hover{background:var(--blood-wash);border-bottom-color:var(--blood)}
@@ -3390,6 +3395,15 @@ ol.s7mini{padding:12px 16px 12px 36px}
 :root[data-calm="1"] .w8fosolved{animation:none}
 .w8fomsg{min-height:1.6em;margin-top:10px;font-family:var(--f-display);font-style:italic;font-size:1.1rem;color:var(--blood);text-align:center}
 .w8forow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.w8fodef{margin-top:8px}
+.w8fodef label{display:block;margin-bottom:6px;font-weight:600}
+.w8fodef textarea{display:block;width:100%;min-height:58px;resize:vertical;font:inherit;font-size:.95rem;background:var(--paper-2);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
+.w8foalt{margin-top:12px;padding:10px 12px;border:1px dashed var(--ink-3)}
+.w8foalt ul{list-style:none;margin:6px 0;padding:0}
+.w8foalt li{margin:0 0 6px;padding-left:10px;border-left:2px solid var(--blood)}
+.w8foalt li b{display:block;font-family:var(--f-display)}
+.w8foalt li span{font-size:.92rem;color:var(--ink-2)}
+.w8fonote{margin:4px 0 0;font-size:.88rem;font-style:italic;color:var(--ink-2)}
 .w8forow .spacer{flex:1}
 .w8forow .btn[disabled]{opacity:.4;cursor:default}
 .w8forow .btn[disabled]:hover{background:none;color:inherit}
@@ -6020,8 +6034,8 @@ function bodiesHTML(){
 function bzNew(){const kinds=["who","gap","act","whoami","first"];GM.bz.q=GEN[kinds[rnd(kinds.length)]]()}
 function renderBlitz(){
  const m=$("#qz-main"),B=GM.bz;
- if(!B.run&&B.n===0){m.innerHTML='<div class="qz-card blitz"><p class="qz-kind">Against the clock</p><p class="qz-big">60<small>s</small></p><p class="be-sub">As many as you can in sixty seconds. No second chances. Your best: '+(+lsGet("lf-bz")||0)+'</p><div class="q-actions"><button type="button" class="btn red" data-bz-go>Start</button></div></div>';return}
- if(!B.run){const best=Math.max(B.score,+lsGet("lf-bz")||0);lsSet("lf-bz",best);m.innerHTML='<div class="qz-card blitz"><p class="qz-kind">Time!</p><p class="qz-big">'+B.score+'<small>/'+B.n+'</small></p><p class="be-sub">Your best: '+best+' correct in a minute.</p><div class="q-actions"><button type="button" class="btn red" data-bz-go>Go again</button></div></div>';return}
+ if(!B.run&&B.n===0){m.innerHTML='<div class="qz-card blitz"><p class="qz-kind">Against the clock</p><p class="qz-big">60<small>s</small></p><p class="be-sub">As many as you can in sixty seconds. No second chances. Your best: '+(+lsGet("lf-bz")||0)+'</p><div class="q-actions"><button type="button" class="btn red" data-bz-go>Start the clock</button><button type="button" class="btn red" data-qz-mode="round" data-restart>Ten questions, no clock</button></div></div>';return}
+ if(!B.run){const best=Math.max(B.score,+lsGet("lf-bz")||0);lsSet("lf-bz",best);m.innerHTML='<div class="qz-card blitz"><p class="qz-kind">Time!</p><p class="qz-big">'+B.score+'<small>/'+B.n+'</small></p><p class="be-sub">Your best: '+best+' correct in a minute.</p><div class="q-actions"><button type="button" class="btn red" data-bz-go>Go again</button><button type="button" class="btn red" data-qz-mode="round" data-restart>Ten questions, no clock</button></div></div>';return}
  const q=B.q;m.innerHTML='<div class="qz-card blitz '+B.flash+'"><div class="bz-top"><span class="bz-clock'+(B.left<=10?" low":"")+'" id="bz-clock">'+B.left+'</span><span class="mono">Score '+B.score+' · '+B.n+' answered</span></div><div class="bz-bar"><i style="width:'+(B.left/60*100)+'%"></i></div><p class="qz-kind">'+esc(q.kind)+'</p>'+(q.quote?'<blockquote class="qz-quote">'+q.quote+'</blockquote>':"")+'<p class="qz-ask">'+esc(q.ask)+'</p>'+optsHTML(q,null,"bz")+'</div>';
 }
 function bzTick(){const B=GM.bz;if(!B.run)return;B.left--;if(B.left<=0){B.run=false;clearInterval(B.h);if(S.view==="quiz"&&QZ.mode==="blitz")renderBlitz();return}const c=$("#bz-clock");if(c){c.textContent=B.left;c.classList.toggle("low",B.left<=10);const bar=document.querySelector(".bz-bar i");if(bar)bar.style.width=(B.left/60*100)+"%"}}
@@ -8905,7 +8919,11 @@ function renderDiag(){const m=$("#qz-main");if(!G3.dg||G3.dg.lv!==g3Lv("diagnose
  const def=DEF[it[1].toLowerCase()]||"";
  m.innerHTML='<div class="qz-card dg">'+top+'<div class="dg-rx"><p class="mono">Case '+(D.k+1)+' of '+D.items.length+' · '+it[4]+'</p><p class="dg-ask">Find the <b>'+esc(it[1].toLowerCase())+'</b>.</p>'+(def?'<p class="dg-def">'+esc(def)+'</p>':"")+'</div>'+
  '<p class="dg-line" aria-label="Tap the word that shows it">'+words+'</p>'+
- (done?'<div class="qz-fb '+(D.hit!=null?"good":"bad")+'"><p class="mono">'+(D.hit!=null?(D.wrong.length?"Found it, second time":"Diagnosed at once"):"Here it is")+'</p><p>'+esc(it[3])+'</p><div class="q-actions"><button type="button" class="btn red" data-g3="dg-next">'+(D.k===D.items.length-1?"Close the casebook":"Next patient")+' →</button><button type="button" class="btn" data-g3read="'+it[4]+'|'+esc(it[0].split(" / ")[0])+'">See it in the play</button></div></div>':
+ (done?'<div class="qz-fb '+(D.hit!=null?"good":"bad")+'"><p class="mono">'+(D.hit!=null?(D.wrong.length?"Found it, second time":"Diagnosed at once"):"Here it is")+'</p>'+
+  (D.why?(D.eff&&D.eff.trim()?'<p class="dg-mine"><b>You said:</b> '+esc(D.eff)+'</p>':'')+'<p><b>The doctor’s note:</b> '+esc(it[3])+'</p>':
+   '<label class="dg-eff-q" for="dg-eff">Now the effect: what do the exact words '+it[2].map(x=>'‘'+esc(x)+'’').join(" or ")+' make us see or feel here? One sentence.</label><textarea id="dg-eff" class="dg-eff" data-dg-eff rows="2" placeholder="The word ‘…’ suggests … because …">'+esc(D.eff||"")+'</textarea>'+
+   '<div class="q-actions"><button type="button" class="btn red" data-g3="dg-why">Compare with the doctor’s note</button><span class="dg-opt">Optional. Nothing is saved.</span></div>')+
+  '<div class="q-actions"><button type="button" class="btn'+(D.why?' red':'')+'" data-g3="dg-next">'+(D.k===D.items.length-1?"Close the casebook":"Next patient")+' →</button><button type="button" class="btn" data-g3read="'+it[4]+'|'+esc(it[0].split(" / ")[0])+'">See it in the play</button></div></div>':
   (D.wrong.length?'<p class="xhint">Not that one. One more try.</p>':'<p class="xhint">Tap the word (or one of the words) doing the work.</p>'))+'</div>'}
 function dgTap(i){const D=G3.dg,it=D.items[D.k];if(D.hit!=null||D.wrong.length>=2)return;const w=it[0].replace(/ \/ /g," ").split(" ")[i];
  if(it[2].map(dgN).includes(dgN(w))){D.hit=i;D.score+=D.wrong.length?1:2;g3Hit("diagnose",!D.wrong.length)}else{D.wrong.push(i);if(D.wrong.length>=2)g3Hit("diagnose",false)}renderDiag()}
@@ -8963,7 +8981,7 @@ function loOn(){const L=G3.lo;if(L.hp<=0){L.over="won";if(L.hearts===3)setTimeou
 /* ---------- 6 · The banquet (seat each quotation at its theme) ---------- */
 function bqNew(){const lv=g3Lv("banquet"),ths=sample(TR.theme,4),guests=[];
  ths.forEach(t=>sample(t.steps.filter(s=>!/^\[/.test(s.q)),2).forEach(s=>guests.push({q:s.q,e:s.e,home:t.id})));
- G3.bq={lv,ths:ths.map(t=>t.id),guests:shuffle(guests),k:0,score:0,picked:null,res:null,seated:{},left:[0,0,15,9][lv],h:null}}
+ G3.bq={lv,ths:ths.map(t=>t.id),guests:shuffle(guests),k:0,score:0,picked:null,res:null,seated:{},left:G3.bqOff?0:[0,0,15,9][lv],h:null}}
 function bqTimer(){const B=G3.bq;clearInterval(B.h);if(!B.left||B.k>=B.guests.length)return;B.t=B.t>0&&B.t<=B.left?B.t:B.left;B.h=setInterval(()=>{if(S.view!=="quiz"||QZ.mode!=="banquet"||G3.bq!==B||B.picked!=null){clearInterval(B.h);if(B.picked==null)B.h0=0;return}B.t--;const c=$("#bq-clock");if(c){c.textContent=B.t;c.classList.toggle("low",B.t<=3)}if(B.t<=0){clearInterval(B.h);bqSeat(null)}},1000)}
 function renderBanquet(){const m=$("#qz-main");if(!G3.bq||G3.bq.lv!==g3Lv("banquet"))bqNew();const B=G3.bq;if(B.k>=B.guests.length&&!B.saved){B.saved=1;B.nb=g3Best("lf3-banquet-best-"+B.lv,B.score)}const tn=id=>TR.theme.find(t=>t.id===id).name;
  const top=g3Top("banquet","The banquet · ‘You know your own degrees, sit down’",true,'<span class="g3-chip">Best <b>'+(+lsGet("lf3-banquet-best-"+B.lv)||0)+'</b></span>');
@@ -8971,7 +8989,8 @@ function renderBanquet(){const m=$("#qz-main");if(!G3.bq||G3.bq.lv!==g3Lv("banqu
  if(B.k>=B.guests.length){const nb=B.nb;
   m.innerHTML='<div class="qz-card bq">'+top+hall+'<p class="qz-big">'+B.score+'<small>/'+B.guests.length*2+'</small></p><blockquote class="qz-verdict">'+(B.score>=14?"‘Now good digestion wait on appetite, / And health on both.’":"‘You have displaced the mirth, broke the good meeting / With most admired disorder.’")+'</blockquote><p class="be-sub">'+(nb?"A new best for this level. ":"")+'Two points whenever a quotation sits at a table it genuinely fits. Many quotations fit more than one theme.</p><div class="q-actions"><button type="button" class="btn red" data-g3="bq-new">Another feast</button></div></div>';return}
  const gst=B.guests[B.k],e=byId(gst.e),p=B.picked;
- m.innerHTML='<div class="qz-card bq">'+top+hall+'<div class="bq-door"><div class="bq-who">'+G("ghostchair")+'</div><div><p class="mono">At the door · guest '+(B.k+1)+' of '+B.guests.length+(B.left&&p==null?' · <span class="bq-clock" id="bq-clock">'+(B.t||B.left)+'</span>s before the ghost takes the seat':"")+'</p><blockquote class="qz-quote">‘'+verse(gst.q)+'’</blockquote><p class="mono" style="color:var(--ink-3)">'+e.sc+' · '+esc(e.title)+'</p></div></div>'+
+ const clk=B.lv>1&&B.k<B.guests.length?'<div class="seg g3-lv bq-clk" role="group" aria-label="Clock"><button type="button" data-g3="bq-clock:1" aria-pressed="'+!G3.bqOff+'">'+[0,0,15,9][B.lv]+'-second clock</button><button type="button" data-g3="bq-clock:0" aria-pressed="'+!!G3.bqOff+'">No clock</button></div>':"";
+ m.innerHTML='<div class="qz-card bq">'+top+clk+hall+'<div class="bq-door"><div class="bq-who">'+G("ghostchair")+'</div><div><p class="mono">At the door · guest '+(B.k+1)+' of '+B.guests.length+(B.left&&p==null?' · <span class="bq-clock" id="bq-clock">'+(B.t||B.left)+'</span>s before the ghost takes the seat':"")+'</p><blockquote class="qz-quote">‘'+verse(gst.q)+'’</blockquote><p class="mono" style="color:var(--ink-3)">'+e.sc+' · '+esc(e.title)+'</p></div></div>'+
  (p!=null?'<div class="qz-fb '+(B.res.pts?"good":"bad")+'"><p class="mono">'+(B.res.pts===2?(B.res.alt?"A good seat":"Seated"):B.res.pick?"Wrong table":"The ghost took the seat")+' · +'+B.res.pts+'</p><p>'+(B.res.pts===2?(B.res.alt?"It fits "+esc(tn(B.res.pick).toLowerCase())+". It is also on the "+esc(tn(gst.home).toLowerCase())+" thread: one quotation can serve more than one argument.":"It belongs on the "+esc(tn(gst.home).toLowerCase())+" thread."):"It fits "+esc(tn(gst.home).toLowerCase())+" better.")+' '+(TR.theme.find(t=>t.id===gst.home).steps.find(s=>s.q===gst.q)||{}).n+'</p><div class="q-actions"><button type="button" class="btn red" data-g3="bq-next">'+(B.k===B.guests.length-1?"End the feast":"Next guest")+' →</button><button type="button" class="btn" data-trace="theme:'+gst.home+'">Trace '+esc(tn(gst.home).toLowerCase())+' →</button></div></div>':'<p class="xhint">Tap the table where this quotation belongs.</p>')+'</div>';
  if(p==null&&B.left&&!B.h0){B.h0=1;bqTimer()}}
 function bqSeat(id){const B=G3.bq;if(B.picked!=null)return;clearInterval(B.h);const g=B.guests[B.k],e=byId(g.e);B.picked=id||"";
@@ -9005,11 +9024,13 @@ document.addEventListener("click",ev=>{const t=ev.target;let el;
  if(!(el=t.closest("[data-g3]")))return;ev.stopImmediatePropagation();const [a,v]=el.dataset.g3.split(":");
  if(a==="eq-new"){eqNew();g3Re()}else if(a==="eq-stake"){G3.eq.stake=+v;g3Re()}else if(a==="eq-tf")eqAnswer(+v);else if(a==="eq-next"){G3.eq.k++;G3.eq.picked=null;G3.eq.stake=0;g3Re()}
  else if(a==="pr-new"){prNew();g3Re()}else if(a==="pr-flip"){const y=window.scrollY;prFlip(+v);window.scrollTo({top:y})}
- else if(a==="dg-new"){dgNew();g3Re()}else if(a==="dg-tap"){const y=window.scrollY;dgTap(+v);window.scrollTo({top:y})}else if(a==="dg-next"){const D=G3.dg;D.k++;D.wrong=[];D.hit=null;g3Re()}
+ else if(a==="dg-new"){dgNew();g3Re()}else if(a==="dg-tap"){const y=window.scrollY;dgTap(+v);window.scrollTo({top:y})}else if(a==="dg-next"){const D=G3.dg;D.k++;D.wrong=[];D.hit=null;D.why=false;D.eff="";g3Re()}else if(a==="dg-why"){G3.dg.why=true;g3Re();const n=document.querySelector(".dg .qz-fb");if(n){n.setAttribute("tabindex","-1");try{n.focus({preventScroll:true})}catch(e){}}}
  else if(a==="ml-new"){mlNew();g3Re()}else if(a==="ml-pick")mlPick(+v);else if(a==="ml-bank"){const M=G3.ml;M.bank+=M.pot;M.pot=0;M.run=0;M.k++;M.q=mlQ();M.picked=null;g3Re()}else if(a==="ml-next"){const M=G3.ml;M.k++;M.q=mlQ();M.picked=null;g3Re()}else if(a==="ml-end"){const M=G3.ml;M.bank+=M.pot;M.pot=0;M.over=true;g3Re()}
  else if(a==="lo-new"){loNew();g3Re()}else if(a==="lo-tier"){const L=G3.lo;L.tier=+v;L.q=loQ(+v);L.picked=null;g3Re()}else if(a==="lo-ans")loAns(+v);else if(a==="lo-on")loOn();
- else if(a==="bq-new"){if(G3.bq)clearInterval(G3.bq.h);bqNew();g3Re()}else if(a==="bq-seat")bqSeat(v);else if(a==="bq-next"){const B=G3.bq;B.k++;B.picked=null;B.res=null;B.h0=0;B.t=B.left;g3Re()}
+ else if(a==="bq-new"){if(G3.bq)clearInterval(G3.bq.h);bqNew();g3Re()}else if(a==="bq-seat")bqSeat(v);else if(a==="bq-clock"){const B=G3.bq;G3.bqOff=v==="0";if(B){clearInterval(B.h);B.left=G3.bqOff?0:[0,0,15,9][B.lv];B.t=B.left;B.h0=0}g3Re()}else if(a==="bq-next"){const B=G3.bq;B.k++;B.picked=null;B.res=null;B.h0=0;B.t=B.left;g3Re()}
 },true);
+
+document.addEventListener("input",ev=>{const t=ev.target;if(t instanceof Element&&t.hasAttribute("data-dg-eff")&&G3.dg)G3.dg.eff=t.value});
 
 /* ================= STAGE 3 · TEACHING BANK ================= */
 /* For every scene: dn = Do Now recall [question, answer, chars?, themes?], pl = plenary [prompt, chars?, themes?],
@@ -11329,7 +11350,7 @@ function w8fr(h){return frMore()?frCover(h,"The Workshop’s essays and examples
 function w8setTool(t,scroll){if(w8y9()&&W8Y9.includes(t))t="fix";W8.tool=t;lsSet("lf8-tool",t);if(S.view==="workshop"){renderW8();setHash(true);if(scroll){const m=document.querySelector(".w8main");if(m){const top=m.getBoundingClientRect().top+scrollY-($(".bar")?$(".bar").offsetHeight:0)-12;scrollTo({top,behavior:calm()?"auto":"smooth"})}}}else{scrollTo({top:0});setView("workshop")}}
 
 /* ================= HIDDEN FOURS ================= */
-function w8foLoad(i){const P=W8FOURS[i];W8.fo={i,items:shuffle(P.g.flatMap((g,gi)=>g[2].map(t=>({t,gi})))),sel:[],solved:[],mist:0,tried:[],msg:"",over:false}}
+function w8foLoad(i){const P=W8FOURS[i];W8.fo={i,items:shuffle(P.g.flatMap((g,gi)=>g[2].map(t=>({t,gi})))),sel:[],solved:[],mist:0,tried:[],msg:"",over:false,last:null,def:false,why:"",alt:[]}}
 function renderFours(){const m=$("#qz-main");if(!m)return;if(!W8.fo)w8foLoad(0);const F=W8.fo,P=W8FOURS[F.i],left=4-F.mist;
  const order=F.over?F.solved.concat([0,1,2,3].filter(g=>!F.solved.includes(g))):F.solved;
  let h='<div class="qz-card w8fo"><div class="wg-top"><p class="qz-kind">Hidden fours · '+esc(P.n)+'</p><span class="mono">Puzzle '+(F.i+1)+' of '+W8FOURS.length+'</span></div>'+
@@ -11338,6 +11359,10 @@ function renderFours(){const m=$("#qz-main");if(!m)return;if(!W8.fo)w8foLoad(0);
   '<div class="w8fogrid">'+order.map(gi=>{const g=P.g[gi];return '<div class="w8fosolved l'+(gi+1)+(F.solved.includes(gi)?"":" shown")+(F.fresh===gi||(!F.solved.includes(gi)&&F.fresh==="all")?" fresh":"")+'"><b>'+esc(g[0])+'</b><span>'+g[2].map(esc).join(" · ")+'</span><em>'+esc(g[1])+'</em></div>'}).join("")+
   (F.over?'':F.items.filter(x=>!F.solved.includes(x.gi)).map(x=>'<button type="button" class="w8tile" data-w8tile="'+esc(x.t)+'" aria-pressed="'+F.sel.includes(x.t)+'">'+esc(x.t)+'</button>').join(""))+'</div>';
  h+='<div class="w8fomsg" role="status" aria-live="polite">'+(F.msg?esc(F.msg):"")+'</div>';
+ /* a defended alternative: after a wrong four, the pupil may say what links them; a reason of three words or more is accepted and the mistake is given back */
+ if(!F.over&&F.last)h+=F.def?'<div class="w8fodef"><label for="w8fowhy">What links <b>'+F.last.map(esc).join(" · ")+'</b>? Say it in a sentence.</label><textarea id="w8fowhy" data-w8fowhy rows="2" placeholder="These four all …">'+esc(F.why)+'</textarea><div class="w8forow"><button type="button" class="btn red" data-w8fo="accept">Accept my group</button><button type="button" class="btn" data-w8fo="nodef">Never mind</button></div></div>'
+  :'<div class="w8forow"><button type="button" class="btn" data-w8fo="defend">I can defend this four</button></div>';
+ if(F.alt.length)h+='<div class="w8foalt"><p class="mono">Your defended groups</p><ul>'+F.alt.map(a=>'<li><b>'+a.t.map(esc).join(" · ")+'</b><span>'+esc(a.why)+'</span></li>').join("")+'</ul><p class="w8fonote">Accepted: a link you can defend from the play is a good answer too. The puzzle’s own four groups are still there to find.</p></div>';
  if(!F.over)h+='<div class="w8forow"><span class="w8mist" aria-label="'+left+' mistakes left">Mistakes left '+'<i class="on"></i>'.repeat(left)+'<i></i>'.repeat(F.mist)+'</span><span class="spacer"></span><button type="button" class="btn" data-w8fo="shuffle">Shuffle</button><button type="button" class="btn" data-w8fo="clear"'+(F.sel.length?'':' disabled')+'>Deselect</button><button type="button" class="btn red" data-w8fo="submit"'+(F.sel.length===4?'':' disabled')+'>Submit</button></div>';
  else h+='<div class="w8forow"><p class="w8foend">'+(F.solved.length===4?(F.mist===0?"Perfect: no mistakes. ":"Solved, with "+F.mist+" mistake"+(F.mist===1?"":"s")+". "):"Out of mistakes. Here are the four groups. ")+'Read the notes: they explain each link.</p><span class="spacer"></span><button type="button" class="btn" data-w8foi="'+F.i+'">Play again</button>'+(F.i<W8FOURS.length-1?'<button type="button" class="btn red" data-w8foi="'+(F.i+1)+'">Next puzzle →</button>':'')+'</div>';
  m.innerHTML=h+'</div>';F.fresh=null}
@@ -11345,7 +11370,7 @@ function w8foSubmit(){const F=W8.fo,P=W8FOURS[F.i];if(F.sel.length!==4)return;co
  if(F.tried.includes(key)){F.msg="You have tried those four already.";return renderFours()}F.tried.push(key);
  const gis=F.sel.map(t=>F.items.find(x=>x.t===t).gi),cnt={};gis.forEach(g=>cnt[g]=(cnt[g]||0)+1);const best=Math.max(...Object.values(cnt));
  if(best===4){F.solved.push(gis[0]);F.sel=[];F.fresh=gis[0];F.msg="Yes: "+P.g[gis[0]][0]+".";if(F.solved.length===4){F.over=true;lsSet("lf8-fours-"+F.i,String(F.mist))}}
- else{F.mist++;F.msg=best===3?"One away…":"Not a group.";if(F.mist>=4){F.over=true;F.sel=[];F.msg="Out of mistakes.";F.fresh="all";if(lsGet("lf8-fours-"+F.i)==null)lsSet("lf8-fours-"+F.i,"x")}}
+ else{F.mist++;F.last=F.sel.slice();F.def=false;F.why="";F.msg=best===3?"One away…":"Not a group.";if(F.mist>=4){F.over=true;F.sel=[];F.msg="Out of mistakes.";F.fresh="all";if(lsGet("lf8-fours-"+F.i)==null)lsSet("lf8-fours-"+F.i,"x")}}
  renderFours()}
 
 /* ================= GUESS WHO? ================= */
@@ -11410,8 +11435,12 @@ window.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;let 
  if((el=t.closest("[data-w8vrev]"))){stop();W8.vc.rev[+el.dataset.w8vrev]=true;const k=+el.dataset.w8vrev;w8re("w8voc");const a=document.querySelector('.view:not([hidden]) [data-w8vk="'+k+'"]');if(a)a.classList.add("lit");return}
  /* hidden fours */
  if((el=t.closest("[data-w8foi]"))){stop();w8foLoad(+el.dataset.w8foi);renderFours();return}
- if((el=t.closest("[data-w8tile]"))){stop();const F=W8.fo,x=el.dataset.w8tile;F.msg="";if(F.sel.includes(x))F.sel=F.sel.filter(s=>s!==x);else if(F.sel.length<4)F.sel.push(x);renderFours();return}
- if((el=t.closest("[data-w8fo]"))){stop();const F=W8.fo,a=el.dataset.w8fo;F.msg="";if(a==="shuffle")F.items=shuffle(F.items);else if(a==="clear")F.sel=[];else if(a==="submit")return w8foSubmit();renderFours();return}
+ if((el=t.closest("[data-w8tile]"))){stop();const F=W8.fo,x=el.dataset.w8tile;F.msg="";if(!F.def)F.last=null;if(F.sel.includes(x))F.sel=F.sel.filter(s=>s!==x);else if(F.sel.length<4)F.sel.push(x);renderFours();return}
+ if((el=t.closest("[data-w8fo]"))){stop();const F=W8.fo,a=el.dataset.w8fo;F.msg="";if(a==="shuffle")F.items=shuffle(F.items);else if(a==="clear"){F.sel=[];if(!F.def)F.last=null}else if(a==="submit"){F.last=null;F.def=false;return w8foSubmit()}
+  else if(a==="defend"){F.def=true;renderFours();const ta=document.getElementById("w8fowhy");if(ta)ta.focus();return}else if(a==="nodef"){F.def=false;F.last=null}
+  else if(a==="accept"){if(!F.last)return;if(F.why.trim().split(/\s+/).filter(Boolean).length<3){F.msg="Say what links them in a few words first.";renderFours();const ta=document.getElementById("w8fowhy");if(ta)ta.focus();return}
+   F.alt.push({t:F.last,why:F.why.trim()});F.mist=Math.max(0,F.mist-1);F.last=null;F.def=false;F.why="";F.sel=[];F.msg="Accepted as your own group, and the mistake is given back."}
+  renderFours();return}
  /* guess who */
  if((el=t.closest("[data-w8gwm]"))){stop();w8gwNew(el.dataset.w8gwm);renderGuess();return}
  if((el=t.closest("[data-w8gwq]"))){stop();const Gw=W8.gw,q=el.dataset.w8gwq;Gw.asked.push([q,w8gwYes(Gw.secret,q)]);Gw.msg="";renderGuess();return}
@@ -11425,7 +11454,7 @@ window.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;let 
  if((el=t.closest("[data-w8gwy]"))){stop();const Gw=W8.gw;Gw.over=true;if(el.dataset.w8gwy==="1")Gw.found=true;else{Gw.cand=[];Gw.final="none"}renderGuess();return}
  if((el=t.closest("[data-w8gwmine]"))){stop();W8.gw.check=el.dataset.w8gwmine;renderGuess();return}
 },true);
-document.addEventListener("input",ev=>{const t=ev.target;if(t.matches&&t.matches("[data-w8vq]"))w8vFilter(t.value);else if(t.matches&&t.matches("[data-w8fixta]"))lsSet("lf8-fixta-"+t.dataset.w8fixta,t.value)});
+document.addEventListener("input",ev=>{const t=ev.target;if(t.matches&&t.matches("[data-w8fowhy]")&&W8.fo){W8.fo.why=t.value;return}if(t.matches&&t.matches("[data-w8vq]"))w8vFilter(t.value);else if(t.matches&&t.matches("[data-w8fixta]"))lsSet("lf8-fixta-"+t.dataset.w8fixta,t.value)});
 
 /* ================= WIRING ================= */
 GAME_MODES.push(["fours","Hidden fours"],["guess","Guess who?"]);
