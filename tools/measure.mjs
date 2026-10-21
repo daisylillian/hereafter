@@ -31,7 +31,7 @@ for (const w of widths) {
   await page.goto(url);
   await page.waitForTimeout(600);
   if (size || present) {
-    await page.evaluate(([s, p]) => { const h = document.documentElement; if (s) h.dataset.size = s; if (p) h.setAttribute("data-present", ""); }, [size, present]);
+    await page.evaluate(([s, p]) => { const h = document.documentElement; if (s === "m") delete h.dataset.size; else if (s) h.dataset.size = s; if (p) h.setAttribute("data-present", ""); }, [size, present]);
     await page.waitForTimeout(200);
   }
   const out = await page.evaluate((sels) => sels.map((s) => {
