@@ -220,8 +220,8 @@ setView=function(v){const before=S.view;const r=_setView9.apply(this,arguments);
  const pv=document.createElement("details");pv.className="s9-priv";
  pv.innerHTML='<summary>Your privacy</summary>'+
   '<p><b>No accounts.</b> You never sign in, and Hereafter never asks for your name or email address.</p>'+
-  '<p><b>Your work stays in this browser.</b> Ticks, notes, drafts, scores and saved quotations are kept on this device, in this browser, until you clear them or export a copy. Nobody else can see them, not even your teacher. A shared computer may not keep them, so export a copy if they matter.</p>'+
-  '<p><b>Nothing you write is sent anywhere.</b> Hereafter has no adverts and no tracking of its own. It does reach outside the page in three small ways: it loads its fonts from Google Fonts; the links in Resources open other websites; and in some browsers ‘Hear it’ uses an online voice. Like any website, the site that hosts this page can see that the page was visited.</p>';
+  '<p><b>Your work stays in this browser.</b> Ticks, notes, drafts, scores and saved quotations are kept on this device, in this browser, until you or the browser clear them. Nobody else can see them unless they use this browser on this device. A shared computer may not keep them, so export a copy if they matter.</p>'+
+  '<p><b>Nothing you write is sent anywhere.</b> Hereafter has no adverts and no tracking of its own. It does reach outside the page in three small ways: it loads its fonts from Google Fonts; the links in Resources and the school crest open other websites; and in some browsers the read-aloud buttons use an online voice. Like any website, the site that hosts this page can see that the page was visited.</p>';
  f.append(pv)})();
 
 EGGS.push(

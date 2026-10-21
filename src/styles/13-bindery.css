@@ -284,7 +284,7 @@
 @media (max-width:820px){.colophon.s9-col{grid-template-columns:1fr;justify-items:center;text-align:center}.s9-school{justify-content:center}}
 @media print{
   .bar{background:none!important;color:#000}
-  .s9-ribbon,.s9-binding,.s9-qs,.s9-mb,.s9-menu{display:none!important}
+  .s9-ribbon,.s9-binding,.s9-qs,.s9-mb,.s9-menu,.s9-priv{display:none!important}
   .title-page.s9{grid-template-columns:1fr;box-shadow:none}
 }
 

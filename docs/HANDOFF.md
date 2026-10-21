@@ -12,6 +12,14 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
+## 21 Oct 2026: a privacy note in the footer (Phase 3; built, not yet live, version number set at go-live)
+
+- **Where.** `src/stages/stage9.js`, in the colophon IIFE: a folded `<details class="s9-priv">` "Your privacy" after the school crest, so it sits at the foot of every view. Styles in `src/styles/13-bindery.css` (full-width grid row, 44px summary with a red +/−, hidden in print).
+- **What it says.** No accounts, and no name or email asked for; saved work stays in this browser until you or the browser clear it, and a shared computer may not keep it, so export a copy; nothing written is sent anywhere, no adverts or tracking of its own; the three ways the page reaches outside (Google Fonts, links in Resources and the school crest, an online read-aloud voice in some browsers); the host can see that the page was visited. Checked against `src/`: there is no fetch, XHR, beacon, form, iframe or embed. **If the page ever loads anything else from outside, or sends anything, update this note.**
+- **Checks.** J9's "at the foot" check now measures the Next step block (`.ns12`) when there is one, as the marker itself does; the taller footer had exposed the mismatch. 54 of 54 journeys.
+
+---
+
 ## 21 Oct 2026: First reading on the title page and the Context tab (Phase 5; version 77, published live 21 Oct 2026 after Daisy's go-ahead)
 
 - **Title page.** While `frMore()`: the lede stops at 1.3 ("Read on to see where that word leads. This is a map of the whole journey.") instead of quoting 5.5; Who's who goes through `frPersonae()` (src/features/firstread.js). A `PERSONAE` entry may carry a 4th field (the scene that gives it away) and a 5th (the safe line shown until then; `null` leaves the part out, as for Banquo's Ghost before 3.4). Tagged: Macbeth 2.4, Duncan 2.2, Malcolm 1.4, Donalbain 2.3, Fleance 3.3, Macduff 5.9, Lady Macduff and Their son 4.2, Siward 3.6, Young Siward 5.7, the Apparitions 4.1, Captain/Old Man 2.4, Doctor/Gentlewoman 5.1, the Murderers 4.2. A tag that is not a scene id is ignored. The parts count uses the same list. The Context cards' scene links use `frEvTitle`. The line of the day (`dlLine`, stage5.js) picks only from scenes reached. The Freytag pyramid in Five acts (stage9.js) is covered ("frey").
