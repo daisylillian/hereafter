@@ -29,6 +29,14 @@ Two features, built as two commits, `49d6b3a` (next step) and `ebc2c1e` (content
 - **Known limit.** A pupil who lands mid-scene (through search, Find or a saved quotation) does not pass the note. That fits "shown only when asked for". No per-scene link is offered: a link on some scenes would itself hint that something hard happens there.
 - **Checks.** `tools/check.mjs` checks every Remember quotation and its speaker against `PLAY`, that each quoted phrase occurs by that scene, and the content-note wording rules. Journeys J19 and J20 are in `tools/check-journeys.mjs`. `npm run check:savedwork` has section 11d for `lf9-cn`. Journeys are now 54 of 54.
 
+## 21 Oct 2026: 44px scene grids on phones (Phase 5; version 76, published live 21 Oct 2026 after Daisy's go-ahead)
+CSS only, in the phone block (`max-width:640px`) of `src/styles/21-legible.css`. Laptop sizes are unchanged. Nothing is stored; no new keys.
+- **Play reader scene numbers** (`.rd-sc`, the grid above the text) are 44×44 on phones (34px before). The act rows already wrap, and the reading-amount bar (`.rd-sc i`) scales with the button.
+- **People > On stage** cells (`.pres-act .cell`) are 44×44 on phones (30px before), with labels at .72rem; each act's row now wraps, so later cells start under the act numeral.
+- **New tool: `tools/measure.mjs`.** Reports the size of matching elements and whether the page scrolls sideways, at chosen widths, text size and Present, with an optional screenshot. Example: `node tools/measure.mjs --hash read-1.1 --sel .rd-sc --widths 1280,390,360`. Use it rather than writing a new measuring script.
+- **Measured:** 44px at 390px and 360px, also at Text size XL with Present at 360px; no sideways scroll. Screenshots: `/mnt/project-files/screenshots/scene-grid-tap-sizes/`.
+- **Still left as they are:** `.node > span` inside the 30×40 `.node`, `.w8fopick` (34px, Workshop), the art and the ribbon.
+
 ## 19 Oct 2026: No sideways scroll at 360px on phones, bigger tap targets (Phase 5; version 75, published live 20 Oct 2026 after Daisy's go-ahead)
 Phone fixes in `src/styles/21-legible.css`, checked at 360px and 320px at the largest text sizes (Text size XL and Present). Nothing is stored; no new keys.
 - **No sideways scroll at the largest sizes.** The masthead motto, the title-page catalogue heading and stat, People names (sized to their box), reader tools and selects (they wrap), the Context grid, quotation-page headings, the Word hunt table, the Organiser top bar (it wraps at large sizes), the colophon and the `.s7two` grids, and the phone spine label.
