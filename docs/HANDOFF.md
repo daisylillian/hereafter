@@ -75,6 +75,8 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 | `src/styles/24-transfer.css` | Styles for the "Now use it" transfer block under finished games |
 | `src/styles/25-rivals.css` | Styles for the Rival readings block in the Read view |
 | `src/styles/26-evidence.css` | Styles for the Weigh the evidence block under the Quotation bank |
+| `src/styles/27-clinic.css` | Styles for the Interpretation clinic block under Weigh the evidence |
+| `src/styles/28-revise.css` | Styles for the Draft, revise, compare block in Plan |
 | `src/styles/21-legible.css` | Bigger labels and tap targets on phones (loads last) |
 | `src/markup/02-header.html` | Masthead and tabs |
 | `src/markup/03-views.html` | `<main>` and the view containers |
@@ -119,6 +121,8 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 | `src/features/transfer.js` | "Now use it" transfer task under finished games: `tr12End(mode)` reads each game's state, a MutationObserver on `#quiz-body` adds or removes the block; prompts in `TR12`; nothing saved |
 | `src/features/rivals.js` | Rival readings at 1.2, 1.5, 3.1 and 5.5: data in `RR12` (question, two readings, four evidence lines tagged `a`/`b` with a note); wraps `renderRead` and inserts the block before `.ns12`; state per scene for this visit only (`rr12S`), nothing saved; `tools/check.mjs` checks each line is an exact quotation of its scene |
 | `src/features/evidence.js` | Weigh the evidence (Quotes, bank mode; live as version 80): Find evidence against (`EV12A`: claim, three lines with one tagged against, notes, a fairer claim) and Best evidence of three (`EV12B`: claim, three lines, suggested order `r`, reasons `w`); wraps `renderQuotes` and appends the block to `#quotes-body`; First reading offers only items whose scenes are reached; state for this visit only (`ev12S`), nothing saved; `tools/check.mjs` checks the quotations |
+| `src/features/clinic.js` | Interpretation clinic (Quotes, bank mode, after `.ev12`; built 21 Oct, not yet live): data in `CL12` (claim with the over-confident words in `[brackets]`, lines for `f` and against `a`, three repaired versions `o` with notes, the fairest `b`, the moves `m`); tap the words → evidence both ways → pick the fairest version → suggested repair, own version, Copy. Wraps `renderQuotes`; First reading offers only claims whose scenes are reached; state `cl12S()`, nothing saved; `tools/check.mjs` checks the lines |
+| `src/features/revise.js` | Draft, revise, compare (Plan, after `.plan-grid`; built 21 Oct, not yet live): draft → one task from `RV12T` (picked by a pattern check of the draft: quotation, word-level zoom, hedge, link, else sharpen the opening; "A different task" cycles) → draft and revision side by side with a word diff (`rv12Diff`). Wraps `renderPlanOut`; state per question (`rv12S`, key `P.e:P.f`) for this visit only, nothing saved |
 | `src/features/savedwork.js` | Saved work: export, import, merge, undo, dialogue, warning; joined before `init.js` |
 | `src/init.js` | INIT: start-up, routing, the IIFE's closing `})();` |
 
@@ -147,7 +151,7 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 ---
 
 ## Earlier stages (3–6), in brief
-- Stage 3 (`lf3-`): games, including The Equivocator, Double double, Diagnose the line, More or less?, Lay on Macduff and The Banquet. Stage 3 CSS is at the end of the main `<style>`; Stage 4–8 CSS is at the end of the small crest `<style>` before `<a class="skip">`.
+- Stage 3 (`lf3-`): games, including The Equivocator, Double double, Diagnose the line, More or less?, Lay on Macduff and The Banquet. Diagnose the line asks for the effect of the exact words (`G3.dg.why`, `.eff`, memory only) before the note; the Banquet's timed levels have a No clock choice (`G3.bqOff`, memory only); Against the clock (`core/06`) offers "Ten questions, no clock" beside Start. Hidden fours (`stage8.js`) lets a pupil defend a wrong four in a sentence (`W8.fo.last/def/why/alt`): accepted, listed, and the mistake given back; nothing saved. (Built 21 Oct, not yet live.) Stage 3 CSS is at the end of the main `<style>`; Stage 4–8 CSS is at the end of the small crest `<style>` before `<a class="skip">`.
 - Stage 4 (`lf4-`): Context (`CX4`).
 - Stage 5 (`lf5-`): the quotation explosions. A window capture listener overrides an older document capture listener on `[data-mine-exp]`.
 - Stage 6 (`lf6-`): Resources (`RS6`), from Daisy's Resources.md (2 Oct).
