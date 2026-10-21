@@ -12,11 +12,13 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
-## 21 Oct 2026: "Kept in this browser" note (Phase 3, U09; version 78, live 21 Oct 2026)
-- A shared helper `swHereNote()` (`src/features/savedwork.js`) returns one plain line, "Kept in this browser only. A shared school computer may not keep it.", with an **Export a copy** button (`data-sw-open`, so it opens Save or move my work). Styled by `.sw-here` in `src/styles/14-savedwork.css` (muted ink, 44px button at 640px and below).
-- Shown once per view: My quotations (`src/core/11-arcs-mine-events.js`; only with at least one saved quotation, and the near-full or full warning takes its place so there is never a second Export button), Plan under the thesis box (`src/core/03-home-bank-quiz-plan.js`), Extract practice under the essay box (`src/core/05-extracts-secrets.js`), and the Step by step Write page after "Your turn: build a paragraph" (`src/stages/stage7.js`, outside the part that re-renders). The `#workshop` view (stage8) has no note yet.
-- The note is hidden in print. The empty My quotations line now says "They stay in this browser." to match.
-- No change to saving, import or storage keys.
+## 21 Oct 2026: a privacy note in the footer (Phase 3; part of version 78, published live 21 Oct 2026 after Daisy's go-ahead)
+
+- **Where.** `src/stages/stage9.js`, in the colophon IIFE: a folded `<details class="s9-priv">` "Your privacy" after the school crest, so it sits at the foot of every view. Styles in `src/styles/13-bindery.css` (full-width grid row, 44px summary with a red +/−, hidden in print).
+- **What it says.** No accounts, and no name or email asked for; saved work stays in this browser until you or the browser clear it, and a shared computer may not keep it, so export a copy; nothing written is sent anywhere, no adverts or tracking of its own; the three ways the page reaches outside (Google Fonts, links in Resources and the school crest, an online read-aloud voice in some browsers); the host can see that the page was visited. Checked against `src/`: there is no fetch, XHR, beacon, form, iframe or embed. **If the page ever loads anything else from outside, or sends anything, update this note.**
+- **Checks.** J9's "at the foot" check now measures the Next step block (`.ns12`) when there is one, as the marker itself does; the taller footer had exposed the mismatch. 54 of 54 journeys.
+
+---
 
 ## 21 Oct 2026: First reading on the title page and the Context tab (Phase 5; version 77, published live 21 Oct 2026 after Daisy's go-ahead)
 
