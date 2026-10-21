@@ -10,6 +10,8 @@ How the code works and where things live. What changed in each version is in the
 
 **Status:** Hereafter has been trialled with a class (an independent Year 11 cover lesson, mixed attainment, projected grades 4–8). It works well, and the next round is improvement, not a rebuild. It will move to the school website; until then the artifact link is its home. The department, the head of department and the senior team have received it well. The HoD has asked for *An Inspector Calls* and poetry editions.
 
+Current live version: 78 (see the README Versions table); v78 added the privacy note, the "Kept in this browser" note and First reading for the title-page games.
+
 ---
 
 ## Map of the pieces
