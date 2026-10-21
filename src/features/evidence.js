@@ -23,7 +23,7 @@ const EV12A=[
  {c:"Banquo never gives the witches’ promises a second thought.",
   l:[["The instruments of darkness tell us truths","1.3",0,"He warns Macbeth that the witches may trick them, which supports the claim at first."],
    ["May they not be my oracles as well / And set me up in hope?","3.1",1,"Alone, he wonders whether the prophecy for his sons will come true too. He is thinking about it, and hoping."],
-   ["In the great hand of God I stand","2.3",0,"He puts his trust in God in public, which fits the claim, though he says nothing here of what he suspects."]],
+   ["In the great hand of God I stand","2.3",0,"He puts his trust in God in public, which fits the claim, though he does not say whom he suspects."]],
   f:"Banquo distrusts the witches out loud, but in private he hopes their promise to him will come true."},
  {c:"By the end of the play Macbeth feels nothing at all.",
   l:[["I have almost forgot the taste of fears.","5.5",0,"He says himself that fear no longer touches him: this supports the claim."],

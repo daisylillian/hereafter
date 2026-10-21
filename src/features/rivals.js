@@ -50,7 +50,7 @@ function rr12HTML(id){const d=RR12[id];if(!d)return"";const t=rr12St(id),done=rr
   '<p class="rr12-lead">Two ways to read this scene. Each is a reading, not a fact: weigh it against the lines.</p>'+
   '<p class="rr12-q">'+esc(d.q)+'</p><div class="rr12-cols">'+col("a")+col("b")+'</div>'+
   (left.length?'<div class="rr12-try"><p class="rr12-try-h" id="rr12-try-h">Try first: which reading does each line support best?</p><ul class="rr12-pool" aria-labelledby="rr12-try-h">'+
-   left.map(i=>'<li><q class="rr12-qt">'+esc(d.ev[i][0])+'</q><span class="rr12-btns"><button type="button" class="btn" data-rr12="a" data-rr12-i="'+i+'">'+esc(d.a[0])+'</button><button type="button" class="btn" data-rr12="b" data-rr12-i="'+i+'">'+esc(d.b[0])+'</button></span></li>').join("")+
+   left.map(i=>'<li><q class="rr12-qt" id="rr12-l'+i+'">'+esc(d.ev[i][0])+'</q><span class="rr12-btns"><button type="button" class="btn" data-rr12="a" data-rr12-i="'+i+'" aria-describedby="rr12-l'+i+'">'+esc(d.a[0])+'</button><button type="button" class="btn" data-rr12="b" data-rr12-i="'+i+'" aria-describedby="rr12-l'+i+'">'+esc(d.b[0])+'</button></span></li>').join("")+
    '</ul><div class="rr12-row"><button type="button" class="btn" data-rr12="show">Just show me</button></div></div>':'')+
   (done?'<div class="rr12-end">'+(t.shown?'':'<p class="rr12-score">You placed '+right+' of '+n+' lines where most readers would.</p>')+
    '<label class="rr12-try-h" for="rr12-in">Which reading do you find more convincing? Say why in one sentence, using a line.</label>'+
