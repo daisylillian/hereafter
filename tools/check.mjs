@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -62,6 +62,8 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   for (const [sc, d] of Object.entries(T.RR12 || {})) d.ev.forEach((e, i) => items.push(["Rival readings " + sc + " #" + (i + 1), e[0], sc]));
   // Weigh the evidence (src/features/evidence.js): every line of both tasks, in its scene
   [["Evidence against", T.EV12A], ["Best evidence of three", T.EV12B]].forEach(([nm, L]) => (L || []).forEach((d, n) => d.l.forEach((x, i) => items.push([nm + " " + (n + 1) + " #" + (i + 1), x[0], x[1]]))));
+  // Interpretation clinic (src/features/clinic.js): every line for and against each claim, in its scene
+  (T.CL12 || []).forEach((d, n) => d.f.concat(d.a).forEach((x, i) => items.push(["Interpretation clinic " + (n + 1) + " #" + (i + 1), x[0], x[1]])));
   let bad = 0, wrongScene = 0, noScene = 0;
   console.log("Quotations: checking " + items.length);
   for (const [where, q, sc] of items) {
@@ -139,6 +141,12 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
       d.l.forEach(x => { if (!exactText[x[1]]) fail(`${nm} ${n + 1}: ${x[1]} is not a scene in the play`); else if (!exactText[x[1]].includes(x[0])) fail(`${nm} ${n + 1}: not an exact quotation of ${x[1]} — “${x[0]}”`); });
       if (d.r) { if (d.l.length !== 3 || [...d.r].sort().join() !== "0,1,2" || (d.w || []).length !== 3) fail(`${nm} ${n + 1}: needs three lines, a full ranking and a reason for each`); }
       else if (d.l.filter(x => x[2]).length !== 1) fail(`${nm} ${n + 1}: needs exactly one line against the claim`); }));
+    // Interpretation clinic: each line an exact quotation of its scene; evidence both ways; three versions, the fairest one named; at least one over-confident word
+    (T.CL12 || []).forEach((d, n) => { const nm = "Interpretation clinic " + (n + 1);
+      d.f.concat(d.a).forEach(x => { if (!exactText[x[1]]) fail(`${nm}: ${x[1]} is not a scene in the play`); else if (!exactText[x[1]].includes(x[0])) fail(`${nm}: not an exact quotation of ${x[1]} — “${x[0]}”`); });
+      if (!d.f.length || !d.a.length) fail(`${nm}: needs evidence for and against`);
+      if ((d.o || []).length !== 3 || !d.o[d.b] || !(d.m || []).length) fail(`${nm}: needs three versions, the fairest one named, and what makes it fairer`);
+      if (!/\[[^\]]+\]/.test(d.c)) fail(`${nm}: the claim marks no over-confident words`); });
     // Content notes (src/content/07-content-notes.js): the kind of content only, never a name, a place, a scene number or an outcome
     const CN = T.CN12 || {}, names = [...new Set(Object.values(T.SPNAME).map(n => n.replace(/^(The|A) /, "").toLowerCase()))], places = ["fife", "inverness", "dunsinane", "birnam", "scotland", "england", "forres", "scone"];
     for (const sc of Object.keys(CN)) { const t = CN[sc];
