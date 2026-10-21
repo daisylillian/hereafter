@@ -215,7 +215,14 @@ setView=function(v){const before=S.view;const r=_setView9.apply(this,arguments);
 (function(){const f=document.querySelector("footer.colophon");if(!f)return;const crest=f.querySelector(".col-crest"),p=f.querySelector("p");
  f.classList.add("s9-col");f.innerHTML='<div class="s9-finis"><p class="s9-fin">Finis.</p><button type="button" class="s9-dev" data-s9dev aria-label="The printer’s device: a crowned dagger bound with a red thread">'+A9.deviceSVG()+'</button><p class="s9-motto">What’s done, cannot be undone</p></div>'+
  '<p class="s9-colo">Here endeth <i>Hereafter</i>, a companion to <i>The Tragedie of Macbeth</i>.</p>';
- const sc=document.createElement("div");sc.className="s9-school";if(crest)sc.append(crest);if(p)sc.append(p);f.append(sc)})();
+ const sc=document.createElement("div");sc.className="s9-school";if(crest)sc.append(crest);if(p)sc.append(p);f.append(sc);
+ /* a short privacy note for pupils, parents and staff: folded, at the foot of every page */
+ const pv=document.createElement("details");pv.className="s9-priv";
+ pv.innerHTML='<summary>Your privacy</summary>'+
+  '<p><b>No accounts.</b> You never sign in, and Hereafter never asks for your name or email address.</p>'+
+  '<p><b>Your work stays in this browser.</b> Ticks, notes, drafts, scores and saved quotations are kept on this device, in this browser, until you clear them or export a copy. Nobody else can see them, not even your teacher. A shared computer may not keep them, so export a copy if they matter.</p>'+
+  '<p><b>Nothing you write is sent anywhere.</b> Hereafter has no adverts and no tracking of its own. It does reach outside the page in three small ways: it loads its fonts from Google Fonts; the links in Resources open other websites; and in some browsers ‘Hear it’ uses an online voice. Like any website, the site that hosts this page can see that the page was visited.</p>';
+ f.append(pv)})();
 
 EGGS.push(
  ["eye","Eye of newt","On the title leaf a cauldron stares: / meet its eye, if anyone dares."],
