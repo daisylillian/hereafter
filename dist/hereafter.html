@@ -1797,6 +1797,11 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .dg-ask{font-family:var(--f-display);font-size:1.5rem;margin-top:4px}
 .dg-ask b{font-weight:400;color:var(--blood)}
 .dg-def{color:var(--ink-2);font-size:.95rem}
+.dg-eff-q{display:block;margin:6px 0 6px;font-weight:600}
+.dg-eff{display:block;width:100%;min-height:58px;resize:vertical;font:inherit;font-size:.95rem;background:var(--paper-2);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
+.dg-opt{font-size:.84rem;color:var(--ink-2);font-style:italic}
+.dg-mine{padding:6px 10px;border:1px dashed var(--ink-3)}
+.bq-clk{margin:4px 0 10px}
 .dg-line{margin-top:18px;font-family:var(--f-display);font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.6}
 .dg-w{font:inherit;padding:0 .08em;border-bottom:2px dotted var(--rule);border-radius:2px}
 .dg-w:not([disabled]):hover{background:var(--blood-wash);border-bottom-color:var(--blood)}
@@ -3390,6 +3395,15 @@ ol.s7mini{padding:12px 16px 12px 36px}
 :root[data-calm="1"] .w8fosolved{animation:none}
 .w8fomsg{min-height:1.6em;margin-top:10px;font-family:var(--f-display);font-style:italic;font-size:1.1rem;color:var(--blood);text-align:center}
 .w8forow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.w8fodef{margin-top:8px}
+.w8fodef label{display:block;margin-bottom:6px;font-weight:600}
+.w8fodef textarea{display:block;width:100%;min-height:58px;resize:vertical;font:inherit;font-size:.95rem;background:var(--paper-2);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
+.w8foalt{margin-top:12px;padding:10px 12px;border:1px dashed var(--ink-3)}
+.w8foalt ul{list-style:none;margin:6px 0;padding:0}
+.w8foalt li{margin:0 0 6px;padding-left:10px;border-left:2px solid var(--blood)}
+.w8foalt li b{display:block;font-family:var(--f-display)}
+.w8foalt li span{font-size:.92rem;color:var(--ink-2)}
+.w8fonote{margin:4px 0 0;font-size:.88rem;font-style:italic;color:var(--ink-2)}
 .w8forow .spacer{flex:1}
 .w8forow .btn[disabled]{opacity:.4;cursor:default}
 .w8forow .btn[disabled]:hover{background:none;color:inherit}
@@ -4168,6 +4182,84 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 @media (prefers-reduced-motion:reduce){.ev12 *{transition:none;animation:none}}
 :root[data-calm="1"] .ev12 *{transition:none;animation:none}
 @media print{.ev12{display:none!important}}
+/* Interpretation clinic: repair an over-confident claim, under Weigh the evidence in the Quotation bank (src/features/clinic.js) */
+.cl12{margin:22px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.cl12 h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.cl12 h4:focus,.cl12 [tabindex="-1"]:focus{outline:none}
+.cl12-pil{color:var(--blood);margin-right:6px;font-family:var(--f-display);font-size:1rem;letter-spacing:0}
+.cl12-lead{margin:0 0 12px;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
+.cl12-card{min-width:0;margin:0 0 12px;padding:12px 14px;background:var(--leaf);border:1px solid var(--rule);border-top:2px solid var(--ink)}
+.cl12-step{margin:0 0 8px;font-family:var(--f-display);font-size:1.15rem;font-weight:600;color:var(--ink)}
+.cl12-tag{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.cl12-claim{margin:0 0 6px;font-family:var(--f-display);font-size:1.12rem;line-height:1.9;overflow-wrap:anywhere}
+.cl12-w{display:inline-block;min-height:36px;padding:3px 5px;margin:0 -1px;font:inherit;line-height:1.3;color:var(--ink);background:transparent;border:1px dashed transparent;border-bottom-color:var(--ink-3);border-radius:2px;cursor:pointer}
+.cl12-w:hover{border-color:var(--ink-3)}
+.cl12-w[aria-pressed="true"]{border:1.5px solid var(--blood);color:var(--blood);background:var(--paper-2)}
+.cl12-over{background:transparent;color:var(--blood);font-weight:600;text-decoration:underline;text-decoration-color:var(--blood);text-underline-offset:3px}
+.cl12-try{display:block;margin:10px 0 8px;font-weight:600}
+.cl12-ev{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.cl12-ev>div{min-width:0}
+.cl12-lab{margin:6px 0 6px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.cl12-lab-a{color:var(--blood)}
+.cl12-notes,.cl12-opts{list-style:none;margin:0;padding:0}
+.cl12-notes li{margin:0 0 10px;padding-left:10px;border-left:2px solid var(--rule)}
+.cl12-against li,.cl12-vers li.cl12-best{border-left-color:var(--blood)}
+.cl12-qt{display:block;font-family:var(--f-display);font-style:italic;font-size:1.02rem;overflow-wrap:anywhere}
+.cl12-qt::before{content:"‘"}.cl12-qt::after{content:"’"}
+.cl12-sc{display:block;font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3);margin-top:2px}
+.cl12-why{display:block;font-size:.9rem;color:var(--ink-2);margin-top:2px}
+.cl12-k{display:block;font-family:var(--f-mono);font-size:.72rem;color:var(--ink-2);margin-bottom:2px}
+.cl12-best .cl12-k{color:var(--blood)}
+.cl12-v{display:block;font-family:var(--f-display);font-size:1.02rem;overflow-wrap:anywhere}
+.cl12-opts li{margin:0 0 6px}
+.cl12-opt{display:block;width:100%;min-height:44px;text-align:left;padding:8px 10px;background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:2px;font:inherit;font-family:var(--f-display);cursor:pointer}
+.cl12-opt:hover{border-color:var(--ink)}
+.cl12-fb{margin:0 0 8px;font-family:var(--f-display);font-style:italic;color:var(--blood)}
+.cl12-fb.ok{color:var(--ink-2)}
+.cl12-fair{margin:0 0 6px;padding:8px 10px;border:1px dashed var(--ink-3);font-family:var(--f-display);font-size:1.02rem;overflow-wrap:anywhere}
+.cl12-moves{margin:0 0 6px;padding-left:1.2em;font-size:.92rem;color:var(--ink-2)}
+.cl12-moves li{margin:0 0 4px}
+.cl12 textarea{display:block;width:100%;min-height:70px;resize:vertical;font:inherit;font-size:.95rem;background:var(--paper-2);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
+.cl12-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.cl12-note{margin:0;font-size:.84rem;color:var(--ink-2);font-style:italic}
+.cl12-count{margin:4px 0 0;font-family:var(--f-mono);font-size:.7rem;color:var(--ink-3)}
+@media (max-width:860px){.cl12-ev{grid-template-columns:1fr}}
+@media (max-width:640px){.cl12{padding:12px}.cl12 .btn{min-height:44px}.cl12-card{padding:10px}.cl12-w{min-height:40px}}
+@media (prefers-reduced-motion:reduce){.cl12 *{transition:none;animation:none}}
+:root[data-calm="1"] .cl12 *{transition:none;animation:none}
+@media print{.cl12{display:none!important}}
+/* Draft, revise, compare: one paragraph, one revision task, then both side by side, under the Plan grid (src/features/revise.js) */
+.rv12{margin:24px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.rv12 h3{margin:0 0 6px;font-family:var(--f-display);font-size:1.3rem;font-weight:600;color:var(--ink)}
+.rv12 h3:focus,.rv12 [tabindex="-1"]:focus{outline:none}
+.rv12-pil{color:var(--blood);margin-right:8px}
+.rv12-lead{margin:0 0 10px;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
+.rv12-steps{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:0 0 12px;padding:0;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.rv12-steps [aria-current]{color:var(--blood);font-weight:700}
+.rv12-lab{display:block;margin:8px 0 6px;font-weight:600}
+.rv12 textarea{display:block;width:100%;min-height:140px;resize:vertical;font:inherit;font-size:.98rem;line-height:1.5;background:var(--leaf);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:10px 12px}
+.rv12-tag{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.rv12-task{padding:12px 14px;background:var(--leaf);border:1px solid var(--rule);border-top:2px solid var(--blood)}
+.rv12-task p{margin:0 0 8px}
+.rv12-tn{font-family:var(--f-display);font-size:1.2rem;font-weight:600;color:var(--blood)}
+.rv12-eg{padding:8px 10px;border:1px dashed var(--ink-3);font-family:var(--f-display);overflow-wrap:anywhere}
+.rv12-why{font-size:.88rem;font-style:italic;color:var(--ink-2)}
+.rv12-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.rv12-col{min-width:0;padding:12px 14px;background:var(--leaf);border:1px solid var(--rule);border-top:2px solid var(--ink)}
+.rv12-new{border-top-color:var(--blood)}
+.rv12-txt{margin:0;line-height:1.6;overflow-wrap:anywhere;white-space:normal}
+.rv12-txt ins{text-decoration:underline;text-decoration-color:var(--blood);text-decoration-thickness:2px;text-underline-offset:3px;color:var(--ink);background:transparent}
+.rv12-txt del{color:var(--ink-3);text-decoration-color:var(--ink-3)}
+.rv12-sum{margin:10px 0 0;font-size:.9rem;color:var(--ink-2)}
+.rv12-check{margin:10px 0 0;padding:8px 10px;border:1px dashed var(--ink-3)}
+.rv12-msg{margin:8px 0 0;font-family:var(--f-display);font-style:italic;color:var(--blood)}
+.rv12-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.rv12-note{font-size:.84rem;color:var(--ink-2);font-style:italic}
+@media (max-width:760px){.rv12-two{grid-template-columns:1fr}}
+@media (max-width:640px){.rv12{padding:12px}.rv12 .btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.rv12 *{transition:none;animation:none}}
+:root[data-calm="1"] .rv12 *{transition:none;animation:none}
+@media print{.rv12{display:none!important}}
 /* bigger labels and tap targets on phones; loads last, after the scene index. The all-width rules come first so the phone sizes below win at equal specificity. */
 .lrow .links button,#clear-trace,.linkish{min-height:24px}
 .rs6-b,.rs6-kind,.rs6-acc .mono,.step .sc-no small{font-size:.64rem}
@@ -5974,8 +6066,8 @@ function bodiesHTML(){
 function bzNew(){const kinds=["who","gap","act","whoami","first"];GM.bz.q=GEN[kinds[rnd(kinds.length)]]()}
 function renderBlitz(){
  const m=$("#qz-main"),B=GM.bz;
- if(!B.run&&B.n===0){m.innerHTML='<div class="qz-card blitz"><p class="qz-kind">Against the clock</p><p class="qz-big">60<small>s</small></p><p class="be-sub">As many as you can in sixty seconds. No second chances. Your best: '+(+lsGet("lf-bz")||0)+'</p><div class="q-actions"><button type="button" class="btn red" data-bz-go>Start</button></div></div>';return}
- if(!B.run){const best=Math.max(B.score,+lsGet("lf-bz")||0);lsSet("lf-bz",best);m.innerHTML='<div class="qz-card blitz"><p class="qz-kind">Time!</p><p class="qz-big">'+B.score+'<small>/'+B.n+'</small></p><p class="be-sub">Your best: '+best+' correct in a minute.</p><div class="q-actions"><button type="button" class="btn red" data-bz-go>Go again</button></div></div>';return}
+ if(!B.run&&B.n===0){m.innerHTML='<div class="qz-card blitz"><p class="qz-kind">Against the clock</p><p class="qz-big">60<small>s</small></p><p class="be-sub">As many as you can in sixty seconds. No second chances. Your best: '+(+lsGet("lf-bz")||0)+'</p><div class="q-actions"><button type="button" class="btn red" data-bz-go>Start the clock</button><button type="button" class="btn red" data-qz-mode="round" data-restart>Ten questions, no clock</button></div></div>';return}
+ if(!B.run){const best=Math.max(B.score,+lsGet("lf-bz")||0);lsSet("lf-bz",best);m.innerHTML='<div class="qz-card blitz"><p class="qz-kind">Time!</p><p class="qz-big">'+B.score+'<small>/'+B.n+'</small></p><p class="be-sub">Your best: '+best+' correct in a minute.</p><div class="q-actions"><button type="button" class="btn red" data-bz-go>Go again</button><button type="button" class="btn red" data-qz-mode="round" data-restart>Ten questions, no clock</button></div></div>';return}
  const q=B.q;m.innerHTML='<div class="qz-card blitz '+B.flash+'"><div class="bz-top"><span class="bz-clock'+(B.left<=10?" low":"")+'" id="bz-clock">'+B.left+'</span><span class="mono">Score '+B.score+' · '+B.n+' answered</span></div><div class="bz-bar"><i style="width:'+(B.left/60*100)+'%"></i></div><p class="qz-kind">'+esc(q.kind)+'</p>'+(q.quote?'<blockquote class="qz-quote">'+q.quote+'</blockquote>':"")+'<p class="qz-ask">'+esc(q.ask)+'</p>'+optsHTML(q,null,"bz")+'</div>';
 }
 function bzTick(){const B=GM.bz;if(!B.run)return;B.left--;if(B.left<=0){B.run=false;clearInterval(B.h);if(S.view==="quiz"&&QZ.mode==="blitz")renderBlitz();return}const c=$("#bz-clock");if(c){c.textContent=B.left;c.classList.toggle("low",B.left<=10);const bar=document.querySelector(".bz-bar i");if(bar)bar.style.width=(B.left/60*100)+"%"}}
@@ -8859,7 +8951,11 @@ function renderDiag(){const m=$("#qz-main");if(!G3.dg||G3.dg.lv!==g3Lv("diagnose
  const def=DEF[it[1].toLowerCase()]||"";
  m.innerHTML='<div class="qz-card dg">'+top+'<div class="dg-rx"><p class="mono">Case '+(D.k+1)+' of '+D.items.length+' · '+it[4]+'</p><p class="dg-ask">Find the <b>'+esc(it[1].toLowerCase())+'</b>.</p>'+(def?'<p class="dg-def">'+esc(def)+'</p>':"")+'</div>'+
  '<p class="dg-line" aria-label="Tap the word that shows it">'+words+'</p>'+
- (done?'<div class="qz-fb '+(D.hit!=null?"good":"bad")+'"><p class="mono">'+(D.hit!=null?(D.wrong.length?"Found it, second time":"Diagnosed at once"):"Here it is")+'</p><p>'+esc(it[3])+'</p><div class="q-actions"><button type="button" class="btn red" data-g3="dg-next">'+(D.k===D.items.length-1?"Close the casebook":"Next patient")+' →</button><button type="button" class="btn" data-g3read="'+it[4]+'|'+esc(it[0].split(" / ")[0])+'">See it in the play</button></div></div>':
+ (done?'<div class="qz-fb '+(D.hit!=null?"good":"bad")+'"><p class="mono">'+(D.hit!=null?(D.wrong.length?"Found it, second time":"Diagnosed at once"):"Here it is")+'</p>'+
+  (D.why?(D.eff&&D.eff.trim()?'<p class="dg-mine"><b>You said:</b> '+esc(D.eff)+'</p>':'')+'<p><b>The doctor’s note:</b> '+esc(it[3])+'</p>':
+   '<label class="dg-eff-q" for="dg-eff">Now the effect: what do the exact words '+it[2].map(x=>'‘'+esc(x)+'’').join(" or ")+' make us see or feel here? One sentence.</label><textarea id="dg-eff" class="dg-eff" data-dg-eff rows="2" placeholder="The word ‘…’ suggests … because …">'+esc(D.eff||"")+'</textarea>'+
+   '<div class="q-actions"><button type="button" class="btn red" data-g3="dg-why">Compare with the doctor’s note</button><span class="dg-opt">Optional. Nothing is saved.</span></div>')+
+  '<div class="q-actions"><button type="button" class="btn'+(D.why?' red':'')+'" data-g3="dg-next">'+(D.k===D.items.length-1?"Close the casebook":"Next patient")+' →</button><button type="button" class="btn" data-g3read="'+it[4]+'|'+esc(it[0].split(" / ")[0])+'">See it in the play</button></div></div>':
   (D.wrong.length?'<p class="xhint">Not that one. One more try.</p>':'<p class="xhint">Tap the word (or one of the words) doing the work.</p>'))+'</div>'}
 function dgTap(i){const D=G3.dg,it=D.items[D.k];if(D.hit!=null||D.wrong.length>=2)return;const w=it[0].replace(/ \/ /g," ").split(" ")[i];
  if(it[2].map(dgN).includes(dgN(w))){D.hit=i;D.score+=D.wrong.length?1:2;g3Hit("diagnose",!D.wrong.length)}else{D.wrong.push(i);if(D.wrong.length>=2)g3Hit("diagnose",false)}renderDiag()}
@@ -8917,7 +9013,7 @@ function loOn(){const L=G3.lo;if(L.hp<=0){L.over="won";if(L.hearts===3)setTimeou
 /* ---------- 6 · The banquet (seat each quotation at its theme) ---------- */
 function bqNew(){const lv=g3Lv("banquet"),ths=sample(TR.theme,4),guests=[];
  ths.forEach(t=>sample(t.steps.filter(s=>!/^\[/.test(s.q)),2).forEach(s=>guests.push({q:s.q,e:s.e,home:t.id})));
- G3.bq={lv,ths:ths.map(t=>t.id),guests:shuffle(guests),k:0,score:0,picked:null,res:null,seated:{},left:[0,0,15,9][lv],h:null}}
+ G3.bq={lv,ths:ths.map(t=>t.id),guests:shuffle(guests),k:0,score:0,picked:null,res:null,seated:{},left:G3.bqOff?0:[0,0,15,9][lv],h:null}}
 function bqTimer(){const B=G3.bq;clearInterval(B.h);if(!B.left||B.k>=B.guests.length)return;B.t=B.t>0&&B.t<=B.left?B.t:B.left;B.h=setInterval(()=>{if(S.view!=="quiz"||QZ.mode!=="banquet"||G3.bq!==B||B.picked!=null){clearInterval(B.h);if(B.picked==null)B.h0=0;return}B.t--;const c=$("#bq-clock");if(c){c.textContent=B.t;c.classList.toggle("low",B.t<=3)}if(B.t<=0){clearInterval(B.h);bqSeat(null)}},1000)}
 function renderBanquet(){const m=$("#qz-main");if(!G3.bq||G3.bq.lv!==g3Lv("banquet"))bqNew();const B=G3.bq;if(B.k>=B.guests.length&&!B.saved){B.saved=1;B.nb=g3Best("lf3-banquet-best-"+B.lv,B.score)}const tn=id=>TR.theme.find(t=>t.id===id).name;
  const top=g3Top("banquet","The banquet · ‘You know your own degrees, sit down’",true,'<span class="g3-chip">Best <b>'+(+lsGet("lf3-banquet-best-"+B.lv)||0)+'</b></span>');
@@ -8925,7 +9021,8 @@ function renderBanquet(){const m=$("#qz-main");if(!G3.bq||G3.bq.lv!==g3Lv("banqu
  if(B.k>=B.guests.length){const nb=B.nb;
   m.innerHTML='<div class="qz-card bq">'+top+hall+'<p class="qz-big">'+B.score+'<small>/'+B.guests.length*2+'</small></p><blockquote class="qz-verdict">'+(B.score>=14?"‘Now good digestion wait on appetite, / And health on both.’":"‘You have displaced the mirth, broke the good meeting / With most admired disorder.’")+'</blockquote><p class="be-sub">'+(nb?"A new best for this level. ":"")+'Two points whenever a quotation sits at a table it genuinely fits. Many quotations fit more than one theme.</p><div class="q-actions"><button type="button" class="btn red" data-g3="bq-new">Another feast</button></div></div>';return}
  const gst=B.guests[B.k],e=byId(gst.e),p=B.picked;
- m.innerHTML='<div class="qz-card bq">'+top+hall+'<div class="bq-door"><div class="bq-who">'+G("ghostchair")+'</div><div><p class="mono">At the door · guest '+(B.k+1)+' of '+B.guests.length+(B.left&&p==null?' · <span class="bq-clock" id="bq-clock">'+(B.t||B.left)+'</span>s before the ghost takes the seat':"")+'</p><blockquote class="qz-quote">‘'+verse(gst.q)+'’</blockquote><p class="mono" style="color:var(--ink-3)">'+e.sc+' · '+esc(e.title)+'</p></div></div>'+
+ const clk=B.lv>1&&B.k<B.guests.length?'<div class="seg g3-lv bq-clk" role="group" aria-label="Clock"><button type="button" data-g3="bq-clock:1" aria-pressed="'+!G3.bqOff+'">'+[0,0,15,9][B.lv]+'-second clock</button><button type="button" data-g3="bq-clock:0" aria-pressed="'+!!G3.bqOff+'">No clock</button></div>':"";
+ m.innerHTML='<div class="qz-card bq">'+top+clk+hall+'<div class="bq-door"><div class="bq-who">'+G("ghostchair")+'</div><div><p class="mono">At the door · guest '+(B.k+1)+' of '+B.guests.length+(B.left&&p==null?' · <span class="bq-clock" id="bq-clock">'+(B.t||B.left)+'</span>s before the ghost takes the seat':"")+'</p><blockquote class="qz-quote">‘'+verse(gst.q)+'’</blockquote><p class="mono" style="color:var(--ink-3)">'+e.sc+' · '+esc(e.title)+'</p></div></div>'+
  (p!=null?'<div class="qz-fb '+(B.res.pts?"good":"bad")+'"><p class="mono">'+(B.res.pts===2?(B.res.alt?"A good seat":"Seated"):B.res.pick?"Wrong table":"The ghost took the seat")+' · +'+B.res.pts+'</p><p>'+(B.res.pts===2?(B.res.alt?"It fits "+esc(tn(B.res.pick).toLowerCase())+". It is also on the "+esc(tn(gst.home).toLowerCase())+" thread: one quotation can serve more than one argument.":"It belongs on the "+esc(tn(gst.home).toLowerCase())+" thread."):"It fits "+esc(tn(gst.home).toLowerCase())+" better.")+' '+(TR.theme.find(t=>t.id===gst.home).steps.find(s=>s.q===gst.q)||{}).n+'</p><div class="q-actions"><button type="button" class="btn red" data-g3="bq-next">'+(B.k===B.guests.length-1?"End the feast":"Next guest")+' →</button><button type="button" class="btn" data-trace="theme:'+gst.home+'">Trace '+esc(tn(gst.home).toLowerCase())+' →</button></div></div>':'<p class="xhint">Tap the table where this quotation belongs.</p>')+'</div>';
  if(p==null&&B.left&&!B.h0){B.h0=1;bqTimer()}}
 function bqSeat(id){const B=G3.bq;if(B.picked!=null)return;clearInterval(B.h);const g=B.guests[B.k],e=byId(g.e);B.picked=id||"";
@@ -8959,11 +9056,13 @@ document.addEventListener("click",ev=>{const t=ev.target;let el;
  if(!(el=t.closest("[data-g3]")))return;ev.stopImmediatePropagation();const [a,v]=el.dataset.g3.split(":");
  if(a==="eq-new"){eqNew();g3Re()}else if(a==="eq-stake"){G3.eq.stake=+v;g3Re()}else if(a==="eq-tf")eqAnswer(+v);else if(a==="eq-next"){G3.eq.k++;G3.eq.picked=null;G3.eq.stake=0;g3Re()}
  else if(a==="pr-new"){prNew();g3Re()}else if(a==="pr-flip"){const y=window.scrollY;prFlip(+v);window.scrollTo({top:y})}
- else if(a==="dg-new"){dgNew();g3Re()}else if(a==="dg-tap"){const y=window.scrollY;dgTap(+v);window.scrollTo({top:y})}else if(a==="dg-next"){const D=G3.dg;D.k++;D.wrong=[];D.hit=null;g3Re()}
+ else if(a==="dg-new"){dgNew();g3Re()}else if(a==="dg-tap"){const y=window.scrollY;dgTap(+v);window.scrollTo({top:y})}else if(a==="dg-next"){const D=G3.dg;D.k++;D.wrong=[];D.hit=null;D.why=false;D.eff="";g3Re()}else if(a==="dg-why"){G3.dg.why=true;g3Re();const n=document.querySelector(".dg .qz-fb");if(n){n.setAttribute("tabindex","-1");try{n.focus({preventScroll:true})}catch(e){}}}
  else if(a==="ml-new"){mlNew();g3Re()}else if(a==="ml-pick")mlPick(+v);else if(a==="ml-bank"){const M=G3.ml;M.bank+=M.pot;M.pot=0;M.run=0;M.k++;M.q=mlQ();M.picked=null;g3Re()}else if(a==="ml-next"){const M=G3.ml;M.k++;M.q=mlQ();M.picked=null;g3Re()}else if(a==="ml-end"){const M=G3.ml;M.bank+=M.pot;M.pot=0;M.over=true;g3Re()}
  else if(a==="lo-new"){loNew();g3Re()}else if(a==="lo-tier"){const L=G3.lo;L.tier=+v;L.q=loQ(+v);L.picked=null;g3Re()}else if(a==="lo-ans")loAns(+v);else if(a==="lo-on")loOn();
- else if(a==="bq-new"){if(G3.bq)clearInterval(G3.bq.h);bqNew();g3Re()}else if(a==="bq-seat")bqSeat(v);else if(a==="bq-next"){const B=G3.bq;B.k++;B.picked=null;B.res=null;B.h0=0;B.t=B.left;g3Re()}
+ else if(a==="bq-new"){if(G3.bq)clearInterval(G3.bq.h);bqNew();g3Re()}else if(a==="bq-seat")bqSeat(v);else if(a==="bq-clock"){const B=G3.bq;G3.bqOff=v==="0";if(B){clearInterval(B.h);B.left=G3.bqOff?0:[0,0,15,9][B.lv];B.t=B.left;B.h0=0}g3Re();const f=document.querySelector('[data-g3="bq-clock:'+v+'"]');if(f)try{f.focus({preventScroll:true})}catch(e){}}else if(a==="bq-next"){const B=G3.bq;B.k++;B.picked=null;B.res=null;B.h0=0;B.t=B.left;g3Re()}
 },true);
+
+document.addEventListener("input",ev=>{const t=ev.target;if(t instanceof Element&&t.hasAttribute("data-dg-eff")&&G3.dg)G3.dg.eff=t.value});
 
 /* ================= STAGE 3 · TEACHING BANK ================= */
 /* For every scene: dn = Do Now recall [question, answer, chars?, themes?], pl = plenary [prompt, chars?, themes?],
@@ -11283,7 +11382,7 @@ function w8fr(h){return frMore()?frCover(h,"The Workshop’s essays and examples
 function w8setTool(t,scroll){if(w8y9()&&W8Y9.includes(t))t="fix";W8.tool=t;lsSet("lf8-tool",t);if(S.view==="workshop"){renderW8();setHash(true);if(scroll){const m=document.querySelector(".w8main");if(m){const top=m.getBoundingClientRect().top+scrollY-($(".bar")?$(".bar").offsetHeight:0)-12;scrollTo({top,behavior:calm()?"auto":"smooth"})}}}else{scrollTo({top:0});setView("workshop")}}
 
 /* ================= HIDDEN FOURS ================= */
-function w8foLoad(i){const P=W8FOURS[i];W8.fo={i,items:shuffle(P.g.flatMap((g,gi)=>g[2].map(t=>({t,gi})))),sel:[],solved:[],mist:0,tried:[],msg:"",over:false}}
+function w8foLoad(i){const P=W8FOURS[i];W8.fo={i,items:shuffle(P.g.flatMap((g,gi)=>g[2].map(t=>({t,gi})))),sel:[],solved:[],mist:0,tried:[],msg:"",over:false,last:null,def:false,why:"",alt:[]}}
 function renderFours(){const m=$("#qz-main");if(!m)return;if(!W8.fo)w8foLoad(0);const F=W8.fo,P=W8FOURS[F.i],left=4-F.mist;
  const order=F.over?F.solved.concat([0,1,2,3].filter(g=>!F.solved.includes(g))):F.solved;
  let h='<div class="qz-card w8fo"><div class="wg-top"><p class="qz-kind">Hidden fours · '+esc(P.n)+'</p><span class="mono">Puzzle '+(F.i+1)+' of '+W8FOURS.length+'</span></div>'+
@@ -11292,6 +11391,10 @@ function renderFours(){const m=$("#qz-main");if(!m)return;if(!W8.fo)w8foLoad(0);
   '<div class="w8fogrid">'+order.map(gi=>{const g=P.g[gi];return '<div class="w8fosolved l'+(gi+1)+(F.solved.includes(gi)?"":" shown")+(F.fresh===gi||(!F.solved.includes(gi)&&F.fresh==="all")?" fresh":"")+'"><b>'+esc(g[0])+'</b><span>'+g[2].map(esc).join(" · ")+'</span><em>'+esc(g[1])+'</em></div>'}).join("")+
   (F.over?'':F.items.filter(x=>!F.solved.includes(x.gi)).map(x=>'<button type="button" class="w8tile" data-w8tile="'+esc(x.t)+'" aria-pressed="'+F.sel.includes(x.t)+'">'+esc(x.t)+'</button>').join(""))+'</div>';
  h+='<div class="w8fomsg" role="status" aria-live="polite">'+(F.msg?esc(F.msg):"")+'</div>';
+ /* a defended alternative: after a wrong four, the pupil may say what links them; a reason of three words or more is accepted and the mistake is given back */
+ if(!F.over&&F.last)h+=F.def?'<div class="w8fodef"><label for="w8fowhy">What links <b>'+F.last.map(esc).join(" · ")+'</b>? Say it in a sentence.</label><textarea id="w8fowhy" data-w8fowhy rows="2" placeholder="These four all …">'+esc(F.why)+'</textarea><div class="w8forow"><button type="button" class="btn red" data-w8fo="accept">Accept my group</button><button type="button" class="btn" data-w8fo="nodef">Never mind</button></div></div>'
+  :'<div class="w8forow"><button type="button" class="btn" data-w8fo="defend">I can defend this four</button></div>';
+ if(F.alt.length)h+='<div class="w8foalt"><p class="mono">Your defended groups</p><ul>'+F.alt.map(a=>'<li><b>'+a.t.map(esc).join(" · ")+'</b><span>'+esc(a.why)+'</span></li>').join("")+'</ul><p class="w8fonote">Accepted: a link you can defend from the play is a good answer too. The puzzle’s own four groups are still there to find.</p></div>';
  if(!F.over)h+='<div class="w8forow"><span class="w8mist" aria-label="'+left+' mistakes left">Mistakes left '+'<i class="on"></i>'.repeat(left)+'<i></i>'.repeat(F.mist)+'</span><span class="spacer"></span><button type="button" class="btn" data-w8fo="shuffle">Shuffle</button><button type="button" class="btn" data-w8fo="clear"'+(F.sel.length?'':' disabled')+'>Deselect</button><button type="button" class="btn red" data-w8fo="submit"'+(F.sel.length===4?'':' disabled')+'>Submit</button></div>';
  else h+='<div class="w8forow"><p class="w8foend">'+(F.solved.length===4?(F.mist===0?"Perfect: no mistakes. ":"Solved, with "+F.mist+" mistake"+(F.mist===1?"":"s")+". "):"Out of mistakes. Here are the four groups. ")+'Read the notes: they explain each link.</p><span class="spacer"></span><button type="button" class="btn" data-w8foi="'+F.i+'">Play again</button>'+(F.i<W8FOURS.length-1?'<button type="button" class="btn red" data-w8foi="'+(F.i+1)+'">Next puzzle →</button>':'')+'</div>';
  m.innerHTML=h+'</div>';F.fresh=null}
@@ -11299,7 +11402,7 @@ function w8foSubmit(){const F=W8.fo,P=W8FOURS[F.i];if(F.sel.length!==4)return;co
  if(F.tried.includes(key)){F.msg="You have tried those four already.";return renderFours()}F.tried.push(key);
  const gis=F.sel.map(t=>F.items.find(x=>x.t===t).gi),cnt={};gis.forEach(g=>cnt[g]=(cnt[g]||0)+1);const best=Math.max(...Object.values(cnt));
  if(best===4){F.solved.push(gis[0]);F.sel=[];F.fresh=gis[0];F.msg="Yes: "+P.g[gis[0]][0]+".";if(F.solved.length===4){F.over=true;lsSet("lf8-fours-"+F.i,String(F.mist))}}
- else{F.mist++;F.msg=best===3?"One away…":"Not a group.";if(F.mist>=4){F.over=true;F.sel=[];F.msg="Out of mistakes.";F.fresh="all";if(lsGet("lf8-fours-"+F.i)==null)lsSet("lf8-fours-"+F.i,"x")}}
+ else{F.mist++;F.last=F.sel.slice();F.def=false;F.why="";F.msg=best===3?"One away…":"Not a group.";if(F.mist>=4){F.over=true;F.sel=[];F.msg="Out of mistakes.";F.fresh="all";if(lsGet("lf8-fours-"+F.i)==null)lsSet("lf8-fours-"+F.i,"x")}}
  renderFours()}
 
 /* ================= GUESS WHO? ================= */
@@ -11364,8 +11467,12 @@ window.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;let 
  if((el=t.closest("[data-w8vrev]"))){stop();W8.vc.rev[+el.dataset.w8vrev]=true;const k=+el.dataset.w8vrev;w8re("w8voc");const a=document.querySelector('.view:not([hidden]) [data-w8vk="'+k+'"]');if(a)a.classList.add("lit");return}
  /* hidden fours */
  if((el=t.closest("[data-w8foi]"))){stop();w8foLoad(+el.dataset.w8foi);renderFours();return}
- if((el=t.closest("[data-w8tile]"))){stop();const F=W8.fo,x=el.dataset.w8tile;F.msg="";if(F.sel.includes(x))F.sel=F.sel.filter(s=>s!==x);else if(F.sel.length<4)F.sel.push(x);renderFours();return}
- if((el=t.closest("[data-w8fo]"))){stop();const F=W8.fo,a=el.dataset.w8fo;F.msg="";if(a==="shuffle")F.items=shuffle(F.items);else if(a==="clear")F.sel=[];else if(a==="submit")return w8foSubmit();renderFours();return}
+ if((el=t.closest("[data-w8tile]"))){stop();const F=W8.fo,x=el.dataset.w8tile;F.msg="";if(!F.def)F.last=null;if(F.sel.includes(x))F.sel=F.sel.filter(s=>s!==x);else if(F.sel.length<4)F.sel.push(x);renderFours();return}
+ if((el=t.closest("[data-w8fo]"))){stop();const F=W8.fo,a=el.dataset.w8fo;F.msg="";if(a==="shuffle")F.items=shuffle(F.items);else if(a==="clear"){F.sel=[];if(!F.def)F.last=null}else if(a==="submit"){F.last=null;F.def=false;return w8foSubmit()}
+  else if(a==="defend"){F.def=true;renderFours();const ta=document.getElementById("w8fowhy");if(ta)ta.focus();return}else if(a==="nodef"){F.def=false;F.last=null}
+  else if(a==="accept"){if(!F.last)return;if(F.why.trim().split(/\s+/).filter(Boolean).length<3){F.msg="Say what links them in a few words first.";renderFours();const ta=document.getElementById("w8fowhy");if(ta)ta.focus();return}
+   F.alt.push({t:F.last,why:F.why.trim()});F.mist=Math.max(0,F.mist-1);F.last=null;F.def=false;F.why="";F.sel=[];F.msg="Accepted as your own group, and the mistake is given back."}
+  renderFours();return}
  /* guess who */
  if((el=t.closest("[data-w8gwm]"))){stop();w8gwNew(el.dataset.w8gwm);renderGuess();return}
  if((el=t.closest("[data-w8gwq]"))){stop();const Gw=W8.gw,q=el.dataset.w8gwq;Gw.asked.push([q,w8gwYes(Gw.secret,q)]);Gw.msg="";renderGuess();return}
@@ -11379,7 +11486,7 @@ window.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;let 
  if((el=t.closest("[data-w8gwy]"))){stop();const Gw=W8.gw;Gw.over=true;if(el.dataset.w8gwy==="1")Gw.found=true;else{Gw.cand=[];Gw.final="none"}renderGuess();return}
  if((el=t.closest("[data-w8gwmine]"))){stop();W8.gw.check=el.dataset.w8gwmine;renderGuess();return}
 },true);
-document.addEventListener("input",ev=>{const t=ev.target;if(t.matches&&t.matches("[data-w8vq]"))w8vFilter(t.value);else if(t.matches&&t.matches("[data-w8fixta]"))lsSet("lf8-fixta-"+t.dataset.w8fixta,t.value)});
+document.addEventListener("input",ev=>{const t=ev.target;if(t.matches&&t.matches("[data-w8fowhy]")&&W8.fo){W8.fo.why=t.value;return}if(t.matches&&t.matches("[data-w8vq]"))w8vFilter(t.value);else if(t.matches&&t.matches("[data-w8fixta]"))lsSet("lf8-fixta-"+t.dataset.w8fixta,t.value)});
 
 /* ================= WIRING ================= */
 GAME_MODES.push(["fours","Hidden fours"],["guess","Guess who?"]);
@@ -12425,6 +12532,176 @@ document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.
  if(k==="rank"){s.shown=true;ev12Redo(t,".ev12-rank");announce("Suggested ranking: strongest first. "+d.l[d.r[0]][0]+". "+d.w[d.r[0]]);return}
  if(k==="next"){const ix=ev12List(t),n=ix[(ix.indexOf(s.i)+1)%ix.length];ev12S()[t]={i:n,pick:null,shown:false,txt:""};ev12Redo(t,".ev12-opt");announce("Another claim.");return}
  if(k==="copy"){const box=b.closest("[data-ev12-box]"),ta=box&&box.querySelector("textarea"),v=(ta?ta.value:s.txt).trim();if(!v){if(ta)ta.focus();return}copyText(v,b)}});
+/* ================= INTERPRETATION CLINIC (Quotes: repair an over-confident claim) ================= */
+/* Under "Weigh the evidence" (Quotes view, bank mode) an "Interpretation clinic" block about the wording of a claim:
+   1. Try first: tap the words that make the claim too sure of itself (or "Just show me"); then Check marks them.
+   2. Evidence for and against the claim (notes labelled as readings), then: which repair is fairest? (three versions).
+   3. Notes on each version, the suggested repair with the moves that make it fairer (hedge, qualify, both sides),
+      an optional box to write their own version, and Copy.
+   renderQuotes is wrapped (not edited) and the block goes after .ev12 in #quotes-body, in bank mode only. In First reading only
+   claims whose lines are all in scenes already reached are offered. Nothing is stored: state lives in cl12S() for this visit only.
+   Own clicks: data-cl12="word|check|show|pick|reveal|next|copy" (+ data-cl12-i); box: data-cl12-in.
+   Every quotation must be an exact quotation of its scene (tools/check.mjs checks CL12). */
+/* CL12 item: {c: the claim, words in [brackets] are the over-confident ones (a bracket may hold a phrase),
+   f: [[quotation, scene, note]] evidence for, a: [[quotation, scene, note]] evidence against,
+   o: [[a repaired version, what is wrong or right with it]], b: index of the fairest version in o, m: the moves that make it fairer} */
+const CL12=[
+ {c:"Lady Macbeth [controls] Macbeth [completely]: he would [never] have killed Duncan without her.",
+  f:[["When you durst do it, then you were a man;","1.7","She works on his pride as a man, and he gives in to her by the end of the scene."]],
+  a:[["Stars, hide your fires, / Let not light see my black and deep desires.","1.4","Before he has seen her, he already has ‘desires’ he wants hidden."],
+   ["Be innocent of the knowledge, dearest chuck,","3.2","Later he plans Banquo’s murder and keeps her out of it."]],
+  o:[["Macbeth controls Lady Macbeth completely: she only does what he wants.","Just as sure of itself, the other way round, and it ignores 1.7."],
+   ["Lady Macbeth is quite an important character in the play.","Safe, but too vague to argue with: it says nothing about Macbeth."],
+   ["Lady Macbeth pushes Macbeth hard towards killing Duncan, but the desire to be king is already his, and later he acts without her.","Qualified and supported: it keeps what is true in the claim and adds the evidence against."]],
+  b:2,m:["‘pushes … hard’ in place of ‘controls completely’: a verb the evidence can carry","‘but … already his’ brings in the evidence against","‘later he acts without her’ shows the balance changes over the play"]},
+ {c:"The witches [make] Macbeth kill Duncan, so he is [not to blame].",
+  f:[["All hail Macbeth, that shalt be king hereafter.","1.3","The prophecy puts the crown in his mind, and the murder follows from it."]],
+  a:[["If chance will have me king, why chance may crown me, / Without my stir.","1.3","He sees for himself that he could wait for chance: the witches never tell him to kill."]],
+  o:[["The witches can be read as tempting Macbeth, but they never tell him to kill, so the choice to murder is still his.","Hedged and fair to both sides: it keeps the witches’ part and says where the choice lies."],
+   ["The witches have nothing to do with what Macbeth does.","Just as sure of itself, the other way round, and it ignores 1.3."],
+   ["The witches are a bit to blame and Macbeth is a bit to blame.","Hedged, but vague: it does not say how, or point to any words."]],
+  b:0,m:["‘can be read as’ shows it is a reading, not a fact","‘tempting’ in place of ‘make’: they put the idea there, but do not force it","‘but … still his’ brings in the evidence against"]},
+ {c:"Macduff is [simply] a [coward] who [does not care] about his family.",
+  f:[["His flight was madness.","4.2","His own wife cannot see a good reason for him leaving them."]],
+  a:[["He is noble, wise, judicious, and best knows / The fits o’th’ season.","4.2","Ross defends him: he may know something about the danger that we do not."],
+   ["But I must also feel it as a man:","4.3","When he hears the news, he insists on feeling his grief, not hiding it."]],
+  o:[["Macduff is a perfect hero who did nothing wrong.","Just as sure of itself, the other way round, and it ignores his wife’s words."],
+   ["Leaving his family can be read as a terrible misjudgement, but Ross defends his reasons and Macduff’s grief shows how much he cares.","Qualified and supported: it keeps the charge, calls it a reading, and answers it with evidence."],
+   ["Macduff’s actions are hard to judge.","True, perhaps, but it gives up: it does not say what makes them hard to judge."]],
+  b:1,m:["‘can be read as … misjudgement’ in place of ‘simply a coward’: a reading, with a more exact word","‘but Ross defends his reasons’ brings in a second view from the same scene","‘his grief shows how much he cares’ answers ‘does not care’ with evidence"]},
+ {c:"Duncan is a [foolish] king who [deserves] to be killed.",
+  f:[["There’s no art / To find the mind’s construction in the face:","1.4","He admits he trusted the traitor Cawdor completely, and he goes on to trust Macbeth."]],
+  a:[["his virtues / Will plead like angels, trumpet-tongued, against / The deep damnation of his taking off;","1.7","Even his murderer calls him virtuous and calls killing him ‘deep damnation’."]],
+  o:[["Duncan is not a very good judge of people.","Closer to the evidence, but it drops the point about his murder."],
+   ["Duncan is a perfect king and the play shows no weakness in him at all.","Just as sure of itself, the other way round, and it ignores 1.4."],
+   ["Duncan can be read as too trusting, but even Macbeth sees him as virtuous, and the play presents his murder as a terrible wrong.","Qualified and supported: a fair criticism, balanced by evidence on the other side."]],
+  b:2,m:["‘too trusting’ in place of ‘foolish’: a weakness the evidence shows","‘can be read as’ shows it is a reading","‘but even Macbeth sees him as virtuous’ brings in the evidence against ‘deserves’"]}];
+function cl12S(){return cl12S.s||(cl12S.s={i:0,sel:[],checked:false,pick:null,shown:false,txt:""})}
+const cl12Lines=d=>d.f.concat(d.a);
+/* the claims on offer: all, or in First reading only those whose lines are all in scenes reached */
+function cl12List(){let on=false,at=0;try{on=frOn();at=frAt()}catch(e){}
+ return CL12.map((x,i)=>i).filter(i=>!on||cl12Lines(CL12[i]).every(q=>SCI[q[1]]!=null&&SCI[q[1]]<=at))}
+function cl12Item(){const ix=cl12List(),s=cl12S();if(!ix.length)return null;if(!ix.includes(s.i))cl12S.s={i:ix[0],sel:[],checked:false,pick:null,shown:false,txt:""};
+ const t=cl12S();return{d:CL12[t.i],n:ix.indexOf(t.i)+1,of:ix.length}}
+/* the claim as tokens: [text, over-confident (1) or not (0), trailing punctuation]; plain words and bracketed phrases each become one token; punctuation straight after a bracket is kept apart as its third item */
+function cl12Toks(c){const out=[];c.replace(/\[([^\]]+)\]([^\s\[]*)|([^\s\[]+)/g,(m,a,p,b)=>{out.push(a!=null?[a,1,p]:[b,0,""]);return m});return out}
+const cl12Q=(q,sc)=>'<q class="cl12-qt">'+esc(q)+'</q><span class="cl12-sc">'+esc(sc)+'</span>';
+function cl12HTML(){const it=cl12Item();if(!it)return"";const d=it.d,s=cl12S(),T=cl12Toks(d.c),nOver=T.filter(t=>t[1]).length;
+ const found=T.filter((t,i)=>t[1]&&s.sel.includes(i)).length,extra=T.filter((t,i)=>!t[1]&&s.sel.includes(i)).length;
+ let h='<section class="cl12" aria-labelledby="cl12-h"><h4 id="cl12-h"><span class="cl12-pil" aria-hidden="true">✚</span>Interpretation clinic</h4>'+
+  '<p class="cl12-lead">Repair a claim that is too sure of itself. The notes are readings, not facts.</p>'+
+  '<div class="cl12-card"><p class="cl12-step" id="cl12-s1">1 · Which words are too sure?</p>'+
+  '<p class="cl12-claim"><span class="cl12-tag">An over-confident claim</span>';
+ if(!s.checked){h+=T.map((t,i)=>'<button type="button" class="cl12-w" data-cl12="word" data-cl12-i="'+i+'" aria-pressed="'+s.sel.includes(i)+'">'+esc(t[0])+'</button>'+esc(t[2])).join(" ")+'</p>'+
+   '<p class="cl12-try">Try first: tap the words that make this claim more certain than the play allows.</p>'+
+   '<div class="cl12-row">'+(s.sel.length?'<button type="button" class="btn" data-cl12="check">Check my words</button>':'')+'<button type="button" class="btn" data-cl12="show">Just show me</button></div></div>'}
+ else{h+=T.map((t,i)=>(t[1]?'<mark class="cl12-over">'+esc(t[0])+'</mark>':'<span>'+esc(t[0])+'</span>')+esc(t[2])).join(" ")+'</p>'+
+   (s.sel.length?'<p class="cl12-fb'+(found===nOver&&!extra?' ok':'')+'">'+(found===nOver&&!extra?'Yes: you found all '+nOver+'.':'You found '+found+' of '+nOver+(extra?', and tapped '+extra+' that can stay':'')+'. The words that overclaim are marked.')+'</p>':'')+
+   '<p class="cl12-note">These words leave no room for doubt, or for the evidence on the other side.</p></div>'+
+   '<div class="cl12-card"><p class="cl12-step">2 · The evidence, both ways</p><div class="cl12-ev">'+
+   '<div><p class="cl12-lab">For the claim</p><ul class="cl12-notes">'+d.f.map(x=>'<li>'+cl12Q(x[0],x[1])+'<span class="cl12-why">'+esc(x[2])+'</span></li>').join("")+'</ul></div>'+
+   '<div><p class="cl12-lab cl12-lab-a">Against the claim</p><ul class="cl12-notes cl12-against">'+d.a.map(x=>'<li>'+cl12Q(x[0],x[1])+'<span class="cl12-why">'+esc(x[2])+'</span></li>').join("")+'</ul></div></div>';
+  if(s.pick==null&&!s.shown){h+='<p class="cl12-try" id="cl12-tr">Which repair is fairest to all of this evidence?</p><ul class="cl12-opts" aria-labelledby="cl12-tr">'+
+    d.o.map((x,i)=>'<li><button type="button" class="cl12-opt" data-cl12="pick" data-cl12-i="'+i+'">'+esc(x[0])+'</button></li>').join("")+'</ul>'+
+    '<div class="cl12-row"><button type="button" class="btn" data-cl12="reveal">Just show me</button></div></div>'}
+  else{h+=(s.pick!=null&&!s.shown?'<p class="cl12-fb'+(s.pick===d.b?' ok':'')+'">'+(s.pick===d.b?'Yes: that is the fairest of the three.':'Not quite: see the note on each version below.')+'</p>':'')+
+    '<p class="cl12-lab">Three ways to repair it</p><ul class="cl12-notes cl12-vers">'+d.o.map((x,i)=>'<li class="'+(i===d.b?'cl12-best':'')+'"><span class="cl12-k">'+(i===d.b?'Fairest':'Weaker')+(i===s.pick&&!s.shown?' · your choice':'')+'</span><span class="cl12-v">'+esc(x[0])+'</span><span class="cl12-why">'+esc(x[1])+'</span></li>').join("")+'</ul></div>'+
+    '<div class="cl12-card"><p class="cl12-step">3 · The repaired claim</p><p class="cl12-fair"><span class="cl12-tag">One way to put it</span>'+esc(d.o[d.b][0])+'</p>'+
+    '<p class="cl12-lab">What makes it fairer</p><ul class="cl12-moves">'+d.m.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
+    '<label class="cl12-try" for="cl12-in">Now repair it in your own words: hedge it, qualify it, and use one line from each side.</label>'+
+    '<textarea id="cl12-in" data-cl12-in rows="3" placeholder="It can be argued that … , but …">'+esc(s.txt)+'</textarea>'+
+    '<div class="cl12-row"><button type="button" class="btn" data-cl12="copy">Copy</button>'+(it.of>1?'<button type="button" class="btn" data-cl12="next">Another claim</button>':'')+'<span class="cl12-note">Optional. Nothing is saved or marked.</span></div></div>'}}
+ return h+'<p class="cl12-count">Claim '+it.n+' of '+it.of+'</p></section>'}
+function cl12Mount(){if(QV.mode!=="bank")return;const body=$("#quotes-body");if(!body)return;const old=body.querySelector(":scope > .cl12");if(old)old.remove();
+ const h=cl12HTML();if(h)body.insertAdjacentHTML("beforeend",h)}
+{const _rq=renderQuotes;renderQuotes=function(){const v=_rq.apply(this,arguments);cl12Mount();return v}}
+function cl12Redo(focusSel){const box=document.querySelector("#quotes-body > .cl12");if(!box)return;const h=cl12HTML();if(!h){box.remove();return}box.outerHTML=h;
+ const nb=document.querySelector("#quotes-body > .cl12"),f=nb&&(nb.querySelector(focusSel)||nb.querySelector("h4"));
+ if(f){if(!/^(BUTTON|TEXTAREA)$/.test(f.tagName))f.setAttribute("tabindex","-1");try{f.focus({preventScroll:true})}catch(e){}}}
+document.addEventListener("input",ev=>{const t=ev.target;if(t instanceof Element&&t.hasAttribute("data-cl12-in"))cl12S().txt=t.value});
+document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.target.closest("[data-cl12]");if(!b||!b.closest(".cl12"))return;
+ const k=b.dataset.cl12,it=cl12Item();if(!it)return;const d=it.d,s=cl12S();
+ if(k==="word"){const i=+b.dataset.cl12I,j=s.sel.indexOf(i);if(j>=0)s.sel.splice(j,1);else s.sel.push(i);
+  if(s.sel.length<2){cl12Redo('[data-cl12="word"][data-cl12-i="'+i+'"]')}else{b.setAttribute("aria-pressed",String(j<0))}return}
+ if(k==="check"||k==="show"){s.checked=true;if(k==="show")s.sel=[];cl12Redo(k==="check"?".cl12-fb":".cl12-over");
+  announce("The words that overclaim are: "+cl12Toks(d.c).filter(t=>t[1]).map(t=>t[0]).join(", ")+". Now see the evidence both ways.");return}
+ if(k==="pick"){const i=+b.dataset.cl12I;if(!d.o[i])return;s.pick=i;cl12Redo(".cl12-vers");announce((i===d.b?"Yes: ":"Not quite: ")+"the fairest version is: "+d.o[d.b][0]);return}
+ if(k==="reveal"){s.shown=true;cl12Redo(".cl12-vers");announce("The fairest version is: "+d.o[d.b][0]);return}
+ if(k==="next"){const ix=cl12List(),n=ix[(ix.indexOf(s.i)+1)%ix.length];cl12S.s={i:n,sel:[],checked:false,pick:null,shown:false,txt:""};cl12Redo(".cl12-w");announce("Another claim.");return}
+ if(k==="copy"){const ta=b.closest(".cl12").querySelector("textarea"),v=(ta?ta.value:s.txt).trim();if(!v){if(ta)ta.focus();return}copyText(v,b)}});
+/* ================= DRAFT, REVISE, COMPARE (Plan: one paragraph, one revision task) ================= */
+/* Under the Plan grid (Plan view) a "Draft, revise, compare" block:
+   1. Draft one paragraph for the question on the page.
+   2. One revision task, picked by a quick check of the draft (no quotation → add one; a quotation but no single word looked at
+      → zoom in on a word; nothing hedged → qualify the claim; no other moment → link across the play; otherwise sharpen the
+      opening). The check is a guess by pattern, not marking, so the pupil can ask for a different task. The revision box starts
+      as a copy of the draft.
+   3. Draft and revision side by side, with words added and taken out marked, a self-check question for the task, and Copy.
+   renderPlanOut is wrapped (not edited) and the block goes straight after .plan-grid. Nothing is stored: state lives in rv12S()
+   for this visit only, one entry per question (extract + focus). Own clicks: data-rv12="task|other|compare|again|back|new|copy";
+   boxes: data-rv12-in="d|r". */
+/* RV12T task: [id, name, what to do, a model move, the self-check after, test: true when the draft seems to need this task] */
+const RV12T=[
+ ["quote","Add a quotation","Put in one short quotation from the extract (a few words is enough), inside quotation marks, and say who says it.","Lady Macbeth calls on the spirits to ‘unsex me here’.","Is there now a short quotation, in quotation marks, that backs up your point?",
+  t=>!/(^|[\s(])['‘][^'‘’]{2,}['’]|["“][^"”]{2,}["”]/.test(t)],
+ ["zoom","Zoom in on one word","Pick one word from your quotation and say what it suggests, and why Shakespeare might have chosen it over a plainer word.","The verb ‘unsex’ suggests she wants to be rid of anything gentle in her, as if it could be taken off.","Do you now name one word and say what it suggests?",
+  t=>!/\b(the|this|that) (word|words|verb|noun|adjective|adverb|phrase|image|imagery|metaphor|simile|command|question)\b/i.test(t)],
+ ["hedge","Qualify your claim","Find your most certain sentence. Make it a reading rather than a fact (‘suggests’, ‘could be read as’), or add ‘but’ and what complicates it.","This could be read as strength, but her need to call on spirits suggests she does not feel it yet.","Does your claim now leave room for another reading, or for the evidence against it?",
+  t=>!/\b(perhaps|might|may|could|suggests?|implies|imply|seems?|possibly|arguably|can be read|could be read|but|however|although|though)\b/i.test(t)],
+ ["link","Link across the play","Add one sentence that connects this moment to an earlier or later one, and say what has changed.","By 5.1 the woman who wanted to be unsexed is sleepwalking, unable to wash her hands clean.","Is there now a sentence that joins this moment to another one in the play?",
+  t=>!/\b(later|earlier|by the end|at the start|at first|in act|act (one|two|three|four|five|[1-5])|scene|[1-5]\.[1-9])\b/i.test(t)],
+ ["sharpen","Sharpen your opening","Rewrite your first sentence so it answers the question directly, in your own words, before any evidence.","Shakespeare presents Lady Macbeth as someone who has to work hard to make herself cruel.","Does your first sentence now answer the question on its own?",
+  ()=>true]];
+const rv12Key=()=>P.e+":"+P.f;
+function rv12S(){const all=rv12S.all||(rv12S.all={}),k=rv12Key();return all[k]||(all[k]={step:1,d:"",r:"",t:null,msg:""})}
+const rv12Words=t=>t.trim().split(/\s+/).filter(Boolean);
+/* the first task the draft seems to need */
+function rv12Pick(d){const i=RV12T.findIndex(x=>x[5](d));return i<0?RV12T.length-1:i}
+/* words added (in the revision) and taken out (from the draft), by a longest-common-subsequence over words */
+function rv12Diff(a,b){const A=rv12Words(a),B=rv12Words(b);if(A.length*B.length>360000)return[A.map(w=>[w,0]),B.map(w=>[w,0]),1];
+ const n=A.length,m=B.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1)),k=w=>w.toLowerCase().replace(/[^a-z0-9’']/g,"");
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=k(A[i])===k(B[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const da=[],db=[];let i=0,j=0;while(i<n&&j<m){if(k(A[i])===k(B[j])){da.push([A[i++],0]);db.push([B[j++],0])}else if(L[i+1][j]>=L[i][j+1])da.push([A[i++],1]);else db.push([B[j++],1])}
+ while(i<n)da.push([A[i++],1]);while(j<m)db.push([B[j++],1]);return[da,db]}
+const rv12Mark=(L,tag)=>L.map(([w,c])=>c?'<'+tag+'>'+esc(w)+'</'+tag+'>':esc(w)).join(" ");
+function rv12HTML(){const s=rv12S(),T=s.t!=null?RV12T[s.t]:null;
+ let h='<section class="rv12" aria-labelledby="rv12-h"><h3 id="rv12-h"><span class="rv12-pil" aria-hidden="true">✎</span>Draft, revise, compare</h3>'+
+  '<p class="rv12-lead">Write one paragraph for the question above, take one revision task, then see the two versions side by side.</p>'+
+  '<ol class="rv12-steps" aria-label="Steps">'+["Draft","One task","Compare"].map((x,i)=>'<li'+(s.step===i+1?' aria-current="step"':'')+'>'+(i+1)+' · '+x+'</li>').join("")+'</ol>';
+ if(s.step===1){h+='<label class="rv12-lab" for="rv12-d">Your draft paragraph</label>'+
+   '<textarea id="rv12-d" data-rv12-in="d" rows="7" placeholder="Make a point that answers the question, back it with a short quotation, say what its words do, and link it to the question.">'+esc(s.d)+'</textarea>'+
+   (s.msg?'<p class="rv12-msg" role="status">'+esc(s.msg)+'</p>':'')+
+   '<div class="rv12-row"><button type="button" class="btn red" data-rv12="task">Give me one revision task</button><span class="rv12-note">Not saved: copy your work before you leave the page.</span></div>'}
+ else if(s.step===2){const auto=rv12Pick(s.d)===s.t;
+  h+='<div class="rv12-task"><p class="rv12-tag">Your revision task</p><p class="rv12-tn">'+esc(T[1])+'</p><p>'+esc(T[2])+'</p>'+
+   '<p class="rv12-eg"><span class="rv12-tag">For example (about Lady Macbeth)</span>'+esc(T[3])+'</p>'+
+   '<p class="rv12-why">'+(auto?(T[0]==="sharpen"?'Your draft already does the other four things this checks for, so this task is about the opening.':'Chosen by a quick check of your draft, not by marking. If it has missed something you did, ask for a different task.'):'You chose this task.')+'</p></div>'+
+  '<label class="rv12-lab" for="rv12-r">Your revision (it starts as a copy of your draft)</label>'+
+  '<textarea id="rv12-r" data-rv12-in="r" rows="8">'+esc(s.r)+'</textarea>'+
+  '<div class="rv12-row"><button type="button" class="btn red" data-rv12="compare">Compare the two</button><button type="button" class="btn" data-rv12="other">A different task</button><button type="button" class="btn" data-rv12="back">Back to my draft</button></div>'}
+ else{const [da,db,rough]=rv12Diff(s.d,s.r),same=rv12Words(s.d).join(" ")===rv12Words(s.r).join(" "),added=db.filter(x=>x[1]).length,cut=da.filter(x=>x[1]).length;
+  h+='<div class="rv12-two"><div class="rv12-col"><p class="rv12-tag">Your draft</p><p class="rv12-txt">'+rv12Mark(da,"del")+'</p></div>'+
+   '<div class="rv12-col rv12-new"><p class="rv12-tag">Your revision · '+esc(T[1].toLowerCase())+'</p><p class="rv12-txt">'+rv12Mark(db,"ins")+'</p></div></div>'+
+   '<p class="rv12-sum">'+(rough?'Too long to mark word by word: compare the two by eye.':added||cut?(added?added+' word'+(added===1?'':'s')+' added':'')+(added&&cut?', ':'')+(cut?cut+' taken out':'')+'. Added words are underlined in red; words taken out are struck through.':same?'The two versions are the same. Go back and make the change the task asks for.':'Only punctuation or capital letters have changed.')+'</p>'+
+   '<p class="rv12-check"><span class="rv12-tag">Check it yourself</span>'+esc(T[4])+'</p>'+
+   '<div class="rv12-row"><button type="button" class="btn red" data-rv12="copy">Copy my revision</button><button type="button" class="btn" data-rv12="again">One more task</button><button type="button" class="btn" data-rv12="back">Back to the revision</button><button type="button" class="btn" data-rv12="new">Start a new draft</button><span class="rv12-note">Not saved.</span></div>'}
+ return h+'</section>'}
+function rv12Mount(){const out=$("#plan-out");if(!out)return;const old=out.querySelector(":scope > .rv12");if(old)old.remove();
+ const g=out.querySelector(":scope > .plan-grid");if(g)g.insertAdjacentHTML("afterend",rv12HTML());else out.insertAdjacentHTML("beforeend",rv12HTML())}
+{const _rpo=renderPlanOut;renderPlanOut=function(){const v=_rpo.apply(this,arguments);rv12Mount();return v}}
+function rv12Redo(focusSel){const box=document.querySelector("#plan-out > .rv12");if(!box)return;box.outerHTML=rv12HTML();
+ const nb=document.querySelector("#plan-out > .rv12"),f=nb&&(nb.querySelector(focusSel)||nb.querySelector("h3"));
+ if(f){if(!/^(BUTTON|TEXTAREA)$/.test(f.tagName))f.setAttribute("tabindex","-1");try{f.focus({preventScroll:true})}catch(e){}}}
+document.addEventListener("input",ev=>{const t=ev.target;if(!(t instanceof Element)||!t.hasAttribute("data-rv12-in"))return;const s=rv12S();if(t.getAttribute("data-rv12-in")==="d")s.d=t.value;else s.r=t.value});
+document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.target.closest("[data-rv12]");if(!b||!b.closest(".rv12"))return;const s=rv12S(),k=b.dataset.rv12;s.msg="";
+ if(k==="task"){if(rv12Words(s.d).length<20){s.msg="Write a little more first: about three sentences, so there is something to revise.";rv12Redo("textarea");return}
+  s.t=rv12Pick(s.d);s.r=s.d;s.step=2;rv12Redo(".rv12-tn");announce("Your revision task: "+RV12T[s.t][1]+". "+RV12T[s.t][2]);return}
+ if(k==="other"){s.t=(s.t+1)%RV12T.length;rv12Redo(".rv12-tn");announce("A different task: "+RV12T[s.t][1]+". "+RV12T[s.t][2]);return}
+ if(k==="compare"){s.step=3;rv12Redo(".rv12-two");announce("Your draft and your revision, side by side.");return}
+ if(k==="again"){const was=s.t;s.d=s.r;s.t=rv12Pick(s.d);if(s.t===was)s.t=(was+1)%RV12T.length;s.r=s.d;s.step=2;rv12Redo(".rv12-tn");announce("Your revision is now the draft. Next task: "+RV12T[s.t][1]+".");return}
+ if(k==="back"){s.step=s.step===3?2:1;rv12Redo("textarea");return}
+ if(k==="new"){rv12S.all[rv12Key()]={step:1,d:"",r:"",t:null,msg:""};rv12Redo("textarea");return}
+ if(k==="copy"){const v=s.r.trim();if(v)copyText(v,b)}});
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.

@@ -172,6 +172,15 @@
 :root[data-calm="1"] .w8fosolved{animation:none}
 .w8fomsg{min-height:1.6em;margin-top:10px;font-family:var(--f-display);font-style:italic;font-size:1.1rem;color:var(--blood);text-align:center}
 .w8forow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.w8fodef{margin-top:8px}
+.w8fodef label{display:block;margin-bottom:6px;font-weight:600}
+.w8fodef textarea{display:block;width:100%;min-height:58px;resize:vertical;font:inherit;font-size:.95rem;background:var(--paper-2);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
+.w8foalt{margin-top:12px;padding:10px 12px;border:1px dashed var(--ink-3)}
+.w8foalt ul{list-style:none;margin:6px 0;padding:0}
+.w8foalt li{margin:0 0 6px;padding-left:10px;border-left:2px solid var(--blood)}
+.w8foalt li b{display:block;font-family:var(--f-display)}
+.w8foalt li span{font-size:.92rem;color:var(--ink-2)}
+.w8fonote{margin:4px 0 0;font-size:.88rem;font-style:italic;color:var(--ink-2)}
 .w8forow .spacer{flex:1}
 .w8forow .btn[disabled]{opacity:.4;cursor:default}
 .w8forow .btn[disabled]:hover{background:none;color:inherit}

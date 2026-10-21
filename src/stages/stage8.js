@@ -354,7 +354,7 @@ function w8fr(h){return frMore()?frCover(h,"The Workshop’s essays and examples
 function w8setTool(t,scroll){if(w8y9()&&W8Y9.includes(t))t="fix";W8.tool=t;lsSet("lf8-tool",t);if(S.view==="workshop"){renderW8();setHash(true);if(scroll){const m=document.querySelector(".w8main");if(m){const top=m.getBoundingClientRect().top+scrollY-($(".bar")?$(".bar").offsetHeight:0)-12;scrollTo({top,behavior:calm()?"auto":"smooth"})}}}else{scrollTo({top:0});setView("workshop")}}
 
 /* ================= HIDDEN FOURS ================= */
-function w8foLoad(i){const P=W8FOURS[i];W8.fo={i,items:shuffle(P.g.flatMap((g,gi)=>g[2].map(t=>({t,gi})))),sel:[],solved:[],mist:0,tried:[],msg:"",over:false}}
+function w8foLoad(i){const P=W8FOURS[i];W8.fo={i,items:shuffle(P.g.flatMap((g,gi)=>g[2].map(t=>({t,gi})))),sel:[],solved:[],mist:0,tried:[],msg:"",over:false,last:null,def:false,why:"",alt:[]}}
 function renderFours(){const m=$("#qz-main");if(!m)return;if(!W8.fo)w8foLoad(0);const F=W8.fo,P=W8FOURS[F.i],left=4-F.mist;
  const order=F.over?F.solved.concat([0,1,2,3].filter(g=>!F.solved.includes(g))):F.solved;
  let h='<div class="qz-card w8fo"><div class="wg-top"><p class="qz-kind">Hidden fours · '+esc(P.n)+'</p><span class="mono">Puzzle '+(F.i+1)+' of '+W8FOURS.length+'</span></div>'+
@@ -363,6 +363,10 @@ function renderFours(){const m=$("#qz-main");if(!m)return;if(!W8.fo)w8foLoad(0);
   '<div class="w8fogrid">'+order.map(gi=>{const g=P.g[gi];return '<div class="w8fosolved l'+(gi+1)+(F.solved.includes(gi)?"":" shown")+(F.fresh===gi||(!F.solved.includes(gi)&&F.fresh==="all")?" fresh":"")+'"><b>'+esc(g[0])+'</b><span>'+g[2].map(esc).join(" · ")+'</span><em>'+esc(g[1])+'</em></div>'}).join("")+
   (F.over?'':F.items.filter(x=>!F.solved.includes(x.gi)).map(x=>'<button type="button" class="w8tile" data-w8tile="'+esc(x.t)+'" aria-pressed="'+F.sel.includes(x.t)+'">'+esc(x.t)+'</button>').join(""))+'</div>';
  h+='<div class="w8fomsg" role="status" aria-live="polite">'+(F.msg?esc(F.msg):"")+'</div>';
+ /* a defended alternative: after a wrong four, the pupil may say what links them; a reason of three words or more is accepted and the mistake is given back */
+ if(!F.over&&F.last)h+=F.def?'<div class="w8fodef"><label for="w8fowhy">What links <b>'+F.last.map(esc).join(" · ")+'</b>? Say it in a sentence.</label><textarea id="w8fowhy" data-w8fowhy rows="2" placeholder="These four all …">'+esc(F.why)+'</textarea><div class="w8forow"><button type="button" class="btn red" data-w8fo="accept">Accept my group</button><button type="button" class="btn" data-w8fo="nodef">Never mind</button></div></div>'
+  :'<div class="w8forow"><button type="button" class="btn" data-w8fo="defend">I can defend this four</button></div>';
+ if(F.alt.length)h+='<div class="w8foalt"><p class="mono">Your defended groups</p><ul>'+F.alt.map(a=>'<li><b>'+a.t.map(esc).join(" · ")+'</b><span>'+esc(a.why)+'</span></li>').join("")+'</ul><p class="w8fonote">Accepted: a link you can defend from the play is a good answer too. The puzzle’s own four groups are still there to find.</p></div>';
  if(!F.over)h+='<div class="w8forow"><span class="w8mist" aria-label="'+left+' mistakes left">Mistakes left '+'<i class="on"></i>'.repeat(left)+'<i></i>'.repeat(F.mist)+'</span><span class="spacer"></span><button type="button" class="btn" data-w8fo="shuffle">Shuffle</button><button type="button" class="btn" data-w8fo="clear"'+(F.sel.length?'':' disabled')+'>Deselect</button><button type="button" class="btn red" data-w8fo="submit"'+(F.sel.length===4?'':' disabled')+'>Submit</button></div>';
  else h+='<div class="w8forow"><p class="w8foend">'+(F.solved.length===4?(F.mist===0?"Perfect: no mistakes. ":"Solved, with "+F.mist+" mistake"+(F.mist===1?"":"s")+". "):"Out of mistakes. Here are the four groups. ")+'Read the notes: they explain each link.</p><span class="spacer"></span><button type="button" class="btn" data-w8foi="'+F.i+'">Play again</button>'+(F.i<W8FOURS.length-1?'<button type="button" class="btn red" data-w8foi="'+(F.i+1)+'">Next puzzle →</button>':'')+'</div>';
  m.innerHTML=h+'</div>';F.fresh=null}
@@ -370,7 +374,7 @@ function w8foSubmit(){const F=W8.fo,P=W8FOURS[F.i];if(F.sel.length!==4)return;co
  if(F.tried.includes(key)){F.msg="You have tried those four already.";return renderFours()}F.tried.push(key);
  const gis=F.sel.map(t=>F.items.find(x=>x.t===t).gi),cnt={};gis.forEach(g=>cnt[g]=(cnt[g]||0)+1);const best=Math.max(...Object.values(cnt));
  if(best===4){F.solved.push(gis[0]);F.sel=[];F.fresh=gis[0];F.msg="Yes: "+P.g[gis[0]][0]+".";if(F.solved.length===4){F.over=true;lsSet("lf8-fours-"+F.i,String(F.mist))}}
- else{F.mist++;F.msg=best===3?"One away…":"Not a group.";if(F.mist>=4){F.over=true;F.sel=[];F.msg="Out of mistakes.";F.fresh="all";if(lsGet("lf8-fours-"+F.i)==null)lsSet("lf8-fours-"+F.i,"x")}}
+ else{F.mist++;F.last=F.sel.slice();F.def=false;F.why="";F.msg=best===3?"One away…":"Not a group.";if(F.mist>=4){F.over=true;F.sel=[];F.msg="Out of mistakes.";F.fresh="all";if(lsGet("lf8-fours-"+F.i)==null)lsSet("lf8-fours-"+F.i,"x")}}
  renderFours()}
 
 /* ================= GUESS WHO? ================= */
@@ -435,8 +439,12 @@ window.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;let 
  if((el=t.closest("[data-w8vrev]"))){stop();W8.vc.rev[+el.dataset.w8vrev]=true;const k=+el.dataset.w8vrev;w8re("w8voc");const a=document.querySelector('.view:not([hidden]) [data-w8vk="'+k+'"]');if(a)a.classList.add("lit");return}
  /* hidden fours */
  if((el=t.closest("[data-w8foi]"))){stop();w8foLoad(+el.dataset.w8foi);renderFours();return}
- if((el=t.closest("[data-w8tile]"))){stop();const F=W8.fo,x=el.dataset.w8tile;F.msg="";if(F.sel.includes(x))F.sel=F.sel.filter(s=>s!==x);else if(F.sel.length<4)F.sel.push(x);renderFours();return}
- if((el=t.closest("[data-w8fo]"))){stop();const F=W8.fo,a=el.dataset.w8fo;F.msg="";if(a==="shuffle")F.items=shuffle(F.items);else if(a==="clear")F.sel=[];else if(a==="submit")return w8foSubmit();renderFours();return}
+ if((el=t.closest("[data-w8tile]"))){stop();const F=W8.fo,x=el.dataset.w8tile;F.msg="";if(!F.def)F.last=null;if(F.sel.includes(x))F.sel=F.sel.filter(s=>s!==x);else if(F.sel.length<4)F.sel.push(x);renderFours();return}
+ if((el=t.closest("[data-w8fo]"))){stop();const F=W8.fo,a=el.dataset.w8fo;F.msg="";if(a==="shuffle")F.items=shuffle(F.items);else if(a==="clear"){F.sel=[];if(!F.def)F.last=null}else if(a==="submit"){F.last=null;F.def=false;return w8foSubmit()}
+  else if(a==="defend"){F.def=true;renderFours();const ta=document.getElementById("w8fowhy");if(ta)ta.focus();return}else if(a==="nodef"){F.def=false;F.last=null}
+  else if(a==="accept"){if(!F.last)return;if(F.why.trim().split(/\s+/).filter(Boolean).length<3){F.msg="Say what links them in a few words first.";renderFours();const ta=document.getElementById("w8fowhy");if(ta)ta.focus();return}
+   F.alt.push({t:F.last,why:F.why.trim()});F.mist=Math.max(0,F.mist-1);F.last=null;F.def=false;F.why="";F.sel=[];F.msg="Accepted as your own group, and the mistake is given back."}
+  renderFours();return}
  /* guess who */
  if((el=t.closest("[data-w8gwm]"))){stop();w8gwNew(el.dataset.w8gwm);renderGuess();return}
  if((el=t.closest("[data-w8gwq]"))){stop();const Gw=W8.gw,q=el.dataset.w8gwq;Gw.asked.push([q,w8gwYes(Gw.secret,q)]);Gw.msg="";renderGuess();return}
@@ -450,7 +458,7 @@ window.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;let 
  if((el=t.closest("[data-w8gwy]"))){stop();const Gw=W8.gw;Gw.over=true;if(el.dataset.w8gwy==="1")Gw.found=true;else{Gw.cand=[];Gw.final="none"}renderGuess();return}
  if((el=t.closest("[data-w8gwmine]"))){stop();W8.gw.check=el.dataset.w8gwmine;renderGuess();return}
 },true);
-document.addEventListener("input",ev=>{const t=ev.target;if(t.matches&&t.matches("[data-w8vq]"))w8vFilter(t.value);else if(t.matches&&t.matches("[data-w8fixta]"))lsSet("lf8-fixta-"+t.dataset.w8fixta,t.value)});
+document.addEventListener("input",ev=>{const t=ev.target;if(t.matches&&t.matches("[data-w8fowhy]")&&W8.fo){W8.fo.why=t.value;return}if(t.matches&&t.matches("[data-w8vq]"))w8vFilter(t.value);else if(t.matches&&t.matches("[data-w8fixta]"))lsSet("lf8-fixta-"+t.dataset.w8fixta,t.value)});
 
 /* ================= WIRING ================= */
 GAME_MODES.push(["fours","Hidden fours"],["guess","Guess who?"]);
