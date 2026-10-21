@@ -4,7 +4,7 @@
 *Update this block whenever an item is ticked or started; it is the next five unticked items in order, so nobody has to scan the whole file. Items needing Daisy or real pupils (school hosting, label testing, school-laptop speed) are not listed.*
 1. ◐ First reading for the revision tools (Organiser, Games, Workshop, Resources, Explosions, Flashcards, Word hunt), under way. Phase 5.
 2. ◐ Game transfer tasks ("Now use what you noticed in one sentence"), under way. Phase 6.
-3. ☐ Rival readings at 1.2, 1.5, 3.1 and 5.5. Phase 6.
+3. ◐ Rival readings at 1.2, 1.5, 3.1 and 5.5: built on branch `claude/rival-readings`, not yet live. Phase 6.
 4. ☐ Find evidence against your claim, and best evidence of three, in Quotes. Phase 6.
 5. ☐ Interpretation clinic: repair an over-confident claim. Phase 6.
 
@@ -131,7 +131,7 @@
 
 ## Phase 6: Teaching repairs (P1) ☐
 - ☑ Every game ends with a short **transfer task** ("Now use what you noticed in one sentence"). Built 21 Oct; live as version 79, 21 Oct: a "Now use it" block under each finished game (`src/features/transfer.js`, `src/styles/24-transfer.css`), one prompt per game, optional, Skip, Copy, nothing saved. Games that never end (Who said it?, Finish the line, Where in the play?, Old words, Insult machine) offer it every fifth answer or third insult.
-- ☐ **Rival readings** at a few scenes (1.2 heroic or troubling; 1.5 authority or insecurity; 3.1 power or fear; 5.5 nihilism or exhaustion), with evidence for each.
+- ◐ **Rival readings** at a few scenes (1.2 heroic or troubling; 1.5 authority or insecurity; 3.1 power or fear; 5.5 nihilism or exhaustion), with evidence for each. Built 21 Oct on branch `claude/rival-readings` (not yet live): a "Rival readings" block after the scene text, above Next step (`src/features/rivals.js`, `src/styles/25-rivals.css`). Two readings side by side, four lines to place (try first) or "Just show me", then an optional one-sentence verdict with Copy; nothing saved. `tools/check.mjs` checks every line is an exact quotation of its scene.
 - ☐ **Find evidence against your claim** and **best evidence of three**, in Quotes.
 - ☐ **Interpretation clinic:** repair an over-confident claim ("Lady Macbeth controls Macbeth") with evidence for and against it.
 - ☐ **Draft → one revision task → compare** in Workshop/Plan.

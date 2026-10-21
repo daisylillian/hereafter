@@ -73,6 +73,7 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 | `src/styles/22-nextstep.css` | Next step styles |
 | `src/styles/23-contentnotes.css` | Content notes styles |
 | `src/styles/24-transfer.css` | Styles for the "Now use it" transfer block under finished games |
+| `src/styles/25-rivals.css` | Styles for the Rival readings block in the Read view |
 | `src/styles/21-legible.css` | Bigger labels and tap targets on phones (loads last) |
 | `src/markup/02-header.html` | Masthead and tabs |
 | `src/markup/03-views.html` | `<main>` and the view containers |
@@ -115,6 +116,7 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 | `src/features/nextstep.js` | Next step: the block, `nsPick` and its fallbacks, Cover, Find and Save; joined after `sceneindex.js`, before `savedwork.js` |
 | `src/features/contentnotes.js` | Content notes: the note above a scene's summary, and the Settings toggle (`lf9-cn`) |
 | `src/features/transfer.js` | "Now use it" transfer task under finished games: `tr12End(mode)` reads each game's state, a MutationObserver on `#quiz-body` adds or removes the block; prompts in `TR12`; nothing saved |
+| `src/features/rivals.js` | Rival readings at 1.2, 1.5, 3.1 and 5.5: data in `RR12` (question, two readings, four evidence lines tagged `a`/`b` with a note); wraps `renderRead` and inserts the block before `.ns12`; state per scene for this visit only (`rr12S`), nothing saved; `tools/check.mjs` checks each line is an exact quotation of its scene |
 | `src/features/savedwork.js` | Saved work: export, import, merge, undo, dialogue, warning; joined before `init.js` |
 | `src/init.js` | INIT: start-up, routing, the IIFE's closing `})();` |
 
