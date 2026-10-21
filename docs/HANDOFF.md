@@ -12,7 +12,7 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
-## 21 Oct 2026: First reading on the title page and the Context tab (Phase 5; version 77 when live; built 21 Oct, on the test link, not yet live)
+## 21 Oct 2026: First reading on the title page and the Context tab (Phase 5; version 77, published live 21 Oct 2026 after Daisy's go-ahead)
 
 - **Title page.** While `frMore()`: the lede stops at 1.3 ("Read on to see where that word leads. This is a map of the whole journey.") instead of quoting 5.5; Who's who goes through `frPersonae()` (src/features/firstread.js). A `PERSONAE` entry may carry a 4th field (the scene that gives it away) and a 5th (the safe line shown until then; `null` leaves the part out, as for Banquo's Ghost before 3.4). Tagged: Macbeth 2.4, Duncan 2.2, Malcolm 1.4, Donalbain 2.3, Fleance 3.3, Macduff 5.9, Lady Macduff and Their son 4.2, Siward 3.6, Young Siward 5.7, the Apparitions 4.1, Captain/Old Man 2.4, Doctor/Gentlewoman 5.1, the Murderers 4.2. A tag that is not a scene id is ignored. The parts count uses the same list. The Context cards' scene links use `frEvTitle`. The line of the day (`dlLine`, stage5.js) picks only from scenes reached. The Freytag pyramid in Five acts (stage9.js) is covered ("frey").
 - **Context tab (stage4.js).** `cx4Fr(c,html)`: a card citing a moment not reached (`frCtxOk`) keeps its header and one-line summary, and the rest (facts to Copy/Listen) sits behind "This card looks across the whole play." `cx4Fr9` covers the whole How to use it and Practise panels (keys `ctxm`, `ctxp`). Card search matches only the title, kind, date and summary of a covered card. The Timeline panel is not covered.
