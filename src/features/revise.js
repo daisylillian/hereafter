@@ -27,7 +27,7 @@ const rv12Words=t=>t.trim().split(/\s+/).filter(Boolean);
 /* the first task the draft seems to need */
 function rv12Pick(d){const i=RV12T.findIndex(x=>x[5](d));return i<0?RV12T.length-1:i}
 /* words added (in the revision) and taken out (from the draft), by a longest-common-subsequence over words */
-function rv12Diff(a,b){const A=rv12Words(a),B=rv12Words(b);if(A.length*B.length>360000)return[A.map(w=>[w,0]),B.map(w=>[w,0])];
+function rv12Diff(a,b){const A=rv12Words(a),B=rv12Words(b);if(A.length*B.length>360000)return[A.map(w=>[w,0]),B.map(w=>[w,0]),1];
  const n=A.length,m=B.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1)),k=w=>w.toLowerCase().replace(/[^a-z0-9’']/g,"");
  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=k(A[i])===k(B[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
  const da=[],db=[];let i=0,j=0;while(i<n&&j<m){if(k(A[i])===k(B[j])){da.push([A[i++],0]);db.push([B[j++],0])}else if(L[i+1][j]>=L[i][j+1])da.push([A[i++],1]);else db.push([B[j++],1])}
@@ -48,10 +48,10 @@ function rv12HTML(){const s=rv12S(),T=s.t!=null?RV12T[s.t]:null;
   '<label class="rv12-lab" for="rv12-r">Your revision (it starts as a copy of your draft)</label>'+
   '<textarea id="rv12-r" data-rv12-in="r" rows="8">'+esc(s.r)+'</textarea>'+
   '<div class="rv12-row"><button type="button" class="btn red" data-rv12="compare">Compare the two</button><button type="button" class="btn" data-rv12="other">A different task</button><button type="button" class="btn" data-rv12="back">Back to my draft</button></div>'}
- else{const [da,db]=rv12Diff(s.d,s.r),added=db.filter(x=>x[1]).length,cut=da.filter(x=>x[1]).length;
+ else{const [da,db,rough]=rv12Diff(s.d,s.r),same=rv12Words(s.d).join(" ")===rv12Words(s.r).join(" "),added=db.filter(x=>x[1]).length,cut=da.filter(x=>x[1]).length;
   h+='<div class="rv12-two"><div class="rv12-col"><p class="rv12-tag">Your draft</p><p class="rv12-txt">'+rv12Mark(da,"del")+'</p></div>'+
    '<div class="rv12-col rv12-new"><p class="rv12-tag">Your revision · '+esc(T[1].toLowerCase())+'</p><p class="rv12-txt">'+rv12Mark(db,"ins")+'</p></div></div>'+
-   '<p class="rv12-sum">'+(added||cut?(added?added+' word'+(added===1?'':'s')+' added':'')+(added&&cut?', ':'')+(cut?cut+' taken out':'')+'. Added words are underlined in red; words taken out are struck through.':'The two versions are the same. Go back and make the change the task asks for.')+'</p>'+
+   '<p class="rv12-sum">'+(rough?'Too long to mark word by word: compare the two by eye.':added||cut?(added?added+' word'+(added===1?'':'s')+' added':'')+(added&&cut?', ':'')+(cut?cut+' taken out':'')+'. Added words are underlined in red; words taken out are struck through.':same?'The two versions are the same. Go back and make the change the task asks for.':'Only punctuation or capital letters have changed.')+'</p>'+
    '<p class="rv12-check"><span class="rv12-tag">Check it yourself</span>'+esc(T[4])+'</p>'+
    '<div class="rv12-row"><button type="button" class="btn red" data-rv12="copy">Copy my revision</button><button type="button" class="btn" data-rv12="again">One more task</button><button type="button" class="btn" data-rv12="back">Back to the revision</button><button type="button" class="btn" data-rv12="new">Start a new draft</button><span class="rv12-note">Not saved.</span></div>'}
  return h+'</section>'}

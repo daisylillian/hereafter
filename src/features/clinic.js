@@ -57,7 +57,7 @@ function cl12HTML(){const it=cl12Item();if(!it)return"";const d=it.d,s=cl12S(),T
  let h='<section class="cl12" aria-labelledby="cl12-h"><h4 id="cl12-h"><span class="cl12-pil" aria-hidden="true">✚</span>Interpretation clinic</h4>'+
   '<p class="cl12-lead">Repair a claim that is too sure of itself. The notes are readings, not facts.</p>'+
   '<div class="cl12-card"><p class="cl12-step" id="cl12-s1">1 · Which words are too sure?</p>'+
-  '<p class="cl12-claim" aria-labelledby="cl12-s1"><span class="cl12-tag">An over-confident claim</span>';
+  '<p class="cl12-claim"><span class="cl12-tag">An over-confident claim</span>';
  if(!s.checked){h+=T.map((t,i)=>'<button type="button" class="cl12-w" data-cl12="word" data-cl12-i="'+i+'" aria-pressed="'+s.sel.includes(i)+'">'+esc(t[0])+'</button>'+esc(t[2])).join(" ")+'</p>'+
    '<p class="cl12-try">Try first: tap the words that make this claim more certain than the play allows.</p>'+
    '<div class="cl12-row">'+(s.sel.length?'<button type="button" class="btn" data-cl12="check">Check my words</button>':'')+'<button type="button" class="btn" data-cl12="show">Just show me</button></div></div>'}
