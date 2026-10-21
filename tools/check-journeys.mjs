@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12};\n" + MARK);
+html = html.replace(MARK, "window.__x={CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
 const FILE = join(dir, "test.html");
@@ -1161,6 +1161,40 @@ async function j14(page, o) {
   ok(await page.isVisible("#cx-" + cxId + " .fr9-top") && await page.isHidden("#cx-" + cxId + " .cx-why"), "Context: the card keeps its header and a cover hides the rest");
   await page.click("#cx-" + cxId + " [data-fr9show^='ctx:']");
   ok(await page.isVisible("#cx-" + cxId + " .cx-why") && await page.isVisible("#cx-" + cxId + " .cx4-acts"), "Show it anyway reveals the card's facts and tools");
+  // 5c. the title-page games at 1.1: the sisters, the character quiz and the Porter's list give nothing away
+  const reachTo = async sc => { await page.click("#t-display"); await page.selectOption("#fr9-at", sc); await page.click("[data-rp9-close]"); ok(await reach() === sc, "read up to " + sc); };
+  await reachTo("1.1"); await go("#home");
+  const sisSpoil = /\b(1\.[2-9]|[2-5]\.\d)\b|Banquo’s debt|grieve|chair is filled|Lay on|ending of a life|woman born|Birnam|wood begins|sleepwalking|Sleep no more|ghost|hands shall|damned spot|idiot|dagger|poor player|pricking|Double, double, less/i;
+  const drawn = new Set(); let spoilt = "";
+  for (const w of ["0", "1", "2", "-1"]) for (let k = 0; k < 22; k++) {
+    await page.click(w === "-1" ? '.sis5-foot [data-h5ask="-1"]' : '.sis5-three [data-h5ask="' + w + '"]');
+    const q = (await inner("#sis5-out blockquote")).replace(/\s+/g, " ").trim(); drawn.add(q); if (sisSpoil.test(q)) spoilt = q;
+  }
+  ok(!spoilt && drawn.size >= 6, `the sisters at 1.1: ${drawn.size} different prophecies in 88 asks, none gives a later scene away` + (spoilt ? " (but: " + spoilt + ")" : ""));
+  const cqPick = () => page.evaluate(() => { const k = document.querySelectorAll(".cq5-dots i.on").length, q = window.__x.CQ5[k][1]; for (const key of ["macduff", "banquo", "witches", "porter"]) { const i = q.findIndex(o => o[1] === key); if (i >= 0) return String(i); } return "0"; });
+  await page.click('#h5-cq [data-h5cq="start"]');
+  const cqSeen = [];
+  for (let k = 0; k < 8; k++) { cqSeen.push(...await page.evaluate(() => [...document.querySelectorAll("#h5-cq .cq5-o")].map(b => b.textContent))); await page.click('#h5-cq .cq5-o[data-h5cq="' + await cqPick() + '"]'); }
+  ok(cqSeen.includes("A letter with news that cannot wait.") && !cqSeen.some(t => /candle|Birnam|walk about in it|should have come later|Wash your hands|murdered it|What’s done|feel it as a man|Grieve properly/.test(t)), "the character quiz at 1.1 shows the safe options (" + cqSeen.length + " seen)");
+  ok(/Macduff/.test(await inner("#h5-cq h2")) && /limited service/.test(await inner("#h5-cq .cq5-line")) && !/worst possible moment|4\.3/.test(await inner("#h5-cq")), "the result (Macduff) quotes 2.3, not 4.3, and does not say he leaves home");
+  const pl = async () => page.evaluate(() => [...document.querySelectorAll("#home-body .porter li")].map(l => l.textContent.replace(/\s+/g, " ")));
+  let rows = await pl();
+  ok(rows.filter(t => /Not read yet/.test(t)).length >= 6 && !rows.some(t => /a guest is there|damnèd|rub the stain|march while tyrants/.test(t)), "the Porter's list at 1.1: " + rows.filter(t => /Not read yet/.test(t)).length + " riddles say Not read yet, the ghost's among them");
+  const eggs0 = await page.evaluate(() => localStorage.getItem("lf-eggs"));
+  await page.evaluate(() => localStorage.setItem("lf-eggs", JSON.stringify(["ghost"]))); await go("#read-1.1"); await go("#home");
+  ok((await pl()).some(t => /✓ The guest at the feast/.test(t) && /a guest is there/.test(t)), "a secret already found shows as found, riddle and all");
+  await page.evaluate(v => v == null ? localStorage.removeItem("lf-eggs") : localStorage.setItem("lf-eggs", v), eggs0);
+  await reachTo(await page.evaluate(() => window.__x.PLAY[window.__x.PLAY.length - 1].id)); await go("#home");
+  rows = await pl();
+  ok(!rows.some(t => /Not read yet/.test(t)) && rows.some(t => /a guest is there/.test(t)), "at the last scene the Porter's list shows every riddle");
+  await page.click('#h5-cq [data-h5cq="start"]');
+  const cqAll = [];
+  for (let k = 0; k < 8; k++) { cqAll.push(...await page.evaluate(() => [...document.querySelectorAll("#h5-cq .cq5-o")].map(b => b.textContent))); await page.click('#h5-cq .cq5-o[data-h5cq="' + await cqPick() + '"]'); }
+  ok(cqAll.includes("A candle, kept burning all night.") && /feel it as a man/.test(await inner("#h5-cq .cq5-line")) && /worst possible moment/.test(await inner("#h5-cq")), "at the last scene the quiz and its result are as written");
+  const drawnAll = new Set();
+  for (let k = 0; k < 60; k++) { await page.click('.sis5-foot [data-h5ask="-1"]'); drawnAll.add((await inner("#sis5-out blockquote")).replace(/\s+/g, " ").trim()); }
+  ok([...drawnAll].some(q => sisSpoil.test(q)), `at the last scene the sisters may draw any prophecy (${drawnAll.size} different in 60 asks)`);
+  await reachTo("2.3");
   // 6. it persists, and turning it off restores everything
   await page.reload(); await page.waitForSelector("#t-help", { state: "attached" });
   ok(await store(page, "lf9-first") === "1" && await reach() === "2.3", "after a reload the setting and the reach are still there");

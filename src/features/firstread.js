@@ -46,6 +46,23 @@ function frItemOk(it){if(!frOn())return true;const a=String(it.a||""),p=a.split(
  else if(p[0]==="extract"){const x=EXTRACTS.find(x=>x.id===+p[1]);si=x&&SCI[x.sc]!=null?SCI[x.sc]:null}
  else if(p[0]==="explode"){const i=SCI[String(xSc(p[1])).split("–").pop()];return i==null||i<=frAt()}
  return si==null||si<=frAt()}
+/* a giveaway tag (a scene id) is safe once that scene is reached; no tag, or a tag that is not a scene, is always safe */
+function frTagOk(sc){return !sc||SCI[sc]==null||frSiOk(SCI[sc])}
+/* Ask the weïrd sisters (PRO5 entries: [rhyme, destination, "g"?, giveaway scene?]): safe when the rhyme gives nothing away
+   and the destination is reached. Pages that look across the whole play count only once the play is read. */
+function frSisOk(p){if(!frOn())return true;if(!frTagOk(p[3]))return false;
+ const d=String(p[1]),k=d.split(":")[0],v=d.slice(k.length+1);
+ if(k==="go"){const e=EV[+v];return !e||frEvOk(e)}
+ if(k==="readsc")return frTagOk(v);
+ if(k==="explode")return frItemOk({a:d});
+ if(k==="ctx"){const c=CTX.find(c=>c.id===v);return !c||frCtxOk(c)}
+ if(k==="trace"||k==="person"||k==="tour"||k==="rand"||/^view:(arcs|prophecies|know|extract)$/.test(d))return !frMore();
+ return true}
+/* Which character art thou: an option [text, key, giveaway scene?, safe text?] and a result (CQRES: 8th field the giveaway scene, 9th the safe fields by index) */
+function frCqOpt(o){return o[2]&&o[3]&&!frTagOk(o[2])?o[3]:o[0]}
+function frCqRes(R){return R[7]&&R[8]&&!frTagOk(R[7])?R.map((x,i)=>R[8][i]!=null?R[8][i]:x):R}
+/* the Porter's list: a riddle tagged with a scene (4th field) is not shown until that scene is reached, unless the secret is found */
+function frEggOk(e,found){return found||frTagOk(e[3])}
 /* the panel: the toggle, and "I have read up to" while it is on */
 function fr9Sync(){const b=document.querySelector("[data-fr9=toggle]"),w=document.getElementById("fr9-atw"),s=document.getElementById("fr9-at");if(!b||!w||!s)return;
  const on=frOn();b.setAttribute("aria-pressed",on?"true":"false");w.hidden=!on;

@@ -115,12 +115,12 @@ function ctTick(){const T=CL.t;if(!T.run)return;T.left=Math.max(0,T.left-1);cons
 
 /* ================= MORE SECRETS ================= */
 EGGS.push(
- ["candle","Brief candle","Where ‘Tomorrow’ creeps and a queen is dead, / touch the candle by its head."],
+ ["candle","Brief candle","Where ‘Tomorrow’ creeps and a queen is dead, / touch the candle by its head.","5.5"],
  ["wicked","Something wicked","Up, up, down, down, left, right, left, right, then B and A: / something wicked comes your way."],
- ["hecate","The goddess in the margins","Type the goddess of the spell / whose scenes another pen may tell."],
+ ["hecate","The goddess in the margins","Type the goddess of the spell / whose scenes another pen may tell.","3.5"],
  ["porter","Remember the porter","Where the gate is kept all night, / tap the porter: tip him right."],
  ["fair","Fair is foul","Type the words the witches cry, / and watch the fair and foul swap by."],
- ["bell","The bell","Linger where the dagger floats, / and wait to hear the bell’s dark notes."],
+ ["bell","The bell","Linger where the dagger floats, / and wait to hear the bell’s dark notes.","2.1"],
  ["whole","The whole play","Open every page, all twenty-four, / and one will greet you at the door."],
  ["sisters","The weïrd sisters","Find the rest, and you shall see / the sisters’ own weird livery."]
 );

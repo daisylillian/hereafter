@@ -117,7 +117,7 @@ function rs6Mark(id,re){const s=rs6Seen();if(s.has(id))return;s.add(id);sj5("lf6
 PRO5[0].push(
  ["A stage, a cast, a crown, a knife: / watch the play, and see it come to life.","res:stage"],
  ["Fear not the words, though old and strange: / read them side by side, and watch them change.","res:item:nofear"],
- ["A poor player struts and frets his hour: / press play, and feel the poet’s power.","res:watch"]);
+ ["A poor player struts and frets his hour: / press play, and feel the poet’s power.","res:watch","","5.5"]);
 PRO5[1].push(
  ["Ten thousand lines? Thou needest few: / the Bitesize cards shall see thee through.","res:item:bb-flash","g"],
  ["Lend thine ear, and hear us speak: / the podcasts wait for those who seek.","res:listen"]);

@@ -238,7 +238,7 @@ function cx4Wiggle(el){if(calm()||!el)return;el.classList.remove("wig");void el.
 
 /* ---------- secrets ---------- */
 EGGS.push(
- ["angel","The angel","Where the good king heals by touch, / tap the coin that’s worth so much."],
+ ["angel","The angel","Where the good king heals by touch, / tap the coin that’s worth so much.","4.3"],
  ["bolt","Bolted on","On the timeline one fact is bare: / true, but bolted on. Find it there."],
  ["gunpowder","Remember, remember","Type the word the bonfires keep, / twice, and watch the powder leap."],
  ["tapestry","The tapestry","Mark every card ‘Got it’, true and fair, / and see the tapestry woven there."]
