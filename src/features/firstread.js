@@ -18,6 +18,10 @@ function frActDone(a){if(!frOn())return true;let last=-1;PLAY.forEach((s,i)=>{if
 function frActStarted(a){return PLAY.findIndex(s=>s.a===a)<=frAt()}
 /* what an act's name shows: the name once the act is finished, never before */
 function frActLab(a){return frActDone(a.n)?a.name:frActStarted(a.n)?"In progress":"Not read yet"}
+/* the cast list for the title page: an entry tied to a scene (4th field) shows its safe line (5th) until that scene is read; null drops it */
+function frPersonae(){return PERSONAE.map(g=>[g[0],g[1].map(p=>{if(p[3]&&SCI[p[3]]!=null&&!frSiOk(SCI[p[3]])){return p[4]==null?null:[p[0],p[1],p[4]]}return [p[0],p[1],p[2]]}).filter(Boolean)]).filter(g=>g[1].length)}
+/* a context card is safe to read when every moment it cites is read */
+function frCtxOk(c){return c.ev.every(frIdOk)}
 function frEvTitle(e){return frEvOk(e)?e.title:"Not read yet"}
 function frTrace(t){return Object.assign({},t,{steps:t.steps.filter(s=>frIdOk(s.e)),hid:t.steps.filter(s=>!frIdOk(s.e)).length})}
 /* a scene number cited in a label, such as "(1.3, 4.1)": the furthest one, as an index, or -1 */
