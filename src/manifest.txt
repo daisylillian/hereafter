@@ -55,6 +55,7 @@ src/styles/19-trail.css
 src/styles/20-sceneindex.css
 src/styles/22-nextstep.css
 src/styles/23-contentnotes.css
+src/styles/24-transfer.css
 src/styles/21-legible.css
 > </style>
 src/markup/02-header.html
@@ -98,6 +99,7 @@ src/features/sceneindex.js
 src/features/undo.js
 src/features/nextstep.js
 src/features/contentnotes.js
+src/features/transfer.js
 src/features/savedwork.js
 src/init.js
 > </script>
