@@ -12,14 +12,13 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
-## 21 Oct 2026: First reading for the title-page games (Phase 5; live as version 78, 21 Oct 2026, a combined build with PRs #45 and #46)
+## 21 Oct 2026: a privacy note in the footer (Phase 3; part of version 78, published live 21 Oct 2026 after Daisy's go-ahead)
 
-- **Helpers (`src/features/firstread.js`).** `frTagOk(sc)` (a giveaway-scene tag passes once that scene is reached; no tag, or a tag that is not a scene id, always passes), `frSisOk(p)`, `frCqOpt(o)`, `frCqRes(R)`, `frEggOk(e,found)`.
-- **Ask the weïrd sisters (stage5.js, plus pushes in stage6.js).** A `PRO5` entry may carry a giveaway scene at index 3 (index 2 stays the GCSE-only `"g"`). `frSisOk` checks that tag, then the destination: `go:` by `frEvOk`, `readsc:` by the reach, `explode:` by `frItemOk`, `ctx:` by `frCtxOk`; `trace:`, `person:`, `tour`, `rand`, `view:arcs`, `view:prophecies`, `view:know` and `view:extract` are unsafe while `frMore()`. Games, word hunts and Resources count as safe. If a sister has nothing safe, her card says "Thou hast not read so far as I can see…" with Read on (`SIS.i` is -1); turning First reading off clears it. The tally is unchanged.
-- **Which character art thou (stage5.js).** An option may be `[text, key, scene, safeText]`; a `CQRES` result may carry an 8th field (giveaway scene) and a 9th (replacement fields by index, e.g. `{1:"raven",5:"…"}`). Tagged: Lady Macbeth 5.1 (Beware line, candle glyph), Macduff 4.3 (quotation now 2.3), Malcolm 4.3 (quotation now 1.4), Banquo 3.3 (Beware line). Scoring and `lf5-cq` are unchanged. The "Know thyself" secret quotes 1.4 instead of 2.2 until 2.2 is read. `tools/check.mjs` now checks the quiz quotations and mottos.
-- **The Porter's list.** An `EGGS` entry may carry a scene (4th field); an unfound riddle for a scene not reached says "Not read yet". Tags are spread over `05-extracts-secrets.js`, stage3.js, stage5.js and `07-search-display.js`.
-- **Still not covered:** the secret pop-ups themselves, and the tools (Organiser, Games, Workshop, Resources, Explosions, Flashcards, Word hunt).
-- **Checks.** J14 section 5c: 88 sister draws at 1.1 with no spoiler, the quiz's safe options and Macduff result, the Porter's list rows, a found secret still shown, and the originals back at the last scene (54 of 54 journeys).
+- **Where.** `src/stages/stage9.js`, in the colophon IIFE: a folded `<details class="s9-priv">` "Your privacy" after the school crest, so it sits at the foot of every view. Styles in `src/styles/13-bindery.css` (full-width grid row, 44px summary with a red +/−, hidden in print).
+- **What it says.** No accounts, and no name or email asked for; saved work stays in this browser until you or the browser clear it, and a shared computer may not keep it, so export a copy; nothing written is sent anywhere, no adverts or tracking of its own; the three ways the page reaches outside (Google Fonts, links in Resources and the school crest, an online read-aloud voice in some browsers); the host can see that the page was visited. Checked against `src/`: there is no fetch, XHR, beacon, form, iframe or embed. **If the page ever loads anything else from outside, or sends anything, update this note.**
+- **Checks.** J9's "at the foot" check now measures the Next step block (`.ns12`) when there is one, as the marker itself does; the taller footer had exposed the mismatch. 54 of 54 journeys.
+
+---
 
 ## 21 Oct 2026: First reading on the title page and the Context tab (Phase 5; version 77, published live 21 Oct 2026 after Daisy's go-ahead)
 
