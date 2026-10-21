@@ -57,6 +57,7 @@ src/styles/22-nextstep.css
 src/styles/23-contentnotes.css
 src/styles/24-transfer.css
 src/styles/25-rivals.css
+src/styles/26-evidence.css
 src/styles/21-legible.css
 > </style>
 src/markup/02-header.html
@@ -102,6 +103,7 @@ src/features/nextstep.js
 src/features/contentnotes.js
 src/features/transfer.js
 src/features/rivals.js
+src/features/evidence.js
 src/features/savedwork.js
 src/init.js
 > </script>
