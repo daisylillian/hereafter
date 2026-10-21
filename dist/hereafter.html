@@ -5451,7 +5451,9 @@ function newOrder(){const set=sample(EV.map((e,i)=>i),5).sort((a,b)=>a-b);QZ.ord
 function newDoNow(){QZ.dn=shuffle(["who","gap","next","whoami","first"]).map(k=>GEN[k]());QZ.shown=false}
 function verdict(n){if(n===10)return["‘Thou hast it now, King, Cawdor, Glamis, all.’","Banquo, 3.1"];if(n>=7)return["‘I have bought / Golden opinions from all sorts of people.’","Macbeth, 1.7"];if(n>=4)return["‘Screw your courage to the sticking place, / And we’ll not fail.’","Lady Macbeth, 1.7"];return["‘What’s done cannot be undone.’ But a new round can.","after Lady Macbeth, 5.1"]}
 function renderQuiz(){
- $("#quiz-body").innerHTML=gameHead()+'<div id="qz-main" class="qz-main"></div>';
+ const qm='<div id="qz-main" class="qz-main"></div>';
+ /* First reading: the games draw on the whole play, so the game area sits under a cover until the play is read */
+ $("#quiz-body").innerHTML=gameHead()+(frMore()?frCover(qm,"The games draw on the whole play, to the last scene.","games",frReadOn()):qm);
  if(QZ.mode==="round"&&!QZ.qs.length)newRound();
  if(QZ.mode==="order"&&!QZ.ord)newOrder();
  if(QZ.mode==="donow"&&!QZ.dn)newDoNow();
@@ -5739,14 +5741,16 @@ const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches||document.
 let eggTimer=null;
 function egg(id,glyph,title,html){
  const f=eggsFound(),isNew=!f.has(id);f.add(id);lsSet("lf-eggs",JSON.stringify([...f]));
- const box=$("#egg");box.innerHTML='<div class="egg-g">'+G(glyph)+'</div><div class="egg-t"><p class="mono">'+(isNew?"Secret found · "+f.size+" of "+EGGS.length:"Found again")+'</p><h3>'+esc(title)+'</h3><div class="egg-x">'+html+'</div></div><button type="button" class="x" data-eggclose aria-label="Close">×</button>';
+ const box=$("#egg");box.innerHTML='<div class="egg-g">'+G(glyph)+'</div><div class="egg-t"><p class="mono">'+(isNew?"Secret found · "+f.size+" of "+EGGS.length:"Found again")+'</p>'+eggFr(id,'<h3>'+esc(title)+'</h3><div class="egg-x">'+html+'</div>')+'</div><button type="button" class="x" data-eggclose aria-label="Close">×</button>';
  box.hidden=false;box.classList.remove("in");void box.offsetWidth;box.classList.add("in");
  clearTimeout(eggTimer);eggTimer=setTimeout(()=>{box.hidden=true},9000);
  if(S.view==="home"&&isNew)renderHome();
  checkAllEggs();
 }
+/* First reading: a secret tied to a scene not read yet (EGGS, 4th field) keeps its name and note under a cover */
+function eggFr(id,h){const e=EGGS.find(e=>e[0]===id);return e&&!frTagOk(e[3])?frCover(h,"This secret belongs to "+e[3]+", which you have not read yet.","egg:"+id):h}
 function spawn(cls,html,n,life,style){if(calm())return;for(let k=0;k<n;k++){const d=document.createElement("div");d.className=cls;d.innerHTML=html;d.setAttribute("aria-hidden","true");const st=style(k);Object.assign(d.style,st);$("#fx").appendChild(d);setTimeout(()=>d.remove(),life)}}
-function porterList(){const f=eggsFound();return '<div class="porter"><p class="lab">The Porter’s list</p><h3>'+f.size+' of '+EGGS.length+' secrets found</h3><p class="porter-intro">‘Knock, knock. Who’s there?’ '+EGGS.length+' secrets are hidden in these pages. Each riddle points to one.</p><ol>'+EGGS.map(e=>'<li class="'+(f.has(e[0])?"got":"")+'"><span class="pl-t">'+(f.has(e[0])?"✓ "+esc(e[1]):"?")+'</span><span class="pl-r">'+(frEggOk(e,f.has(e[0]))?verse(e[2]):"Not read yet")+'</span></li>').join("")+'</ol></div>'}
+function porterList(){const f=eggsFound();return '<div class="porter"><p class="lab">The Porter’s list</p><h3>'+f.size+' of '+EGGS.length+' secrets found</h3><p class="porter-intro">‘Knock, knock. Who’s there?’ '+EGGS.length+' secrets are hidden in these pages. Each riddle points to one.</p><ol>'+EGGS.map(e=>'<li class="'+(f.has(e[0])?"got":"")+'"><span class="pl-t">'+(f.has(e[0])?(frEggOk(e,false)?"✓ "+esc(e[1]):"✓ Found (from a scene you have not read yet)"):"?")+'</span><span class="pl-r">'+(frEggOk(e,false)?verse(e[2]):"Not read yet")+'</span></li>').join("")+'</ol></div>'}
 
 /* the curse: typing the name */
 function curse(){
@@ -6030,7 +6034,7 @@ function sGo(a){const [k,v,w]=String(a).split(":");const ds=$("#dlg-search"),shu
  if(k==="tour"){openTour();return}
  if(k==="rand"){top();go(rnd(EV.length),false);return}
  if(k==="next"){const e=nextToRevise();top();go(e?idx(e.id):0,false);return}
- if(k==="readsc"){top();readTo(v,0,w||null);return}
+ if(k==="readsc"){[...document.querySelectorAll("dialog[open]")].forEach(closeDlg);top();readTo(v,0,w||null);return}
  if(k==="qv"){top();QV.mode=v;S.view==="quotes"?renderQuotes():setView("quotes");return}
  if(k==="hunt"){shut();top();QV.mode="word";QV.word=v;QV.scope="play";S.view==="quotes"?renderQuotes():setView("quotes");return}
  if(k==="cx4"){top();cx4SetSub(v);return}
@@ -6119,13 +6123,16 @@ function renderQuotes(){
  if(QV.mode==="explode"){$("#quotes-body").innerHTML='<div class="arc-top"><div><h2>Explode, then connect.</h2><p>Every key quotation with five lenses, plain English, the argument it can prove, the moments it links to, and the context that sharpens it.</p></div><div>'+aoChip("AO1")+(isY9()?"":aoChip("AO2"))+aoChip("AO3")+'</div></div>'+qvSeg()+'<div id="qv-main"></div>';renderXLib();return}
  const head=QV.mode==="flash"?['Flashcards','Learn them by heart.','See who speaks and where, say the quotation, then flip the card. Cards you miss come back sooner.']:QV.mode==='mine'?['My quotations','Your own collection.','Every line you have saved: key quotations from the bank, the explosions, the flashcards and the scene pages, and any lines you selected in the play. Take them into an explosion, an essay plan or your own revision cards.']:['Word hunt','Count the words.','Find every use of a word across the whole play, scene by scene and speaker by speaker. Repetition is how Shakespeare builds a motif.'];
  $("#quotes-body").innerHTML='<div class="arc-top"><div><h2>'+head[1]+'</h2><p>'+head[2]+'</p></div></div>'+qvSeg()+'<div id="qv-main"></div>';
- if(QV.mode==="flash"){if(!QV.fc)newDeck();renderFlash()}else if(QV.mode==="mine")renderMine();else renderHunt(true);
+ if(QV.mode==="flash"){if(!QV.fc||QV.fc.fr!==fcFr())newDeck();renderFlash()}else if(QV.mode==="mine")renderMine();else renderHunt(true);
 }
-function newDeck(){QV.fc={deck:shuffle(QB.map((x,i)=>i)),flip:false,got:0,hint:false}}
+/* First reading: the deck holds only cards from scenes reached (fcFr changes when the reach or the setting does, and a new deck is dealt) */
+function fcFr(){return frOn()&&!fr9S().all.fc?"r"+frAt():""}
+function newDeck(){const ix=QB.map((x,i)=>i).filter(i=>!fcFr()||frIdOk(QB[i].e));QV.fc={deck:shuffle(ix),flip:false,got:0,hint:false,fr:fcFr(),n:ix.length,hid:QB.length-ix.length}}
+function fcMore(F){return F.hid?'<p class="fr9-more">'+F.hid+' more card'+(F.hid===1?' is':'s are')+' from scenes you have not read yet. <button type="button" class="small-btn" data-fr9all="fc">Show them</button></p>':""}
 function renderFlash(){const F=QV.fc,m=$("#qv-main");
- if(!F.deck.length){m.innerHTML='<div class="qz-card"><p class="qz-kind">Deck complete</p><p class="qz-big">'+QB.length+'<small> cards</small></p><p class="be-sub">Every key quotation, learned at least once. Come back tomorrow: memory needs a second visit.</p><div class="q-actions"><button type="button" class="btn red" data-fc="reset">Shuffle and start again</button></div></div>';return}
+ if(!F.deck.length){m.innerHTML='<div class="qz-card"><p class="qz-kind">Deck complete</p><p class="qz-big">'+(F.hid?F.n:QB.length)+'<small> cards</small></p><p class="be-sub">'+(F.hid?'Every key quotation from the scenes you have read, learned at least once. Read on and the deck grows.':'Every key quotation, learned at least once. Come back tomorrow: memory needs a second visit.')+'</p><div class="q-actions"><button type="button" class="btn red" data-fc="reset">Shuffle and start again</button>'+(F.hid?frReadOn():"")+'</div></div>'+fcMore(F);return}
  const x=QB[F.deck[0]],e=byId(x.e),words=x.q.t.replace(/ \/ /g," ").split(" ");
- m.innerHTML='<p class="mono fc-count">'+F.deck.length+' to go · '+F.got+' learned</p><div class="fc'+(F.flip?" flipped":"")+'"><div class="fc-inner"><div class="fc-face fc-front"><p class="mono">'+esc(x.q.s)+' · '+e.sc+'</p><h3>'+esc(e.title)+'</h3><p class="fc-prompt">What is the quotation?</p>'+(F.hint?'<p class="fc-hint">It begins ‘'+esc(words.slice(0,2).join(" "))+'…’</p>':'<button type="button" class="small-btn" data-fc="hint">Show a hint</button>')+'</div><div class="fc-face fc-back"><blockquote>‘'+verse(x.q.t)+'’</blockquote><p class="mono">'+esc(x.q.s)+' · '+e.sc+'</p></div></div></div>'+
+ m.innerHTML='<p class="mono fc-count">'+F.deck.length+' to go · '+F.got+' learned</p>'+fcMore(F)+'<div class="fc'+(F.flip?" flipped":"")+'"><div class="fc-inner"><div class="fc-face fc-front"><p class="mono">'+esc(x.q.s)+' · '+e.sc+'</p><h3>'+esc(e.title)+'</h3><p class="fc-prompt">What is the quotation?</p>'+(F.hint?'<p class="fc-hint">It begins ‘'+esc(words.slice(0,2).join(" "))+'…’</p>':'<button type="button" class="small-btn" data-fc="hint">Show a hint</button>')+'</div><div class="fc-face fc-back"><blockquote>‘'+verse(x.q.t)+'’</blockquote><p class="mono">'+esc(x.q.s)+' · '+e.sc+'</p></div></div></div>'+
  '<div class="q-actions fc-acts">'+(F.flip?'<button type="button" class="btn" data-fc="again">Again soon</button><button type="button" class="btn red" data-fc="got">Got it</button>'+sv5(x.q.t,x.q.s,evScene(e),EXPLODE[x.key]?x.key:"","btn",true):'<button type="button" class="btn red" data-fc="flip">Flip the card</button>')+'</div>'}
 function hl(t,re,fl){const u=fl?t.replace(/[\u00c0-\u024f]/g,c=>c.normalize("NFD")[0]):t;let o='',i=0,m;re.lastIndex=0;while((m=re.exec(u))){if(!m[0]){re.lastIndex++;continue}o+=esc(t.slice(i,m.index))+'<mark>'+esc(t.slice(m.index,m.index+m[0].length))+'</mark>';i=m.index+m[0].length}return o+esc(t.slice(i))}
 
@@ -6164,14 +6171,16 @@ function renderExplode(id){
  const sup=X.p?'<details class="xsup"'+(S.depth===1?" open":"")+'><summary><span class="mono">Help me read it</span> Plain English and key words</summary><p class="xplain">'+esc(X.p)+'</p>'+(X.k&&X.k.length?'<dl class="xwords">'+X.k.map(w=>'<div><dt>'+esc(w[0])+'</dt><dd>'+esc(w[1])+'</dd></div>').join("")+'</dl>':'')+'<p class="xsteps"><span class="mono">Then</span> 1 Say it in your own words. 2 Pick the most important word. 3 Open one lens at a time.</p></details>':'';
  const own=!String(id).startsWith("u"),parts=String(X.s||"").split(" · ");
  const save='<div class="sv5-wrap">'+sv5(X.q,parts[0],own?xSc(id):(parts[1]||"").split(".").slice(0,2).join("."),own?id:"","small-btn",true)+'</div>';
- d.innerHTML='<div class="dlg-top"><div><p class="mono">I am exploding the quote</p><h2 id="ex-title">Five lenses. Prompts, not boxes.</h2></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div class="seg" role="group" aria-label="How much help"><button type="button" data-lvl="1" aria-pressed="'+(S.lvl===1)+'">Guided</button><button type="button" data-lvl="2" aria-pressed="'+(S.lvl===2)+'">Prompted</button><button type="button" data-lvl="3" aria-pressed="'+(S.lvl===3)+'">Icons</button><button type="button" data-lvl="4" aria-pressed="'+(S.lvl===4)+'">Alone</button></div><button type="button" class="x" data-close>Close</button></div></div>'+nav+sup+
+ d.innerHTML='<div class="dlg-top"><div><p class="mono">I am exploding the quote</p><h2 id="ex-title">Five lenses. Prompts, not boxes.</h2></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div class="seg" role="group" aria-label="How much help"><button type="button" data-lvl="1" aria-pressed="'+(S.lvl===1)+'">Guided</button><button type="button" data-lvl="2" aria-pressed="'+(S.lvl===2)+'">Prompted</button><button type="button" data-lvl="3" aria-pressed="'+(S.lvl===3)+'">Icons</button><button type="button" data-lvl="4" aria-pressed="'+(S.lvl===4)+'">Alone</button></div><button type="button" class="x" data-close>Close</button></div></div>'+nav+xfr(id,own,sup+
  '<div class="explode" data-lvl="'+S.lvl+'"><div class="ex-q"><blockquote>‘'+verse(X.q)+'’</blockquote><p class="mono">'+esc(X.s)+'</p>'+save+'</div>'+lens+'<div class="solo"><label class="mono" for="solo-'+id+'">Your analysis: meaning, image, feeling, aim, link</label><textarea id="solo-'+id+'" data-note="'+id+'-solo" placeholder="Picture the five icons around the quotation. Which lenses open it up?">'+esc(lsGet("lf-"+id+"-solo")||"")+'</textarea><button type="button" class="btn" data-lvl="3" style="align-self:flex-start">Show me the icons</button></div></div>'+
- '<div class="ex-foot"><p class="tip">You do not need all five every time. Keep moving from the word, to the speech, to the whole play.</p><button type="button" class="reveal" data-writing><span class="mono">Into writing</span>Try turning your notes into two or three sentences first. Then tap to compare with a model.</button><div class="writing" hidden><p class="lab">A model, not the answer</p><p>'+esc(X.w)+'</p></div></div>'+(own?explodeUse(id,X):"");
+ '<div class="ex-foot"><p class="tip">You do not need all five every time. Keep moving from the word, to the speech, to the whole play.</p><button type="button" class="reveal" data-writing><span class="mono">Into writing</span>Try turning your notes into two or three sentences first. Then tap to compare with a model.</button><div class="writing" hidden><p class="lab">A model, not the answer</p><p>'+esc(X.w)+'</p></div></div>'+(own?explodeUse(id,X):""));
  openDlg(d);
 }
+/* First reading: a quotation from a scene not reached keeps its navigation and sits under a cover */
+function xfr(id,own,h){return own&&!frItemOk({a:"explode:"+id})?frCover(h,"This quotation comes from "+xSc(id)+", which you have not read yet.","explode:"+id,frReadOn()):h}
 function explodeUse(id,X){
  const ev=xEv(id),ln=(X.ln||[]).filter(k=>EXPLODE[k]&&k!==String(id)),here=xOrder(id);
- const before=ln.filter(k=>xOrder(k)<here).sort((a,b)=>xOrder(a)-xOrder(b)),after=ln.filter(k=>xOrder(k)>=here).sort((a,b)=>xOrder(a)-xOrder(b));
+ const before=ln.filter(k=>xOrder(k)<here).sort((a,b)=>xOrder(a)-xOrder(b)),after=ln.filter(k=>xOrder(k)>=here&&frItemOk({a:"explode:"+k})).sort((a,b)=>xOrder(a)-xOrder(b));
  const lk=k=>{const Y=EXPLODE[k];return '<button type="button" class="xlink" data-explode="'+k+'"><span class="mono">'+esc(xSc(k))+'</span>‘'+esc(Y.q.replace(/ \/ /g," / ").slice(0,70))+(Y.q.length>70?"…":"")+'’</button>'};
  const C=X.cx?ctxById(X.cx):null;
  return '<section class="xuse"><div class="xuse-arg"><p class="lab">Use it as evidence '+aoChip("AO1")+'</p>'+(X.arg?'<p class="xclaim"><span class="mono">It helps prove</span>'+esc(X.arg)+'</p>':'')+
@@ -6804,12 +6813,15 @@ function stripSVG(A,B){const W=1000,Hh=B?120:84,N=LINES.length,mid=B?60:66,x=li=
  A.hits.forEach(h=>{o+='<line x1="'+x(h.li)+'" x2="'+x(h.li)+'" y1="'+(mid-2)+'" y2="'+(B?14:6)+'" class="tk a"><title>'+esc(lineRef(h.L)+" "+(SPNAME[h.L.sp]||""))+'</title></line>'});
  if(B)B.hits.forEach(h=>{o+='<line x1="'+x(h.li)+'" x2="'+x(h.li)+'" y1="'+(mid+2)+'" y2="'+(Hh-6)+'" class="tk b"><title>'+esc(lineRef(h.L))+'</title></line>'});
  return o+'</svg>'}
+/* First reading: Word hunt counts every use (numbers give nothing away) but lists only lines from scenes reached */
+function whFr(){return frOn()&&!fr9S().all.wh}
+function whMore(n){return n?'<p class="fr9-more">'+n+' more line'+(n===1?' is':'s are')+' from scenes you have not read yet. <button type="button" class="small-btn" data-fr9all="wh">Show them</button></p>':""}
 function renderHunt(full){const m=$("#qv-main");QV.scope=QV.scope||"play";
  if(full)m.innerHTML='<div class="wh-top"><div class="wh-row"><label class="wh-l" for="wh-in"><span class="seg-lab">Find</span><input id="wh-in" class="qb-search" type="search" value="'+esc(QV.word)+'" placeholder="Type a word" autocomplete="off"></label><label class="wh-l" for="wh-in2"><span class="seg-lab">Compare with (optional)</span><input id="wh-in2" class="qb-search" type="search" value="'+esc(QV.word2||"")+'" placeholder="e.g. sleep" autocomplete="off"></label><span class="seg" role="group" aria-label="Where to look"><button type="button" data-whs="play" aria-pressed="'+(QV.scope==="play")+'">Whole play</button><button type="button" data-whs="book" aria-pressed="'+(QV.scope==="book")+'">Key extracts</button></span></div><div class="wh-sugg">'+["blood","sleep","hand","night","man","fear","done","king","hail","time","nature","eye","dark","sick","child","hell","innocent","wash","tomorrow","double"].map(w=>'<button type="button" class="pick" data-wh="'+w+'">'+w+'</button>').join("")+'</div></div><div id="wh-res"></div>';
  const r=$("#wh-res");
  if(QV.scope==="book"){const H=huntBook(QV.word);if(!H){r.innerHTML='<p class="empty">Type at least two letters.</p>';return}const max=Math.max(1,...H.acts);
   r.innerHTML='<div class="wh-head"><p class="wh-n"><b>'+H.n+'</b> '+(H.n===1?"use":"uses")+' of ‘'+esc(H.w)+'’ <span>in the '+EXTRACTS.filter(x=>!x.own).length+' key extracts</span></p><div class="wh-bars">'+H.acts.map((c,k)=>'<div class="wh-bar"><span class="wh-c">'+c+'</span><i style="height:'+(c/max*100)+'%"></i><span class="wh-a">'+ACTS[k].r+'</span></div>').join("")+'</div></div><p class="wh-note">Only the extracts you study. Switch to <button type="button" class="linkish" data-whs="play">the whole play</button> to see every use.</p>'+
-  (H.hits.length?'<ol class="wh-list">'+H.hits.slice(0,150).map(h=>'<li><button type="button" data-sgo="extract:'+h.x.id+'"><span class="mono">'+h.x.sc+' · '+esc(h.x.t)+'</span><span class="wh-line">'+hl(h.t,H.re)+'</span></button></li>').join("")+'</ol>':'<p class="empty">Not in the key extracts.</p>');return}
+  (H.hits.length?whMore(H.hits.filter(h=>whFr()&&!frTagOk(h.x.sc)).length)+'<ol class="wh-list">'+H.hits.filter(h=>!whFr()||frTagOk(h.x.sc)).slice(0,150).map(h=>'<li><button type="button" data-sgo="extract:'+h.x.id+'"><span class="mono">'+h.x.sc+' · '+esc(h.x.t)+'</span><span class="wh-line">'+hl(h.t,H.re)+'</span></button></li>').join("")+'</ol>':'<p class="empty">Not in the key extracts.</p>');return}
  const A=huntPlay(QV.word),B=QV.word2&&QV.word2.trim().length>=2?huntPlay(QV.word2):null;if(!A){r.innerHTML='<p class="empty">Type at least two letters.</p>';return}
  const max=Math.max(1,...A.acts,...(B?B.acts:[]));
  const top=Object.entries(A.by).filter(([k])=>k!=="all").sort((a,b)=>b[1]-a[1]).slice(0,6),topMax=top.length?top[0][1]:1;
@@ -6817,8 +6829,8 @@ function renderHunt(full){const m=$("#qv-main");QV.scope=QV.scope||"play";
  r.innerHTML='<div class="wh-head"><p class="wh-n"><b>'+A.n+'</b> '+(A.n===1?"use":"uses")+' of ‘'+esc(A.w)+'’'+(B?' <span class="wh-vs">and <b class="b">'+B.n+'</b> of ‘'+esc(B.w)+'’</span>':'')+' <span>in the whole play</span></p>'+
   '<div class="wh-bars">'+A.acts.map((c,k)=>'<div class="wh-bar'+(B?" pair":"")+'"><span class="wh-c">'+c+(B?' · '+B.acts[k]:'')+'</span><span class="wh-pr"><i style="height:'+(c/max*100)+'%"></i>'+(B?'<i class="b" style="height:'+(B.acts[k]/max*100)+'%"></i>':'')+'</span><span class="wh-a">'+ACTS[k].r+'</span></div>').join("")+'</div></div>'+
   (A.n?'<figure class="wh-fig"><figcaption class="mono">Every use, from the first line to the last'+(B?' · ‘'+esc(A.w)+'’ above the line, ‘'+esc(B.w)+'’ below':'')+'</figcaption><div class="wh-scroll">'+stripSVG(A,B)+'</div></figure>'+
-  '<div class="wh-grid"><div><p class="lab">Who says it most</p><ol class="wh-who">'+top.map(([k,n])=>'<li><span>'+esc(SPNAME[k]||k)+'</span><i style="width:'+(n/topMax*100)+'%" data-sp="'+k+'"></i><b>'+n+'</b></li>').join("")+'</ol></div><div><p class="lab">Scene by scene</p><div class="wh-scs">'+PLAY.map((s,si)=>'<button type="button" data-rgo="'+si+'" title="'+esc(s.id+" · "+s.t+": "+A.sc[si])+'" style="--o:'+(A.sc[si]/scMax).toFixed(2)+'"><span>'+s.id+'</span><b>'+(A.sc[si]||"")+'</b></button>').join("")+'</div><p class="wh-note">Busiest scene: <b>'+PLAY[busiest].id+' · '+esc(PLAY[busiest].t)+'</b> ('+A.sc[busiest]+').</p></div></div>':'')+
-  (A.hits.length?'<ol class="wh-list">'+A.hits.slice(0,200).map(h=>'<li><button type="button" data-rline="'+h.L.si+':'+h.L.ri+'"><span class="mono">'+lineRef(h.L)+' · '+esc(SPNAME[h.L.sp]||"")+'</span><span class="wh-line">'+hl(h.t,A.re)+'</span></button></li>').join("")+'</ol>'+(A.hits.length>200?'<p class="wh-note">Showing the first 200 lines.</p>':''):'<p class="empty">Not in the play. Try another form of the word, or a shorter one.</p>')}
+  '<div class="wh-grid"><div><p class="lab">Who says it most</p><ol class="wh-who">'+top.map(([k,n])=>'<li><span>'+esc(SPNAME[k]||k)+'</span><i style="width:'+(n/topMax*100)+'%" data-sp="'+k+'"></i><b>'+n+'</b></li>').join("")+'</ol></div><div><p class="lab">Scene by scene</p><div class="wh-scs">'+PLAY.map((s,si)=>'<button type="button" data-rgo="'+si+'" title="'+esc(s.id+(!whFr()||frSiOk(si)?" · "+s.t:"")+": "+A.sc[si])+'" style="--o:'+(A.sc[si]/scMax).toFixed(2)+'"><span>'+s.id+'</span><b>'+(A.sc[si]||"")+'</b></button>').join("")+'</div><p class="wh-note">Busiest scene: <b>'+PLAY[busiest].id+(!whFr()||frSiOk(busiest)?' · '+esc(PLAY[busiest].t):'')+'</b> ('+A.sc[busiest]+').</p></div></div>':'')+
+  (A.hits.length?whMore(A.hits.filter(h=>!frSiOk(h.L.si)&&whFr()).length)+'<ol class="wh-list">'+A.hits.filter(h=>!whFr()||frSiOk(h.L.si)).slice(0,200).map(h=>'<li><button type="button" data-rline="'+h.L.si+':'+h.L.ri+'"><span class="mono">'+lineRef(h.L)+' · '+esc(SPNAME[h.L.sp]||"")+'</span><span class="wh-line">'+hl(h.t,A.re)+'</span></button></li>').join("")+'</ol>'+(A.hits.length>200?'<p class="wh-note">Showing the first 200 lines.</p>':''):'<p class="empty">Not in the play. Try another form of the word, or a shorter one.</p>')}
 
 /* ================= ORGANISER (department knowledge organisers) ================= */
 const YR={get:()=>lsGet("lf-year")==="9"?9:10};
@@ -6904,7 +6916,9 @@ function renderKnow(){const y=YR.get();
  const head='<div class="arc-top"><div><p class="lab">'+(y===9?"Year 9 · Summer 2":"Year 10 · AQA Paper 1, Section A")+'</p><h2>'+(y===9?"Know the play.":"Know it. Argue it.")+'</h2><p>'+(y===9?"Your knowledge organiser, made interactive. Tap a quotation to read it in the play.":"Your knowledge organiser, made interactive. Every quotation opens in the full text.")+'</p></div><div class="ko-ctl"><span class="seg" role="group" aria-label="Which organiser"><button type="button" data-yr="9" aria-pressed="'+(y===9)+'">Year 9</button><button type="button" data-yr="10" aria-pressed="'+(y===10)+'">GCSE</button></span><button type="button" class="tog" data-korecall aria-pressed="'+S.recall+'" title="Cover quotations and definitions so you can test yourself">Cover and recall</button><button type="button" class="btn red" data-koquiz>Test me</button></div></div>';
  const big=y===9?'<div class="ko-big"><p class="mono">Our enquiry question</p><p class="ko-bq">What gives a ruler the right to rule, and what happens when power is stolen?</p></div>':'<div class="ko-big"><p class="mono">The big question</p><p class="ko-bq">Will ‘brave Macbeth’ master his ‘vaulting ambition’, or let the desire for power master him?</p></div>';
  const quiz=KON.quiz?koQuizHTML():"";
- const kb=$("#know-body");kb.innerHTML=head+big+revHub()+(quiz?'<div id="ko-quiz">'+quiz+'</div>':'<div id="ko-quiz"></div>')+(y===9?know9():know10())+(y===9?'<p class="ko-note">In Year 9 mode the GCSE essay tools (Extract and Plan) are tucked away; switch to GCSE to bring them back.</p>':'');
+ const kb=$("#know-body"),body=revHub()+(quiz?'<div id="ko-quiz">'+quiz+'</div>':'<div id="ko-quiz"></div>')+(y===9?know9():know10());
+ /* First reading: the organiser maps the whole play, so its tools and sections sit under one cover until the play is read */
+ kb.innerHTML=head+big+(frMore()?frCover(body,"The organiser maps the whole play, to the last scene.","know",frReadOn()):body)+(y===9?'<p class="ko-note">In Year 9 mode the GCSE essay tools (Extract and Plan) are tucked away; switch to GCSE to bring them back.</p>':'');
  const target=[...kb.querySelectorAll(".ko-sec")].find(s=>(y===9?/Think it, then write it/:/The exam question/).test(s.textContent));
  if(target)target.insertAdjacentHTML("beforeend",aoStrip(y===9?"Year 9 skills":"How the marks work"));
  const ctxSec=[...kb.querySelectorAll(".ko-sec")].find(s=>/Big ideas in context/.test(s.textContent));if(ctxSec)ctxSec.insertAdjacentHTML("beforeend",'<div class="q-actions"><button type="button" class="btn" data-view-go="context">Every context card, woven in →</button></div>')
@@ -7086,7 +7100,7 @@ document.addEventListener("click",ev=>{const t=ev.target;
  const ke=t.closest("[data-koexp]");if(ke){ev.stopImmediatePropagation();const q=koQ(+ke.dataset.koexp);const xk=koXKey(q.q);if(xk)renderExplode(xk);else explodeOwn(q.q,q.sp+" · "+q.sc);return}
  if(t.closest("[data-korecall]")){ev.stopImmediatePropagation();$("#t-recall").click();if(S.view==="know"){renderKnow();const b=document.querySelector("[data-korecall]");if(b)b.focus({preventScroll:true})}return}
  const cv=t.closest("[data-cover]");if(cv){ev.stopImmediatePropagation();const n=cv.nextElementSibling;if(n)n.hidden=false;cv.remove();return}
- if(t.closest("[data-koquiz]")){ev.stopImmediatePropagation();KON.quiz=koQuizGen();$("#ko-quiz").innerHTML=koQuizHTML();$("#ko-quiz").scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});return}
+ if(t.closest("[data-koquiz]")){ev.stopImmediatePropagation();frKnowOpen();KON.quiz=koQuizGen();$("#ko-quiz").innerHTML=koQuizHTML();$("#ko-quiz").scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});return}
  if(t.closest("[data-koquiz-close]")){ev.stopImmediatePropagation();KON.quiz=null;$("#ko-quiz").innerHTML="";return}
  const ko=t.closest("[data-koopt]");if(ko){ev.stopImmediatePropagation();const Z=KON.quiz,q=Z.qs[Z.k];Z.picked=+ko.dataset.koopt;Z.res[Z.k]=q.opts[Z.picked]===q.ans;$("#ko-quiz").innerHTML=koQuizHTML();return}
  if(t.closest("[data-konext]")){ev.stopImmediatePropagation();KON.quiz.k++;KON.quiz.picked=null;$("#ko-quiz").innerHTML=koQuizHTML();return}
@@ -8215,8 +8229,10 @@ function renderXLib(){const m=$("#qv-main");if(!m)return;
  m.innerHTML='<div class="picker qb-filters"><div class="pick-row"><span class="mono">Act</span><div class="opts">'+pick("act",0,"Whole play",XF.act===0)+ACTS.map(a=>pick("act",a.n,"Act "+a.r,XF.act===a.n)).join("")+'</div></div><div class="pick-row"><span class="mono">Theme</span><div class="opts">'+pick("th","all","Any theme",XF.th==="all")+TR.theme.map(t=>pick("th",t.id,t.name,XF.th===t.id)).join("")+'</div></div><div class="pick-row"><span class="mono">Search</span><div class="opts"><label class="sr-only" for="xf-s">Search explosions</label><input id="xf-s" class="qb-search" type="search" placeholder="e.g. blood, sleep, Lady Macbeth" value="'+esc(XF.s)+'"></div></div></div><p class="qb-count mono" id="xf-count"></p><div class="qb-grid" id="xf-res"></div>';
  renderXRes()}
 function renderXRes(){const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'"),s=norm(XF.s.trim());
- const list=XKEYS().filter(k=>{const X=EXPLODE[k],e=xEv(k);if(!e)return false;if(XF.act&&e.act!==XF.act)return false;if(XF.th!=="all"&&!e.themes.includes(XF.th))return false;if(s&&!norm(X.q+" "+X.s+" "+(X.p||"")+" "+(X.arg||"")).includes(s))return false;return true});
- $("#xf-count").textContent="Showing "+list.length+" of "+XKEYS().length+" quotations, in play order";
+ let list=XKEYS().filter(k=>{const X=EXPLODE[k],e=xEv(k);if(!e)return false;if(XF.act&&e.act!==XF.act)return false;if(XF.th!=="all"&&!e.themes.includes(XF.th))return false;if(s&&!norm(X.q+" "+X.s+" "+(X.p||"")+" "+(X.arg||"")).includes(s))return false;return true});
+ /* First reading: only quotations from scenes reached, and a line counts the others */
+ const fx=frOn()&&!fr9S().all.xl,xAll=fx?XKEYS().filter(k=>frItemOk({a:"explode:"+k})).length:XKEYS().length,xn=list.length;if(fx)list=list.filter(k=>frItemOk({a:"explode:"+k}));const xHid=xn-list.length;
+ $("#xf-count").innerHTML=esc("Showing "+list.length+" of "+xAll+" quotations, in play order")+(xHid?'<br><span class="fr9-more">'+xHid+' more quotation'+(xHid===1?' is':'s are')+' from scenes you have not read yet. <button type="button" class="small-btn" data-fr9all="xl">Show them</button></span>':"");
  $("#xf-res").innerHTML=list.length?list.map(k=>{const X=EXPLODE[k],e=xEv(k);return '<article class="qcard xcard"><blockquote>‘'+verse(X.q)+'’</blockquote><p class="who3">'+esc(X.s)+'</p>'+(X.arg?'<p class="xc-arg"><span class="mono">Proves</span> '+esc(X.arg)+'</p>':'')+(S.depth===1&&X.p?'<p class="xc-p">'+esc(X.p)+'</p>':'')+'<div class="acts"><button type="button" class="small-btn red" data-explode="'+k+'">Explode</button><button type="button" class="small-btn" data-openev="'+e.id+'" title="Open this moment on the timeline">Open the moment</button>'+(X.cx&&aoVisible("AO3")?'<button type="button" class="small-btn" data-ctxgo="'+X.cx+'">Context</button>':'')+sv5(X.q,X.s.split(" · ")[0],xSc(k),k)+'</div></article>'}).join(""):'<p class="empty">No quotations match. Try fewer filters.</p>'}
 
 /* ---------- Context view ---------- */
@@ -11184,7 +11200,9 @@ const W8BOX={build:"w8pb",models:"w8mod",fix:"w8fix",words:"w8voc"};
 function renderW8(){const b=$("#w8-body");if(!b)return;if(w8y9()&&W8Y9.includes(W8.tool))W8.tool="fix";const T=W8TOOLS.find(t=>t[0]===W8.tool);
  b.innerHTML='<div class="arc-top"><div><h2>Make the writing.</h2><p>'+(w8y9()?'Two tools for the step from knowing the play to writing about it: fix mistakes, and own the words.':'Four tools for the step from knowing the play to writing about it: build a paragraph, compare grades, fix mistakes, and own the words.')+'</p></div></div>'+
  '<div class="w8tools" role="tablist" aria-label="Workshop tools">'+w8vis().map(t=>'<button type="button" role="tab" class="w8tool" data-w8tool="'+t[0]+'" aria-selected="'+(t[0]===W8.tool)+'">'+G(t[3])+'<b>'+t[1]+'</b><span>'+t[2]+'</span></button>').join("")+'</div>'+
- '<section class="w8main" aria-label="'+esc(T[1])+'"><h3 class="w8h">'+T[1]+'</h3><div data-w8box="'+W8BOX[W8.tool]+'">'+W8R[W8BOX[W8.tool]]()+'</div></section>'}
+ w8fr('<section class="w8main" aria-label="'+esc(T[1])+'"><h3 class="w8h">'+T[1]+'</h3><div data-w8box="'+W8BOX[W8.tool]+'">'+W8R[W8BOX[W8.tool]]()+'</div></section>')}
+/* First reading: the essays, models and word examples draw on the whole play, so the tool sits under a cover until the play is read */
+function w8fr(h){return frMore()?frCover(h,"The Workshop’s essays and examples draw on the whole play, to the last scene.","workshop",frReadOn()):h}
 function w8setTool(t,scroll){if(w8y9()&&W8Y9.includes(t))t="fix";W8.tool=t;lsSet("lf8-tool",t);if(S.view==="workshop"){renderW8();setHash(true);if(scroll){const m=document.querySelector(".w8main");if(m){const top=m.getBoundingClientRect().top+scrollY-($(".bar")?$(".bar").offsetHeight:0)-12;scrollTo({top,behavior:calm()?"auto":"smooth"})}}}else{scrollTo({top:0});setView("workshop")}}
 
 /* ================= HIDDEN FOURS ================= */
@@ -11829,7 +11847,7 @@ function soonHTML(){if(!KR.soon||KR.soon.y!==YR.get())soonNew();const Z=KR.soon,
    '<p class="s9-soon-in"><label for="s9-soon-in">One line for next time: what will you do first?</label><span class="mono" id="s9-soon-keep">Kept only in this browser</span><input type="text" id="s9-soon-in" maxlength="140" autocomplete="off" aria-describedby="s9-soon-keep" value="'+esc(Z.note)+'"></p>'}
  return '<div class="qz-card s9-soon"><p class="qz-kind">Test soon · about 15 minutes · weakest scenes first</p>'+dots+'<h3 class="cl-title s9-sh" id="s9-soon-h" tabindex="-1">'+(Z.step+1)+'. '+st[0]+' <small>about '+st[1]+' min</small></h3><div class="ls-body">'+body+'</div>'+
   '<div class="q-actions ls-nav"><button type="button" class="btn" data-s9t="prev"'+(Z.step?"":" disabled")+'>← Back</button>'+(Z.step<2?'<button type="button" class="btn red" data-s9t="next">Next: '+SOON_STEPS[Z.step+1][0]+' →</button>':'<button type="button" class="btn red" data-krmode="soon">Back to the organiser</button>')+'</div></div>'}
-function soonStart(){KR.soon=null;KR.mode="soon";KON.quiz=null;setView("know");const q=$("#ko-quiz");if(q)q.innerHTML="";rerenderKR();
+function soonStart(){KR.soon=null;KR.mode="soon";KON.quiz=null;setView("know");frKnowOpen();const q=$("#ko-quiz");if(q)q.innerHTML="";rerenderKR();
  const m=$("#kr-main"),h=$("#s9-soon-h");if(m)m.scrollIntoView({block:"start",behavior:"auto"});if(h)h.focus({preventScroll:true})}
 /* capture phase, before the shared handlers redraw or stop the click: note which Test soon mark was pressed (and which question it sits in), and give a revealed cover focus */
 let SOONCF=null;
@@ -11941,8 +11959,10 @@ function frSisOk(p){if(!frOn())return true;if(!frTagOk(p[3]))return false;
 /* Which character art thou: an option [text, key, giveaway scene?, safe text?] and a result (CQRES: 8th field the giveaway scene, 9th the safe fields by index) */
 function frCqOpt(o){return o[2]&&o[3]&&!frTagOk(o[2])?o[3]:o[0]}
 function frCqRes(R){return R[7]&&R[8]&&!frTagOk(R[7])?R.map((x,i)=>R[8][i]!=null?R[8][i]:x):R}
-/* the Porter's list: a riddle tagged with a scene (4th field) is not shown until that scene is reached, unless the secret is found */
+/* the Porter's list: a riddle tagged with a scene (4th field), and a found secret's name, are not shown until that scene is reached (pass found to let a found secret through) */
 function frEggOk(e,found){return found||frTagOk(e[3])}
+/* the Organiser's own Test me and Test soon open its cover first (for this visit), so they never draw into hidden content */
+function frKnowOpen(){if(!frMore()||fr9S().show.know)return;fr9S().show.know=1;if(document.querySelector("#know-body .fr9-cv"))renderKnow()}
 /* the panel: the toggle, and "I have read up to" while it is on */
 function fr9Sync(){const b=document.querySelector("[data-fr9=toggle]"),w=document.getElementById("fr9-atw"),s=document.getElementById("fr9-at");if(!b||!w||!s)return;
  const on=frOn();b.setAttribute("aria-pressed",on?"true":"false");w.hidden=!on;

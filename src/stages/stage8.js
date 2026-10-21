@@ -348,7 +348,9 @@ const W8BOX={build:"w8pb",models:"w8mod",fix:"w8fix",words:"w8voc"};
 function renderW8(){const b=$("#w8-body");if(!b)return;if(w8y9()&&W8Y9.includes(W8.tool))W8.tool="fix";const T=W8TOOLS.find(t=>t[0]===W8.tool);
  b.innerHTML='<div class="arc-top"><div><h2>Make the writing.</h2><p>'+(w8y9()?'Two tools for the step from knowing the play to writing about it: fix mistakes, and own the words.':'Four tools for the step from knowing the play to writing about it: build a paragraph, compare grades, fix mistakes, and own the words.')+'</p></div></div>'+
  '<div class="w8tools" role="tablist" aria-label="Workshop tools">'+w8vis().map(t=>'<button type="button" role="tab" class="w8tool" data-w8tool="'+t[0]+'" aria-selected="'+(t[0]===W8.tool)+'">'+G(t[3])+'<b>'+t[1]+'</b><span>'+t[2]+'</span></button>').join("")+'</div>'+
- '<section class="w8main" aria-label="'+esc(T[1])+'"><h3 class="w8h">'+T[1]+'</h3><div data-w8box="'+W8BOX[W8.tool]+'">'+W8R[W8BOX[W8.tool]]()+'</div></section>'}
+ w8fr('<section class="w8main" aria-label="'+esc(T[1])+'"><h3 class="w8h">'+T[1]+'</h3><div data-w8box="'+W8BOX[W8.tool]+'">'+W8R[W8BOX[W8.tool]]()+'</div></section>')}
+/* First reading: the essays, models and word examples draw on the whole play, so the tool sits under a cover until the play is read */
+function w8fr(h){return frMore()?frCover(h,"The Workshop’s essays and examples draw on the whole play, to the last scene.","workshop",frReadOn()):h}
 function w8setTool(t,scroll){if(w8y9()&&W8Y9.includes(t))t="fix";W8.tool=t;lsSet("lf8-tool",t);if(S.view==="workshop"){renderW8();setHash(true);if(scroll){const m=document.querySelector(".w8main");if(m){const top=m.getBoundingClientRect().top+scrollY-($(".bar")?$(".bar").offsetHeight:0)-12;scrollTo({top,behavior:calm()?"auto":"smooth"})}}}else{scrollTo({top:0});setView("workshop")}}
 
 /* ================= HIDDEN FOURS ================= */

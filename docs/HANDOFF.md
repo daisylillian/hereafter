@@ -10,7 +10,7 @@ How the code works and where things live. What changed in each version is in the
 
 **Status:** Hereafter has been trialled with a class (an independent Year 11 cover lesson, mixed attainment, projected grades 4–8). It works well, and the next round is improvement, not a rebuild. It will move to the school website; until then the artifact link is its home. The department, the head of department and the senior team have received it well. The HoD has asked for *An Inspector Calls* and poetry editions.
 
-Current live version: 78 (see the README Versions table); v78 added the privacy note, the "Kept in this browser" note and First reading for the title-page games.
+Current live version: 79 (see the README Versions table); v79 added the "Now use it" transfer task after every game and First reading covers for the tools.
 
 ---
 
@@ -134,6 +134,7 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 - **`downloads` capability:** *Save to a file* needs the artifact to declare it. Publish with `capabilities: {downloads: true}` once; later redeploys leave `capabilities` out.
 - **Settings keys:** `lf9-first` (First reading, "1"/"0"), `lf9-reach` (furthest scene reached; kind `ticks,hi`), `lf9-cn` (content notes, "1"/"0"). `lf-read` is the last scene opened (any route writes it); `lf-mine` holds saved quotations. `frAt()` gives the First reading position; `frEvOk` says whether a timeline moment is reached.
 - **`lf10-trail`** is Your trail, in sessionStorage, not saved work (`tr11Load` rejects malformed data; a crumb's address must match its fields via `tr11H`). Code is in `src/stages/stage11.js`.
+- **First reading covers (tools):** Organiser, Games and Workshop use one `frCover` each (Organiser key `know`; `frKnowOpen()` opens it before Test me / "I have a test soon" draw). Flashcards (`fcFr`), Explosions (`xfr`), Word hunt (`whFr`) and the secrets (`eggFr`, `porterList`) filter by `frTagOk`/`frSiOk`. Resources is unchanged.
 - **Next step** (`src/features/nextstep.js`, data `NS12` in `src/content/06-scene-steps.js`): `nsPick` takes the scene's own choice, else its fallback, else no button. Year 9 never gets Extract practice; First reading swaps out explosions and Extract practice.
 - **Content notes:** wording in `src/content/07-content-notes.js`, logic in `src/features/contentnotes.js`; off by default.
 - **Undo** (`src/features/undo.js`): `undoOffer(msg, restore, back)` shows an Undo button (`data-ud12`) in `#s7toast`; only the last removal can be undone; memory only, no key.

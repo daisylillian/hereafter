@@ -1161,6 +1161,22 @@ async function j14(page, o) {
   ok(await page.isVisible("#cx-" + cxId + " .fr9-top") && await page.isHidden("#cx-" + cxId + " .cx-why"), "Context: the card keeps its header and a cover hides the rest");
   await page.click("#cx-" + cxId + " [data-fr9show^='ctx:']");
   ok(await page.isVisible("#cx-" + cxId + " .cx-why") && await page.isVisible("#cx-" + cxId + " .cx4-acts"), "Show it anyway reveals the card's facts and tools");
+  // 5b2. the Organiser is covered; Flashcards deal only cards from scenes read
+  await go("#know");
+  ok(await page.isVisible("#know-body .fr9-top") && /maps the whole play/.test(await inner("#know-body")) && !/this dead butcher|Macduff kills/.test(await inner("#know-body")), "Organiser: one cover over the tools and sections");
+  await page.click("#know-body [data-koquiz]");
+  ok(await page.isHidden("#know-body .fr9-top") && await page.isVisible("#ko-quiz .qz-card, #ko-quiz > *"), "Organiser: Test me opens the cover and shows the quiz");
+  await go("#quotes"); await page.click('[data-qv="flash"]');
+  const fcLate = () => page.evaluate(() => { const X = window.__x, at = X.SCI["2.3"]; return X.QV.fc.deck.filter(i => { const e = X.EV.find(x => x.id === X.QB[i].e); return X.SCI[e.sc.split("–").pop()] > at; }).length; });
+  const fcN = await page.evaluate(() => window.__x.QV.fc.deck.length);
+  ok(fcN > 0 && fcN < 74 && await fcLate() === 0 && /more cards are from scenes you have not read yet/.test(await inner("#qv-main .fr9-more")), `Flashcards: ${fcN} of 74 cards, none from after 2.3, and a line counts the others`);
+  await page.click('#qv-main [data-fr9all="fc"]');
+  ok(await page.evaluate(() => window.__x.QV.fc.deck.length) === 74 && !(await page.$("#qv-main .fr9-more")), "Show them deals all 74");
+  await page.click('[data-qv="explode"]'); await page.click("#xf-res [data-explode]"); await page.click('#dlg-explode [aria-label="Previous quotation"]');
+  ok(await page.isVisible("#dlg-explode .fr9-top"), "Explode: a quotation from a later scene is covered");
+  await page.click('#dlg-explode .fr9-top [data-sgo^="readsc:"]');
+  ok(await until(page, () => !document.querySelector("dialog[open]")) && /^#read-/.test(await page.evaluate(() => location.hash)), "Read on in the pop-up closes it and opens the next scene");
+  await go("#quotes"); await page.click('[data-qv="bank"]');
   // 5c. the title-page games at 1.1: the sisters, the character quiz and the Porter's list give nothing away
   const reachTo = async sc => { await page.click("#t-display"); await page.selectOption("#fr9-at", sc); await page.click("[data-rp9-close]"); ok(await reach() === sc, "read up to " + sc); };
   await reachTo("1.1"); await go("#home");
@@ -1182,7 +1198,7 @@ async function j14(page, o) {
   ok(rows.filter(t => /Not read yet/.test(t)).length >= 6 && !rows.some(t => /a guest is there|damnèd|rub the stain|march while tyrants/.test(t)), "the Porter's list at 1.1: " + rows.filter(t => /Not read yet/.test(t)).length + " riddles say Not read yet, the ghost's among them");
   const eggs0 = await page.evaluate(() => localStorage.getItem("lf-eggs"));
   await page.evaluate(() => localStorage.setItem("lf-eggs", JSON.stringify(["ghost"]))); await go("#read-1.1"); await go("#home");
-  ok((await pl()).some(t => /✓ The guest at the feast/.test(t) && /a guest is there/.test(t)), "a secret already found shows as found, riddle and all");
+  ok((await pl()).some(t => /✓ Found \(from a scene you have not read yet\)/.test(t)) && !(await pl()).some(t => /guest at the feast|a guest is there/.test(t)), "a secret already found from a later scene shows as found, without its name or riddle");
   await page.evaluate(v => v == null ? localStorage.removeItem("lf-eggs") : localStorage.setItem("lf-eggs", v), eggs0);
   await reachTo(await page.evaluate(() => window.__x.PLAY[window.__x.PLAY.length - 1].id)); await go("#home");
   rows = await pl();
