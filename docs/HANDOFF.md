@@ -12,6 +12,12 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
+## 21 Oct 2026: "Kept in this browser" note (Phase 3, U09; not yet live, version number given at go-live)
+- A shared helper `swHereNote()` (`src/features/savedwork.js`) returns one plain line, "Kept in this browser only. A shared school computer may not keep it.", with an **Export a copy** button (`data-sw-open`, so it opens Save or move my work). Styled by `.sw-here` in `src/styles/14-savedwork.css` (muted ink, 44px button at 640px and below).
+- Shown once per view: My quotations (`src/core/11-arcs-mine-events.js`; only with at least one saved quotation, and the near-full or full warning takes its place so there is never a second Export button), Plan under the thesis box (`src/core/03-home-bank-quiz-plan.js`), Extract practice under the essay box (`src/core/05-extracts-secrets.js`), and the Step by step Write page after "Your turn: build a paragraph" (`src/stages/stage7.js`, outside the part that re-renders). The `#workshop` view (stage8) has no note yet.
+- The note is hidden in print. The empty My quotations line now says "They stay in this browser." to match.
+- No change to saving, import or storage keys.
+
 ## 21 Oct 2026: First reading on the title page and the Context tab (Phase 5; version 77, published live 21 Oct 2026 after Daisy's go-ahead)
 
 - **Title page.** While `frMore()`: the lede stops at 1.3 ("Read on to see where that word leads. This is a map of the whole journey.") instead of quoting 5.5; Who's who goes through `frPersonae()` (src/features/firstread.js). A `PERSONAE` entry may carry a 4th field (the scene that gives it away) and a 5th (the safe line shown until then; `null` leaves the part out, as for Banquo's Ghost before 3.4). Tagged: Macbeth 2.4, Duncan 2.2, Malcolm 1.4, Donalbain 2.3, Fleance 3.3, Macduff 5.9, Lady Macduff and Their son 4.2, Siward 3.6, Young Siward 5.7, the Apparitions 4.1, Captain/Old Man 2.4, Doctor/Gentlewoman 5.1, the Murderers 4.2. A tag that is not a scene id is ignored. The parts count uses the same list. The Context cards' scene links use `frEvTitle`. The line of the day (`dlLine`, stage5.js) picks only from scenes reached. The Freytag pyramid in Five acts (stage9.js) is covered ("frey").
