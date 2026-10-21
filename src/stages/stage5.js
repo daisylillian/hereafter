@@ -126,7 +126,7 @@ function sisFulfil(dest){const f=fulfilled5();f.add(SIS.w+"-"+SIS.i);sj5("lf5-fu
 const DL={off:0,show:false};let DLPOOL=null;
 const dayNo5=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)};
 function dlPool(){if(!DLPOOL)DLPOOL=LINES.filter(L=>!L.pr&&L.w>=6&&L.lab&&!/^(ALL|BOTH)/.test(L.lab)&&!/\[/.test(L.t));return DLPOOL}
-function dlLine(){const P=dlPool(),n=(dayNo5()*7919+DL.off*104729)%P.length,L=P[n],r=PLAY[L.si].r,nx=r[L.ri+1];
+function dlLine(){const P0=dlPool(),P1=P0.filter(L=>frSiOk(L.si)),P=P1.length?P1:P0,n=(dayNo5()*7919+DL.off*104729)%P.length,L=P[n],r=PLAY[L.si].r,nx=r[L.ri+1];
  const two=nx&&nx[0]==="v"?[plain(L.t),plain(nx[1])]:[plain(L.t)];return {L,t:two.join(" / "),who:tc5(L.lab.replace(/\s*[\[(].*$/,"")),ref:L.sc+"."+L.ln,title:PLAY[L.si].t}}
 function dlStreak(){const d=dayNo5();let D=lj5("lf5-days",[]);if(!D.includes(d)){D.push(d);D=D.slice(-60);sj5("lf5-days",D)}let n=0;while(D.includes(d-n))n++;return n}
 function dayHTML(){const x=dlLine(),st=dlStreak(),date=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});

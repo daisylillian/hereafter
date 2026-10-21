@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12};\n" + MARK);
+html = html.replace(MARK, "window.__x={CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
 const FILE = join(dir, "test.html");
@@ -1149,6 +1149,17 @@ async function j14(page, o) {
   const edges = await page.evaluate(() => document.querySelectorAll(".map-box line.me").length);
   ok(edges < 14 && /Some links come later in the play/.test(await inner(".rel-panel")) && !/\(3\.3\)|\(4\.2\)|\(5\.8\)/.test(await inner(".rel-panel")), `People: ${edges} of 14 links, none citing a later scene, and a line says some come later`);
   ok(/page follows them through the whole play/.test(await inner(".person-page")), "People: Macbeth's page is covered");
+  // 5b. the title page and the Context tab at 2.3
+  await go("#home");
+  ok(!/died hereafter/.test(await inner("#home-body .tp-lede")) && /Read on to see where that word leads/.test(await inner("#home-body .tp-lede")), "title page: the lede does not give away the ending: " + (await inner("#home-body .tp-lede")).replace(/\s+/g, " ").slice(0, 120));
+  ok(!/kills Macbeth/.test(await inner("#home-body .cast")) && !(await page.evaluate(() => [...document.querySelectorAll("#home-body .cast dt")].some(d => /Banquo’s Ghost/.test(d.textContent)))), "Who's who: nobody kills Macbeth, and Banquo's Ghost is left out");
+  ok(await page.evaluate(() => [...document.querySelectorAll("#home-body .ctx .sclinks [data-openev]")].some(b => /Not read yet/.test(b.textContent))), "title page: Context links to scenes not read yet say Not read yet");
+  const cxId = await page.evaluate(() => { const X = window.__x, at = X.SCI["2.3"]; const c = X.CTX.find(c => c.ev.some(id => { const e = X.EV.find(x => x.id === id); return X.SCI[e.sc.split("–").pop()] > at; })); return c && c.id; });
+  ok(!!cxId, "some Context card cites a moment after 2.3 (" + cxId + ")");
+  await go("#context-" + cxId);
+  ok(await page.isVisible("#cx-" + cxId + " .fr9-top") && await page.isHidden("#cx-" + cxId + " .cx-why"), "Context: the card keeps its header and a cover hides the rest");
+  await page.click("#cx-" + cxId + " [data-fr9show^='ctx:']");
+  ok(await page.isVisible("#cx-" + cxId + " .cx-why") && await page.isVisible("#cx-" + cxId + " .cx4-acts"), "Show it anyway reveals the card's facts and tools");
   // 6. it persists, and turning it off restores everything
   await page.reload(); await page.waitForSelector("#t-help", { state: "attached" });
   ok(await store(page, "lf9-first") === "1" && await reach() === "2.3", "after a reload the setting and the reach are still there");
@@ -1158,6 +1169,8 @@ async function j14(page, o) {
   ok(await store(page, "lf9-first") === "0" && await page.isVisible("#leaf-title") && !(await page.evaluate(() => !!document.querySelector("#leaf .fr9-cv"))), "turning it off shows the page without a cover");
   await go("#quotes");
   ok(/Showing 74 of 74/.test(await text(page, "#qb-count")) && !/not read yet/.test(await text(page, "#qb-count")), "Quotes: all 74, no note");
+  await go("#home");
+  ok(/She should have died hereafter/.test(await inner("#home-body .tp-lede")), "title page: with First reading off, the lede is whole again");
   await go("#arcs");
   ok(!/follow each character to the end/.test(await inner("#arcs-body")), "Arcs: back in full after a view switch");
   await go("#people-macbeth");

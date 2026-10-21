@@ -101,13 +101,15 @@ const cx4First=t=>(t.match(/^.*?[.!?](\s|$)/)||[t])[0].trim();
 const CX4K=[[1,"Not yet"],[2,"Shaky"],[3,"Got it"]];
 
 /* ---------- one card ---------- */
+/* First reading: a card that cites moments not yet read keeps its header and summary; the rest sits behind a cover */
+function cx4Fr(c,html){return frMore()&&!frCtxOk(c)?frCover(html,"This card looks across the whole play.","ctx:"+c.id,frReadOn()):html}
 function cx4Card(c,i,n,mode,prev,next){
  const y9=isY9(),conf=cx4Conf()[c.id]||0,evs=c.ev.map(byId).filter(Boolean),xs=c.qs.filter(k=>EXPLODE[k]);
  const shown=mode==="all"||CX4.shown.has(c.id),draft=lsGet("lf4-cxw-"+c.id)||"";
  const th=(c.th||[]).map(t=>TR.theme.find(x=>x.id===t)).filter(Boolean);
  return '<article class="cxcard cx4card'+(mode==="one"?" solo":"")+'" id="cx-'+c.id+'" tabindex="-1" aria-labelledby="cx4h-'+c.id+'">'+
  '<header class="cx4-head"><button type="button" class="cx4-g" data-cx4g="'+c.id+'" aria-label="Emblem: '+esc(c.t)+'">'+G(CX4G[c.id]||"crown")+'</button><div><p class="mono"><span class="cxk">'+esc(c.k)+'</span> · '+esc(c.d)+(mode==="one"?' · <span class="cx4-pos">'+(i+1)+' of '+n+'</span>':'')+'</p><h3 id="cx4h-'+c.id+'">'+cx4Hl(c.t)+'</h3></div></header>'+
- '<p class="cx-one">'+cx4Hl(c.one)+'</p>'+
+ '<p class="cx-one">'+cx4Hl(c.one)+'</p>'+cx4Fr(c,
  '<details class="cx-fact"'+(y9&&S.depth===1&&!CX4.q?"":" open")+'><summary><span class="mono">The facts</span></summary><p>'+cx4Hl(c.x)+'</p></details>'+
  '<div class="cx-why"><p class="mono">So what? How it changes the reading</p><p>'+cx4Hl(c.why)+'</p></div>'+
  '<div class="cx-weave cx4-weave"><p class="mono cx4-wl">Bolted on or woven in?</p><p class="bad"><b>✗ Bolted on</b> '+esc(c.bad)+'</p>'+
@@ -122,7 +124,7 @@ function cx4Card(c,i,n,mode,prev,next){
  (xs.length?'<div class="cx-qs">'+xs.map(k=>'<button type="button" class="xlink" data-explode="'+k+'"><span class="mono">'+esc(xSc(k))+'</span>‘'+esc(EXPLODE[k].q.slice(0,58))+(EXPLODE[k].q.length>58?"…":"")+'’</button>').join("")+'</div>':'')+
  (th.length?'<div class="tags">'+th.map(T=>'<button type="button" class="tag" data-trace="theme:'+T.id+'" data-goview="trace">'+esc(T.name)+'</button>').join("")+'</div>':'')+'</div>'+
  '<div class="cx4-conf" role="group" aria-label="Could you use this in an essay?"><p class="mono">Could you use it in an essay?</p>'+CX4K.map(([v,l])=>'<button type="button" class="cx4-cb k'+v+'" data-cx4conf="'+c.id+':'+v+'" aria-pressed="'+(conf===v)+'">'+l+'</button>').join("")+'</div>'+
- '<div class="q-actions cx4-acts"><button type="button" class="small-btn" data-cx4copy="'+c.id+'">Copy the woven sentence</button>'+("speechSynthesis" in window?'<button type="button" class="small-btn" data-cx4say="'+c.id+'" aria-pressed="'+(CX4.speaking===c.id)+'">'+(CX4.speaking===c.id?"Stop":"Listen")+'</button>':'')+'</div>'+
+ '<div class="q-actions cx4-acts"><button type="button" class="small-btn" data-cx4copy="'+c.id+'">Copy the woven sentence</button>'+("speechSynthesis" in window?'<button type="button" class="small-btn" data-cx4say="'+c.id+'" aria-pressed="'+(CX4.speaking===c.id)+'">'+(CX4.speaking===c.id?"Stop":"Listen")+'</button>':'')+'</div>')+
  (mode==="one"?'<nav class="cx4-pager" aria-label="Previous and next card">'+(prev?'<button type="button" class="cx4-pg" data-cx4go="'+prev.id+'" data-cx4focus><span class="mono">← Previous</span><b>'+esc(prev.t)+'</b></button>':'<span></span>')+
   (next?'<button type="button" class="cx4-pg nx" data-cx4go="'+next.id+'" data-cx4focus><span class="mono">Next →</span><b>'+esc(next.t)+'</b></button>':'<button type="button" class="cx4-pg nx" data-cx4sub="practise"><span class="mono">That’s every card</span><b>Test yourself →</b></button>')+'</nav>':'')+
  '</article>'}
