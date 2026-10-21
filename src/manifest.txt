@@ -59,6 +59,7 @@ src/styles/24-transfer.css
 src/styles/25-rivals.css
 src/styles/26-evidence.css
 src/styles/27-clinic.css
+src/styles/28-revise.css
 src/styles/21-legible.css
 > </style>
 src/markup/02-header.html
@@ -106,6 +107,7 @@ src/features/transfer.js
 src/features/rivals.js
 src/features/evidence.js
 src/features/clinic.js
+src/features/revise.js
 src/features/savedwork.js
 src/init.js
 > </script>

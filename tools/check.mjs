@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -64,6 +64,8 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   [["Evidence against", T.EV12A], ["Best evidence of three", T.EV12B]].forEach(([nm, L]) => (L || []).forEach((d, n) => d.l.forEach((x, i) => items.push([nm + " " + (n + 1) + " #" + (i + 1), x[0], x[1]]))));
   // Interpretation clinic (src/features/clinic.js): every line for and against each claim, in its scene
   (T.CL12 || []).forEach((d, n) => d.f.concat(d.a).forEach((x, i) => items.push(["Interpretation clinic " + (n + 1) + " #" + (i + 1), x[0], x[1]])));
+  // Draft, revise, compare (src/features/revise.js): any ‘quoted’ words in the example moves
+  (T.RV12T || []).forEach(x => { for (const m of String(x[3]).matchAll(/‘([^’]+)’/g)) items.push(["Revision task " + x[0] + " (example)", m[1], null]); });
   let bad = 0, wrongScene = 0, noScene = 0;
   console.log("Quotations: checking " + items.length);
   for (const [where, q, sc] of items) {
