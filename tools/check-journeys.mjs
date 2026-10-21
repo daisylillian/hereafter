@@ -1161,6 +1161,16 @@ async function j14(page, o) {
   ok(await page.isVisible("#cx-" + cxId + " .fr9-top") && await page.isHidden("#cx-" + cxId + " .cx-why"), "Context: the card keeps its header and a cover hides the rest");
   await page.click("#cx-" + cxId + " [data-fr9show^='ctx:']");
   ok(await page.isVisible("#cx-" + cxId + " .cx-why") && await page.isVisible("#cx-" + cxId + " .cx4-acts"), "Show it anyway reveals the card's facts and tools");
+  // 5b2. the Organiser is covered; Flashcards deal only cards from scenes read
+  await go("#know");
+  ok(await page.isVisible("#know-body .fr9-top") && /maps the whole play/.test(await inner("#know-body")) && !/this dead butcher|Macduff kills/.test(await inner("#know-body")), "Organiser: one cover over the tools and sections");
+  await go("#quotes"); await page.click('[data-qv="flash"]');
+  const fcLate = () => page.evaluate(() => { const X = window.__x, at = X.SCI["2.3"]; return X.QV.fc.deck.filter(i => { const e = X.EV.find(x => x.id === X.QB[i].e); return X.SCI[e.sc.split("–").pop()] > at; }).length; });
+  const fcN = await page.evaluate(() => window.__x.QV.fc.deck.length);
+  ok(fcN > 0 && fcN < 74 && await fcLate() === 0 && /more cards are from scenes you have not read yet/.test(await inner("#qv-main .fr9-more")), `Flashcards: ${fcN} of 74 cards, none from after 2.3, and a line counts the others`);
+  await page.click('#qv-main [data-fr9all="fc"]');
+  ok(await page.evaluate(() => window.__x.QV.fc.deck.length) === 74 && !(await page.$("#qv-main .fr9-more")), "Show them deals all 74");
+  await page.click('[data-qv="bank"]');
   // 5c. the title-page games at 1.1: the sisters, the character quiz and the Porter's list give nothing away
   const reachTo = async sc => { await page.click("#t-display"); await page.selectOption("#fr9-at", sc); await page.click("[data-rp9-close]"); ok(await reach() === sc, "read up to " + sc); };
   await reachTo("1.1"); await go("#home");
