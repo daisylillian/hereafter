@@ -12,7 +12,7 @@ This one document replaces the separate hand-offs (v17 of 3 Oct, Stage 9 "the Bi
 
 ---
 
-## 21 Oct 2026: a privacy note in the footer (Phase 3; built, not yet live, version number set at go-live)
+## 21 Oct 2026: a privacy note in the footer (Phase 3; part of version 78, published live 21 Oct 2026 after Daisy's go-ahead)
 
 - **Where.** `src/stages/stage9.js`, in the colophon IIFE: a folded `<details class="s9-priv">` "Your privacy" after the school crest, so it sits at the foot of every view. Styles in `src/styles/13-bindery.css` (full-width grid row, 44px summary with a red +/−, hidden in print).
 - **What it says.** No accounts, and no name or email asked for; saved work stays in this browser until you or the browser clear it, and a shared computer may not keep it, so export a copy; nothing written is sent anywhere, no adverts or tracking of its own; the three ways the page reaches outside (Google Fonts, links in Resources and the school crest, an online read-aloud voice in some browsers); the host can see that the page was visited. Checked against `src/`: there is no fetch, XHR, beacon, form, iframe or embed. **If the page ever loads anything else from outside, or sends anything, update this note.**
