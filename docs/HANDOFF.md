@@ -14,6 +14,34 @@ Current live version: 79 (see the README Versions table); v79 added the "Now use
 
 ---
 
+## Start here: where to look
+One line per area; `grep -rn "text" src/` finds the rest. Later stages patch earlier functions, so check `src/stages/` and `src/features/` too.
+
+| Area | File |
+|---|---|
+| Title page, quotation bank, quiz, Plan | `src/core/03-home-bank-quiz-plan.js` (title page patched in `stages/stage5.js`) |
+| Timeline, Thread, Trace, Arcs, Prophecies | `src/core/02-thread-views.js`, `src/core/11-arcs-mine-events.js`, data in `src/content/01-03` |
+| People and the character map | `src/core/04-people.js` |
+| Play reader, glosses, selection, word hunt | `src/core/09-whole-play.js`; text in `src/content/05-play.js` |
+| Explosions, Context (AO3), AO guide | `src/stages/stage2.js`, Context rebuilt in `stage4.js` |
+| Scene illustrations and props | `src/stages/stage3.js` (`VIG`, `PROPS`) |
+| Games, Classroom, secrets | `src/core/06-games-classroom.js`, `05-extracts-secrets.js`, `stages/stage3.js`, `stage8.js` |
+| Extract practice | `src/core/05-extracts-secrets.js` |
+| Organisers and flashcards | `src/core/10-organiser.js`, `07-search-display.js` |
+| Step by step, Workshop, Resources | `stages/stage7.js`, `stage8.js`, `stage6.js` |
+| Bindery (tab groups, Present mode) | `src/stages/stage9.js` |
+| Act for what you select, Your trail | `stages/stage10.js`, `stage11.js` |
+| Next step, content notes, scene index | `src/features/nextstep.js`, `contentnotes.js`, `sceneindex.js` |
+| Test soon, Settings, First reading | `src/features/testsoon.js`, `prefs.js`, `firstread.js` |
+| Saving, export, import, undo | `src/features/savedwork.js`, `undo.js`, `savedwork-version.js` |
+| Search, Display, speech | `src/core/07-search-display.js` |
+| Views, routing, start-up | `src/core/08-dialogs-control.js` (`setView`, `go`), `src/init.js` (`routeHash`) |
+| Styles | `src/styles/` (one file per stage or feature, listed below) |
+
+**CI.** `.github/workflows/check.yml` runs verify, the view checks, the journeys (three shards via `JOURNEY_SHARD=i/3`) and saved-work checks as parallel jobs; docs-only changes (`docs/`, top-level `.md`) run verify only. Locally, `npm run check` still runs everything in one go.
+
+---
+
 ## Map of the pieces
 
 The page is built from `src/` in the order of `src/manifest.txt`. A manifest line starting with `>` is literal text (the page's `<style>`, `<script>` and closing tags). The pieces are fragments of one IIFE, not modules: do not add `import` or `export`. Cuts fall at line boundaries, so some pieces hold both data and functions.

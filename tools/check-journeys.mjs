@@ -60,8 +60,11 @@ const year = async (page, y) => {
 
 // One fresh context per journey run, so no saved work leaks between them.
 const ONLY = process.env.JOURNEY;   // e.g. JOURNEY=J18 runs only the journeys whose name starts with it (a quick look; the full run has no filter)
+// JOURNEY_SHARD="i/n" (CI only) runs every n-th journey, starting at the i-th, so the run can be split across parallel jobs.
+const SHARD = (process.env.JOURNEY_SHARD || "").match(/^(\d+)\/(\d+)$/); let seen = 0;
 async function run(name, opts, fn) {
   if (ONLY && !name.startsWith(ONLY)) return;
+  if (SHARD && (seen++ % +SHARD[2]) !== +SHARD[1] - 1) return;
   runs++; const before = failures;
   console.log(`\n${name}`);
   const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1280, height: 900 }, reducedMotion: opts.rm || "no-preference", colorScheme: opts.colorScheme || "light", permissions: opts.permissions || [] });

@@ -1,5 +1,13 @@
 # Hereafter: roadmap
 
+## Next up (threads read this first)
+*Update this block whenever an item is ticked or started; it is the next five unticked items in order, so nobody has to scan the whole file. Items needing Daisy or real pupils (school hosting, label testing, school-laptop speed) are not listed.*
+1. ◐ First reading for the revision tools (Organiser, Games, Workshop, Resources, Explosions, Flashcards, Word hunt), under way. Phase 5.
+2. ◐ Game transfer tasks ("Now use what you noticed in one sentence"), under way. Phase 6.
+3. ☐ Rival readings at 1.2, 1.5, 3.1 and 5.5. Phase 6.
+4. ☐ Find evidence against your claim, and best evidence of three, in Quotes. Phase 6.
+5. ☐ Interpretation clinic: repair an over-confident claim. Phase 6.
+
 *Agreed 15 Oct 2026, after the first classroom trial. Source: the five-file improvement brief in `docs/brief/`, checked against the live page.*
 
 *Added 17 Oct 2026: a short selection from two further idea files, `docs/brief/05-FURTHER-IDEAS.md` and `docs/brief/06-NEW-IDEAS-KS3-GCSE-DESIGN.md`, marked "from the idea files" below, alongside a few of Claude's own suggestions marked "suggested by Claude". The rest of those files is a menu to come back to, not a commitment. Codes such as N09 or G05 point to the idea in those files.*
