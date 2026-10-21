@@ -29,6 +29,9 @@
  .tr11-b,.tr11-x{min-height:44px}
  .tr11-b{min-width:44px}
  .act-lab{padding-bottom:16px}
+ .rd-sc{width:44px;height:44px}
+ .pres-act{flex-wrap:wrap;min-width:0}
+ .pres-act .cell{width:44px;height:44px;font-size:.72rem}
  .cx4-meter{gap:0;max-width:264px;margin:-14px}
  .cx4-meter .cx4-dot{width:44px;height:44px;border:0;border-radius:0;background:none;display:grid;place-items:center}
  .cx4-meter .cx4-dot::before{content:"";box-sizing:border-box;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink-3);background:var(--paper)}
