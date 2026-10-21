@@ -22,7 +22,7 @@ Two features, built as two commits, `49d6b3a` (next step) and `ebc2c1e` (content
 - **Known limit.** A pupil who lands mid-scene (through search, Find or a saved quotation) does not pass the note. That fits "shown only when asked for". No per-scene link is offered: a link on some scenes would itself hint that something hard happens there.
 - **Checks.** `tools/check.mjs` checks every Remember quotation and its speaker against `PLAY`, that each quoted phrase occurs by that scene, and the content-note wording rules. Journeys J19 and J20 are in `tools/check-journeys.mjs`. `npm run check:savedwork` has section 11d for `lf9-cn`. Journeys are now 54 of 54.
 
-## 21 Oct 2026: 44px scene grids on phones (Phase 5; version 76, not yet live)
+## 21 Oct 2026: 44px scene grids on phones (Phase 5; version 76, published live 21 Oct 2026 after Daisy's go-ahead)
 CSS only, in the phone block (`max-width:640px`) of `src/styles/21-legible.css`. Laptop sizes are unchanged. Nothing is stored; no new keys.
 - **Play reader scene numbers** (`.rd-sc`, the grid above the text) are 44×44 on phones (34px before). The act rows already wrap, and the reading-amount bar (`.rd-sc i`) scales with the button.
 - **People > On stage** cells (`.pres-act .cell`) are 44×44 on phones (30px before), with labels at .72rem; each act's row now wraps, so later cells start under the act numeral.

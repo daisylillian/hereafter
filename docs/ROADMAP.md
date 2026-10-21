@@ -116,7 +116,7 @@
   - ☐ Follow-up for First reading: the title page (lede, Who's who, Context cards) and the Organiser, Games, Workshop, Context, Resources, Explosions, Flashcards and Word hunt still cover the whole play; extend the covers there.
 - ☑ Distinguish the 24 timeline "moments" from the 29 play "scenes" in labels. Built 19 Oct; live as version 71, 19 Oct (see `docs/HANDOFF.md`).
 - ☑ Bigger essential labels and tap targets (the 10–12px mono labels). Built 19 Oct; live as version 73, 19 Oct (see `docs/HANDOFF.md`).
-  - ☑ Follow-up (phones): with a 22px root font (Present, or Text size XL) at 360px or narrower, a 3px overflow remained from an h2 on several views, 17px on People (`.pp-name`) and 6px on the Organiser (`.s9-kob .hs5-tw`). Built 19 Oct; published live as version 75 on 20 Oct 2026 (see `docs/HANDOFF.md`). The `.rd-sc` and `.pres-act .cell` grids (34px and 30px) are 44px on phones since version 76 (21 Oct 2026, not yet live; see `docs/HANDOFF.md`).
+  - ☑ Follow-up (phones): with a 22px root font (Present, or Text size XL) at 360px or narrower, a 3px overflow remained from an h2 on several views, 17px on People (`.pp-name`) and 6px on the Organiser (`.s9-kob .hs5-tw`). Built 19 Oct; published live as version 75 on 20 Oct 2026 (see `docs/HANDOFF.md`). The `.rd-sc` and `.pres-act .cell` grids (34px and 30px) are 44px on phones since version 76 (published live 21 Oct 2026; see `docs/HANDOFF.md`).
 - **Done when:** a new pupil can find, read, revise or write without help, on a phone too.
 
 ## Phase 6: Teaching repairs (P1) ☐
