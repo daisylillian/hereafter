@@ -54,7 +54,7 @@ function xw12HTML(id){const X=XW12[id];if(!X)return"";const s=xw12S(id);
    (M.length<d.m.length?'<p class="sk12-note">More moments appear as you read on.</p>':'')+'</div>';
   if(picked||s.all){const lm=d.m[picked?s.m:0];
    h+='<div class="sk12-card"><p class="sk12-step">3 · One joined-up point</p><label class="sk12-try" for="xw12-in">Write one sentence that holds both moments and says what changes between them.</label>'+
-    '<p class="sk12-note">One way to start: ‘'+esc(d.q)+'’ ('+esc(id)+') echoes / answers / undoes ‘'+esc(lm[0].split(" / ")[0])+'’ ('+esc(lm[1])+'): where…, now…, which suggests…</p>'+
+    '<p class="sk12-note">One way to start: ‘'+esc(d.q)+'’ ('+esc(id)+') echoes / answers / undoes ‘'+esc(lm[0].split(" / ")[0].replace(/[;:,.]$/,""))+'’ ('+esc(lm[1])+'): where…, now…, which suggests…</p>'+
     '<textarea id="xw12-in" data-xw12-in rows="3" placeholder="'+esc(d.sp)+'’s ‘'+esc(d.q)+'’…">'+esc(s.txt)+'</textarea>';
    if(!s.cmp)h+='<div class="sk12-row"><button type="button" class="btn" data-xw12="cmp">Compare with a suggested account</button><button type="button" class="btn" data-xw12="copy">Copy mine</button></div></div>';
    else h+='<div class="sk12-cols"><div><p class="sk12-lab">Two halves</p><p class="sk12-para">'+esc(d.two)+'</p></div><div><p class="sk12-lab sk12-lab-a">Joined up</p><p class="sk12-para" id="xw12-one">'+esc(d.one)+'</p></div></div>'+
@@ -93,7 +93,7 @@ const CB12=[
 function cb12S(){return cb12S.s||(cb12S.s={i:0,txt:"",back:false,self:null,by:{}})}
 const cb12Q=n=>(KOQ[10]||[]).find(x=>x.n===n);
 function cb12List(){return CB12.map((x,i)=>i).filter(i=>{const q=cb12Q(CB12[i].n);if(!q)return false;try{return frSiOk(SCI[q.sc])}catch(e){return true}})}
-const cb12W=t=>String(t).toLowerCase().replace(/[’‘']/g,"").replace(/[^a-z ]+/g," ").split(/\s+/).filter(Boolean);
+const cb12W=t=>String(t).toLowerCase().replace(/[’‘'\-]/g,"").replace(/[^a-z ]+/g," ").split(/\s+/).filter(Boolean);
 /* a first suggestion only; the pupil decides: exact (every word, in order), close (most of the words), else a reference */
 function cb12Guess(txt,q){const a=cb12W(txt),b=cb12W(q);if(!a.length)return null;if((" "+a.join(" ")+" ").includes(" "+b.join(" ")+" "))return"exact";
  const set=new Set(a),hit=b.filter(w=>set.has(w)).length;return hit/b.length>=.6?"close":"ref"}
@@ -114,9 +114,10 @@ function cb12HTML(){if(YR.get()===9)return"";const L=cb12List();if(!L.length)ret
   (g?'<p class="sk12-fb">A first guess from your words: '+esc(CB12K[g][0].toLowerCase())+'. You decide.</p>':'')+
   '<p class="sk12-try" id="cb12-tw">What did you have?</p><div class="sk12-btns" role="group" aria-labelledby="cb12-tw">'+["exact","close","ref","miss"].map(k=>'<button type="button" class="btn" data-cb12="self" data-cb12-v="'+k+'" aria-pressed="'+(s.self===k)+'">'+CB12K[k][0]+'</button>').join("")+'</div>'+
   (s.self?'<p class="sk12-sum"><span class="sk12-tag">'+esc(CB12K[s.self][0])+'</span>'+esc(CB12K[s.self][1])+'</p>':'')+'</div>'+
-  '<div class="sk12-card"><p class="sk12-step">Four ways to use this moment</p><ul class="sk12-notes cb12-ways">'+
+  '<div class="sk12-card"><p class="sk12-step">Five ways to use this moment</p><ul class="sk12-notes cb12-ways">'+
   '<li class="sk12-best"><span class="sk12-k">Exact quotation</span>'+sk12Q(quote)+'</li>'+
   '<li><span class="sk12-k">Only the words you are sure of</span><span class="cb12-t">‘'+esc(d.k)+'’ ('+esc(q.sc)+')</span></li>'+
+  '<li><span class="sk12-k">Close wording (no quotation marks)</span><span class="cb12-t">'+esc(d.c)+'</span></li>'+
   '<li><span class="sk12-k">An accurate reference</span><span class="cb12-t">'+esc(d.r)+'</span></li>'+
   '<li class="cb12-bad"><span class="sk12-k">An invented quotation: avoid</span><span class="cb12-t"><s>‘'+esc(d.x)+'’</s></span><span class="sk12-why">These words are not in the play. Inside quotation marks they claim to be.</span></li></ul>'+
   '<p class="sk12-note">AQA asks for references to the text, and quotations are not compulsory: an accurate reference to a moment also shows what you know. A rule of thumb, not an AQA rule: if you are unsure of the words, describe the moment accurately rather than invent a quotation.</p>'+

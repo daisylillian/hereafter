@@ -4327,7 +4327,8 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 .cb12-ways li.cb12-bad{border-left-style:dashed}
 .cb12-bad s{text-decoration-color:var(--blood);text-decoration-thickness:2px;color:var(--ink-2)}
 .ut12-line{line-height:2.1}
-.ut12-tk{display:inline-block;max-width:100%}
+.ut12-tk{display:inline-flex;align-items:baseline;max-width:100%}
+.ut12-tk>.ut12-t{min-width:0;text-align:left}
 .ut12-sl{color:var(--ink-3);margin:0 2px}
 .ut12-t.ut12-w,.ut12-key .ut12-w,.ut12-plain .ut12-w{color:var(--blood);font-weight:600}
 .ut12-t.ut12-v,.ut12-key .ut12-v,.ut12-plain .ut12-v{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
@@ -12970,7 +12971,7 @@ function xw12HTML(id){const X=XW12[id];if(!X)return"";const s=xw12S(id);
    (M.length<d.m.length?'<p class="sk12-note">More moments appear as you read on.</p>':'')+'</div>';
   if(picked||s.all){const lm=d.m[picked?s.m:0];
    h+='<div class="sk12-card"><p class="sk12-step">3 · One joined-up point</p><label class="sk12-try" for="xw12-in">Write one sentence that holds both moments and says what changes between them.</label>'+
-    '<p class="sk12-note">One way to start: ‘'+esc(d.q)+'’ ('+esc(id)+') echoes / answers / undoes ‘'+esc(lm[0].split(" / ")[0])+'’ ('+esc(lm[1])+'): where…, now…, which suggests…</p>'+
+    '<p class="sk12-note">One way to start: ‘'+esc(d.q)+'’ ('+esc(id)+') echoes / answers / undoes ‘'+esc(lm[0].split(" / ")[0].replace(/[;:,.]$/,""))+'’ ('+esc(lm[1])+'): where…, now…, which suggests…</p>'+
     '<textarea id="xw12-in" data-xw12-in rows="3" placeholder="'+esc(d.sp)+'’s ‘'+esc(d.q)+'’…">'+esc(s.txt)+'</textarea>';
    if(!s.cmp)h+='<div class="sk12-row"><button type="button" class="btn" data-xw12="cmp">Compare with a suggested account</button><button type="button" class="btn" data-xw12="copy">Copy mine</button></div></div>';
    else h+='<div class="sk12-cols"><div><p class="sk12-lab">Two halves</p><p class="sk12-para">'+esc(d.two)+'</p></div><div><p class="sk12-lab sk12-lab-a">Joined up</p><p class="sk12-para" id="xw12-one">'+esc(d.one)+'</p></div></div>'+
@@ -13009,7 +13010,7 @@ const CB12=[
 function cb12S(){return cb12S.s||(cb12S.s={i:0,txt:"",back:false,self:null,by:{}})}
 const cb12Q=n=>(KOQ[10]||[]).find(x=>x.n===n);
 function cb12List(){return CB12.map((x,i)=>i).filter(i=>{const q=cb12Q(CB12[i].n);if(!q)return false;try{return frSiOk(SCI[q.sc])}catch(e){return true}})}
-const cb12W=t=>String(t).toLowerCase().replace(/[’‘']/g,"").replace(/[^a-z ]+/g," ").split(/\s+/).filter(Boolean);
+const cb12W=t=>String(t).toLowerCase().replace(/[’‘'\-]/g,"").replace(/[^a-z ]+/g," ").split(/\s+/).filter(Boolean);
 /* a first suggestion only; the pupil decides: exact (every word, in order), close (most of the words), else a reference */
 function cb12Guess(txt,q){const a=cb12W(txt),b=cb12W(q);if(!a.length)return null;if((" "+a.join(" ")+" ").includes(" "+b.join(" ")+" "))return"exact";
  const set=new Set(a),hit=b.filter(w=>set.has(w)).length;return hit/b.length>=.6?"close":"ref"}
@@ -13030,9 +13031,10 @@ function cb12HTML(){if(YR.get()===9)return"";const L=cb12List();if(!L.length)ret
   (g?'<p class="sk12-fb">A first guess from your words: '+esc(CB12K[g][0].toLowerCase())+'. You decide.</p>':'')+
   '<p class="sk12-try" id="cb12-tw">What did you have?</p><div class="sk12-btns" role="group" aria-labelledby="cb12-tw">'+["exact","close","ref","miss"].map(k=>'<button type="button" class="btn" data-cb12="self" data-cb12-v="'+k+'" aria-pressed="'+(s.self===k)+'">'+CB12K[k][0]+'</button>').join("")+'</div>'+
   (s.self?'<p class="sk12-sum"><span class="sk12-tag">'+esc(CB12K[s.self][0])+'</span>'+esc(CB12K[s.self][1])+'</p>':'')+'</div>'+
-  '<div class="sk12-card"><p class="sk12-step">Four ways to use this moment</p><ul class="sk12-notes cb12-ways">'+
+  '<div class="sk12-card"><p class="sk12-step">Five ways to use this moment</p><ul class="sk12-notes cb12-ways">'+
   '<li class="sk12-best"><span class="sk12-k">Exact quotation</span>'+sk12Q(quote)+'</li>'+
   '<li><span class="sk12-k">Only the words you are sure of</span><span class="cb12-t">‘'+esc(d.k)+'’ ('+esc(q.sc)+')</span></li>'+
+  '<li><span class="sk12-k">Close wording (no quotation marks)</span><span class="cb12-t">'+esc(d.c)+'</span></li>'+
   '<li><span class="sk12-k">An accurate reference</span><span class="cb12-t">'+esc(d.r)+'</span></li>'+
   '<li class="cb12-bad"><span class="sk12-k">An invented quotation: avoid</span><span class="cb12-t"><s>‘'+esc(d.x)+'’</s></span><span class="sk12-why">These words are not in the play. Inside quotation marks they claim to be.</span></li></ul>'+
   '<p class="sk12-note">AQA asks for references to the text, and quotations are not compulsory: an accurate reference to a moment also shows what you know. A rule of thumb, not an AQA rule: if you are unsure of the words, describe the moment accurately rather than invent a quotation.</p>'+
@@ -13097,7 +13099,7 @@ const WI12={
   {who:"Macbeth",when:"When Lady Macbeth finds him",w:[["to kill Duncan tonight","to stop the plan","to be named Prince"],1],
    wl:["We will proceed no further in this business:","He tells her plainly: no further."],
    o:[["Duncan has left the castle","Lady Macbeth will not accept it","the witches have warned him"],1],
-   ol:["Was the hope drunk / Wherein you dressed yourself?","She answers his decision with a scornful question."]},
+   ol:["Was the hope drunk / Wherein you dressed yourself?","She answers his decision with a question."]},
   {who:"Lady Macbeth",when:"After his doubts",w:[["Macbeth to go through with the murder","Macbeth to rest","to go home"],0],
    wl:["But screw your courage to the sticking place, / And we’ll not fail.","She tells him to fix his courage in place."],
    o:[["the guards are sober","he fears they might fail","she has changed her mind"],1],
@@ -13138,7 +13140,7 @@ function ut12HTML(id){const s=wi12S(id).ut,L=UT12[id];if(!L)return"";const d=L[s
   (done?'':'<p class="sk12-try" id="ut12-tt">Try first: tap the word'+(UT12R[s.step]==="v"?' or words':'s')+' that answer it.</p>')+
   '<p class="sk12-claim ut12-line"'+(done?'':' role="group" aria-labelledby="ut12-tt"')+'>'+T.map((t,i)=>{if(t[0]==="/")return'<span class="ut12-sl" aria-hidden="true">/</span>';
    const role=t[1]&&seen(t[1])?t[1]:"";const lab=role?'<span class="sr-only"> ('+UT12N[role]+')</span>':'';
-   return '<span class="ut12-tk">'+(done?'<span class="ut12-t'+(role?' ut12-'+role:'')+'">'+esc(t[0])+lab+'</span>':'<button type="button" class="sk12-w ut12-t'+(role?' ut12-'+role:'')+'" data-ut12="tok" data-ut12-i="'+i+'">'+esc(t[0])+lab+'</button>')+esc(t[2])+'</span>'}).join(" ")+'</p>'+
+   return '<span class="ut12-tk">'+(done?'<span class="ut12-t'+(role?' ut12-'+role:'')+'">'+esc(t[0])+esc(t[2])+lab+'</span>':'<button type="button" class="sk12-w ut12-t'+(role?' ut12-'+role:'')+'" data-ut12="tok" data-ut12-i="'+i+'">'+esc(t[0])+esc(t[2])+lab+'</button>')+'</span>'}).join(" ")+'</p>'+
   '<p class="ut12-key" aria-hidden="true"><span class="ut12-w">who</span> <span class="ut12-v">does</span> <span class="ut12-o">to whom or what</span></p>'+
   (s.miss&&!done?'<p class="sk12-fb">'+esc(s.miss)+'</p>':'');
  if(!done)return h+'<div class="sk12-row"><button type="button" class="btn" data-ut12="show">Just show me</button></div></div></section>';
@@ -13175,6 +13177,8 @@ document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.
  if(k==="show"){s.shown=true;redo("#ut12-p");announce("In plain order: "+UT12R.map(r=>ut12Toks(d.q).filter(t=>t[1]===r).map(t=>t[0]).join(" ")).join(", ")+". "+d.p);return}
  if(k==="next"){const n=(s.i+1)%L.length;wi12S(id).ut={i:n,step:0,miss:"",shown:false,txt:""};redo(".sk12-w");announce("Sentence "+(n+1)+". "+L[n].a[0]);return}
  if(k==="copy"){const ta=box.querySelector("textarea"),v=(ta?ta.value:s.txt).trim();if(!v){if(ta)ta.focus();return}copyText(v,b)}});
+
+{const _ay12=applyYear;applyYear=function(){const r=_ay12.apply(this,arguments);if(S.view==="read"){xw12Mount();wi12Mount()}return r}}
 /* ================= DRAFT, REVISE, COMPARE (Plan: one paragraph, one revision task) ================= */
 /* Under the Plan grid (Plan view) a "Draft, revise, compare" block:
    1. Draft one paragraph for the question on the page.

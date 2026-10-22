@@ -31,7 +31,7 @@ const WI12={
   {who:"Macbeth",when:"When Lady Macbeth finds him",w:[["to kill Duncan tonight","to stop the plan","to be named Prince"],1],
    wl:["We will proceed no further in this business:","He tells her plainly: no further."],
    o:[["Duncan has left the castle","Lady Macbeth will not accept it","the witches have warned him"],1],
-   ol:["Was the hope drunk / Wherein you dressed yourself?","She answers his decision with a scornful question."]},
+   ol:["Was the hope drunk / Wherein you dressed yourself?","She answers his decision with a question."]},
   {who:"Lady Macbeth",when:"After his doubts",w:[["Macbeth to go through with the murder","Macbeth to rest","to go home"],0],
    wl:["But screw your courage to the sticking place, / And we’ll not fail.","She tells him to fix his courage in place."],
    o:[["the guards are sober","he fears they might fail","she has changed her mind"],1],
@@ -72,7 +72,7 @@ function ut12HTML(id){const s=wi12S(id).ut,L=UT12[id];if(!L)return"";const d=L[s
   (done?'':'<p class="sk12-try" id="ut12-tt">Try first: tap the word'+(UT12R[s.step]==="v"?' or words':'s')+' that answer it.</p>')+
   '<p class="sk12-claim ut12-line"'+(done?'':' role="group" aria-labelledby="ut12-tt"')+'>'+T.map((t,i)=>{if(t[0]==="/")return'<span class="ut12-sl" aria-hidden="true">/</span>';
    const role=t[1]&&seen(t[1])?t[1]:"";const lab=role?'<span class="sr-only"> ('+UT12N[role]+')</span>':'';
-   return '<span class="ut12-tk">'+(done?'<span class="ut12-t'+(role?' ut12-'+role:'')+'">'+esc(t[0])+lab+'</span>':'<button type="button" class="sk12-w ut12-t'+(role?' ut12-'+role:'')+'" data-ut12="tok" data-ut12-i="'+i+'">'+esc(t[0])+lab+'</button>')+esc(t[2])+'</span>'}).join(" ")+'</p>'+
+   return '<span class="ut12-tk">'+(done?'<span class="ut12-t'+(role?' ut12-'+role:'')+'">'+esc(t[0])+esc(t[2])+lab+'</span>':'<button type="button" class="sk12-w ut12-t'+(role?' ut12-'+role:'')+'" data-ut12="tok" data-ut12-i="'+i+'">'+esc(t[0])+esc(t[2])+lab+'</button>')+'</span>'}).join(" ")+'</p>'+
   '<p class="ut12-key" aria-hidden="true"><span class="ut12-w">who</span> <span class="ut12-v">does</span> <span class="ut12-o">to whom or what</span></p>'+
   (s.miss&&!done?'<p class="sk12-fb">'+esc(s.miss)+'</p>':'');
  if(!done)return h+'<div class="sk12-row"><button type="button" class="btn" data-ut12="show">Just show me</button></div></div></section>';
@@ -109,3 +109,5 @@ document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.
  if(k==="show"){s.shown=true;redo("#ut12-p");announce("In plain order: "+UT12R.map(r=>ut12Toks(d.q).filter(t=>t[1]===r).map(t=>t[0]).join(" ")).join(", ")+". "+d.p);return}
  if(k==="next"){const n=(s.i+1)%L.length;wi12S(id).ut={i:n,step:0,miss:"",shown:false,txt:""};redo(".sk12-w");announce("Sentence "+(n+1)+". "+L[n].a[0]);return}
  if(k==="copy"){const ta=box.querySelector("textarea"),v=(ta?ta.value:s.txt).trim();if(!v){if(ta)ta.focus();return}copyText(v,b)}});
+
+{const _ay12=applyYear;applyYear=function(){const r=_ay12.apply(this,arguments);if(S.view==="read"){xw12Mount();wi12Mount()}return r}}

@@ -9,7 +9,8 @@
 .cb12-ways li.cb12-bad{border-left-style:dashed}
 .cb12-bad s{text-decoration-color:var(--blood);text-decoration-thickness:2px;color:var(--ink-2)}
 .ut12-line{line-height:2.1}
-.ut12-tk{display:inline-block;max-width:100%}
+.ut12-tk{display:inline-flex;align-items:baseline;max-width:100%}
+.ut12-tk>.ut12-t{min-width:0;text-align:left}
 .ut12-sl{color:var(--ink-3);margin:0 2px}
 .ut12-t.ut12-w,.ut12-key .ut12-w,.ut12-plain .ut12-w{color:var(--blood);font-weight:600}
 .ut12-t.ut12-v,.ut12-key .ut12-v,.ut12-plain .ut12-v{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
