@@ -2,13 +2,13 @@
 
 ## Next up (threads read this first)
 *Update this block whenever an item is ticked or started; it is the next five unticked items in order, so nobody has to scan the whole file. Items needing Daisy or real pupils (school hosting, label testing, school-laptop speed) are not listed.*
-1. ◐ First reading for the revision tools (Organiser, Games, Workshop, Resources, Explosions, Flashcards, Word hunt), under way. Phase 5.
-2. ◐ Game transfer tasks ("Now use what you noticed in one sentence"), under way. Phase 6.
-3. ☐ What the paraphrase loses (1.3). Phase 6.
-4. ☐ Persuasion in 1.7. Phase 6.
-5. ☐ Scene hinges for six major scenes (start with 2.3). Phase 6.
+1. ☐ Extract and whole play together (GCSE, start with 3.4). Phase 6.
+2. ☐ Closed-book precision (GCSE). Phase 6.
+3. ☐ Year 9 way in: "Who wants what, right now?" and "Untangle a sentence". Phase 6.
+4. ☐ Next unticked Phase 6 item after those (see Phase 6 below).
+5. ☐ Next after that.
 
-*Just done:* Interpretation clinic, Draft → one revision task → compare, and the small game fixes: built 21 Oct; live as version 81, 21 Oct 2026 (Phase 6 below). Rival readings and Weigh the evidence: live as version 80, 21 Oct 2026.
+*Just done:* What the paraphrase loses (1.3), Persuasion in 1.7 and Scene hinges (2.2, 2.3, 3.4, 4.1, 4.3, 5.1): built 21 Oct; live as version 82, 22 Oct 2026. Interpretation clinic, Draft → one revision task → compare, and the small game fixes: built 21 Oct; live as version 81, 21 Oct 2026 (Phase 6 below). Rival readings and Weigh the evidence: live as version 80, 21 Oct 2026.
 
 *Agreed 15 Oct 2026, after the first classroom trial. Source: the five-file improvement brief in `docs/brief/`, checked against the live page.*
 
@@ -138,9 +138,9 @@
 - ☑ **Interpretation clinic:** repair an over-confident claim ("Lady Macbeth controls Macbeth") with evidence for and against it. Built 21 Oct; live as version 81, 21 Oct 2026: an "Interpretation clinic" block under Weigh the evidence in Quotes (`src/features/clinic.js`, `src/styles/27-clinic.css`). Tap the words that make the claim too sure (or "Just show me"), see evidence for and against (readings), choose the fairest of three repairs, then the suggested repair with what makes it fairer, an optional own version and Copy. Four claims (Lady Macbeth, the witches, Macduff, Duncan); First reading offers only claims whose scenes are reached; nothing saved. `tools/check.mjs` checks every line.
 - ☑ **Draft → one revision task → compare** in Workshop/Plan. Built 21 Oct; live as version 81, 21 Oct 2026: a "Draft, revise, compare" block under the Plan grid (`src/features/revise.js`, `src/styles/28-revise.css`). Draft a paragraph, get one task from a quick check of the draft (add a quotation, zoom in on a word, qualify the claim, link across the play, or sharpen the opening; another on request), revise a copy, then compare side by side with changes marked and a self-check question. Nothing saved.
 - ☑ Small game fixes: Diagnose the line asks for the effect of the exact words; Hidden fours accepts a defended alternative group; timed games keep an equally visible untimed option. Built 21 Oct; live as version 81, 21 Oct 2026: Diagnose asks for a sentence on the effect of the exact words before the note; Hidden fours offers "I can defend this four" after a wrong four (a one-sentence link is accepted, listed and the mistake given back); Against the clock has "Ten questions, no clock" beside Start, and the Banquet's timed levels a No clock choice. Nothing new is saved.
-- ☐ **What the paraphrase loses** (1.3): a careful paraphrase beside one that sounds fluent but adds certainty, for example one that has the witches order Duncan's murder; pupils find what it smuggles in and fix it. (N09) *from the idea files, 17 Oct*
-- ☐ **Persuasion in 1.7:** reveal Lady Macbeth's moves in order, choose the word or question where Macbeth's resolve turns, and notice which of his reasons she never answers. Hand-tagged, one speech first. (N04, L03, L04) *from the idea files, 17 Oct*
-- ☐ **Scene hinges** for six major scenes (start with 2.3): how it starts, what turns it, how it ends, and the question it leaves for the next scene. Pupils try first, then see a suggested account. (N15) *from the idea files, 17 Oct*
+- ☑ **What the paraphrase loses** (1.3): a careful paraphrase beside one that sounds fluent but adds certainty, for example one that has the witches order Duncan's murder; pupils find what it smuggles in and fix it. (N09) *from the idea files, 17 Oct* *Built 21 Oct (in the Read view, `src/features/scenework.js`); live as version 82, 22 Oct 2026.*
+- ☑ **Persuasion in 1.7:** reveal Lady Macbeth's moves in order, choose the word or question where Macbeth's resolve turns, and notice which of his reasons she never answers. Hand-tagged, one speech first. (N04, L03, L04) *from the idea files, 17 Oct* *Built 21 Oct (in the Read view, `src/features/scenework.js`); live as version 82, 22 Oct 2026.*
+- ☑ **Scene hinges** for six major scenes (start with 2.3): how it starts, what turns it, how it ends, and the question it leaves for the next scene. Pupils try first, then see a suggested account. (N15) *from the idea files, 17 Oct* *Built 21 Oct (in the Read view, `src/features/scenework.js`); live as version 82, 22 Oct 2026.*
 - ☐ **Extract and whole play together** (GCSE): from one detail in an extract (start with 3.4), find an earlier or later moment that develops or contradicts it, then write one joined-up point rather than two halves. (G01) *from the idea files, 17 Oct*
 - ☐ **Closed-book precision** (GCSE): with the text hidden, recall an exact quotation, close wording or an accurate scene reference, and learn that an accurate reference beats an invented quotation. The text comes back to check. Builds on Cover and recall. (G05, G06) *from the idea files, 17 Oct*
 - ☐ **Year 9 way in:** "Who wants what, right now?" (character, desire, obstacle) and "Untangle a sentence" (who does what, to whom), piloted on 1.5 and 1.7. Comprehension before technique, without giving away an interpretation. (K03, K08) *from the idea files, 17 Oct*

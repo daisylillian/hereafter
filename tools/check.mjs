@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,PL12,PS12,HG12,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -64,6 +64,13 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   [["Evidence against", T.EV12A], ["Best evidence of three", T.EV12B]].forEach(([nm, L]) => (L || []).forEach((d, n) => d.l.forEach((x, i) => items.push([nm + " " + (n + 1) + " #" + (i + 1), x[0], x[1]]))));
   // Interpretation clinic (src/features/clinic.js): every line for and against each claim, in its scene
   (T.CL12 || []).forEach((d, n) => d.f.concat(d.a).forEach((x, i) => items.push(["Interpretation clinic " + (n + 1) + " #" + (i + 1), x[0], x[1]])));
+  // Scene work (src/features/scenework.js): paraphrase lines and the ‘quoted’ words in their notes (1.3), every persuasion line (1.7), every hinge line
+  (T.PL12 || []).forEach((d, n) => { d.l.forEach((x, i) => items.push(["Paraphrase " + (n + 1) + " #" + (i + 1), x[0], "1.3"])); d.s.concat(d.m).forEach(x => { for (const m of String(x).matchAll(/‘([^’]+)’/g)) items.push(["Paraphrase " + (n + 1) + " (note)", m[1], "1.3"]); }); });
+  if (T.PS12) ["m", "t", "u"].forEach(k => T.PS12[k].forEach((x, i) => items.push(["Persuasion " + k + " #" + (i + 1), x[0], "1.7"])));
+  const qw = (nm, sc, s) => { for (const m of String(s).matchAll(/‘([^’]+)’/g)) items.push([nm + " (note)", m[1], sc]); };
+  if (T.PS12) { T.PS12.m.forEach((x, i) => qw("Persuasion m #" + (i + 1), "1.7", x[2])); T.PS12.u.forEach((x, i) => qw("Persuasion u #" + (i + 1), "1.7", x[2])); T.PS12.t.forEach((x, i) => qw("Persuasion t #" + (i + 1), "1.7", x[1])); }
+  for (const [sc, d] of Object.entries(T.HG12 || {})) d.t.forEach((x, i) => qw("Scene hinge " + sc + " turn #" + (i + 1), sc, x[1]));
+  for (const [sc, d] of Object.entries(T.HG12 || {})) [d.s[1], d.e[1], ...d.t.map(x => x[0])].forEach((q, i) => items.push(["Scene hinge " + sc + " #" + (i + 1), q, sc]));
   // Draft, revise, compare (src/features/revise.js): any ‘quoted’ words in the example moves
   (T.RV12T || []).forEach(x => { for (const m of String(x[3]).matchAll(/‘([^’]+)’/g)) items.push(["Revision task " + x[0] + " (example)", m[1], null]); });
   let bad = 0, wrongScene = 0, noScene = 0;
@@ -149,6 +156,13 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
       if (!d.f.length || !d.a.length) fail(`${nm}: needs evidence for and against`);
       if ((d.o || []).length !== 3 || !d.o[d.b] || !(d.m || []).length) fail(`${nm}: needs three versions, the fairest one named, and what makes it fairer`);
       if (!/\[[^\]]+\]/.test(d.c)) fail(`${nm}: the claim marks no over-confident words`); });
+    // Scene work: each line an exact quotation of its scene; one note per smuggled phrase; one suggested turn per hinge
+    const exq = (nm, sc, q) => { if (!exactText[sc]) fail(`${nm}: ${sc} is not a scene in the play`); else if (!exactText[sc].includes(q)) fail(`${nm}: not an exact quotation of ${sc} — “${q}”`); };
+    (T.PL12 || []).forEach((d, n) => { const nm = "Paraphrase " + (n + 1); d.l.forEach(x => exq(nm, "1.3", x[0]));
+      const k = (d.f.match(/\[[^\]]+\]/g) || []).length; if (!k || k !== d.s.length) fail(`${nm}: needs one note for each smuggled phrase (${k} marked, ${d.s.length} notes)`); });
+    if (T.PS12) { ["m", "t", "u"].forEach(k => T.PS12[k].forEach(x => exq("Persuasion " + k, "1.7", x[0]))); if (!T.PS12.t[T.PS12.b]) fail("Persuasion: the turn is not one of the lines"); }
+    for (const [sc, d] of Object.entries(T.HG12 || {})) { const nm = "Scene hinge " + sc; [d.s[1], d.e[1], ...d.t.map(x => x[0])].forEach(q => exq(nm, sc, q));
+      if (d.t.length !== 3 || !d.t[d.b] || !d.q) fail(`${nm}: needs three possible turns, the suggested one named, and a question`); }
     // Content notes (src/content/07-content-notes.js): the kind of content only, never a name, a place, a scene number or an outcome
     const CN = T.CN12 || {}, names = [...new Set(Object.values(T.SPNAME).map(n => n.replace(/^(The|A) /, "").toLowerCase()))], places = ["fife", "inverness", "dunsinane", "birnam", "scotland", "england", "forres", "scone"];
     for (const sc of Object.keys(CN)) { const t = CN[sc];
