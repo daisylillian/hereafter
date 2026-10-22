@@ -8,7 +8,7 @@
 4. ☐ False friends (K06). Phase 6.
 5. ☐ Set the question (N16). Phase 6.
 
-*Just done:* Three items built 22 Oct, on the test link, not yet live: Extract and whole play together (GCSE Read 3.4), Closed-book precision (GCSE Know view) and Year 9 way in (Who wants what, Untangle a sentence). What the paraphrase loses (1.3), Persuasion in 1.7 and Scene hinges (2.2, 2.3, 3.4, 4.1, 4.3, 5.1): built 21 Oct; live as version 82, 22 Oct 2026. Interpretation clinic, Draft → one revision task → compare, and the small game fixes: built 21 Oct; live as version 81, 21 Oct 2026 (Phase 6 below). Rival readings and Weigh the evidence: live as version 80, 21 Oct 2026.
+*Just done:* Three items built 22 Oct; live as version 83, 22 Oct 2026: Extract and whole play together (GCSE Read 3.4), Closed-book precision (GCSE Know view) and Year 9 way in (Who wants what, Untangle a sentence). What the paraphrase loses (1.3), Persuasion in 1.7 and Scene hinges (2.2, 2.3, 3.4, 4.1, 4.3, 5.1): built 21 Oct; live as version 82, 22 Oct 2026. Interpretation clinic, Draft → one revision task → compare, and the small game fixes: built 21 Oct; live as version 81, 21 Oct 2026 (Phase 6 below). Rival readings and Weigh the evidence: live as version 80, 21 Oct 2026.
 
 *Agreed 15 Oct 2026, after the first classroom trial. Source: the five-file improvement brief in `docs/brief/`, checked against the live page.*
 
