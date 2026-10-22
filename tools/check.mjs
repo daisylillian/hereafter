@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,PL12,PS12,HG12,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,PL12,PS12,HG12,XW12,CB12,WI12,UT12,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -71,6 +71,13 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   if (T.PS12) { T.PS12.m.forEach((x, i) => qw("Persuasion m #" + (i + 1), "1.7", x[2])); T.PS12.u.forEach((x, i) => qw("Persuasion u #" + (i + 1), "1.7", x[2])); T.PS12.t.forEach((x, i) => qw("Persuasion t #" + (i + 1), "1.7", x[1])); }
   for (const [sc, d] of Object.entries(T.HG12 || {})) d.t.forEach((x, i) => qw("Scene hinge " + sc + " turn #" + (i + 1), sc, x[1]));
   for (const [sc, d] of Object.entries(T.HG12 || {})) [d.s[1], d.e[1], ...d.t.map(x => x[0])].forEach((q, i) => items.push(["Scene hinge " + sc + " #" + (i + 1), q, sc]));
+  // Extract and whole play, Closed-book precision (src/features/wholeplay.js), Way in (src/features/wayin.js): every line, and ‘quoted’ words in notes and models
+  for (const [sc, X] of Object.entries(T.XW12 || {})) X.d.forEach((d, n) => { items.push(["Extract and whole play " + sc + " detail " + (n + 1), d.q, sc]); qw("Extract and whole play " + sc + " detail " + (n + 1), sc, d.n);
+    d.m.forEach((m, i) => { items.push(["Extract and whole play " + sc + " detail " + (n + 1) + " moment " + (i + 1), m[0], m[1]]); qw("Extract and whole play " + sc + " moment " + (i + 1), null, m[4]); });
+    qw("Extract and whole play " + sc + " two halves " + (n + 1), null, d.two); qw("Extract and whole play " + sc + " joined up " + (n + 1), null, d.one); });
+  (T.CB12 || []).forEach((d, n) => { const q = (T.KOQ[10] || []).find(x => x.n === d.n); if (q) items.push(["Closed-book " + (n + 1) + " key words", d.k, q.sc]); [d.p, d.r, d.c].forEach(t => qw("Closed-book " + (n + 1), null, t)); });
+  for (const [sc, L] of Object.entries(T.WI12 || {})) L.forEach((d, n) => [d.wl, d.ol].forEach((l, i) => { items.push(["Who wants what " + sc + " #" + (n + 1) + "." + (i + 1), l[0], sc]); qw("Who wants what " + sc + " #" + (n + 1), sc, l[1]); }));
+  for (const [sc, L] of Object.entries(T.UT12 || {})) L.forEach((d, n) => items.push(["Untangle " + sc + " #" + (n + 1), d.q.replace(/\{([^|}]+)\|[wvo]\}/g, "$1"), sc]));
   // Draft, revise, compare (src/features/revise.js): any ‘quoted’ words in the example moves
   (T.RV12T || []).forEach(x => { for (const m of String(x[3]).matchAll(/‘([^’]+)’/g)) items.push(["Revision task " + x[0] + " (example)", m[1], null]); });
   let bad = 0, wrongScene = 0, noScene = 0;
@@ -163,6 +170,24 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
     if (T.PS12) { ["m", "t", "u"].forEach(k => T.PS12[k].forEach(x => exq("Persuasion " + k, "1.7", x[0]))); if (!T.PS12.t[T.PS12.b]) fail("Persuasion: the turn is not one of the lines"); }
     for (const [sc, d] of Object.entries(T.HG12 || {})) { const nm = "Scene hinge " + sc; [d.s[1], d.e[1], ...d.t.map(x => x[0])].forEach(q => exq(nm, sc, q));
       if (d.t.length !== 3 || !d.t[d.b] || !d.q) fail(`${nm}: needs three possible turns, the suggested one named, and a question`); }
+    // Extract and whole play: exact lines; develops or contradicts; at least two moments up to the extract's scene, the model's one among them; the joins quote the model
+    for (const [sc, X] of Object.entries(T.XW12 || {})) X.d.forEach((d, n) => { const nm = "Extract and whole play " + sc + " detail " + (n + 1); exq(nm, sc, d.q);
+      d.m.forEach(m => { exq(nm, m[1], m[0]); if (!["d", "c"].includes(m[3])) fail(`${nm}: a moment must develop (d) or contradict (c) the detail`); });
+      if (!d.m[0] || !(ids.indexOf(d.m[0][1]) < ids.indexOf(sc))) fail(`${nm}: the joined-up model's moment (the first) must come before ${sc}, for First reading`);
+      if (d.m.filter(m => ids.indexOf(m[1]) <= ids.indexOf(sc)).length < 2) fail(`${nm}: needs at least two moments up to ${sc}, for First reading`);
+      for (const m of [d.m[0][0].split(" / ")[0].replace(/[;:,.]$/, "")]) if (!d.one.includes(m)) fail(`${nm}: the joined-up model does not quote its moment — “${m}”`);
+      (d.j || []).forEach(t => { for (const m of String(t).matchAll(/‘([^’]+)’/g)) if (!m[1].split("…").every(p => d.one.includes(p.trim()))) fail(`${nm}: a join quotes words not in the joined-up model — “${m[1]}”`); }); });
+    // Closed-book precision: a real organiser quotation; the key words exact in it; the invented quotation must NOT be in the play
+    (T.CB12 || []).forEach((d, n) => { const nm = "Closed-book " + (n + 1), q = (T.KOQ[10] || []).find(x => x.n === d.n);
+      if (!q) { fail(`${nm}: GCSE organiser quotation ${d.n} does not exist`); return; }
+      if (!q.q.includes(d.k)) fail(`${nm}: the key words are not exact words of the quotation — “${d.k}”`);
+      if (whole.includes(norm(d.x))) fail(`${nm}: the invented quotation is in the play, so it is not invented — “${d.x}”`);
+      if (!d.p || !d.r || !d.c) fail(`${nm}: needs a prompt, an accurate reference and close wording`); });
+    // Way in: exact lines; answers among the options
+    for (const [sc, L] of Object.entries(T.WI12 || {})) L.forEach((d, n) => { const nm = "Who wants what " + sc + " #" + (n + 1); [d.wl, d.ol].forEach(l => exq(nm, sc, l[0]));
+      [d.w, d.o].forEach(o => { if (!o[0][o[1]] || o[0].length < 2) fail(`${nm}: the answer is not one of the options`); }); });
+    for (const [sc, L] of Object.entries(T.UT12 || {})) L.forEach((d, n) => { const nm = "Untangle " + sc + " #" + (n + 1); exq(nm, sc, d.q.replace(/\{([^|}]+)\|[wvo]\}/g, "$1"));
+      ["w", "v", "o"].forEach(r => { if (!new RegExp("\\|" + r + "\\}").test(d.q)) fail(`${nm}: no words marked ${r}`); }); if ((d.a || []).length !== 3 || !d.p) fail(`${nm}: needs three questions and everyday words`); });
     // Content notes (src/content/07-content-notes.js): the kind of content only, never a name, a place, a scene number or an outcome
     const CN = T.CN12 || {}, names = [...new Set(Object.values(T.SPNAME).map(n => n.replace(/^(The|A) /, "").toLowerCase()))], places = ["fife", "inverness", "dunsinane", "birnam", "scotland", "england", "forres", "scone"];
     for (const sc of Object.keys(CN)) { const t = CN[sc];
