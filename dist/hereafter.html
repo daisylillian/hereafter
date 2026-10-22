@@ -4316,6 +4316,16 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 @media (prefers-reduced-motion:reduce){.sk12 *{transition:none;animation:none}}
 :root[data-calm="1"] .sk12 *{transition:none;animation:none}
 @media print{.sk12{display:none!important}}
+/* Collapsible tasks under scene text (Rival readings, paraphrase, Persuasion, Scene hinge); helper in src/features/rivals.js */
+.tk12{margin:30px 0 0}
+.tk12+.tk12{margin-top:14px}
+.tk12>.rr12,.tk12>.sk12{margin-top:0;border-top:0}
+.tk12-sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;min-height:44px;box-sizing:border-box;padding:10px 18px;cursor:pointer;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.tk12-sum:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+.tk12-t{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.tk12-p{flex:1 1 14em;min-width:0;font-family:var(--f-display);font-style:italic;color:var(--ink-2);overflow-wrap:anywhere}
+.tk12[open]>.tk12-sum{border-bottom-color:transparent}
+.tk12>.rr12 h4,.tk12>.sk12 h4{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Extract and whole play (3.4), Closed-book precision (Organiser) and the Year 9 Way in (1.5, 1.7):
    src/features/wholeplay.js and src/features/wayin.js. Built on the scene work styles (.sk12-, 29-scenework.css). */
 .xw12-pool .xw12-m{flex:1 1 260px;min-width:0}
@@ -12428,6 +12438,11 @@ document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.
    renderRead is wrapped (not edited) and the block is inserted before .ns12 / .rd-turn. Nothing is stored: picks and the
    sentence live in rr12S() for this visit only. Own clicks: data-rr12="a|b|show|again|copy" (+ data-rr12-i); box: data-rr12-in.
    Every quotation must be an exact quotation of its scene (tools/check.mjs checks RR12). */
+/* Collapsible wrapper shared by Rival readings and the scene work blocks (native details/summary, closed by default). Whether one is open
+   is remembered for this visit only (tk12Mem, never stored); the block inside keeps its own markup and re-renders itself. */
+const tk12Mem={};
+function tk12Wrap(key,title,prompt,inner){return '<details class="tk12" data-tk12="'+key+'"'+(tk12Mem[key]?' open':'')+'><summary class="tk12-sum"><span class="tk12-t">'+title+'</span><span class="tk12-p">'+prompt+'</span></summary>'+inner+'</details>'}
+document.addEventListener("toggle",ev=>{const d=ev.target;if(d instanceof Element&&d.classList.contains("tk12"))tk12Mem[d.dataset.tk12]=d.open},true);
 function rr12S(){return rr12S.s||(rr12S.s={})}
 const RR12={
  "1.2":{q:"Is Macbeth a hero here, or is something already troubling about him?",
@@ -12481,10 +12496,10 @@ function rr12HTML(id){const d=RR12[id];if(!d)return"";const t=rr12St(id),done=rr
    '<p class="rr12-tip">You can also argue both: one reading on the surface, the other underneath.</p>'+
    '<div class="rr12-row"><button type="button" class="btn" data-rr12="copy">Copy</button><button type="button" class="btn" data-rr12="again">Start again</button><span class="rr12-note">Optional. Nothing is saved or marked.</span></div></div>':'')+
  '</section>'}
-function rr12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;if(!RR12[id])return;
- const pg=document.querySelector("#read-body .rd-page");if(!pg)return;const old=pg.querySelector(".rr12");if(old)old.remove();
+function rr12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;if(!RR12[id])return;const d=RR12[id];
+ const pg=document.querySelector("#read-body .rd-page");if(!pg)return;const old=pg.querySelector(".rr12");if(old)(old.closest(".tk12")||old).remove();
  const at=pg.querySelector(":scope > .ns12")||pg.querySelector(":scope > .rd-turn");
- if(at)at.insertAdjacentHTML("beforebegin",rr12HTML(id));else pg.insertAdjacentHTML("beforeend",rr12HTML(id))}
+ const h=tk12Wrap("rr-"+id,"Rival readings",esc(d.q),rr12HTML(id));if(at)at.insertAdjacentHTML("beforebegin",h);else pg.insertAdjacentHTML("beforeend",h)}
 {const _rr=renderRead;renderRead=function(){const v=_rr.apply(this,arguments);rr12Mount();return v}}
 function rr12Redo(box,focusSel){const id=box.dataset.rr12Id;box.outerHTML=rr12HTML(id);const nb=document.querySelector('.rr12[data-rr12-id="'+id+'"]');
  const f=nb&&(nb.querySelector(focusSel)||nb.querySelector(".rr12-pool button")||nb.querySelector("textarea")||nb.querySelector("h4"));
@@ -12876,9 +12891,10 @@ function hg12HTML(id){const d=HG12[id];if(!d)return"";const s=hg12St(id),sh=s.sh
  return h}
 /* ---------- mount and events ---------- */
 function sk12Block(id){return(id==="1.3"?pl12HTML():"")+(id==="1.7"?ps12HTML():"")+(HG12[id]?hg12HTML(id):"")}
+const sk12Wrap=id=>id==="1.3"?tk12Wrap("sk-pl",'What the paraphrase loses','Find what this one smuggles in, then fix it.',pl12HTML()):id==="1.7"?tk12Wrap("sk-ps",'Persuasion in 1.7','How does Lady Macbeth change his mind?',ps12HTML()):HG12[id]?tk12Wrap("sk-hg-"+id,'Scene hinge','See the scene as a whole.',hg12HTML(id)):"";
 function sk12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;if(!id)return;
- const pg=document.querySelector("#read-body .rd-page");if(!pg)return;pg.querySelectorAll(":scope > .sk12").forEach(e=>e.remove());
- const h=sk12Block(id);if(!h)return;const at=pg.querySelector(":scope > .ns12")||pg.querySelector(":scope > .rd-turn");
+ const pg=document.querySelector("#read-body .rd-page");if(!pg)return;pg.querySelectorAll(":scope > .tk12[data-tk12^=sk-]").forEach(e=>e.remove());
+ const h=sk12Wrap(id);if(!h)return;const at=pg.querySelector(":scope > .ns12")||pg.querySelector(":scope > .rd-turn");
  if(at)at.insertAdjacentHTML("beforebegin",h);else pg.insertAdjacentHTML("beforeend",h)}
 {const _sk=renderRead;renderRead=function(){const v=_sk.apply(this,arguments);sk12Mount();return v}}
 function sk12Redo(box,focusSel){const k=box.dataset.sk12,id=PLAY[R.si]&&PLAY[R.si].id;
