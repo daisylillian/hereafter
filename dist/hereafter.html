@@ -4316,6 +4316,25 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 @media (prefers-reduced-motion:reduce){.sk12 *{transition:none;animation:none}}
 :root[data-calm="1"] .sk12 *{transition:none;animation:none}
 @media print{.sk12{display:none!important}}
+/* Extract and whole play (3.4), Closed-book precision (Organiser) and the Year 9 Way in (1.5, 1.7):
+   src/features/wholeplay.js and src/features/wayin.js. Built on the scene work styles (.sk12-, 29-scenework.css). */
+.xw12-pool .xw12-m{flex:1 1 260px;min-width:0}
+.xw12-pool li.sk12-best{border-left:2px solid var(--blood);padding-left:10px}
+.cb12{margin-top:34px}
+.cb12-p{margin:0 0 4px;font-family:var(--f-display);font-size:1.08rem}
+.cb12-q{margin:0 0 6px;padding:8px 10px;border-left:3px solid var(--blood);background:var(--paper-2)}
+.cb12-t{display:block;font-size:.95rem;overflow-wrap:anywhere}
+.cb12-ways li.cb12-bad{border-left-style:dashed}
+.cb12-bad s{text-decoration-color:var(--blood);text-decoration-thickness:2px;color:var(--ink-2)}
+.ut12-line{line-height:2.1}
+.ut12-tk{display:inline-block;max-width:100%}
+.ut12-sl{color:var(--ink-3);margin:0 2px}
+.ut12-t.ut12-w,.ut12-key .ut12-w,.ut12-plain .ut12-w{color:var(--blood);font-weight:600}
+.ut12-t.ut12-v,.ut12-key .ut12-v,.ut12-plain .ut12-v{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.ut12-t.ut12-o,.ut12-key .ut12-o,.ut12-plain .ut12-o{font-style:italic;text-decoration:underline dashed;text-underline-offset:3px}
+button.ut12-t.ut12-w,button.ut12-t.ut12-v,button.ut12-t.ut12-o{border-color:var(--ink-3);border-style:solid}
+.ut12-key{margin:4px 0 8px;font-family:var(--f-mono);font-size:.72rem;display:flex;flex-wrap:wrap;gap:12px;color:var(--ink-2)}
+@media print{.cb12,.xw12,.wi12,.ut12{display:none!important}}
 /* bigger labels and tap targets on phones; loads last, after the scene index. The all-width rules come first so the phone sizes below win at equal specificity. */
 .lrow .links button,#clear-trace,.linkish{min-height:24px}
 .rs6-b,.rs6-kind,.rs6-acc .mono,.step .sc-no small{font-size:.64rem}
@@ -12895,6 +12914,267 @@ document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.
  if(k==="again"){sk12S().hg[id]=null;sk12Redo(box,"textarea");announce("Started again.");return}
  if(k==="copy"){const L=[["Start",s.t.s],["Turn",s.turn!=null?"‘"+d.t[s.turn][0]+"’":""],["End",s.t.e],["Question",s.t.q]].filter(x=>x[1].trim());
   if(!L.length){const ta=box.querySelector("textarea");if(ta)ta.focus();return}copyText("Scene "+id+"\n"+L.map(x=>x[0]+": "+x[1].trim()).join("\n"),b)}});
+/* ================= EXTRACT AND WHOLE PLAY (3.4) · CLOSED-BOOK PRECISION (Organiser) ================= */
+/* Two GCSE blocks, built like the scene work blocks (src/features/scenework.js): try first, then a suggested account;
+   readings are labelled as readings; nothing is stored. Shown in GCSE mode only (Year 9 tucks the essay tools away).
+   · Extract and whole play (XW12, Read view at 3.4, before Next step): choose one detail of the extract, choose an earlier
+     or later moment and say whether it develops or contradicts it, then write one joined-up point; compare with a
+     "two halves" version and a joined-up one. First reading offers only moments in scenes reached.
+   · Closed-book precision (CB12, Organiser, GCSE, after the organiser): the words are hidden; recall the quotation, close
+     wording or the moment; bring the text back to check; decide which you had; see four ways to use the moment.
+     Uses the GCSE organiser quotations (KOQ[10], by number). First reading offers only quotations from scenes reached.
+   renderRead and renderKnow are wrapped (not edited). State: xw12S(), cb12S(), for this visit only.
+   Own clicks: data-xw12, data-cb12 (+ data-xw12-i, data-cb12-i, data-cb12-v); boxes: data-xw12-in, data-cb12-in.
+   tools/check.mjs checks every quotation, every ‘quoted’ phrase in the notes and models, and that each invented
+   quotation is NOT in the play. */
+/* XW12 scene: d: details [q quotation, sp speaker, n what to notice, m moments [quotation, scene, speaker, "d" develops |
+   "c" contradicts, note], two: a "two halves" paragraph, one: a joined-up point (uses m[0], always an earlier scene),
+   j: what joins it] */
+const XW12={"3.4":{d:[
+ {q:"Are you a man?",sp:"Lady Macbeth",n:"She says it to him alone, while the lords look on and he stares at what only he can see.",
+  m:[["When you durst do it, then you were a man;","1.7","Lady Macbeth","d","The same weapon, used before. In 1.7 the taunt about manhood pushed him towards the murder; at the banquet she reaches for it again. It develops: the tactic is repeated, and here it does not stop what he sees."],
+   ["I dare do all that may become a man, / Who dares do more, is none.","1.7","Macbeth","c","Macbeth once put limits on what a man should dare. At the banquet she asks him to be a man by keeping calm in front of the guests. You could argue it contradicts his own earlier idea of a man."],
+   ["But I must also feel it as a man:","4.3","Macduff","c","Macduff, hearing terrible news, says a man must feel grief, not only bear it. It contradicts the idea, in Lady Macbeth’s question, that being a man means hiding what you feel."]],
+  two:"In the extract, Lady Macbeth asks Macbeth ‘Are you a man?’ This shows she is questioning his masculinity. In Act 1 Scene 7 she also says ‘When you durst do it, then you were a man’. This shows she manipulates him.",
+  one:"Lady Macbeth’s ‘Are you a man?’ reaches for the weapon that worked in 1.7, where ‘When you durst do it, then you were a man’ helped to push him towards murder; at the banquet the same taunt cannot stop what he sees, which suggests her hold over him is weakening.",
+  j:["Both moments sit in one sentence, so the link is the point, not an add-on","A verb does the joining: ‘reaches for the weapon that worked’","It ends on what has changed: the same taunt, a weaker effect (a reading)"]},
+ {q:"Thou canst not say I did it:",sp:"Macbeth",n:"He speaks to the ghost in front of his guests. Notice ‘I did it’: other men killed Banquo for him.",
+  m:[["I have done the deed.","2.2","Macbeth","c","With Duncan he struck the blow himself, and said so. With Banquo, others did it for him, and he clings to that. It contradicts: from ‘I have done the deed’ to ‘Thou canst not say I did it’."],
+   ["Is this a dagger which I see before me,","2.1","Macbeth","d","Before Duncan’s murder he saw a dagger no one else could see, and Lady Macbeth makes the link herself: ‘This is the air-drawn dagger’. It develops: the visions grow from a weapon before the murder to a victim after one."],
+   ["Banquo’s buried; he cannot come out on’s grave.","5.1","Lady Macbeth","d","In her sleep she tells him that Banquo cannot come back, as if still calming him at the feast. It develops: the banquet she held together returns in her own mind."]],
+  two:"In the extract Macbeth says ‘Thou canst not say I did it’. This shows he feels guilty. Earlier, in Act 2 Scene 2, he says ‘I have done the deed’. This shows he killed Duncan.",
+  one:"Macbeth’s ‘Thou canst not say I did it’ is a claim he could never have made about Duncan, whose murder he announced with ‘I have done the deed’; leaving the killing to others has not kept the guilt away, which suggests that distance from the act brings no distance from the conscience.",
+  j:["The two quotations meet in one sentence, set against each other","‘could never have made about Duncan’ names the contrast instead of listing two facts","It ends on an idea, not on the plot (a reading)"]},
+ {q:"It will have blood they say: blood will have blood:",sp:"Macbeth",n:"Alone with his wife once the guests have gone. Notice ‘they say’: he repeats an old saying as if it were a law.",
+  m:[["A little water clears us of this deed.","2.2","Lady Macbeth","c","After Duncan’s murder she says blood washes off easily. Now he says blood brings more blood. It contradicts: her confidence against his dread."],
+   ["Will all great Neptune’s ocean wash this blood / Clean from my hand?","2.2","Macbeth","d","Even then he feared the blood would never wash away. It develops: in 2.2 the blood stains him; in 3.4 it calls for more blood."],
+   ["Here’s the smell of the blood still.","5.1","Lady Macbeth","d","In her sleep the blood is still there. It develops his fear that blood will not stay in the past, and it undoes her own ‘little water’."]],
+  two:"In the extract Macbeth says ‘blood will have blood’. This shows he thinks he will be punished. In Act 2 Scene 2 Lady Macbeth says ‘A little water clears us of this deed’. This shows she is not worried.",
+  one:"Macbeth’s ‘blood will have blood’ answers Lady Macbeth’s ‘A little water clears us of this deed’ from 2.2: where she thought blood could be washed off, he now believes it calls for more, which suggests the murders cannot be left behind.",
+  j:["‘answers’ joins the two moments as a conversation across the play","‘where she thought… he now believes’ holds both in one sentence","It ends on what the pattern suggests (a reading)"]}]}};
+function xw12S(id){const s=xw12S.s||(xw12S.s={});return s[id]||(s[id]={d:null,m:null,rel:null,all:false,txt:"",cmp:false})}
+const xw12Ok=sc=>{try{return frSiOk(SCI[sc])}catch(e){return true}};
+const xw12Rel=r=>r==="d"?"Develops it":"Contradicts it";
+function xw12HTML(id){const X=XW12[id];if(!X)return"";const s=xw12S(id);
+ let h='<section class="sk12 xw12" data-xw12-id="'+esc(id)+'" aria-labelledby="xw12-h">'+sk12Head("xw12","⇄","Extract and whole play","One detail from the extract, one moment from elsewhere in the play, joined in one point rather than written as two halves. The extract is the microscope; the whole play is the telescope.")+
+  '<div class="sk12-card"><p class="sk12-step">1 · Choose one detail from the extract</p>';
+ if(s.d==null)h+='<ul class="sk12-opts">'+X.d.map((d,i)=>'<li><button type="button" class="sk12-opt" data-xw12="detail" data-xw12-i="'+i+'">‘'+esc(d.q)+'’ <span class="sk12-sc">'+esc(d.sp)+'</span></button></li>').join("")+'</ul></div>';
+ else{const d=X.d[s.d];h+='<ul class="sk12-notes sk12-red"><li>'+sk12Q(d.q,d.sp+" · "+id)+'<span class="sk12-why">'+esc(d.n)+'</span></li></ul><div class="sk12-row"><button type="button" class="btn" data-xw12="redetail">Choose a different detail</button></div></div>';
+  const M=d.m.map((x,i)=>i).filter(i=>xw12Ok(d.m[i][1])),picked=s.m!=null;
+  h+='<div class="sk12-card"><p class="sk12-step">2 · Find a moment elsewhere</p><p class="sk12-try" id="xw12-tm">'+(picked||s.all?'Each link is a reading: you can argue another if the words support it.':'Try first: choose one moment, and say whether it develops the detail or contradicts it.')+'</p><ul class="sk12-pool xw12-pool" aria-labelledby="xw12-tm">'+
+   M.map(i=>{const x=d.m[i],open=s.all||s.m===i;return'<li class="'+(s.m===i?'sk12-best':'')+'"><span class="xw12-m">'+sk12Q(x[0],x[2]+" · "+x[1])+
+    (open?(s.m===i?'<span class="sk12-fbs">You said: '+esc(xw12Rel(s.rel).toLowerCase())+(s.rel===x[3]?'. The suggested reading agrees.':'. The suggested reading says it '+(x[3]==="d"?"develops":"contradicts")+' it; argue yours if the words support it.')+'</span>':'')+
+     '<span class="sk12-k">'+esc(xw12Rel(x[3]))+' (a reading)</span><span class="sk12-why">'+esc(x[4])+'</span>':'')+'</span>'+
+    (picked||s.all?'':'<span class="sk12-btns"><button type="button" class="btn" data-xw12="link" data-xw12-v="d" data-xw12-i="'+i+'">Develops it</button><button type="button" class="btn" data-xw12="link" data-xw12-v="c" data-xw12-i="'+i+'">Contradicts it</button></span>')+'</li>'}).join("")+'</ul>'+
+   (s.all?'':'<div class="sk12-row"><button type="button" class="btn" data-xw12="all">'+(picked?'Show the other links':'Just show me')+'</button></div>')+
+   (M.length<d.m.length?'<p class="sk12-note">More moments appear as you read on.</p>':'')+'</div>';
+  if(picked||s.all){const lm=d.m[picked?s.m:0];
+   h+='<div class="sk12-card"><p class="sk12-step">3 · One joined-up point</p><label class="sk12-try" for="xw12-in">Write one sentence that holds both moments and says what changes between them.</label>'+
+    '<p class="sk12-note">One way to start: ‘'+esc(d.q)+'’ ('+esc(id)+') echoes / answers / undoes ‘'+esc(lm[0].split(" / ")[0])+'’ ('+esc(lm[1])+'): where…, now…, which suggests…</p>'+
+    '<textarea id="xw12-in" data-xw12-in rows="3" placeholder="'+esc(d.sp)+'’s ‘'+esc(d.q)+'’…">'+esc(s.txt)+'</textarea>';
+   if(!s.cmp)h+='<div class="sk12-row"><button type="button" class="btn" data-xw12="cmp">Compare with a suggested account</button><button type="button" class="btn" data-xw12="copy">Copy mine</button></div></div>';
+   else h+='<div class="sk12-cols"><div><p class="sk12-lab">Two halves</p><p class="sk12-para">'+esc(d.two)+'</p></div><div><p class="sk12-lab sk12-lab-a">Joined up</p><p class="sk12-para" id="xw12-one">'+esc(d.one)+'</p></div></div>'+
+    '<p class="sk12-lab">What joins it</p><ul class="sk12-moves">'+d.j.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
+    '<div class="sk12-row"><button type="button" class="btn" data-xw12="copy">Copy mine</button><button type="button" class="btn" data-xw12="again">Start again</button><span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div>'}}
+ return h+'</section>'}
+function xw12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;
+ const pg=document.querySelector("#read-body .rd-page");if(!pg)return;pg.querySelectorAll(":scope > .xw12").forEach(e=>e.remove());
+ if(!XW12[id]||YR.get()===9)return;const at=pg.querySelector(":scope > .ns12")||pg.querySelector(":scope > .rd-turn");
+ if(at)at.insertAdjacentHTML("beforebegin",xw12HTML(id));else pg.insertAdjacentHTML("beforeend",xw12HTML(id))}
+{const _xw=renderRead;renderRead=function(){const v=_xw.apply(this,arguments);xw12Mount();return v}}
+function wp12Redo(box,html,cls,focusSel){box.outerHTML=html;const nb=document.querySelector("."+cls);if(!nb)return;
+ const f=focusSel.split("|").map(q=>nb.querySelector(q)).find(Boolean)||nb.querySelector("h4");
+ if(f){if(!/^(BUTTON|TEXTAREA)$/.test(f.tagName))f.setAttribute("tabindex","-1");try{f.focus({preventScroll:true})}catch(e){}}}
+/* ---------- Closed-book precision ---------- */
+/* CB12 item: n: GCSE organiser quotation number (KOQ[10]), p: the prompt (the moment, without its words), k: key words to
+   quote alone (exact, from the quotation), c: close wording (no quotation marks), r: an accurate reference, x: an invented
+   quotation (must NOT be in the play) */
+const CB12=[
+ {n:2,p:"Malcolm has just been named heir. Macbeth speaks to the stars about what he wants hidden. What does he say?",k:"black and deep desires",
+  c:"he tells the stars to hide their fires so that light cannot see his dark desires",r:"In 1.4, as soon as Malcolm is named heir, Macbeth asks the stars to hide their light so that no one can see his dark desires.",x:"Stars, hide your light, let none see my dark ambition"},
+ {n:3,p:"Alone, Macbeth weighs up the murder and admits he has only one reason to do it. How does he picture that reason?",k:"Vaulting ambition",
+  c:"his ambition vaults so high that it jumps over itself",r:"In his soliloquy in 1.7, Macbeth admits that the only thing driving him to murder is ambition, which he pictures as a rider who leaps too high and falls.",x:"My vaulting ambition shall be my downfall"},
+ {n:9,p:"Macbeth says he dares do all that becomes a man. Lady Macbeth answers by telling him when he was a man. What does she say?",k:"then you were a man",
+  c:"when you dared to do it, you were a man",r:"In 1.7, when Macbeth pulls back from the murder, Lady Macbeth tells him he was a man when he first dared to plan it.",x:"Be a man, and dare to do the deed"},
+ {n:4,p:"Alone at night, just before the murder, Macbeth sees something in the air in front of him. What does he ask?",k:"dagger",
+  c:"he asks whether this is a dagger that he can see in front of him",r:"In 2.1, just before the murder, Macbeth sees a dagger in the air in front of him and asks whether it is real.",x:"Is that a dagger floating in the air before me"},
+ {n:10,p:"Straight after the murder, Lady Macbeth tells her husband how easily they can be rid of it. What does she say?",k:"A little water",
+  c:"a little water will clear them of the deed",r:"In 2.2, straight after the murder, Lady Macbeth tells Macbeth that a little water will wash the deed away.",x:"A little water will wash away our guilt"},
+ {n:5,p:"Now king, Macbeth tells his wife what his mind is like. What does he say it is full of?",k:"full of scorpions",
+  c:"his mind is full of scorpions, he tells his dear wife",r:"In 3.2, after he has been crowned, Macbeth tells Lady Macbeth that his mind is full of scorpions.",x:"My mind is full of snakes and scorpions"},
+ {n:11,p:"Sleepwalking, Lady Macbeth tries to wash something from her hand. What does she say?",k:"damned spot",
+  c:"she orders the damned spot to go",r:"In 5.1, sleepwalking, Lady Macbeth rubs her hands as if washing them, and orders a spot of blood to go.",x:"Out, out, damned spot of blood"},
+ {n:6,p:"After news of his wife’s death, Macbeth describes what life is. What does he call it?",k:"walking shadow",
+  c:"life is just a walking shadow, a poor actor",r:"In 5.5, after news of Lady Macbeth’s death, Macbeth describes life as a shadow and as a poor actor who has his hour on stage and is then heard no more.",x:"Life is but a shadow and a stage"}];
+function cb12S(){return cb12S.s||(cb12S.s={i:0,txt:"",back:false,self:null,by:{}})}
+const cb12Q=n=>(KOQ[10]||[]).find(x=>x.n===n);
+function cb12List(){return CB12.map((x,i)=>i).filter(i=>{const q=cb12Q(CB12[i].n);if(!q)return false;try{return frSiOk(SCI[q.sc])}catch(e){return true}})}
+const cb12W=t=>String(t).toLowerCase().replace(/[’‘']/g,"").replace(/[^a-z ]+/g," ").split(/\s+/).filter(Boolean);
+/* a first suggestion only; the pupil decides: exact (every word, in order), close (most of the words), else a reference */
+function cb12Guess(txt,q){const a=cb12W(txt),b=cb12W(q);if(!a.length)return null;if((" "+a.join(" ")+" ").includes(" "+b.join(" ")+" "))return"exact";
+ const set=new Set(a),hit=b.filter(w=>set.has(w)).length;return hit/b.length>=.6?"close":"ref"}
+const CB12K={exact:["Exact quotation","Every word, in order. Use quotation marks, and check each word: one changed word makes it a misquotation."],
+ close:["Close wording","Most of the words, not all. Drop the quotation marks, or quote only the words you are sure of, such as the key words below."],
+ ref:["An accurate reference","Not the words, but the right moment. Say who, when and what happens, without quotation marks. That still shows you know the play."],
+ miss:["Not yet","Read it in the play, then cover it and try again."]};
+function cb12HTML(){if(YR.get()===9)return"";const L=cb12List();if(!L.length)return"";const s=cb12S();
+ if(!L.includes(s.i)){s.i=L[0];s.txt="";s.back=false;s.self=null}
+ const d=CB12[s.i],q=cb12Q(d.n),quote=q.q,g=s.back?cb12Guess(s.txt,quote):null;
+ let h='<section class="sk12 cb12" aria-labelledby="cb12-h"><h4 id="cb12-h"><span class="sk12-pil" aria-hidden="true">✎</span>Closed-book precision</h4>'+
+  '<p class="sk12-lead">In the exam the book is closed. Recall the exact words if you can; if not, close wording or an accurate reference to the moment. The text comes back to check.</p>'+
+  '<div class="sk12-card"><p class="sk12-step">'+(s.back?'The text is back':'The text is hidden')+' <span class="sk12-count">'+esc(q.sp)+' · '+esc(q.sc)+'</span></p><p class="cb12-p">'+esc(d.p)+'</p>'+
+  '<label class="sk12-try" for="cb12-in">From memory: the words, or the moment in your own words.</label><textarea id="cb12-in" data-cb12-in rows="2" placeholder="Write what you remember…">'+esc(s.txt)+'</textarea>';
+ if(!s.back)return h+'<div class="sk12-row"><button type="button" class="btn" data-cb12="back">Bring the text back</button><button type="button" class="btn" data-cb12="show">Just show me</button></div></div>'+cb12Foot(L,s)+'</section>';
+ h+='<p class="sk12-lab sk12-lab-a">The play</p><blockquote class="cb12-q" id="cb12-q">'+sk12Q(quote,q.sp+" · "+q.sc)+'</blockquote>'+
+  '<div class="sk12-row"><button type="button" class="small-btn" data-koread="'+d.n+'">Read it in the play</button></div>'+
+  (g?'<p class="sk12-fb">A first guess from your words: '+esc(CB12K[g][0].toLowerCase())+'. You decide.</p>':'')+
+  '<p class="sk12-try" id="cb12-tw">What did you have?</p><div class="sk12-btns" role="group" aria-labelledby="cb12-tw">'+["exact","close","ref","miss"].map(k=>'<button type="button" class="btn" data-cb12="self" data-cb12-v="'+k+'" aria-pressed="'+(s.self===k)+'">'+CB12K[k][0]+'</button>').join("")+'</div>'+
+  (s.self?'<p class="sk12-sum"><span class="sk12-tag">'+esc(CB12K[s.self][0])+'</span>'+esc(CB12K[s.self][1])+'</p>':'')+'</div>'+
+  '<div class="sk12-card"><p class="sk12-step">Four ways to use this moment</p><ul class="sk12-notes cb12-ways">'+
+  '<li class="sk12-best"><span class="sk12-k">Exact quotation</span>'+sk12Q(quote)+'</li>'+
+  '<li><span class="sk12-k">Only the words you are sure of</span><span class="cb12-t">‘'+esc(d.k)+'’ ('+esc(q.sc)+')</span></li>'+
+  '<li><span class="sk12-k">An accurate reference</span><span class="cb12-t">'+esc(d.r)+'</span></li>'+
+  '<li class="cb12-bad"><span class="sk12-k">An invented quotation: avoid</span><span class="cb12-t"><s>‘'+esc(d.x)+'’</s></span><span class="sk12-why">These words are not in the play. Inside quotation marks they claim to be.</span></li></ul>'+
+  '<p class="sk12-note">AQA asks for references to the text, and quotations are not compulsory: an accurate reference to a moment also shows what you know. A rule of thumb, not an AQA rule: if you are unsure of the words, describe the moment accurately rather than invent a quotation.</p>'+
+  '<div class="sk12-row"><button type="button" class="btn" data-cb12="copy">Copy mine</button><button type="button" class="btn" data-cb12="again">Try it again</button><span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div>';
+ return h+cb12Foot(L,s)+'</section>'}
+const cb12Foot=(L,s)=>L.length>1?'<div class="sk12-row"><button type="button" class="btn" data-cb12="next">Another quotation</button><span class="sk12-count">'+(L.indexOf(s.i)+1)+' of '+L.length+'</span></div>':'';
+function cb12Mount(){if(typeof S==="undefined"||S.view!=="know")return;const kb=$("#know-body");if(!kb)return;const old=kb.querySelector(":scope > .cb12");if(old)old.remove();
+ const h=cb12HTML();if(!h)return;const note=kb.querySelector(":scope > .ko-note");if(note)note.insertAdjacentHTML("beforebegin",h);else kb.insertAdjacentHTML("beforeend",h)}
+{const _cb=renderKnow;renderKnow=function(){const v=_cb.apply(this,arguments);cb12Mount();return v}}
+/* ---------- events ---------- */
+document.addEventListener("input",ev=>{const t=ev.target;if(!(t instanceof Element))return;
+ if(t.hasAttribute("data-xw12-in")){const b=t.closest(".xw12");if(b)xw12S(b.dataset.xw12Id).txt=t.value}
+ else if(t.hasAttribute("data-cb12-in"))cb12S().txt=t.value});
+document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.target.closest("[data-xw12],[data-cb12]");if(!b)return;
+ if(b.hasAttribute("data-xw12")){const box=b.closest(".xw12");if(!box)return;const id=box.dataset.xw12Id,X=XW12[id];if(!X)return;
+  const s=xw12S(id),k=b.dataset.xw12,i=+b.dataset.xw12I,redo=f=>wp12Redo(box,xw12HTML(id),"xw12",f);
+  if(k==="detail"){s.d=i;s.m=null;s.rel=null;s.all=false;s.cmp=false;redo(".xw12-pool .btn");announce("Detail chosen: "+X.d[i].q+". Now find a moment elsewhere.");return}
+  if(k==="redetail"){Object.assign(s,{d:null,m:null,rel:null,all:false,cmp:false});redo(".sk12-opt");return}
+  const d=s.d!=null&&X.d[s.d];if(!d)return;
+  if(k==="link"){s.m=i;s.rel=b.dataset.xw12V;redo(".sk12-fbs|textarea");const x=d.m[i];announce("Suggested reading: "+xw12Rel(x[3]).toLowerCase()+". "+x[4]);return}
+  if(k==="all"){s.all=true;redo(".xw12-pool");announce("Every link shown, each a reading.");return}
+  if(k==="cmp"){s.cmp=true;redo("#xw12-one");announce("Joined up: "+d.one);return}
+  if(k==="again"){xw12S.s[id]=null;redo(".sk12-opt");announce("Started again.");return}
+  if(k==="copy"){const ta=box.querySelector("textarea"),v=(ta?ta.value:s.txt).trim();if(!v){if(ta)ta.focus();return}copyText(v,b)}return}
+ const box=b.closest(".cb12");if(!box)return;const s=cb12S(),k=b.dataset.cb12,redo=f=>wp12Redo(box,cb12HTML(),"cb12",f);
+ if(k==="back"||k==="show"){s.back=true;redo("#cb12-q");const q=cb12Q(CB12[s.i].n);announce("The text: "+q.q.replace(/ \/ /g," ")+". "+q.sp+", "+q.sc+".");return}
+ if(k==="self"){s.self=b.dataset.cb12V;redo('[data-cb12="self"][aria-pressed="true"]');announce(CB12K[s.self][0]+". "+CB12K[s.self][1]);return}
+ if(k==="again"){Object.assign(s,{txt:"",back:false,self:null});redo("textarea");announce("Text hidden again.");return}
+ if(k==="next"){const L=cb12List(),n=L[(L.indexOf(s.i)+1)%L.length];s.by[s.i]={txt:s.txt,back:s.back,self:s.self};
+  Object.assign(s,{i:n,txt:"",back:false,self:null},s.by[n]||{});redo("textarea");announce("Another quotation: "+CB12[n].p);return}
+ if(k==="copy"){const ta=box.querySelector("textarea"),v=(ta?ta.value:s.txt).trim();if(!v){if(ta)ta.focus();return}copyText(v,b)}});
+/* ================= WAY IN (Year 9, piloted on 1.5 and 1.7) ================= */
+/* Comprehension before technique, in the Read view, in Year 9 mode only, before the scene's other blocks (Rival readings,
+   scene work, Next step). Nothing here gives away an interpretation: it asks only what the words say.
+   · Who wants what, right now? (WI12): for a few moments, the character, what they want (choose), what stands in the way
+     (choose), each shown with the line that says so; then the pupil's own "… wants …, but …" sentence with Copy.
+   · Untangle a sentence (UT12): tap who does it, what they do, and to whom or what; then the line in plain order and in
+     everyday words; then the pupil's own version with Copy. Markers in q: {words|w} who, {words|v} does, {words|o} to whom/what.
+   renderRead is wrapped (not edited). State wi12S(), for this visit only; nothing is saved.
+   Own clicks: data-wi12, data-ut12 (+ data-wi12-i, data-ut12-i); boxes: data-wi12-in, data-ut12-in.
+   tools/check.mjs checks every line (and the untangled sentence with its markers removed) is an exact quotation of its scene. */
+/* WI12 item: who, when, w: [options, answer index] what they want, wl: [line, note], o: [options, answer] the obstacle, ol: [line, note] */
+const WI12={
+ "1.5":[
+  {who:"Lady Macbeth",when:"Reading her husband’s letter",w:[["Macbeth to become king","Macbeth to stay Thane of Cawdor","to meet the witches herself"],0],
+   wl:["Glamis thou art, and Cawdor, and shalt be / What thou art promised.","He is Glamis and Cawdor already; she wants him to be what he was ‘promised’: king."],
+   o:[["Macbeth has no ambition","his nature is too kind","the King has forbidden it"],1],
+   ol:["Yet do I fear thy nature, / It is too full o’th’ milk of human kindness","She fears he is too kind to take ‘the nearest way’. She also says he is ‘not without ambition’."]},
+  {who:"Lady Macbeth",when:"After the messenger says the King is coming",w:[["to welcome the King kindly","to be filled with cruelty","to send the King away"],1],
+   wl:["fill me from the crown to the toe, top-full / Of direst cruelty.","She calls on spirits to fill her with cruelty, from head to toe."],
+   o:[["her own pity and conscience could stop her","the messenger might talk","her husband’s letter has gone astray"],0],
+   ol:["Stop up th’access and passage to remorse,","She asks for the way to ‘remorse’ to be blocked, so that pity cannot stop her."]},
+  {who:"Lady Macbeth",when:"When Macbeth arrives",w:[["Macbeth to tell everyone the news","Macbeth to hide what he is thinking","Macbeth to leave the castle"],1],
+   wl:["look like the innocent flower, / But be the serpent under’t.","She tells him to look innocent and hide what is underneath."],
+   o:[["the servants are listening","the King already suspects","his face shows what he is thinking"],2],
+   ol:["Your face, my thane, is as a book, where men / May read strange matters;","People can read his face like a book."]}],
+ "1.7":[
+  {who:"Macbeth",when:"Alone, while the King eats",w:[["to tell Duncan everything","the murder done with nothing to follow it","to leave Scotland"],1],
+   wl:["If th’assassination / Could trammel up the consequence,","He wishes the killing could catch up, like a net, everything that would follow from it."],
+   o:[["violence comes back on whoever starts it","the guards are awake","Lady Macbeth has refused"],0],
+   ol:["We still have judgement here, that we but teach / Bloody instructions, which being taught, return / To plague th’inventor.","In this life, he says, bloody lessons come back to plague the one who taught them."]},
+  {who:"Macbeth",when:"When Lady Macbeth finds him",w:[["to kill Duncan tonight","to stop the plan","to be named Prince"],1],
+   wl:["We will proceed no further in this business:","He tells her plainly: no further."],
+   o:[["Duncan has left the castle","Lady Macbeth will not accept it","the witches have warned him"],1],
+   ol:["Was the hope drunk / Wherein you dressed yourself?","She answers his decision with a scornful question."]},
+  {who:"Lady Macbeth",when:"After his doubts",w:[["Macbeth to go through with the murder","Macbeth to rest","to go home"],0],
+   wl:["But screw your courage to the sticking place, / And we’ll not fail.","She tells him to fix his courage in place."],
+   o:[["the guards are sober","he fears they might fail","she has changed her mind"],1],
+   ol:["If we should fail?","His question to her. She answers it with a plan."]}]};
+/* UT12 item: q: the line with markers, a: the three questions [who, does, to whom/what], p: in everyday words */
+const UT12={
+ "1.5":[
+  {q:"Yet {do|v} {I|w} {fear|v} {thy nature|o},",a:["Who is afraid?","What does she do?","What is she afraid of?"],p:"But I am afraid of your nature."},
+  {q:"{The raven himself|w} is hoarse / That {croaks|v} {the fatal entrance of Duncan|o} / Under my battlements.",a:["Who makes the sound?","What does it do?","What does it croak?"],p:"Even the raven that croaks out Duncan’s fatal arrival at my castle is hoarse."},
+  {q:"{you|w} {shall put|v} / {This night’s great business|o} into my dispatch,",a:["Who acts?","What will they do?","What will they hand over?"],p:"You will leave tonight’s great business to me to manage."}],
+ "1.7":[
+  {q:"{his virtues|w} / {Will plead|v} like angels, trumpet-tongued, against / {The deep damnation of his taking off|o};",a:["Who, or what, will speak out?","What will they do?","Against what?"],p:"Duncan’s good qualities will speak out like angels, as loud as trumpets, against the terrible sin of killing him."},
+  {q:"{his two chamberlains|o} / {Will|v} {I|w} with wine and wassail so {convince|v},",a:["Who acts?","What will she do?","To whom?"],p:"I will overpower his two servants with wine and drinking."},
+  {q:"When {you|w} {durst do|v} {it|o}, then you were a man;",a:["Who dared?","What did they dare?","Dared to do what?"],p:"When you dared to do it, you were a man."}]};
+const UT12R=["w","v","o"],UT12N={w:"who",v:"does",o:"to whom or what"};
+/* tokens: [text, role or "", tail punctuation]; "/" becomes a line mark */
+function ut12Toks(q){const T=[],rx=/\{([^|}]+)\|([wvo])\}|(\S+)/g;let m;
+ while((m=rx.exec(q))){if(m[1]!=null)T.push([m[1],m[2],""]);else if(/^[^A-Za-z’‘]+$/.test(m[3])&&m[3]!=="/"&&T.length)T[T.length-1][2]+=m[3];else T.push([m[3],"",""])}return T}
+const ut12Plain=q=>q.replace(/\{([^|}]+)\|[wvo]\}/g,"$1");
+function wi12S(id){const s=wi12S.s||(wi12S.s={});return s[id]||(s[id]={wi:{i:0,w:null,o:null,shown:false,done:false,txt:""},ut:{i:0,step:0,miss:"",shown:false,txt:""}})}
+function wi12HTML(id){const s=wi12S(id).wi,L=WI12[id];if(!L)return"";const d=L[s.i],both=s.shown||(s.w!=null&&s.o!=null);
+ const q=(k,lab)=>{const o=d[k],pick=s[k],line=d[k+"l"];let h='<p class="sk12-try" id="wi12-t'+k+'">'+lab+'</p>';
+  if(pick==null&&!s.shown)return h+'<ul class="sk12-opts" aria-labelledby="wi12-t'+k+'">'+o[0].map((x,i)=>'<li><button type="button" class="sk12-opt" data-wi12="'+k+'" data-wi12-i="'+i+'">'+esc(x)+'</button></li>').join("")+'</ul>';
+  return h+(pick!=null?'<p class="sk12-fb'+(pick===o[1]?' ok':'')+'">'+(pick===o[1]?'Yes.':'Not quite. You chose: '+esc(o[0][pick])+'. Read the line.')+'</p>':'')+
+   '<ul class="sk12-notes"><li class="sk12-best"><span class="sk12-k">'+esc(o[0][o[1]])+'</span>'+sk12Q(line[0])+'<span class="sk12-why">'+esc(line[1])+'</span></li></ul>'};
+ let h='<section class="sk12 wi12" data-wi12-id="'+esc(id)+'" aria-labelledby="wi12-h">'+sk12Head("wi12","?","Who wants what, right now?","Before any analysis: who is speaking, what do they want at this moment, and what is in the way? The line tells you.")+
+  '<div class="sk12-card"><p class="sk12-step">'+esc(d.who)+' <span class="sk12-count">'+esc(d.when)+' · moment '+(s.i+1)+' of '+L.length+'</span></p>'+
+  q("w","What does "+esc(d.who)+" want, right now?")+((s.w!=null||s.shown)?q("o","What is in the way?"):'')+
+  (both?'<p class="sk12-sum"><span class="sk12-tag">In one sentence</span>'+esc(d.who)+' wants '+esc(d.w[0][d.w[1]])+', but '+esc(d.o[0][d.o[1]])+'.</p>':'<div class="sk12-row"><button type="button" class="btn" data-wi12="show">Just show me</button></div>')+'</div>'+
+  '<div class="sk12-row">'+(both&&s.i<L.length-1?'<button type="button" class="btn" data-wi12="next">Next moment</button>':'')+(s.i>0?'<button type="button" class="btn" data-wi12="prev">Back a moment</button>':'')+'</div>';
+ if(both&&s.i===L.length-1)h+='<div class="sk12-card"><label class="sk12-try" for="wi12-in">Your turn: choose any character in this scene and finish the sentence.</label>'+
+  '<textarea id="wi12-in" data-wi12-in rows="2" placeholder="… wants …, but …">'+esc(s.txt)+'</textarea><div class="sk12-row"><button type="button" class="btn" data-wi12="copy">Copy</button><button type="button" class="btn" data-wi12="again">Start again</button><span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div>';
+ return h+'</section>'}
+function ut12HTML(id){const s=wi12S(id).ut,L=UT12[id];if(!L)return"";const d=L[s.i],T=ut12Toks(d.q),done=s.shown||s.step>=3;
+ const seen=r=>done||UT12R.indexOf(r)<s.step;
+ let h='<section class="sk12 ut12" data-ut12-id="'+esc(id)+'" aria-labelledby="ut12-h">'+sk12Head("ut12","↻","Untangle a sentence","Shakespeare often moves the words out of everyday order. Find who does what, to whom, and the line comes untangled.")+
+  '<div class="sk12-card"><p class="sk12-step">'+(done?'Untangled':esc(d.a[s.step]))+' <span class="sk12-count">Sentence '+(s.i+1)+' of '+L.length+'</span></p>'+
+  (done?'':'<p class="sk12-try" id="ut12-tt">Try first: tap the word'+(UT12R[s.step]==="v"?' or words':'s')+' that answer it.</p>')+
+  '<p class="sk12-claim ut12-line"'+(done?'':' role="group" aria-labelledby="ut12-tt"')+'>'+T.map((t,i)=>{if(t[0]==="/")return'<span class="ut12-sl" aria-hidden="true">/</span>';
+   const role=t[1]&&seen(t[1])?t[1]:"";const lab=role?'<span class="sr-only"> ('+UT12N[role]+')</span>':'';
+   return '<span class="ut12-tk">'+(done?'<span class="ut12-t'+(role?' ut12-'+role:'')+'">'+esc(t[0])+lab+'</span>':'<button type="button" class="sk12-w ut12-t'+(role?' ut12-'+role:'')+'" data-ut12="tok" data-ut12-i="'+i+'">'+esc(t[0])+lab+'</button>')+esc(t[2])+'</span>'}).join(" ")+'</p>'+
+  '<p class="ut12-key" aria-hidden="true"><span class="ut12-w">who</span> <span class="ut12-v">does</span> <span class="ut12-o">to whom or what</span></p>'+
+  (s.miss&&!done?'<p class="sk12-fb">'+esc(s.miss)+'</p>':'');
+ if(!done)return h+'<div class="sk12-row"><button type="button" class="btn" data-ut12="show">Just show me</button></div></div></section>';
+ const part=r=>T.filter(t=>t[1]===r).map(t=>t[0]).join(" … ");
+ h+='<p class="sk12-lab">In plain order</p><p class="sk12-para ut12-plain" id="ut12-p"><span class="ut12-w">'+esc(part("w"))+'</span> → <span class="ut12-v">'+esc(part("v"))+'</span> → <span class="ut12-o">'+esc(part("o"))+'</span></p>'+
+  '<p class="sk12-lab sk12-lab-a">In everyday words</p><p class="sk12-para">'+esc(d.p)+'</p>'+
+  '<label class="sk12-try" for="ut12-in">Now say the line your way.</label><textarea id="ut12-in" data-ut12-in rows="2" placeholder="In my words…">'+esc(s.txt)+'</textarea>'+
+  '<div class="sk12-row"><button type="button" class="btn" data-ut12="copy">Copy</button>'+(L.length>1?'<button type="button" class="btn" data-ut12="next">Another sentence</button>':'')+'<span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div>';
+ return h+'</section>'}
+function wi12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;
+ const pg=document.querySelector("#read-body .rd-page");if(!pg)return;pg.querySelectorAll(":scope > .wi12, :scope > .ut12").forEach(e=>e.remove());
+ if(YR.get()!==9||!(WI12[id]||UT12[id]))return;const h=wi12HTML(id)+ut12HTML(id);
+ const at=pg.querySelector(":scope > .rr12, :scope > .sk12, :scope > .ns12")||pg.querySelector(":scope > .rd-turn");
+ if(at)at.insertAdjacentHTML("beforebegin",h);else pg.insertAdjacentHTML("beforeend",h)}
+{const _wi=renderRead;renderRead=function(){const v=_wi.apply(this,arguments);wi12Mount();return v}}
+document.addEventListener("input",ev=>{const t=ev.target;if(!(t instanceof Element))return;
+ const k=t.hasAttribute("data-wi12-in")?"wi":t.hasAttribute("data-ut12-in")?"ut":null;if(!k)return;
+ const b=t.closest(k==="wi"?".wi12":".ut12");if(b)wi12S(b.dataset[k==="wi"?"wi12Id":"ut12Id"])[k].txt=t.value});
+document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.target.closest("[data-wi12],[data-ut12]");if(!b)return;
+ if(b.hasAttribute("data-wi12")){const box=b.closest(".wi12");if(!box)return;const id=box.dataset.wi12Id,L=WI12[id];if(!L)return;
+  const s=wi12S(id).wi,d=L[s.i],k=b.dataset.wi12,i=+b.dataset.wi12I,redo=f=>wp12Redo(box,wi12HTML(id),"wi12",f);
+  if(k==="w"||k==="o"){s[k]=i;const o=d[k];redo(k==="w"?'.sk12-opt|.sk12-sum':'.sk12-sum|.sk12-fb');announce((i===o[1]?"Yes. ":"Not quite. ")+o[0][o[1]]+". "+d[k+"l"][1]);return}
+  if(k==="show"){s.shown=true;redo(".sk12-sum");announce(d.who+" wants "+d.w[0][d.w[1]]+", but "+d.o[0][d.o[1]]+".");return}
+  if(k==="next"||k==="prev"){const n=s.i+(k==="next"?1:-1);if(!L[n])return;Object.assign(s,{i:n,w:null,o:null,shown:false});redo(".sk12-opt|.sk12-sum");announce("Moment "+(n+1)+": "+L[n].who+", "+L[n].when.toLowerCase()+".");return}
+  if(k==="again"){wi12S(id).wi={i:0,w:null,o:null,shown:false,txt:""};redo(".sk12-opt");announce("Started again.");return}
+  if(k==="copy"){const ta=box.querySelector("textarea"),v=(ta?ta.value:s.txt).trim();if(!v){if(ta)ta.focus();return}copyText(v,b)}return}
+ const box=b.closest(".ut12");if(!box)return;const id=box.dataset.ut12Id,L=UT12[id];if(!L)return;
+ const s=wi12S(id).ut,d=L[s.i],k=b.dataset.ut12,redo=f=>wp12Redo(box,ut12HTML(id),"ut12",f);
+ if(k==="tok"){const t=ut12Toks(d.q)[+b.dataset.ut12I],r=UT12R[s.step];if(!t||!r)return;
+  if(t[1]===r){s.step++;s.miss="";redo(s.step>=3?"#ut12-p":'[data-ut12-i="'+b.dataset.ut12I+'"]');
+   announce("Yes: "+t[0]+" ("+UT12N[r]+")."+(s.step<3?" Next: "+d.a[s.step]:" Untangled."));return}
+  s.miss=r==="w"?"Not that one. Look for who is doing the action: it may come after the verb.":r==="v"?"Not that one. Look for the action word: it may be split in two.":"Not that one. Look for who or what the action is done to.";
+  redo('[data-ut12-i="'+b.dataset.ut12I+'"]');announce(s.miss);return}
+ if(k==="show"){s.shown=true;redo("#ut12-p");announce("In plain order: "+UT12R.map(r=>ut12Toks(d.q).filter(t=>t[1]===r).map(t=>t[0]).join(" ")).join(", ")+". "+d.p);return}
+ if(k==="next"){const n=(s.i+1)%L.length;wi12S(id).ut={i:n,step:0,miss:"",shown:false,txt:""};redo(".sk12-w");announce("Sentence "+(n+1)+". "+L[n].a[0]);return}
+ if(k==="copy"){const ta=box.querySelector("textarea"),v=(ta?ta.value:s.txt).trim();if(!v){if(ta)ta.focus();return}copyText(v,b)}});
 /* ================= DRAFT, REVISE, COMPARE (Plan: one paragraph, one revision task) ================= */
 /* Under the Plan grid (Plan view) a "Draft, revise, compare" block:
    1. Draft one paragraph for the question on the page.

@@ -61,6 +61,7 @@ src/styles/26-evidence.css
 src/styles/27-clinic.css
 src/styles/28-revise.css
 src/styles/29-scenework.css
+src/styles/30-wholeplay.css
 src/styles/21-legible.css
 > </style>
 src/markup/02-header.html
@@ -109,6 +110,8 @@ src/features/rivals.js
 src/features/evidence.js
 src/features/clinic.js
 src/features/scenework.js
+src/features/wholeplay.js
+src/features/wayin.js
 src/features/revise.js
 src/features/savedwork.js
 src/init.js
