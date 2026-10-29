@@ -169,9 +169,10 @@ function hg12HTML(id){const d=HG12[id];if(!d)return"";const s=hg12St(id),sh=s.sh
  return h}
 /* ---------- mount and events ---------- */
 function sk12Block(id){return(id==="1.3"?pl12HTML():"")+(id==="1.7"?ps12HTML():"")+(HG12[id]?hg12HTML(id):"")}
+const sk12Wrap=id=>id==="1.3"?tk12Wrap("sk-pl",'What the paraphrase loses','Find what this one smuggles in, then fix it.',pl12HTML()):id==="1.7"?tk12Wrap("sk-ps",'Persuasion in 1.7','How does Lady Macbeth change his mind?',ps12HTML()):HG12[id]?tk12Wrap("sk-hg-"+id,'Scene hinge','See the scene as a whole.',hg12HTML(id)):"";
 function sk12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;if(!id)return;
- const pg=document.querySelector("#read-body .rd-page");if(!pg)return;pg.querySelectorAll(":scope > .sk12").forEach(e=>e.remove());
- const h=sk12Block(id);if(!h)return;const at=pg.querySelector(":scope > .ns12")||pg.querySelector(":scope > .rd-turn");
+ const pg=document.querySelector("#read-body .rd-page");if(!pg)return;pg.querySelectorAll(":scope > .tk12[data-tk12^=sk-]").forEach(e=>e.remove());
+ const h=sk12Wrap(id);if(!h)return;const at=pg.querySelector(":scope > .ns12")||pg.querySelector(":scope > .rd-turn");
  if(at)at.insertAdjacentHTML("beforebegin",h);else pg.insertAdjacentHTML("beforeend",h)}
 {const _sk=renderRead;renderRead=function(){const v=_sk.apply(this,arguments);sk12Mount();return v}}
 function sk12Redo(box,focusSel){const k=box.dataset.sk12,id=PLAY[R.si]&&PLAY[R.si].id;

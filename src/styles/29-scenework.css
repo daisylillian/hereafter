@@ -54,3 +54,13 @@
 @media (prefers-reduced-motion:reduce){.sk12 *{transition:none;animation:none}}
 :root[data-calm="1"] .sk12 *{transition:none;animation:none}
 @media print{.sk12{display:none!important}}
+/* Collapsible tasks under scene text (Rival readings, paraphrase, Persuasion, Scene hinge); helper in src/features/rivals.js */
+.tk12{margin:30px 0 0}
+.tk12+.tk12{margin-top:14px}
+.tk12>.rr12,.tk12>.sk12{margin-top:0;border-top:0}
+.tk12-sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;min-height:44px;box-sizing:border-box;padding:10px 18px;cursor:pointer;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.tk12-sum:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+.tk12-t{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.tk12-p{flex:1 1 14em;min-width:0;font-family:var(--f-display);font-style:italic;color:var(--ink-2);overflow-wrap:anywhere}
+.tk12[open]>.tk12-sum{border-bottom-color:transparent}
+.tk12>.rr12 h4,.tk12>.sk12 h4{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

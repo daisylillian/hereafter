@@ -5,6 +5,11 @@
    renderRead is wrapped (not edited) and the block is inserted before .ns12 / .rd-turn. Nothing is stored: picks and the
    sentence live in rr12S() for this visit only. Own clicks: data-rr12="a|b|show|again|copy" (+ data-rr12-i); box: data-rr12-in.
    Every quotation must be an exact quotation of its scene (tools/check.mjs checks RR12). */
+/* Collapsible wrapper shared by Rival readings and the scene work blocks (native details/summary, closed by default). Whether one is open
+   is remembered for this visit only (tk12Mem, never stored); the block inside keeps its own markup and re-renders itself. */
+const tk12Mem={};
+function tk12Wrap(key,title,prompt,inner){return '<details class="tk12" data-tk12="'+key+'"'+(tk12Mem[key]?' open':'')+'><summary class="tk12-sum"><span class="tk12-t">'+title+'</span><span class="tk12-p">'+prompt+'</span></summary>'+inner+'</details>'}
+document.addEventListener("toggle",ev=>{const d=ev.target;if(d instanceof Element&&d.classList.contains("tk12"))tk12Mem[d.dataset.tk12]=d.open},true);
 function rr12S(){return rr12S.s||(rr12S.s={})}
 const RR12={
  "1.2":{q:"Is Macbeth a hero here, or is something already troubling about him?",
@@ -58,10 +63,10 @@ function rr12HTML(id){const d=RR12[id];if(!d)return"";const t=rr12St(id),done=rr
    '<p class="rr12-tip">You can also argue both: one reading on the surface, the other underneath.</p>'+
    '<div class="rr12-row"><button type="button" class="btn" data-rr12="copy">Copy</button><button type="button" class="btn" data-rr12="again">Start again</button><span class="rr12-note">Optional. Nothing is saved or marked.</span></div></div>':'')+
  '</section>'}
-function rr12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;if(!RR12[id])return;
- const pg=document.querySelector("#read-body .rd-page");if(!pg)return;const old=pg.querySelector(".rr12");if(old)old.remove();
+function rr12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;if(!RR12[id])return;const d=RR12[id];
+ const pg=document.querySelector("#read-body .rd-page");if(!pg)return;const old=pg.querySelector(".rr12");if(old)(old.closest(".tk12")||old).remove();
  const at=pg.querySelector(":scope > .ns12")||pg.querySelector(":scope > .rd-turn");
- if(at)at.insertAdjacentHTML("beforebegin",rr12HTML(id));else pg.insertAdjacentHTML("beforeend",rr12HTML(id))}
+ const h=tk12Wrap("rr-"+id,"Rival readings",esc(d.q),rr12HTML(id));if(at)at.insertAdjacentHTML("beforebegin",h);else pg.insertAdjacentHTML("beforeend",h)}
 {const _rr=renderRead;renderRead=function(){const v=_rr.apply(this,arguments);rr12Mount();return v}}
 function rr12Redo(box,focusSel){const id=box.dataset.rr12Id;box.outerHTML=rr12HTML(id);const nb=document.querySelector('.rr12[data-rr12-id="'+id+'"]');
  const f=nb&&(nb.querySelector(focusSel)||nb.querySelector(".rr12-pool button")||nb.querySelector("textarea")||nb.querySelector("h4"));
