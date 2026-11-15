@@ -88,7 +88,7 @@ function renderLeaf(anim){
  const t=traceItem();let tn="";
  if(t){const k=t.steps.findIndex(s=>s.e===ev.id);if(k>=0){const st=t.steps[k];const pe=t.steps[k-1],ne=t.steps[k+1];
   tn='<div class="note trailnote"><h4>On the '+esc(t.name)+' thread · '+(k+1)+' of '+t.steps.length+'</h4><p>‘'+verse(st.q)+'’</p><p style="font-family:var(--f-body);font-size:.95rem;margin-top:6px">'+esc(st.n)+'</p><div class="row"><button type="button" data-goto="'+(pe?pe.e:"")+'" '+(pe?'':'disabled')+'>← Previous</button><button type="button" data-goto="'+(ne?ne.e:"")+'" '+(ne?'':'disabled')+'>Next on thread →</button></div></div>'}}
- const ex=EXPLODE[ev.id]?'<button type="button" class="btn red" data-explode="'+ev.id+'">'+ICON.a.replace('<svg','<svg class="ico"')+'Explode the quote</button>':"";
+ const ex=EXPLODE[ev.id]?'<button type="button" class="btn red" data-explode="'+ev.id+'">'+ICON.burst.replace('<svg','<svg class="ico"')+'Explode the quote</button>':"";
  const firstMotif=ev.motifs[0]?TR.motif.find(m=>m.id===ev.motifs[0]):null;
  const tm=firstMotif?'<button type="button" class="btn" data-trace="motif:'+firstMotif.id+'">Trace '+esc(firstMotif.name.toLowerCase())+' →</button>':"";
  const plot=S.recall?'<button type="button" class="reveal" data-reveal="plot"><span class="mono">Recall</span>What happens in this moment? Say it aloud or jot it down, then tap to check.</button><p class="plot" hidden>'+esc(ev.plot)+'</p>':'<p class="plot">'+esc(ev.plot)+'</p>';
@@ -104,7 +104,7 @@ function renderLeaf(anim){
   (S.recall?"":'<p class="more" data-d="2">'+esc(ev.more)+'</p>')+
   '<div class="blk"><p class="lab">Who is here</p><div class="who">'+chips(ev)+'</div></div>'+
   '<figure class="quote"><p class="lab">Key quotation</p><blockquote>'+quoteHTML(ev.q,true)+'</blockquote><figcaption>'+esc(ev.q.s)+' · '+ev.sc+'</figcaption><div class="q-actions">'+ex+tm+sv5(ev.q.t,ev.q.s,evScene(ev),String(ev.id),"btn",true)+'</div></figure>'+
-  (ev.q2?'<figure class="quote q2" data-d="2"><p class="lab">Also worth knowing</p><blockquote>'+quoteHTML(ev.q2,false)+'</blockquote><figcaption>'+esc(ev.q2.s)+'</figcaption><div class="q-actions">'+(EXPLODE[ev.id+"b"]?'<button type="button" class="btn" data-explode="'+ev.id+'b">'+ICON.a.replace('<svg','<svg class="ico"')+'Explode this one too</button>':"")+sv5(ev.q2.t,ev.q2.s,evScene(ev),EXPLODE[ev.id+"b"]?ev.id+"b":"","btn",true)+'</div></figure>':"")+
+  (ev.q2?'<figure class="quote q2" data-d="2"><p class="lab">Also worth knowing</p><blockquote>'+quoteHTML(ev.q2,false)+'</blockquote><figcaption>'+esc(ev.q2.s)+'</figcaption><div class="q-actions">'+(EXPLODE[ev.id+"b"]?'<button type="button" class="btn" data-explode="'+ev.id+'b">'+ICON.burst.replace('<svg','<svg class="ico"')+'Explode this one too</button>':"")+sv5(ev.q2.t,ev.q2.s,evScene(ev),EXPLODE[ev.id+"b"]?ev.id+"b":"","btn",true)+'</div></figure>':"")+
   then+directHTML(ev)+
   (frMore()?frCover('<section class="deep"><h3>Going deeper</h3>'+ev.deep.map(p=>'<p>'+p+'</p>').join("")+(ev.debate?'<div class="debate"><span class="mono">Argue it</span><q>'+esc(ev.debate)+'</q></div>':"")+'</section>',"Going deeper and Argue it look across the whole play.","deep:"+ev.id,"",'data-d="3"'):'<section class="deep" data-d="3"><h3>Going deeper</h3>'+ev.deep.map(p=>'<p>'+p+'</p>').join("")+(ev.debate?'<div class="debate"><span class="mono">Argue it</span><q>'+esc(ev.debate)+'</q></div>':"")+'</section>')+
   '<p class="upsell" data-only="1">Why does this moment matter?<button type="button" class="btn" data-setdepth="2">Switch to Study</button></p>'+

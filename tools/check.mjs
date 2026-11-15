@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,PL12,PS12,HG12,XW12,CB12,WI12,UT12,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,PL12,PS12,HG12,XW12,CB12,RQ12,WI12,UT12,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -76,6 +76,7 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
     d.m.forEach((m, i) => { items.push(["Extract and whole play " + sc + " detail " + (n + 1) + " moment " + (i + 1), m[0], m[1]]); qw("Extract and whole play " + sc + " moment " + (i + 1), null, m[4]); });
     qw("Extract and whole play " + sc + " two halves " + (n + 1), null, d.two); qw("Extract and whole play " + sc + " joined up " + (n + 1), null, d.one); });
   (T.CB12 || []).forEach((d, n) => { const q = (T.KOQ[10] || []).find(x => x.n === d.n); if (q) items.push(["Closed-book " + (n + 1) + " key words", d.k, q.sc]); [d.p, d.r, d.c].forEach(t => qw("Closed-book " + (n + 1), null, t)); });
+  (T.RQ12 || []).forEach((d, n) => { const q = (T.KOQ[10] || []).find(x => x.n === d.n); if (q) d.w.forEach((w, i) => items.push(["Remembered line " + (n + 1) + " words " + (i + 1), w, q.sc])); qw("Remembered line " + (n + 1), null, d.why); qw("Remembered line " + (n + 1) + " question", null, d.q); });
   for (const [sc, L] of Object.entries(T.WI12 || {})) L.forEach((d, n) => [d.wl, d.ol].forEach((l, i) => { items.push(["Who wants what " + sc + " #" + (n + 1) + "." + (i + 1), l[0], sc]); qw("Who wants what " + sc + " #" + (n + 1), sc, l[1]); }));
   for (const [sc, L] of Object.entries(T.UT12 || {})) L.forEach((d, n) => items.push(["Untangle " + sc + " #" + (n + 1), d.q.replace(/\{([^|}]+)\|[wvo]\}/g, "$1"), sc]));
   // Draft, revise, compare (src/features/revise.js): any ‘quoted’ words in the example moves
@@ -183,6 +184,12 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
       if (!q.q.includes(d.k)) fail(`${nm}: the key words are not exact words of the quotation — “${d.k}”`);
       if (whole.includes(norm(d.x))) fail(`${nm}: the invented quotation is in the play, so it is not invented — “${d.x}”`);
       if (!d.p || !d.r || !d.c) fail(`${nm}: needs a prompt, an accurate reference and close wording`); });
+    // Remembered line, new question: a real organiser quotation; the suggested words exact in it, in order; a question and a reading
+    (T.RQ12 || []).forEach((d, n) => { const nm = "Remembered line " + (n + 1), q = (T.KOQ[10] || []).find(x => x.n === d.n);
+      if (!q) { fail(`${nm}: GCSE organiser quotation ${d.n} does not exist`); return; }
+      let at = 0; d.w.forEach(w => { const j = norm(q.q).indexOf(norm(w), at); if (j < 0) fail(`${nm}: the suggested words are not exact words of the quotation, in order — “${w}”`); else at = j + 1; });
+      if (!d.q || !d.why || !d.w.length) fail(`${nm}: needs a question, suggested words and a reading`);
+      if (!/^A reading/.test(d.why)) fail(`${nm}: the reading must be labelled as a reading`); });
     // Way in: exact lines; answers among the options
     for (const [sc, L] of Object.entries(T.WI12 || {})) L.forEach((d, n) => { const nm = "Who wants what " + sc + " #" + (n + 1); [d.wl, d.ol].forEach(l => exq(nm, sc, l[0]));
       [d.w, d.o].forEach(o => { if (!o[0][o[1]] || o[0].length < 2) fail(`${nm}: the answer is not one of the options`); }); });

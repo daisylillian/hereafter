@@ -3,10 +3,8 @@
 ## Next up (threads read this first)
 *Update this block whenever an item is ticked or started; it is the next five unticked items in order, so nobody has to scan the whole file. Items needing Daisy or real pupils (school hosting, label testing, school-laptop speed) are not listed.*
 1. ☐ Classroom four-role card and teacher reveal (3.4 or 1.7; Present). Phase 6.
-2. ☐ Remembered line, new question (GCSE). Phase 6.
-3. ☐ Does the plan hold together? (Plan). Phase 6.
-4. ☐ False friends (K06). Phase 6.
-5. ☐ Set the question (N16). Phase 6.
+2. ☐ False friends (K06). Phase 6.
+3. ☐ Set the question (N16). Phase 6.
 
 *Just done:* Three items built 22 Oct; live as version 83, 22 Oct 2026: Extract and whole play together (GCSE Read 3.4), Closed-book precision (GCSE Know view) and Year 9 way in (Who wants what, Untangle a sentence). What the paraphrase loses (1.3), Persuasion in 1.7 and Scene hinges (2.2, 2.3, 3.4, 4.1, 4.3, 5.1): built 21 Oct; live as version 82, 22 Oct 2026. Interpretation clinic, Draft → one revision task → compare, and the small game fixes: built 21 Oct; live as version 81, 21 Oct 2026 (Phase 6 below). Rival readings and Weigh the evidence: live as version 80, 21 Oct 2026.
 
@@ -145,8 +143,8 @@
 - ☑ **Closed-book precision** (GCSE): with the text hidden, recall an exact quotation, close wording or an accurate scene reference, and learn that an accurate reference beats an invented quotation. The text comes back to check. Builds on Cover and recall. (G05, G06) *from the idea files, 17 Oct* *Built 22 Oct (src/features/wholeplay.js CB12, GCSE Know view, end of organiser); live as version 83, 22 Oct 2026.*
 - ☑ **Year 9 way in:** "Who wants what, right now?" (character, desire, obstacle) and "Untangle a sentence" (who does what, to whom), piloted on 1.5 and 1.7. Comprehension before technique, without giving away an interpretation. (K03, K08) *from the idea files, 17 Oct* *Built 22 Oct (src/features/wayin.js, Year 9 Read 1.5 and 1.7: Who wants what, Untangle a sentence); live as version 83, 22 Oct 2026.*
 - ☐ **Classroom:** a four-role group discussion card (reader, director, sceptic, editor) for 3.4 or 1.7, printable; and a teacher-controlled reveal in Present (passage → question → readings → counter-example). (N18, T03) *from the idea files, 17 Oct*
-- ☐ **Remembered line, new question** (GCSE): a well-known quotation (for example "Stars, hide your fires") with an unexpected question about secrecy, power or morality; pupils pick the exact words that make it relevant instead of reciting a learned explanation. (G16) *from the idea files, 17 Oct*
-- ☐ **Does the plan hold together?** In Plan, show only the thesis and each paragraph's claim, so pupils can see whether the argument reads without the evidence, and reorder it. (G09) *from the idea files, 17 Oct*
+- ☑ **Remembered line, new question** (GCSE): a well-known quotation (for example "Stars, hide your fires") with an unexpected question about secrecy, power or morality; pupils pick the exact words that make it relevant instead of reciting a learned explanation. (G16) *from the idea files, 17 Oct* *Built 15 Nov (src/features/remembered.js, GCSE Know view); live as version 86, 15 Nov 2026.*
+- ☑ **Does the plan hold together?** In Plan, show only the thesis and each paragraph's claim, so pupils can see whether the argument reads without the evidence, and reorder it. (G09) *from the idea files, 17 Oct* *Built 15 Nov (src/features/plantogether.js, Plan view); live as version 86, 15 Nov 2026.*
 - ☐ **False friends:** words that look modern but mislead (for example *weird*, *success*, *present*): first guess, the line, then the sense in context, linked to the glosses. (K06) *from the idea files, 17 Oct*
 - ☐ **Set the question:** pupils write an exam-style question on a short extract, check that it is arguable and answerable from the extract and the whole play, and pick two moments to answer it. Never presented as a real AQA question. (N16) *from the idea files, 17 Oct*
 - ☐ **Try before the reveal:** go through the model answers and reveals and, where it makes sense, ask for a quick try first (a word, a choice or a sentence), with a visible "just show me" for anyone stuck. The brief's "notice, predict, reveal, challenge" rule. *suggested by Claude, 17 Oct*

@@ -41,7 +41,8 @@ const ICON={
  i:'<svg viewBox="0 0 24 24"><path d="M1.5 12 Q12 2.5 22.5 12 Q12 21.5 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/></svg>',
  f:'<svg viewBox="0 0 24 24"><path d="M12 21 C4 14.5 1.5 10.5 3.5 6.8 C5.5 3.2 10 3.6 12 7.2 C14 3.6 18.5 3.2 20.5 6.8 C22.5 10.5 20 14.5 12 21Z" fill="currentColor"/></svg>',
  a:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>',
- l:'<svg viewBox="0 0 24 24"><rect x="2" y="8" width="11" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(-30 7.5 12)"/><rect x="11" y="8" width="11" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(-30 16.5 12)"/></svg>'
+ l:'<svg viewBox="0 0 24 24"><rect x="2" y="8" width="11" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(-30 7.5 12)"/><rect x="11" y="8" width="11" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(-30 16.5 12)"/></svg>',
+ burst:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2v4.1M8 10.7v4.1M1.2 8h4.1M10.7 8h4.1M3.2 3.2l2.9 2.9M9.9 9.9l2.9 2.9M12.8 3.2 9.9 6.1M6.1 9.9l-2.9 2.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>'
 };
 const LENS=[["m","Meaning"],["i","Imagery"],["f","Feeling"],["a","Writer’s aims"],["l","Link"]];
 

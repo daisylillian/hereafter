@@ -1,0 +1,25 @@
+/* Does the plan hold together? (src/features/plantogether.js), under the Plan grid */
+.pt12{margin:24px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.pt12 h3{margin:0 0 6px;font-family:var(--f-display);font-size:1.3rem;font-weight:600;color:var(--ink)}
+.pt12 h3:focus,.pt12 [tabindex="-1"]:focus{outline:none}
+.pt12-pil{color:var(--blood);margin-right:8px}
+.pt12-lead{margin:0 0 10px;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
+.pt12-tag{display:block;margin:10px 0 4px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.pt12-th{margin:0 0 8px;padding:8px 10px;background:var(--leaf);border:1px solid var(--rule);overflow-wrap:anywhere}
+.pt12-list{list-style:decimal;margin:0;padding:0 0 0 22px}
+.pt12-item{margin:0 0 10px;padding-left:4px}
+.pt12-item input{display:block;width:100%;font:inherit;font-size:.98rem;background:var(--leaf);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
+.pt12-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pt12-btns .small-btn[disabled]{opacity:.45;cursor:default}
+.pt12-arg{padding:12px 14px;background:var(--leaf);border:1px solid var(--rule);border-top:2px solid var(--blood)}
+.pt12-flow{margin:0;padding-left:22px;line-height:1.6;overflow-wrap:anywhere}
+.pt12-flow li{margin:0 0 6px}
+.pt12-flow .pt12-t{list-style:none;margin-left:-22px}
+.pt12-qs{margin:0 0 6px;padding-left:20px}
+.pt12-qs li{margin:0 0 4px}
+.pt12-sum{margin:0 0 6px;font-size:.9rem;color:var(--ink-2)}
+.pt12-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.pt12-note{font-size:.84rem;color:var(--ink-2);font-style:italic}
+@media (max-width:640px){.pt12{padding:12px}.pt12 .btn,.pt12 .small-btn,.pt12-item input{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.pt12 *{transition:none;animation:none}}
+:root[data-calm="1"] .pt12 *{transition:none;animation:none}
