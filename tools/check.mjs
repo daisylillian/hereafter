@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,PL12,PS12,HG12,XW12,CB12,RQ12,WI12,UT12,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -77,6 +77,10 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
     qw("Extract and whole play " + sc + " two halves " + (n + 1), null, d.two); qw("Extract and whole play " + sc + " joined up " + (n + 1), null, d.one); });
   (T.CB12 || []).forEach((d, n) => { const q = (T.KOQ[10] || []).find(x => x.n === d.n); if (q) items.push(["Closed-book " + (n + 1) + " key words", d.k, q.sc]); [d.p, d.r, d.c].forEach(t => qw("Closed-book " + (n + 1), null, t)); });
   (T.RQ12 || []).forEach((d, n) => { const q = (T.KOQ[10] || []).find(x => x.n === d.n); if (q) d.w.forEach((w, i) => items.push(["Remembered line " + (n + 1) + " words " + (i + 1), w, q.sc])); qw("Remembered line " + (n + 1), null, d.why); qw("Remembered line " + (n + 1) + " question", null, d.q); });
+  // False friends, Set the question, Group card (src/features/groupwork.js): every line, and ‘quoted’ words in notes and readings
+  for (const [sc, L] of Object.entries(T.FF12 || {})) L.forEach((d, n) => { items.push(["False friends " + sc + " #" + (n + 1), d.l, sc]); qw("False friends " + sc + " #" + (n + 1), sc, d.n); });
+  for (const [sc, d] of Object.entries(T.SQ12 || {})) { d.x.forEach((r, i) => items.push(["Set the question " + sc + " extract #" + (i + 1), r[1], sc])); d.p.forEach((p, i) => items.push(["Set the question " + sc + " moment #" + (i + 1), p[0], p[1]])); qw("Set the question " + sc, null, d.why); }
+  for (const [sc, d] of Object.entries(T.GR12 || {})) { d.x.forEach((r, i) => items.push(["Group card " + sc + " passage #" + (i + 1), r[1], sc])); d.c1.forEach((q, i) => items.push(["Group card " + sc + " counter #" + (i + 1), q, sc])); d.r.concat([d.c]).concat(d.role).forEach(t => qw("Group card " + sc, null, t)); qw("Group card " + sc + " question", null, d.q); }
   for (const [sc, L] of Object.entries(T.WI12 || {})) L.forEach((d, n) => [d.wl, d.ol].forEach((l, i) => { items.push(["Who wants what " + sc + " #" + (n + 1) + "." + (i + 1), l[0], sc]); qw("Who wants what " + sc + " #" + (n + 1), sc, l[1]); }));
   for (const [sc, L] of Object.entries(T.UT12 || {})) L.forEach((d, n) => items.push(["Untangle " + sc + " #" + (n + 1), d.q.replace(/\{([^|}]+)\|[wvo]\}/g, "$1"), sc]));
   // Draft, revise, compare (src/features/revise.js): any ‘quoted’ words in the example moves
@@ -190,6 +194,23 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
       let at = 0; d.w.forEach(w => { const j = norm(q.q).indexOf(norm(w), at); if (j < 0) fail(`${nm}: the suggested words are not exact words of the quotation, in order — “${w}”`); else at = j + 1; });
       if (!d.q || !d.why || !d.w.length) fail(`${nm}: needs a question, suggested words and a reading`);
       if (!/^A reading/.test(d.why)) fail(`${nm}: the reading must be labelled as a reading`); });
+    // False friends: the line is exact and holds the word; its glossary entry exists; three senses, the fitting one and the modern trap named and different
+    for (const [sc, L] of Object.entries(T.FF12 || {})) L.forEach((d, n) => { const nm = "False friends " + sc + " #" + (n + 1); exq(nm, sc, d.l);
+      if (!norm(d.l).includes(norm(d.w))) fail(`${nm}: the line does not contain the word “${d.w}”`);
+      if (!T.PLAY.find(s => s.id === sc).g.some(g => g[0] === d.g)) fail(`${nm}: no glossary entry “${d.g}” in ${sc}`);
+      if (d.o.length !== 3 || !d.o[d.a] || !d.o[d.m] || d.a === d.m) fail(`${nm}: needs three senses, the fitting one and a different modern trap`); });
+    // Set the question: exact extract; six moments up to the extract's scene; the two suggested ones among them; the reading labelled
+    for (const [sc, d] of Object.entries(T.SQ12 || {})) { const nm = "Set the question " + sc;
+      d.x.forEach(r => exq(nm, sc, r[1]));
+      if (d.p.length !== 6) fail(`${nm}: needs six moments`);
+      d.p.forEach(p => { exq(nm, p[1], p[0]); if (!(ids.indexOf(p[1]) <= ids.indexOf(sc))) fail(`${nm}: the moment from ${p[1]} comes after ${sc}, so First reading would show a spoiler`); });
+      if (d.m.length !== 2 || d.m.some(i => !d.p[i])) fail(`${nm}: the suggested moments must be two of the six`);
+      if (!d.q || !/^A reading/.test(d.why)) fail(`${nm}: needs a question and a reading labelled as a reading`); }
+    // Group card: exact passage and counter-example lines; each reading labelled; four role prompts
+    for (const [sc, d] of Object.entries(T.GR12 || {})) { const nm = "Group card " + sc;
+      d.x.forEach(r => exq(nm, sc, r[1])); d.c1.forEach(q => exq(nm, sc, q));
+      if (d.r.length !== 2 || d.r.some(t => !/^A reading/.test(t))) fail(`${nm}: needs two readings, each labelled as a reading`);
+      if (d.role.length !== 4 || !d.q || !d.c) fail(`${nm}: needs a question, a counter-example and four role prompts`); }
     // Way in: exact lines; answers among the options
     for (const [sc, L] of Object.entries(T.WI12 || {})) L.forEach((d, n) => { const nm = "Who wants what " + sc + " #" + (n + 1); [d.wl, d.ol].forEach(l => exq(nm, sc, l[0]));
       [d.w, d.o].forEach(o => { if (!o[0][o[1]] || o[0].length < 2) fail(`${nm}: the answer is not one of the options`); }); });
