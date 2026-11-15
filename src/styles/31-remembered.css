@@ -1,0 +1,14 @@
+/* Remembered line, new question (src/features/remembered.js), in the GCSE Know view. Built on the scene work styles (.sk12-). */
+.rq12{margin-top:34px}
+.rq12-q{margin:0 0 6px;font-family:var(--f-display);font-size:1.12rem;font-weight:600;color:var(--ink)}
+.rq12-q:focus{outline:none}
+.rq12-line{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.rq12-w{font:inherit;font-family:var(--f-display);font-style:italic;font-size:1.02rem;color:var(--ink);background:var(--leaf);border:1px solid var(--rule);border-radius:2px;padding:5px 9px;min-height:36px;cursor:pointer}
+.rq12-w[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rq12-w.rq12-sg{border-color:var(--blood);border-bottom-width:3px;text-decoration:underline;text-decoration-color:var(--blood);text-decoration-thickness:2px;text-underline-offset:4px}
+.rq12-sug{margin:8px 0 10px;padding:8px 10px;border-left:3px solid var(--blood);background:var(--paper-2)}
+.rq12-sug:focus{outline:none}
+.rq12 textarea{display:block;width:100%;min-height:70px;resize:vertical;font:inherit;font-size:.98rem;line-height:1.5;background:var(--leaf);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:10px 12px}
+@media (max-width:640px){.rq12-w{min-height:44px}.rq12 .btn{min-height:44px}}
+.rq12-w[aria-pressed="true"].rq12-sg{outline:2px solid var(--blood);outline-offset:2px;text-decoration-color:var(--paper)}
+@media print{.pt12{display:none!important}}

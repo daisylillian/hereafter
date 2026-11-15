@@ -4346,6 +4346,45 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 button.ut12-t.ut12-w,button.ut12-t.ut12-v,button.ut12-t.ut12-o{border-color:var(--ink-3);border-style:solid}
 .ut12-key{margin:4px 0 8px;font-family:var(--f-mono);font-size:.72rem;display:flex;flex-wrap:wrap;gap:12px;color:var(--ink-2)}
 @media print{.cb12,.xw12,.wi12,.ut12{display:none!important}}
+/* Remembered line, new question (src/features/remembered.js), in the GCSE Know view. Built on the scene work styles (.sk12-). */
+.rq12{margin-top:34px}
+.rq12-q{margin:0 0 6px;font-family:var(--f-display);font-size:1.12rem;font-weight:600;color:var(--ink)}
+.rq12-q:focus{outline:none}
+.rq12-line{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.rq12-w{font:inherit;font-family:var(--f-display);font-style:italic;font-size:1.02rem;color:var(--ink);background:var(--leaf);border:1px solid var(--rule);border-radius:2px;padding:5px 9px;min-height:36px;cursor:pointer}
+.rq12-w[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rq12-w.rq12-sg{border-color:var(--blood);border-bottom-width:3px;text-decoration:underline;text-decoration-color:var(--blood);text-decoration-thickness:2px;text-underline-offset:4px}
+.rq12-sug{margin:8px 0 10px;padding:8px 10px;border-left:3px solid var(--blood);background:var(--paper-2)}
+.rq12-sug:focus{outline:none}
+.rq12 textarea{display:block;width:100%;min-height:70px;resize:vertical;font:inherit;font-size:.98rem;line-height:1.5;background:var(--leaf);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:10px 12px}
+@media (max-width:640px){.rq12-w{min-height:44px}.rq12 .btn{min-height:44px}}
+.rq12-w[aria-pressed="true"].rq12-sg{outline:2px solid var(--blood);outline-offset:2px;text-decoration-color:var(--paper)}
+@media print{.pt12{display:none!important}}
+/* Does the plan hold together? (src/features/plantogether.js), under the Plan grid */
+.pt12{margin:24px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.pt12 h3{margin:0 0 6px;font-family:var(--f-display);font-size:1.3rem;font-weight:600;color:var(--ink)}
+.pt12 h3:focus,.pt12 [tabindex="-1"]:focus{outline:none}
+.pt12-pil{color:var(--blood);margin-right:8px}
+.pt12-lead{margin:0 0 10px;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
+.pt12-tag{display:block;margin:10px 0 4px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.pt12-th{margin:0 0 8px;padding:8px 10px;background:var(--leaf);border:1px solid var(--rule);overflow-wrap:anywhere}
+.pt12-list{list-style:decimal;margin:0;padding:0 0 0 22px}
+.pt12-item{margin:0 0 10px;padding-left:4px}
+.pt12-item input{display:block;width:100%;font:inherit;font-size:.98rem;background:var(--leaf);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
+.pt12-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pt12-btns .small-btn[disabled]{opacity:.45;cursor:default}
+.pt12-arg{padding:12px 14px;background:var(--leaf);border:1px solid var(--rule);border-top:2px solid var(--blood)}
+.pt12-flow{margin:0;padding-left:22px;line-height:1.6;overflow-wrap:anywhere}
+.pt12-flow li{margin:0 0 6px}
+.pt12-flow .pt12-t{list-style:none;margin-left:-22px}
+.pt12-qs{margin:0 0 6px;padding-left:20px}
+.pt12-qs li{margin:0 0 4px}
+.pt12-sum{margin:0 0 6px;font-size:.9rem;color:var(--ink-2)}
+.pt12-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.pt12-note{font-size:.84rem;color:var(--ink-2);font-style:italic}
+@media (max-width:640px){.pt12{padding:12px}.pt12 .btn,.pt12 .small-btn,.pt12-item input{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.pt12 *{transition:none;animation:none}}
+:root[data-calm="1"] .pt12 *{transition:none;animation:none}
 /* bigger labels and tap targets on phones; loads last, after the scene index. The all-width rules come first so the phone sizes below win at equal specificity. */
 .lrow .links button,#clear-trace,.linkish{min-height:24px}
 .rs6-b,.rs6-kind,.rs6-acc .mono,.step .sc-no small{font-size:.64rem}
@@ -13083,6 +13122,69 @@ document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.
  if(k==="next"){const L=cb12List(),n=L[(L.indexOf(s.i)+1)%L.length];s.by[s.i]={txt:s.txt,back:s.back,self:s.self};
   Object.assign(s,{i:n,txt:"",back:false,self:null},s.by[n]||{});redo("textarea");announce("Another quotation: "+CB12[n].p);return}
  if(k==="copy"){const ta=box.querySelector("textarea"),v=(ta?ta.value:s.txt).trim();if(!v){if(ta)ta.focus();return}copyText(v,b)}});
+/* ================= REMEMBERED LINE, NEW QUESTION (Know view, GCSE) ================= */
+/* A well-known organiser quotation (KOQ[10], by number, so no quotation is retyped) with a question the pupil has probably not
+   prepared an essay on. The line is shown as word buttons: choose the exact words that make it relevant to THIS question, then
+   see a suggested selection and a short reading. Roadmap G16. GCSE only (returns early in Year 9). First reading offers only
+   quotations from scenes reached. Nothing is saved: state lives in rq12S() for this visit. Readings are readings, not facts,
+   and nothing here is an AQA rule. Choices are never scored: the suggestion is one defensible selection.
+   renderKnow is wrapped again (after CB12's wrap in wholeplay.js). Own clicks: data-rq12 (+ data-rq12-i); box: data-rq12-in.
+   tools/check.mjs checks the quotations, the suggested words (exact words of the line) and every ‘quoted’ phrase in the notes. */
+/* RQ12 item: n: GCSE organiser quotation number (KOQ[10]), q: the question (a neutral premise), w: suggested words (exact,
+   in order, from the quotation), why: a reading of why those words (any ‘quoted’ phrase must be in the play) */
+const RQ12=[
+ {n:2,q:"How does Shakespeare present the way power depends on secrecy?",w:["hide your fires","Let not light see"],
+  why:"A reading: Macbeth speaks this as an aside, so only the audience hears it. ‘hide your fires’ and ‘Let not light see’ are both commands about concealment, so the words that matter for a question about secrecy and power are the ones that ask for darkness, not the ones about his desires."},
+ {n:7,q:"How does Shakespeare present the danger of trusting what other people appear to be?",w:["no art","mind’s construction in the face"],
+  why:"A reading: Duncan says it about the traitor he has just lost, and then Macbeth walks in. ‘no art’ admits that faces cannot be read, and ‘mind’s construction in the face’ names the very thing he gets wrong, so these words carry a question about trust."},
+ {n:10,q:"How does Shakespeare show the difference between Macbeth and Lady Macbeth straight after the murder?",w:["A little water","this deed"],
+  why:"A reading: ‘A little water’ makes the consequences sound small, and ‘this deed’ avoids saying murder. Set against Macbeth’s fear in the same scene, those two choices of word show her calm, so they answer a question about difference between the two."},
+ {n:12,q:"How does Shakespeare make the audience uneasy at the very start of the play?",w:["Fair is foul","foul is fair"],
+  why:"A reading: the line turns every value upside down, and says so twice in a single balanced sentence. The whole line works for this question, but the two halves, ‘Fair is foul’ and ‘foul is fair’, are the words where the unease sits."},
+ {n:15,q:"How does Shakespeare present Banquo as a man who thinks before he acts?",w:["The instruments of darkness"],
+  why:"A reading: where Macbeth wants to believe the Witches, Banquo gives them a name that is a warning. ‘The instruments of darkness’ shows him weighing what he has heard before he accepts it, which is the part of the line that answers a question about caution."},
+ {n:17,q:"How does Shakespeare use the human body to talk about Scotland?",w:["Bleed, bleed","poor country"],
+  why:"A reading: the country is spoken to as if it were a wounded person. ‘Bleed, bleed’ gives it a body that can be hurt, and ‘poor country’ asks for pity, so these words matter for a question about the body."}];
+function rq12S(){return rq12S.s||(rq12S.s={i:0,by:{}})}
+const rq12Q=n=>(KOQ[10]||[]).find(x=>x.n===n);
+function rq12List(){return RQ12.map((x,i)=>i).filter(i=>{const q=rq12Q(RQ12[i].n);if(!q)return false;try{return frSiOk(SCI[q.sc])}catch(e){return true}})}
+const rq12N=t=>String(t).toLowerCase().replace(/[^a-z’']/g,"");
+function rq12Tok(q){return String(q).split(/\s+/).filter(x=>x&&x!=="/")}
+/* the word positions of each suggested phrase, matched on plain words so punctuation does not matter */
+function rq12Sug(d,toks){const set=new Set(),n=toks.map(rq12N);
+ d.w.forEach(p=>{const pw=p.split(/\s+/).map(rq12N);for(let i=0;i+pw.length<=n.length;i++)if(pw.every((w,j)=>n[i+j]===w)){pw.forEach((w,j)=>set.add(i+j));break}});return set}
+function rq12St(){const s=rq12S();let st=s.by[s.i];if(!st)st=s.by[s.i]={sel:[],shown:false,txt:""};return st}
+function rq12HTML(){if(YR.get()===9)return"";const L=rq12List();if(!L.length)return"";const s=rq12S();
+ if(!L.includes(s.i))s.i=L[0];
+ const d=RQ12[s.i],q=rq12Q(d.n),st=rq12St(),toks=rq12Tok(q.q),sug=rq12Sug(d,toks),sel=new Set(st.sel);
+ let h='<section class="sk12 rq12" aria-labelledby="rq12-h"><h4 id="rq12-h"><span class="sk12-pil" aria-hidden="true">?</span>Remembered line, new question</h4>'+
+  '<p class="sk12-lead">You may know this line well. The exam question is not always the one you prepared. Start from the question, and choose only the words that help to answer it.</p>'+
+  '<div class="sk12-card"><p class="sk12-step">The question <span class="sk12-count">'+esc(q.sp)+' · '+esc(q.sc)+'</span></p><p class="rq12-q" id="rq12-qq">'+esc(d.q)+'</p>'+
+  '<p class="sk12-try" id="rq12-tw">Which exact words in the line help to answer it? Choose as many or as few as you need.</p>'+
+  '<div class="rq12-line" role="group" aria-labelledby="rq12-tw">'+toks.map((w,i)=>'<button type="button" class="rq12-w'+(st.shown&&sug.has(i)?' rq12-sg':'')+'" data-rq12="w" data-rq12-i="'+i+'" aria-pressed="'+sel.has(i)+'">'+esc(w)+'</button>').join(" ")+'</div>'+
+  '<p class="sk12-note">The line is ‘'+esc(q.q.replace(/ \/ /g," "))+'’ ('+esc(q.sc)+'). Lines are from the play, so you can check them in the text.</p>';
+ if(!st.shown)h+='<div class="sk12-row"><button type="button" class="btn" data-rq12="show">Show a suggested selection</button></div>';
+ else h+='<div class="rq12-sug" id="rq12-sug" role="region" aria-label="A suggested selection"><p class="sk12-lab sk12-lab-a">A suggested selection (not the only one)</p><ul class="sk12-notes sk12-red">'+
+  d.w.map(p=>'<li><q class="sk12-qt">'+esc(p)+'</q></li>').join("")+'</ul><p class="sk12-why">'+esc(d.why)+'</p>'+
+  '<p class="sk12-note">The words marked in the line are the suggestion, shown by an underline as well as a colour. Another selection can be defended if you can say how the words answer the question.</p>'+
+  '<p class="sk12-note"><b>Before you write:</b> start from the question, not from an explanation you learned for another essay. Say what these words do for this question, then link back to it.</p></div>';
+ h+='<label class="sk12-try" for="rq12-in">Optional: one sentence that uses your chosen words to answer the question.</label>'+
+  '<textarea id="rq12-in" data-rq12-in rows="3" placeholder="Write one sentence…">'+esc(st.txt)+'</textarea>'+
+  '<div class="sk12-row"><button type="button" class="btn" data-rq12="copy">Copy mine</button>'+(L.length>1?'<button type="button" class="btn" data-rq12="next">Another line</button><span class="sk12-count">'+(L.indexOf(s.i)+1)+' of '+L.length+'</span>':'')+
+  '<span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div></section>';
+ return h}
+function rq12Mount(){if(typeof S==="undefined"||S.view!=="know")return;const kb=$("#know-body");if(!kb)return;const old=kb.querySelector(":scope > .rq12");if(old)old.remove();
+ const h=rq12HTML();if(!h)return;const cb=kb.querySelector(":scope > .cb12"),note=kb.querySelector(":scope > .ko-note");
+ if(cb)cb.insertAdjacentHTML("afterend",h);else if(note)note.insertAdjacentHTML("beforebegin",h);else kb.insertAdjacentHTML("beforeend",h)}
+{const _rq=renderKnow;renderKnow=function(){const v=_rq.apply(this,arguments);rq12Mount();return v}}
+document.addEventListener("input",ev=>{const t=ev.target;if(t instanceof Element&&t.hasAttribute("data-rq12-in"))rq12St().txt=t.value});
+document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.target.closest("[data-rq12]");if(!b)return;const box=b.closest(".rq12");if(!box)return;
+ const s=rq12S(),st=rq12St(),k=b.dataset.rq12,redo=f=>wp12Redo(box,rq12HTML(),"rq12",f);
+ if(k==="w"){const i=+b.dataset.rq12I,on=b.getAttribute("aria-pressed")!=="true";st.sel=on?st.sel.concat(i):st.sel.filter(x=>x!==i);
+  b.setAttribute("aria-pressed",String(on));announce(b.textContent+(on?" chosen.":" removed."));return}
+ if(k==="show"){st.shown=true;redo("#rq12-sug");const d=RQ12[s.i];announce("A suggested selection: "+d.w.join(", ")+". "+d.why);return}
+ if(k==="next"){const L=rq12List();s.i=L[(L.indexOf(s.i)+1)%L.length];redo("#rq12-qq");announce("Another line. The question: "+RQ12[s.i].q);return}
+ if(k==="copy"){const ta=box.querySelector("textarea"),v=(ta?ta.value:st.txt).trim();if(!v){if(ta)ta.focus();return}copyText(v,b)}});
 /* ================= WAY IN (Year 9, piloted on 1.5 and 1.7) ================= */
 /* Comprehension before technique, in the Read view, in Year 9 mode only, before the scene's other blocks (Rival readings,
    scene work, Next step). Nothing here gives away an interpretation: it asks only what the words say.
@@ -13269,6 +13371,67 @@ document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.
  if(k==="back"){s.step=s.step===3?2:1;rv12Redo("textarea");return}
  if(k==="new"){rv12S.all[rv12Key()]={step:1,d:"",r:"",t:null,msg:""};rv12Redo("textarea");return}
  if(k==="copy"){const v=s.r.trim();if(v)copyText(v,b)}});
+/* ================= DOES THE PLAN HOLD TOGETHER? (Plan view) ================= */
+/* Roadmap G09. Under the Plan grid (before Draft, revise, compare): the thesis is read live from #plan-thesis, and the pupil
+   writes about three one-line claims (a common shape, not a rule: the number of paragraphs is the pupil's choice; AQA sets no
+   paragraph count). "Read it as an argument" shows ONLY the thesis and the claims, no evidence, with questions to ask and a few
+   quick checks that are labelled as rules of thumb. Move up / Move down buttons reorder (no drag); "Join with the next" combines
+   two claims. Nothing is saved or marked: the claim boxes carry NO data-plan-note, so saved work never sees them. State lives in
+   pt12S(), keyed by extract and focus, for this visit only. renderPlanOut is wrapped again (after revise.js).
+   Own clicks: data-pt12 (+ data-pt12-i); boxes: data-pt12-in (+ index). */
+const pt12Key=()=>P.e+"-"+P.f;
+function pt12S(){const all=pt12S.all||(pt12S.all={}),k=pt12Key();return all[k]||(all[k]={c:["","",""],read:false})}
+const pt12Th=()=>{const t=document.querySelector("#plan-thesis");return t?t.value.trim():""};
+const pt12Stop=new Set("a an the and or but of to in on at by for with from as is are was were be it its this that these those his her their he she they who which what how why not no so do does did has have had will would can could may might than then there into out up over about more most very also".split(" "));
+const pt12W=t=>String(t).toLowerCase().replace(/[^a-z’' ]+/g," ").split(/\s+/).filter(Boolean);
+const pt12Key2=t=>pt12W(t).filter(w=>w.length>2&&!pt12Stop.has(w));
+function pt12Checks(th,cs){const out=[],f=cs.filter(c=>c.trim()).map((c,i)=>({c:c.trim(),i}));
+ if(!th)out.push("There is no thesis yet. Write one in ‘My argument’ above, and the claims can answer it.");
+ if(!f.length){out.push("There are no claims yet. Write one line for each step of your argument.");return out}
+ f.forEach(x=>{const n=pt12W(x.c).length;
+  if(n<4)out.push("Claim "+(x.i+1)+" is very short. A topic (‘ambition’) is not yet a claim: what do you want to say about it?");
+  if(/["“”‘’]/.test(x.c.replace(/(\w)[’'](?=\w)/g,"$1").replace(/s[’'](?=\s|$)/g,"s")))out.push("Claim "+(x.i+1)+" seems to contain a quotation. Keep the claim as an idea and put the evidence in the paragraph.")});
+ for(let a=0;a<f.length;a++)for(let b=a+1;b<f.length;b++){const A=new Set(pt12Key2(f[a].c)),B=pt12Key2(f[b].c);
+  if(A.size>2&&B.length>2&&B.filter(w=>A.has(w)).length/Math.min(A.size,B.length)>=.6)out.push("Claims "+(f[a].i+1)+" and "+(f[b].i+1)+" use many of the same words. Does the second add something new, or could they be joined?")}
+ if(th){const T=new Set(pt12Key2(th));f.forEach(x=>{if(pt12Key2(x.c).length>2&&!pt12Key2(x.c).some(w=>T.has(w)))out.push("Claim "+(x.i+1)+" shares no key words with your thesis. That can be fine if you use other words, but check it still answers the question.")})}
+ return out}
+function pt12Text(th,cs){return (th?"Thesis: "+th+"\n":"")+cs.map(c=>c.trim()).filter(Boolean).map((c,i)=>(i+1)+". "+c).join("\n")}
+function pt12HTML(){const s=pt12S(),th=pt12Th(),n=s.c.length;
+ let h='<section class="pt12" data-pt12-k="'+esc(pt12Key())+'" aria-labelledby="pt12-h"><h3 id="pt12-h"><span class="pt12-pil" aria-hidden="true">≡</span>Does the plan hold together?</h3>'+
+  '<p class="pt12-lead">Your thesis and a line for each step of your argument, without the evidence. Three is a common shape, not a rule: use the number your argument needs.</p>'+
+  '<p class="pt12-tag">Your thesis (read from My argument above)</p><p class="pt12-th" id="pt12-th">'+(th?esc(th):'<i>Nothing there yet. Write your thesis in My argument above.</i>')+'</p>';
+ if(!s.read){h+='<p class="pt12-tag" id="pt12-cl">Your claims, one line each</p><ol class="pt12-list" aria-labelledby="pt12-cl">'+s.c.map((c,i)=>'<li class="pt12-item"><label class="sr-only" for="pt12-c'+i+'">Claim '+(i+1)+'</label>'+
+   '<input type="text" id="pt12-c'+i+'" data-pt12-in="'+i+'" value="'+esc(c)+'" autocomplete="off" placeholder="One line: what this step of the argument claims">'+
+   '<span class="pt12-btns"><button type="button" class="small-btn" data-pt12="up" data-pt12-i="'+i+'"'+(i===0?' disabled':'')+' aria-label="Move claim '+(i+1)+' up">Move up</button>'+
+   '<button type="button" class="small-btn" data-pt12="down" data-pt12-i="'+i+'"'+(i===n-1?' disabled':'')+' aria-label="Move claim '+(i+1)+' down">Move down</button>'+
+   (i<n-1?'<button type="button" class="small-btn" data-pt12="join" data-pt12-i="'+i+'" aria-label="Join claim '+(i+1)+' with claim '+(i+2)+'">Join with the next</button>':'')+'</span></li>').join("")+'</ol>'+
+   '<div class="pt12-row">'+(n<6?'<button type="button" class="btn" data-pt12="add">Add a claim</button>':'')+'<button type="button" class="btn red" data-pt12="read">Read it as an argument</button><span class="pt12-note">Not saved: copy your work before you leave the page.</span></div>'}
+ else{const cs=s.c.filter(c=>c.trim()),ck=pt12Checks(th,s.c);
+  h+='<div class="pt12-arg"><p class="pt12-tag">The argument, with no evidence</p><ol class="pt12-flow">'+(th?'<li class="pt12-t" value="0"><b>Thesis.</b> '+esc(th)+'</li>':'')+cs.map(c=>'<li>'+esc(c.trim())+'</li>').join("")+'</ol></div>'+
+   '<p class="pt12-tag">Ask yourself</p><ul class="pt12-qs"><li>Can you follow the argument from these lines alone, without any evidence?</li><li>Does each claim answer the question?</li><li>Does each one add something new, or does it repeat an earlier one?</li><li>Is this the best order for it, or would a different order build better?</li></ul>'+
+   '<p class="pt12-tag">Quick checks (rules of thumb, not marking)</p>'+(ck.length?'<ul class="pt12-qs">'+ck.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'<p class="pt12-sum">Nothing stood out in these quick checks. They look only at the words, so your own reading of the argument matters more.</p>')+
+   '<div class="pt12-row"><button type="button" class="btn red" data-pt12="copy">Copy as text</button><button type="button" class="btn" data-pt12="edit">Back to the claims</button></div>'}
+ return h+'</section>'}
+function pt12Mount(){const out=$("#plan-out");if(!out)return;const old=out.querySelector(":scope > .pt12");if(old)old.remove();
+ const g=out.querySelector(":scope > .plan-grid");if(g)g.insertAdjacentHTML("afterend",pt12HTML());else out.insertAdjacentHTML("beforeend",pt12HTML())}
+{const _ppo=renderPlanOut;renderPlanOut=function(){const v=_ppo.apply(this,arguments);pt12Mount();return v}}
+function pt12Redo(focusSel){const box=document.querySelector("#plan-out > .pt12");if(!box)return;box.outerHTML=pt12HTML();
+ const nb=document.querySelector("#plan-out > .pt12"),f=nb&&(focusSel&&nb.querySelector(focusSel)||nb.querySelector("h3"));
+ if(f){if(!/^(BUTTON|TEXTAREA|INPUT)$/.test(f.tagName))f.setAttribute("tabindex","-1");try{f.focus({preventScroll:true})}catch(e){}}}
+document.addEventListener("input",ev=>{const t=ev.target;if(!(t instanceof Element))return;
+ if(t.hasAttribute("data-pt12-in")){pt12S().c[+t.getAttribute("data-pt12-in")]=t.value;return}
+ if(t.id==="plan-thesis"){const th=document.querySelector("#pt12-th");if(th){const v=t.value.trim();th.innerHTML=v?esc(v):'<i>Nothing there yet. Write your thesis in My argument above.</i>'}}});
+document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.target.closest("[data-pt12]");if(!b||!b.closest(".pt12"))return;const s=pt12S(),k=b.dataset.pt12,i=+b.dataset.pt12I,c=s.c;
+ if(k==="up"||k==="down"){const j=k==="up"?i-1:i+1;if(j<0||j>=c.length)return;[c[i],c[j]]=[c[j],c[i]];
+  pt12Redo('[data-pt12="'+k+'"][data-pt12-i="'+j+'"]:not([disabled])')||0;
+  const nb=document.querySelector('#plan-out > .pt12 [data-pt12="'+k+'"][data-pt12-i="'+j+'"]');
+  if(!nb||nb.disabled){const o=document.querySelector('#plan-out > .pt12 [data-pt12="'+(k==="up"?"down":"up")+'"][data-pt12-i="'+j+'"]');if(o)o.focus({preventScroll:true})}
+  announce("Claim moved "+k+" to position "+(j+1)+" of "+c.length+".");return}
+ if(k==="join"){if(i>=c.length-1)return;c.splice(i,2,[c[i].trim(),c[i+1].trim()].filter(Boolean).join("; and "));pt12Redo("#pt12-c"+i);announce("Claims "+(i+1)+" and "+(i+2)+" joined. "+c.length+" claims now.");return}
+ if(k==="add"){if(c.length>=6)return;c.push("");pt12Redo("#pt12-c"+(c.length-1));announce("A claim added: "+c.length+" in all.");return}
+ if(k==="read"){s.read=true;pt12Redo("#pt12-h");announce("The argument without evidence: read it, then ask whether you can follow it.");return}
+ if(k==="edit"){s.read=false;pt12Redo("#pt12-c0");return}
+ if(k==="copy"){const v=pt12Text(pt12Th(),c);if(v.trim())copyText(v,b)}});
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
