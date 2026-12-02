@@ -1,4 +1,5 @@
 name: check
+# Kit file from revision-kit: change it there, then run `npm run sync-kit` in each site.
 
 # Commits that change only docs (docs/ and Markdown files, such as the go-live note) do not run CI at all.
 on:
@@ -12,9 +13,9 @@ permissions:
   contents: read
 
 jobs:
-  # Docs-only changes (docs/ and top-level .md files) skip the browser checks; verify always runs.
+  # Docs-only changes (docs/ and top-level .md files) skip the browser checks; verify (the build is current, kit files unedited, and the quotation check where a site has one) always runs.
   scope:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04   # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 5
     outputs:
       full: ${{ steps.diff.outputs.full }}
@@ -33,7 +34,7 @@ jobs:
           echo "browser checks: $full"
 
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04   # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -41,11 +42,13 @@ jobs:
         with:
           node-version: 22
       - run: npm run verify
+      - run: npm run kit-check
+      - run: npm run check:quotes --if-present
 
   views:
     needs: scope
     if: needs.scope.outputs.full == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04   # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -58,7 +61,7 @@ jobs:
   journeys:
     needs: scope
     if: needs.scope.outputs.full == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04   # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -75,7 +78,7 @@ jobs:
   savedwork:
     needs: scope
     if: needs.scope.outputs.full == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04   # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -89,7 +92,7 @@ jobs:
   check:
     needs: [scope, verify, views, journeys, savedwork]
     if: always()
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04   # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     steps:
       - run: |
           echo '${{ toJSON(needs) }}'

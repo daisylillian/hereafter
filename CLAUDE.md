@@ -8,6 +8,7 @@ Hereafter is Daisy's interactive *Macbeth* companion for Year 9 and AQA GCSE (Ye
 - Live: https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti (shared as "Anyone with the link"; pupils use it)
 - Test copy ("Hereafter Bound Edition"): https://claude.ai/artifact/6o7c2xJxLR76MtPdsrqn7R
 - Sister resource (poetry): https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV
+- Shared tools, CI and `.gitattributes` come from the kit, `daisylillian/revision-kit`: files listed in `kit.lock.json` are changed there, then `npm run sync-kit` here (`npm run kit-check` fails on a local edit). Links, prefix and quotation source are also in `site.json`.
 - Read next: `docs/HANDOFF.md` (how the code works, every stage, and the map of `src/`) and `docs/ROADMAP.md` (what to do next, in order). `docs/CONTINUE.md` is Daisy's guide to starting a new thread.
 - Source: `src/`, joined in the order listed in `src/manifest.txt` by `tools/build.mjs` (`npm run build`). `npm run verify` fails if `dist/hereafter.html` is not what the build gives now.
 
