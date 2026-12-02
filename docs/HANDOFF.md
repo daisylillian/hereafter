@@ -212,3 +212,7 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 - More Grade 4/6/8 questions, more Find and fix essays, and a teacher-made Hidden fours.
 - More Step by step extracts (4.3, 1.2), and bilingual glosses.
 - An *An Inspector Calls* edition.
+
+
+## Shared tools (2 Dec 2026)
+`tools/build.mjs`, `tools/live-check.mjs` and `tools/from-artifact.py` are the same file in Hereafter, Commonplace and Reckoning (each starts "Shared tool"); change them in all three together. They read the site name from `package.json`. `npm run live-check -- <saved artifact>` says whether the live page is this build, an earlier commit (and lists what is merged but not live), or no recent build (`--save` writes `live-copy.html`). CI skips commits that change only `docs/` and Markdown files.

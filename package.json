@@ -7,6 +7,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "verify": "node tools/build.mjs --verify",
+    "live-check": "node tools/live-check.mjs",
     "check": "node tools/build.mjs && node tools/check.mjs && node tools/check-journeys.mjs",
     "check:views": "node tools/build.mjs && node tools/check.mjs",
     "check:savedwork": "node tools/build.mjs && node tools/check-savedwork.mjs",
