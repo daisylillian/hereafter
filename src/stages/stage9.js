@@ -266,7 +266,7 @@ document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev
 ribbon9();menu9();menuCur9();
 /* the hint after Read at shows only while the whole toolbar fits on one row, so it never pushes a button onto a second row (as in the sister books) */
 function fitHint9(){const t=$(".bar .tools"),h=$("#depth-hint");if(!t||!h)return;h.classList.remove("hint-off");if(!h.offsetWidth)return;
- const tops=[...t.children].filter(e=>e.offsetWidth&&e.offsetHeight>4).map(e=>e.getBoundingClientRect().top);if(Math.max(...tops)-Math.min(...tops)>16)h.classList.add("hint-off")}
+ const tops=[...t.children].filter(e=>e.offsetWidth&&e.offsetHeight>4).map(e=>e.getBoundingClientRect().top);if(Math.max(...tops)-Math.min(...tops)>16)h.classList.add("hint-off");fitDisp()}
 {const _sd=setDepth;setDepth=function(){const r=_sd.apply(this,arguments);fitHint9();return r}}
 {const _sv=setView;setView=function(){const r=_sv.apply(this,arguments);fitHint9();return r}}
 addEventListener("resize",fitHint9,{passive:true});
