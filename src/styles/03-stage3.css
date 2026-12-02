@@ -265,6 +265,9 @@
 .lights .showme{font-family:var(--f-display);font-style:normal;font-size:clamp(5rem,22vw,14rem);color:#E9D9B0}
 [data-clfs] .bar,[data-clfs] .colophon,[data-clfs] #view-classroom .cl-filters,[data-clfs] #view-classroom .arc-top,[data-clfs] #view-classroom .cl-keys{display:none!important}
 [data-clfs] #view-classroom{padding:24px 32px;margin-top:0}
+.board-exit{display:none}
+[data-clfs="board"] .board-exit{display:inline-flex;position:fixed;top:12px;right:12px;z-index:60;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;padding:7px 11px;border:1.5px solid var(--ink);border-radius:2px;background:var(--paper)}
+[data-clfs="board"] .board-exit:hover{background:var(--ink);color:var(--paper)}
 @media print{
  .print-board body>*:not(main),.print-board main>*:not(#view-classroom),.print-board #view-classroom>#class-body>*:not(#cl-main){display:none!important}
  .print-board body{background:#fff;color:#000;padding:0}

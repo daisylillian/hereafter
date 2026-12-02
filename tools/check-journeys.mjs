@@ -1717,6 +1717,19 @@ async function j19b(page) {
 }
 
 // ---------- J20: Content notes (optional, off unless turned on) ----------
+// J21: the board controls every site shares, in the same order: Board mode, Full screen, Copy text, Print
+async function j21(page) {
+  await page.waitForSelector(".cl-tools");
+  ok((await page.$$eval(".cl-tools button", b => b.map(x => x.textContent.trim()))).join(",") === "Board mode,Full screen,Copy text,Print", "the four board controls, in order");
+  await page.click('.cl-tools [data-cl3="board"]');
+  ok(await page.evaluate(() => document.documentElement.dataset.clfs === "board" && getComputedStyle(document.querySelector(".bar")).display === "none"), "Board mode hides the bar");
+  ok(await page.evaluate(() => getComputedStyle(document.querySelector(".board-exit")).display !== "none"), "a Leave board mode button shows");
+  await page.keyboard.press("Escape");
+  ok(await page.evaluate(() => !document.documentElement.dataset.clfs), "Escape leaves board mode");
+  await page.click('.cl-tools [data-cl3="board"]'); await page.click(".board-exit");
+  ok(await page.evaluate(() => !document.documentElement.dataset.clfs), "the button leaves it too");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "no sideways scroll");
+}
 async function j20(page, o) {
   const w = page.viewportSize().width;
   const settingsToggle = async () => { await page.click("#t-display"); await page.click('[data-cn12="toggle"]'); await page.click("[data-rp9-close]"); };
@@ -1851,6 +1864,9 @@ await run("J20 Content notes (1280px)", { hash: "#read-4.2" }, p => j20(p, {}));
 await run("J20 Content notes (390px)", { hash: "#read-4.2", viewport: { width: 390, height: 844 } }, p => j20(p, {}));
 await run("J20 Content notes (1280px, reduced motion and Calm)", { hash: "#read-4.2", rm: "reduce" }, p => j20(p, { calm: true }));
 await run("J20 Content notes, First reading (1280px)", { hash: "#read-4.1" }, p => j20(p, { first: true }));
+
+await run("J21 Classroom board controls (1280px)", { hash: "#classroom" }, j21);
+await run("J21 Classroom board controls (390px)", { hash: "#classroom", viewport: { width: 390, height: 844 } }, j21);
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));
