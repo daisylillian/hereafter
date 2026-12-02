@@ -223,3 +223,4 @@ Small changes so the three sites behave alike (audit: https://claude.ai/artifact
 
 ## Header and toolbar set (2 Dec 2026)
 The three sites' headers now behave alike. Here: the Menu button (`#s9-mb`, stage9.js) takes over from the tabs at 1100px and under, as on Commonplace (Reckoning at 1179px, where its tabs stop fitting); on tablets (641–1100px) it sits at the right of the masthead, the tools stay in the strip and the menu's Tools group is hidden. The hint after Read at (`#depth-hint`) shows only while the whole tools strip fits on one row (`fitHint9`, run after setDepth, setView, clicks, resize and font load). Toolbar lettering stays in spaced capitals, which Commonplace and Reckoning now share (Daisy, 2 Dec 2026).
+The Settings panel (`fitDisp`, 07-search-display.js) opens rightwards when its button sits near the left edge, which happens whenever the toolbar wraps.
