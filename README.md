@@ -92,3 +92,4 @@ Each published version is a commit. Add a row here whenever the live artifact is
 | 84 | 22 Oct 2026 | PR #57 | Read view tasks (Rival readings, paraphrase, Persuasion, Scene hinges) are now collapsible and closed by default. Published live 22 Oct 2026 (downloads permission unchanged) |
 | 85 | 22 Oct 2026 | PR #59 | Commonplace burst icon on the "Explode the quote" buttons. Published live 22 Oct 2026 after Daisy's go-ahead (downloads permission unchanged) |
 | 86 | 15 Nov 2026 | PR #60 | Remembered line, new question (GCSE Know view) and Does the plan hold together? (Plan view); CI runners pinned to ubuntu-24.04. Published live 15 Nov 2026 after Daisy's go-ahead (downloads permission unchanged) |
+| 87 | 21 Nov 2026 | PR #62 | Lay on, Macduff: each question's options are shuffled, so the answer is no longer usually B. Published live 21 Nov 2026 after Daisy's go-ahead (downloads permission unchanged) |
