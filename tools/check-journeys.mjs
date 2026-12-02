@@ -1425,6 +1425,7 @@ async function j16(page, o) {
   await go("#steps"); await sync();
   ok(!(await shown()) && !(await data()).some(k => k.startsWith("steps")), "Step by step hides it and is not recorded");
   await go("#arcs"); await sync();
+  await page.waitForFunction(() => { const n = document.getElementById("tr11"); return !!n && !n.hidden && !!n.offsetParent; }, null, { timeout: 4000 }).catch(() => {});   // the trail is redrawn after the view changes: wait for it, don't rely on a fixed pause
   ok(await shown(), "back on Arcs it shows");
   await page.click("#t-display"); await page.click('#display-panel [data-rp9t="t-present"]'); await page.click("[data-rp9-close]");
   ok(await page.evaluate(() => document.documentElement.dataset.present === "1") && !(await shown()), "Present hides it");

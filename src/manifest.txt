@@ -64,6 +64,7 @@ src/styles/29-scenework.css
 src/styles/30-wholeplay.css
 src/styles/31-remembered.css
 src/styles/32-plantogether.css
+src/styles/33-groupwork.css
 src/styles/21-legible.css
 > </style>
 src/markup/02-header.html
@@ -117,6 +118,7 @@ src/features/remembered.js
 src/features/wayin.js
 src/features/revise.js
 src/features/plantogether.js
+src/features/groupwork.js
 src/features/savedwork.js
 src/init.js
 > </script>
