@@ -251,9 +251,9 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Eleme
 /* a click outside the Menu closes it. Capture phase on window, so it also runs before the handlers that stop the click (reading ruler, gloss words, covers, organiser modes) */
 window.addEventListener("click",ev=>{const t=ev.target,m=$("#s9-menu");if(!(t instanceof Element)||!m||m.hidden||MENU9T)return;if(!t.closest("#s9-menu")&&!t.closest("#s9-mb"))menuOpen9(false)},true);
 window.addEventListener("keydown",ev=>{const m=$("#s9-menu");if(ev.key==="Escape"&&m&&!m.hidden&&!document.querySelector("dialog[open]")){const inside=m.contains(document.activeElement);menuOpen9(false);if(inside)$("#s9-mb").focus()}},true);
-/* the Menu also closes when the window passes the phone width, and when the address changes */
+/* the Menu also closes when the window passes the width where the tabs come back, and when the address changes */
 window.addEventListener("hashchange",()=>menuOpen9(false));
-{const mq=matchMedia("(max-width:640px)"),f=()=>menuOpen9(false);if(mq.addEventListener)mq.addEventListener("change",f);else if(mq.addListener)mq.addListener(f)}
+{const mq=matchMedia("(max-width:1100px)"),f=()=>menuOpen9(false);if(mq.addEventListener)mq.addEventListener("change",f);else if(mq.addListener)mq.addListener(f)}
 document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target instanceof Element&&ev.target.closest(".s9-eye")){ev.preventDefault();eye9Click()}});
 
 /* keep the reader's place when a new version of the page arrives */
@@ -264,4 +264,12 @@ document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev
   requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,d.y)))};
  try{H.ready?H.ready(go):go(H.data)}catch(e){}})();
 ribbon9();menu9();menuCur9();
-
+/* the hint after Read at shows only while the whole toolbar fits on one row, so it never pushes a button onto a second row (as in the sister books) */
+function fitHint9(){const t=$(".bar .tools"),h=$("#depth-hint");if(!t||!h)return;h.classList.remove("hint-off");if(!h.offsetWidth)return;
+ const tops=[...t.children].filter(e=>e.offsetWidth&&e.offsetHeight>4).map(e=>e.getBoundingClientRect().top);if(Math.max(...tops)-Math.min(...tops)>16)h.classList.add("hint-off");fitDisp()}
+{const _sd=setDepth;setDepth=function(){const r=_sd.apply(this,arguments);fitHint9();return r}}
+{const _sv=setView;setView=function(){const r=_sv.apply(this,arguments);fitHint9();return r}}
+addEventListener("resize",fitHint9,{passive:true});
+document.addEventListener("click",()=>requestAnimationFrame(fitHint9));
+try{document.fonts&&document.fonts.ready.then(fitHint9)}catch(e){}
+fitHint9();

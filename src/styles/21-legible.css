@@ -44,3 +44,4 @@
  :root[data-contrast] .cx4-meter .cx4-dot:focus-visible::before{outline-width:3px}
 }
 @media (max-width:400px){.s9-spine{font-size:min(.82rem,calc((100vw - 120px) / 16.9))}}
+.bar .tools .depth-hint.hint-off{display:none}

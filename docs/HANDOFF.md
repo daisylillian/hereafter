@@ -220,3 +220,7 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 
 ## Consistency set (2 Dec 2026)
 Small changes so the three sites behave alike (audit: https://claude.ai/artifact/Kp1HRfvr5qMHHK8TxsJr6h). Here: Classroom has Board mode (`data-cl3="board"` sets `html[data-clfs="board"]`, the full-screen layout without asking the browser), then Full screen, Copy text and Print, as on Commonplace and Reckoning. A fixed `.board-exit` button and Escape leave it. Journey J21 checks the four controls at 1280 and 390 (56 journeys now). How to use was already the model the others now follow.
+
+## Header and toolbar set (2 Dec 2026)
+The three sites' headers now behave alike. Here: the Menu button (`#s9-mb`, stage9.js) takes over from the tabs at 1100px and under, as on Commonplace (Reckoning at 1179px, where its tabs stop fitting); on tablets (641–1100px) it sits at the right of the masthead, the tools stay in the strip and the menu's Tools group is hidden. The hint after Read at (`#depth-hint`) shows only while the whole tools strip fits on one row (`fitHint9`, run after setDepth, setView, clicks, resize and font load). Toolbar lettering stays in spaced capitals, which Commonplace and Reckoning now share (Daisy, 2 Dec 2026).
+The Settings panel (`fitDisp`, 07-search-display.js) opens rightwards when its button sits near the left edge, which happens whenever the toolbar wraps.
