@@ -40,14 +40,14 @@ const YR_BAT='<svg viewBox="0 0 40 22" aria-hidden="true" focusable="false"><pat
 const YR_LANTERN='<svg viewBox="0 0 30 44" aria-hidden="true" focusable="false"><path class="yr-ink" d="M15 0V5M9 5H21L23 9H7Z"/><path class="yr-glow" d="M10 11H20V33H10Z"/><path class="yr-ink yr-frame" d="M8 10H22V34H8ZM15 10V34M8 22H22" fill="none" stroke-width="1.6"/><path class="yr-ink" d="M6 34H24L22 38H8Z"/><path class="yr-ink" d="M11 38H19L17 43H13Z"/></svg>';
 const YR_HEART='<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="yr-red" d="M20 36C9 27 3 21 3 13C3 7 7 3 12 3C16 3 19 6 20 9C21 6 24 3 28 3C33 3 37 7 37 13C37 21 31 27 20 36Z"/><g transform="rotate(-38 20 20)"><path class="yr-ink" d="M18.6 -4H21.4V8H18.6ZM14 8H26V10.5H14Z"/><path class="yr-ink" d="M19 10.5H21L20.6 36L20 40L19.4 36Z"/></g></svg>';
 const YR_QUILL='<svg viewBox="0 0 30 48" aria-hidden="true" focusable="false"><path class="yr-ink" d="M22 1C12 6 7 16 8 30C9 26 11 24 13 23C11 27 11 30 12 33C16 25 22 13 22 1Z"/><path class="yr-ink" d="M8 30L7 40L9 36" fill="none" stroke-width="1.4"/><circle class="yr-red" cx="7.6" cy="45" r="2.2"/></svg>';
-function yrHang(k,svg,label,left,cls){return '<button type="button" class="yr-hang '+(cls||"")+'" data-yr="'+k+'" style="left:'+left+'%" aria-label="'+esc(label)+'"><i class="yr-str" aria-hidden="true"></i>'+svg+'</button>'}
+function yrHang(k,svg,label,left,cls){return '<button type="button" class="yr-hang '+(cls||"")+'" data-yrt="'+k+'" style="left:'+left+'%" aria-label="'+esc(label)+'"><i class="yr-str" aria-hidden="true"></i>'+svg+'</button>'}
 function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();if(!T)return;const bar=document.querySelector(".bar");if(!bar)return;
  const f=yrFound();let h="";
  if(T.k==="advent"||T.k==="christmas"||T.k==="hogmanay"){const lit=T.k==="advent"?T.door:24;let w="M0 2";for(let i=0;i<24;i++)w+="Q"+(i*100+50)+" 22 "+(i*100+100)+" 2";
   h='<svg class="yr-wire" viewBox="0 0 2400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+w+'" vector-effect="non-scaling-stroke"/></svg>';
   for(let i=1;i<=24;i++){const x=(3+(i-.5)*(94/24)).toFixed(2),on=i<=lit,cls="yr-b"+(on?" lit":"")+(f.has("a"+i)?" open":"");
-   h+=(T.k==="advent"&&i===lit)?'<button type="button" class="'+cls+' today" data-yr="door" data-door="'+i+'" style="left:'+x+'%;--i:'+i+'" aria-label="An advent light, lit for '+i+' December. Open today’s door"><i></i></button>':'<span class="'+cls+'" style="left:'+x+'%;--i:'+i+'" aria-hidden="true"><i></i></span>'}
-  h+=T.k==="advent"?'<span class="yr-holly" aria-hidden="true">'+YR_HOLLY+'</span>':'<button type="button" class="yr-holly yr-tap" data-yr="'+T.k+'" aria-label="A sprig of holly. '+(T.k==="hogmanay"?"Happy Hogmanay":"Happy Christmas")+'">'+YR_HOLLY+'</button>'}
+   h+=(T.k==="advent"&&i===lit)?'<button type="button" class="'+cls+' today" data-yrt="door" data-door="'+i+'" style="left:'+x+'%;--i:'+i+'" aria-label="An advent light, lit for '+i+' December. Open today’s door"><i></i></button>':'<span class="'+cls+'" style="left:'+x+'%;--i:'+i+'" aria-hidden="true"><i></i></span>'}
+  h+=T.k==="advent"?'<span class="yr-holly" aria-hidden="true">'+YR_HOLLY+'</span>':'<button type="button" class="yr-holly yr-tap" data-yrt="'+T.k+'" aria-label="A sprig of holly. '+(T.k==="hogmanay"?"Happy Hogmanay":"Happy Christmas")+'">'+YR_HOLLY+'</button>'}
  else if(T.k==="halloween")h='<span class="yr-hang yr-bat" style="left:14%" aria-hidden="true"><i class="yr-str"></i>'+YR_BAT+'</span>'+yrHang("halloween",YR_BAT,"A bat, hanging from the masthead",52,"yr-bat yr-tap")+'<span class="yr-hang yr-bat" style="left:86%" aria-hidden="true"><i class="yr-str"></i>'+YR_BAT+'</span>';
  else if(T.k==="bonfire")h=yrHang("bonfire",YR_LANTERN,"A lantern, like Guy Fawkes’s",88,"yr-lantern yr-tap");
  else if(T.k==="valentine")h=yrHang("valentine",YR_HEART,"A heart with a dagger through it",88,"yr-heart yr-tap");
@@ -68,7 +68,7 @@ function yrDoor(n){const e=EV[n-1];if(!e)return;const T=yrToday(),max=T&&T.k==="
  yrMark()}
 function yrMark(){const f=yrFound();document.querySelectorAll("#yr .yr-b").forEach((b,i)=>b.classList.toggle("open",f.has("a"+(i+1))));if(S.view==="home")renderHome()}
 window.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;
- const b=t.closest("[data-yr]");if(b){ev.preventDefault();ev.stopImmediatePropagation();if(!calm()){b.classList.remove("rung");void b.offsetWidth;b.classList.add("rung")}if(b.dataset.yr==="door")yrDoor(+b.dataset.door);else yrDay(b.dataset.yr);return}
+ const b=t.closest("[data-yrt]");if(b){ev.preventDefault();ev.stopImmediatePropagation();if(!calm()){b.classList.remove("rung");void b.offsetWidth;b.classList.add("rung")}if(b.dataset.yrt==="door")yrDoor(+b.dataset.door);else yrDay(b.dataset.yrt);return}
  const dr=t.closest("[data-yrdoor]");if(dr){ev.stopImmediatePropagation();yrDoor(+dr.dataset.yrdoor);return}
  const rd=t.closest("[data-yrread]");if(rd){const D=YR12[rd.dataset.yrread];if(D){$("#egg").hidden=true;qipGo(D.q.split(/ \/ | … /)[0],SCI[D.sc]!=null?[SCI[D.sc]]:[])}}},true);
 
