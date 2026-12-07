@@ -4443,7 +4443,7 @@ html[data-present] .gr12-role p{font-size:1.2rem}
 .yr-b i::before{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;margin:0 .5px;background:var(--ink)}
 .yr-b.lit i{--yr-core:#c41e1c;--yr-hi:#ff9d8c;--yr-halo:rgba(235,48,36,.62);background:radial-gradient(circle at 38% 34%,#fff2ea 0 14%,var(--yr-hi) 30%,var(--yr-core) 72%);border-color:var(--yr-core);box-shadow:0 0 3px 1px var(--yr-halo),0 0 10px 3px var(--yr-halo);animation:yr-glow calc(2.6s + var(--i) * .07s) ease-in-out calc(var(--i) * -.33s) infinite}
 .yr-b.lit i::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,var(--yr-halo) 0,rgba(235,48,36,.18) 38%,transparent 68%);pointer-events:none;animation:yr-halo calc(2.6s + var(--i) * .07s) ease-in-out calc(var(--i) * -.33s) infinite}
-@keyframes yr-glow{0%,100%{filter:brightness(1.12) saturate(1.1)}50%{filter:brightness(.62) saturate(.8);box-shadow:0 0 1px 0 var(--yr-halo)}}
+@keyframes yr-glow{0%,100%{filter:brightness(1.12) saturate(1.1)}50%{filter:brightness(.82) saturate(.85);box-shadow:0 0 1px 0 var(--yr-halo)}}
 @keyframes yr-halo{0%,100%{opacity:1;transform:scale(1.1)}50%{opacity:.2;transform:scale(.6)}}
 @keyframes yr-tw{0%,100%{opacity:1}50%{opacity:.55}}
 /* festive details: holly at three of the hooks, and a red bow where the string ends */
@@ -4485,6 +4485,16 @@ html[data-present] .gr12-role p{font-size:1.2rem}
 @media print{.yr{display:none!important}}
 .bar:has(#s9-menu:not([hidden])) .yr,.bar:has(#s9-mb[aria-expanded="true"]) .yr{display:none}
 .bar:has([aria-expanded="true"]) .yr{display:none}
+
+/* the title page at Christmas (html.yr-xmas, 1 Dec to 6 Jan): holly pinned to the bookplate, and snow falling past it on the endpaper */
+:root.yr-xmas .s9-plate::before{content:"";position:absolute;left:-14px;top:-16px;width:62px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 26'%3E%3Cpath fill='%231C1713' d='M3 9C7 7 9 4 9 1C12 4 15 4 18 3C17 6 18 9 21 11C17 11 14 13 13 16C10 13 6 12 3 9Z'/%3E%3Cpath fill='%231C1713' d='M37 9C33 7 31 4 31 1C28 4 25 4 22 3C23 6 22 9 19 11C23 11 26 13 27 16C30 13 34 12 37 9Z'/%3E%3Cpath fill='none' stroke='%235a4d42' stroke-width='.7' d='M5 9C10 9 15 10 19 11M35 9C30 9 25 10 21 11'/%3E%3Ccircle fill='%239E1B1F' cx='17' cy='15' r='3.2'/%3E%3Ccircle fill='%239E1B1F' cx='23' cy='15' r='3.2'/%3E%3Ccircle fill='%239E1B1F' cx='20' cy='20.5' r='3.2'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='16' cy='14' r='.9'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='22' cy='14' r='.9'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='19' cy='19.5' r='.9'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-14deg);pointer-events:none}
+:root.yr-xmas .s9-endpaper{position:relative}
+:root.yr-xmas .s9-plate{z-index:1}
+:root.yr-xmas .s9-endpaper::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(2.2px 2.2px at 18px 24px,rgba(246,240,228,.9) 50%,transparent 60%),radial-gradient(1.6px 1.6px at 70px 80px,rgba(246,240,228,.75) 50%,transparent 60%),radial-gradient(2.6px 2.6px at 110px 40px,rgba(246,240,228,.85) 50%,transparent 60%),radial-gradient(1.4px 1.4px at 40px 150px,rgba(246,240,228,.7) 50%,transparent 60%),radial-gradient(2px 2px at 140px 120px,rgba(246,240,228,.8) 50%,transparent 60%);background-size:120px 120px,180px 180px,180px 180px,120px 120px,180px 180px;animation:yr-snow 36s linear infinite;opacity:.9}
+@keyframes yr-snow{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:20px 360px,-30px 360px,30px 360px,-20px 360px,10px 360px}}
+:root[data-calm] :root.yr-xmas .s9-endpaper::after{display:none}
+@media (prefers-reduced-motion:reduce){:root.yr-xmas .s9-endpaper::after{display:none}}
+@media print{:root.yr-xmas .s9-plate::before,:root.yr-xmas .s9-endpaper::after{display:none}}
 /* bigger labels and tap targets on phones; loads last, after the scene index. The all-width rules come first so the phone sizes below win at equal specificity. */
 .lrow .links button,#clear-trace,.linkish{min-height:24px}
 .rs6-b,.rs6-kind,.rs6-acc .mono,.step .sc-no small{font-size:.64rem}
@@ -13797,7 +13807,7 @@ const YR_LANTERN='<svg viewBox="0 0 30 44" aria-hidden="true" focusable="false">
 const YR_HEART='<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="yr-red" d="M20 36C9 27 3 21 3 13C3 7 7 3 12 3C16 3 19 6 20 9C21 6 24 3 28 3C33 3 37 7 37 13C37 21 31 27 20 36Z"/><g transform="rotate(-38 20 20)"><path class="yr-ink" d="M18.6 -4H21.4V8H18.6ZM14 8H26V10.5H14Z"/><path class="yr-ink" d="M19 10.5H21L20.6 36L20 40L19.4 36Z"/></g></svg>';
 const YR_QUILL='<svg viewBox="0 0 30 48" aria-hidden="true" focusable="false"><path class="yr-ink" d="M22 1C12 6 7 16 8 30C9 26 11 24 13 23C11 27 11 30 12 33C16 25 22 13 22 1Z"/><path class="yr-ink" d="M8 30L7 40L9 36" fill="none" stroke-width="1.4"/><circle class="yr-red" cx="7.6" cy="45" r="2.2"/></svg>';
 function yrHang(k,svg,label,left,cls){return '<button type="button" class="yr-hang '+(cls||"")+'" data-yrt="'+k+'" style="left:'+left+'%" aria-label="'+esc(label)+'"><i class="yr-str" aria-hidden="true"></i>'+svg+'</button>'}
-function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();if(!T)return;const bar=document.querySelector(".bar");if(!bar)return;
+function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();document.documentElement.classList.toggle("yr-xmas",!!T&&["advent","christmas","hogmanay","newyear"].includes(T.k));if(!T)return;const bar=document.querySelector(".bar");if(!bar)return;
  const f=yrFound();let h="";
  if(T.k==="advent"||T.k==="christmas"||T.k==="hogmanay"){const lit=T.k==="advent"?T.door:24;let w="M0 2";for(let i=0;i<24;i++)w+="Q"+(i*100+50)+" 22 "+(i*100+100)+" 2";
   h='<svg class="yr-wire" viewBox="0 0 2400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+w+'" vector-effect="non-scaling-stroke"/></svg>';
