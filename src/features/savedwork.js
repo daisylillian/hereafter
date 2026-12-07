@@ -16,7 +16,7 @@ const SW_EXACT={
  "lf5-fulfilled":["ticks","set"],"lf5-days":["ticks","days"],"lf6-seen":["ticks","set"],"lf4-cxseen":["ticks","set"],"lf4-cxconf":["ticks","obj"],
  "lf-best":["scores","hi"],"lf-bz":["scores","hi"],"lf3-equiv-best":["scores","hi"],"lf3-moreless-best":["scores","hi"],
  "lf3-layon-best":["scores","lo"],"lf8-gw-best":["scores","lo"],"lf4-cxbest":["scores","objmax"],
- "lf-eggs":["secrets","set"],"lf-props":["secrets","set"],"lf3-fam":["secrets","set"],"lf-witch":["secrets","flag"],"lf5-cq":["secrets","text"],
+ "lf-eggs":["secrets","set"],"lf9-yr":["secrets","set"],"lf-props":["secrets","set"],"lf3-fam":["secrets","set"],"lf-witch":["secrets","flag"],"lf5-cq":["secrets","text"],
  "lf9-soon":["notes","text"],"lf9-reach":["ticks","hi"],"lf3-clf":["class","text"],"lf3-clim":["class","text"],"lf3-dnt":["class","text"],"lf3-names":["class","text"]};
 const SW_SETTINGS=new Set(["lf-size","lf-calm","lf-candle","lf-ov","lf-ov-a","lf-spacing","lf-contrast","lf-clear","lf-ruler","lf-witch-on","lf-depth","lf-year","lf-rgl","lf-rcol","lf-kfocus","lf-last","lf-read","lf5-hs","lf6-rs","lf6-lv","lf9-ko","lf9-ribbon","lf9-first","lf9-cn","lf4-cxsub","lf4-cxmode","lf4-cxcur","lf4-cxgame","lf8-tool","lf7-on","lf7-last","lf7-aim","lf7-tier","lf7-help","lf7-x","lf7-focus","lf7-round","lf7-plan"]);
 const SW_PAT=[
