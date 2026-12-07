@@ -7,8 +7,19 @@
 .yr-b{position:absolute;top:13px;width:20px;height:24px;margin-left:-10px;display:grid;justify-items:center;align-content:start}
 .yr-b i{display:block;width:7px;height:10px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;border:1px solid var(--ink-3);background:var(--paper);position:relative;box-sizing:border-box}
 .yr-b i::before{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;margin:0 .5px;background:var(--ink)}
-.yr-b.lit i{background:var(--blood);border-color:var(--blood);box-shadow:0 0 6px 1px rgba(158,27,31,.45);animation:yr-tw calc(3.2s + var(--i) * .17s) ease-in-out calc(var(--i) * -.53s) infinite}
-@keyframes yr-tw{0%,100%{opacity:1}50%{opacity:.55;box-shadow:0 0 2px 0 rgba(158,27,31,.25)}}
+.yr-b.lit i{--yr-core:#c41e1c;--yr-hi:#ff9d8c;--yr-halo:rgba(235,48,36,.62);background:radial-gradient(circle at 38% 34%,#fff2ea 0 14%,var(--yr-hi) 30%,var(--yr-core) 72%);border-color:var(--yr-core);box-shadow:0 0 3px 1px var(--yr-halo),0 0 10px 3px var(--yr-halo);animation:yr-glow calc(2.6s + var(--i) * .07s) ease-in-out calc(var(--i) * -.33s) infinite}
+.yr-b.lit i::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,var(--yr-halo) 0,rgba(235,48,36,.18) 38%,transparent 68%);pointer-events:none;animation:yr-halo calc(2.6s + var(--i) * .07s) ease-in-out calc(var(--i) * -.33s) infinite}
+@keyframes yr-glow{0%,100%{filter:brightness(1.12) saturate(1.1)}50%{filter:brightness(.62) saturate(.8);box-shadow:0 0 1px 0 var(--yr-halo)}}
+@keyframes yr-halo{0%,100%{opacity:1;transform:scale(1.1)}50%{opacity:.2;transform:scale(.6)}}
+@keyframes yr-tw{0%,100%{opacity:1}50%{opacity:.55}}
+/* festive details: holly at three of the hooks, and a red bow where the string ends */
+.yr-orn{position:absolute;top:-3px;width:22px;height:15px;margin-left:-11px;pointer-events:none}
+.yr-orn svg{width:100%;height:100%;display:block}
+.yr-ivy{width:18px;height:12px;margin-left:-9px;top:-1px}
+.yr-vein{stroke:var(--paper)}
+.yr-coal{width:34px}
+.yr-bow{position:absolute;right:calc(3% - 14px);top:-4px;width:28px;height:22px;pointer-events:none}
+.yr-bow svg{width:100%;height:100%;display:block}
 .yr-b.today i{width:9px;height:12px}
 .yr-b.today::after{content:"";position:absolute;top:-2px;width:20px;height:20px;border-radius:50%;border:1px dashed var(--blood);opacity:.7;animation:yr-breathe 4s ease-in-out infinite}
 .yr-b.today.open::after{display:none}
@@ -38,3 +49,5 @@
 :root[data-calm] .yr *,:root[data-calm] .yr *::after,:root[data-calm] .yr{animation:none!important}
 @media (prefers-reduced-motion:reduce){.yr *,.yr *::after,.yr{animation:none!important}}
 @media print{.yr{display:none!important}}
+.bar:has(#s9-menu:not([hidden])) .yr,.bar:has(#s9-mb[aria-expanded="true"]) .yr{display:none}
+.bar:has([aria-expanded="true"]) .yr{display:none}
