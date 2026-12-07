@@ -172,7 +172,7 @@
 - ☐ **Understand or approve?** After 1.7, 2.2 and 4.2, pupils note separately whether they understand Macbeth's reasoning and whether they approve, then see their earlier answer and explain any change. Saved on the device only; no scores. (N13) *from the idea files, 17 Oct*
 
 ## Phase 9: Signature features (P2) ☐
-- ☑ **Through the year (Daisy, 7 Dec 2026):** seasonal touches that reward coming back: advent lights with a door a day for the play's 24 moments, then Christmas, Hogmanay, Halloween, Bonfire Night, Valentine's Day and Shakespeare's birthday, each with one exact quotation. Built 7 Dec 2026 (`src/features/year.js`).
+- ☑ **Through the year (Daisy, 7 Dec 2026):** seasonal touches that reward coming back: advent lights with a door a day for the play's 24 moments, then Christmas, Hogmanay, Halloween, Bonfire Night, Valentine's Day and Shakespeare's birthday, each with one exact quotation. Built 7 Dec 2026 (`src/features/year.js`). Live 7 Dec 2026 (PR #67).
 - ☐ **Director's Table, 3.4:** two ghost-staging choices plus a short director's note on the audience's knowledge. It builds on the existing "director's choice" block. Trial it in a lesson before extending to 2.1 and 5.5.
 - ☐ **"Who knows what?":** four moments (1.6, 2.2, 3.4, 5.1), each showing public claims, private knowledge and the audience's knowledge.
 - ☐ **Motif evolution:** blood, sleep, darkness and others, showing changes of use with counter-evidence. Replace the pseudo-precise numbers in Arcs with qualitative markers.
