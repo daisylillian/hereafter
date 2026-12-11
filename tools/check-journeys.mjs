@@ -396,7 +396,7 @@ async function j8(page) {
   if (w < 641) ok(bh <= 368 - 100, `on a phone the toolbar is at least 100px lower than the old 368px (${bh.toFixed(1)} px)`);
   const b = await page.evaluate(() => { const e = document.getElementById("t-search"); return { pill: e.classList.contains("srch-pill"), pop: e.getAttribute("aria-haspopup"), keys: e.getAttribute("aria-keyshortcuts"), name: e.textContent.replace(/\s+/g, " ").trim(), hint: getComputedStyle(e.querySelector(".srch-hint")).display, kbd: getComputedStyle(e.querySelector("kbd")).display, svg: getComputedStyle(e.querySelector("svg")).display }; });
   ok(b.pill && b.pop === "dialog" && b.keys === "/", "the Search button is a pill that announces a dialogue and the / shortcut");
-  ok(w >= 1200 && w <= 1344 ? b.hint !== "none" && b.kbd !== "none" : b.hint === "none" && b.kbd === "none", `the hint and the / key show only from 1200 to 1344px, where they fit on the same row (${w}px)`);
+  ok(b.hint === "none" && (w >= 1200 && w <= 1344 ? b.kbd !== "none" : b.kbd === "none"), `the / key shows only from 1200 to 1344px, and the hint words stay hidden so the tools fit one row (${w}px)`);
   if (w >= 1000) {   // the bar is as tall as on main at every width in between, not only at 1280
     const hs = [];
     for (const [vw, bb] of BAR_BASE) { await page.setViewportSize({ width: vw, height: 900 }); const h = await page.evaluate(() => new Promise(r => requestAnimationFrame(() => r(document.querySelector(".bar").getBoundingClientRect().height)))); if (h > bb + 2) hs.push(`${vw}px: ${h.toFixed(1)} > ${bb}`); }
@@ -785,13 +785,13 @@ async function j11(page, o) {
   const g = await page.evaluate(() => [...document.querySelectorAll("#s9-menu .s9-mh")].map(e => { const u = e.parentElement.querySelector("ul,[role=group]"); return [e.textContent, u.getAttribute("aria-labelledby") === e.id]; }));
   const gstate = () => page.evaluate(() => [...document.querySelectorAll("#s9-menu .s9-mh")].map(e => e.id.replace("s9-mh-", "") + ":" + e.getAttribute("aria-expanded") + (document.getElementById(e.getAttribute("aria-controls")).hidden ? "h" : "v")).join(" "));
   ok(await page.evaluate(() => [...document.querySelectorAll("#s9-menu .s9-mh")].every(e => e.tagName === "BUTTON" && e.getAttribute("aria-expanded") && document.getElementById(e.getAttribute("aria-controls")))), "each group heading is a button with aria-expanded and aria-controls");
-  ok(await gstate() === "0:truev 1:falseh 2:falseh 3:falseh t:falseh", "on the Title page only The play is open: " + await gstate());
+  ok(await gstate() === "0:truev 1:falseh 2:falseh 3:falseh t:falseh", "on the Title page only Learn the play is open: " + await gstate());
   ok(await page.evaluate(() => document.getElementById("s9-menu").getBoundingClientRect().height + document.getElementById("s9-mb").getBoundingClientRect().height) <= 620, "the open menu is no taller than 620px: " + await page.evaluate(() => Math.round(document.getElementById("s9-menu").getBoundingClientRect().height)));
   await page.click("#s9-mh-1");
-  ok(await gstate() === "0:truev 1:truev 2:falseh 3:falseh t:falseh" && await activeId(page) === "s9-mh-1", "Revise opens beside The play and keeps focus: " + await gstate());
+  ok(await gstate() === "0:truev 1:truev 2:falseh 3:falseh t:falseh" && await activeId(page) === "s9-mh-1", "Practise opens beside Learn the play and keeps focus: " + await gstate());
   await page.click("#s9-mh-1");
-  ok(await gstate() === "0:truev 1:falseh 2:falseh 3:falseh t:falseh", "and closes again while The play stays open");
-  ok(JSON.stringify(g.map(x => x[0])) === JSON.stringify(["The play", "Revise", "Write", "Teach", "Tools"]) && g.every(x => x[1]), "groups: " + g.map(x => x[0]).join(", ") + ", each list labelled by its heading");
+  ok(await gstate() === "0:truev 1:falseh 2:falseh 3:falseh t:falseh", "and closes again while Learn the play stays open");
+  ok(JSON.stringify(g.map(x => x[0])) === JSON.stringify(["Learn the play", "Practise", "The exam", "Teach", "Tools"]) && g.every(x => x[1]), "groups: " + g.map(x => x[0]).join(", ") + ", each list labelled by its heading");
   const items = await page.evaluate(() => ({ menu: [...document.querySelectorAll("#s9-menu [data-s9nav]")].map(e => e.dataset.s9nav).filter(v => v !== "home"), tabs: [...document.querySelectorAll(".bar .tab[data-view]")].map(e => e.dataset.view), first: document.querySelector("#s9-menu").firstElementChild.dataset.s9nav }));
   ok(items.menu.length === items.tabs.length && items.tabs.every(v => items.menu.filter(m => m === v).length === 1), "every tab appears once in the menu (" + items.menu.length + ")");
   ok(items.first === "home" && await page.evaluate(() => document.querySelector('#s9-menu [data-s9nav="home"]').getAttribute("aria-current")) === "page", "Title page comes first and is the current page");

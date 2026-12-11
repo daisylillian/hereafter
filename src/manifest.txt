@@ -66,6 +66,7 @@ src/styles/31-remembered.css
 src/styles/32-plantogether.css
 src/styles/33-groupwork.css
 src/styles/34-year.css
+src/styles/35-proportions.css
 src/styles/21-legible.css
 > </style>
 src/markup/02-header.html

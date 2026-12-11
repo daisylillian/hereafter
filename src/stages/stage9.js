@@ -157,7 +157,7 @@ function mark9HTML(){const m=mark9();return m?'<span class="mono">Your ribbon is
    below 981px a compact copy (mini) sits under the title, so they show on a phone's first screen. */
 function qs9HTML(mini){const r=lsGet("lf-read"),c=r&&r!==PLAY[0].id&&SCI[r]!=null,b=(a,t,s,on)=>'<button type="button" class="btn s9-qsb'+(on?' red':'')+'" '+a+'><b>'+t+(on?'<i class="sr-only"> (suggested)</i>':'')+'</b><span>'+esc(s)+'</span></button>';
  const cont=c?b('data-s9qs="'+r+'"',"Continue reading","Back to "+r+" · "+PLAY[SCI[r]].t,true):"";
- return '<nav class="s9-qs'+(mini?' s9-qs-mini':' s9-qs-plate')+'" aria-label="Quick starts"><span class="mono">Start here</span>'+cont+b('data-s9qs="'+PLAY[0].id+'"',"Begin the play","The play text from 1.1, with glosses on the hard words",!c)+b('data-home="view:know"',"Revise for a test","Test yourself with the knowledge organiser")+b('data-s9soon',"I have a test soon","15 minutes: a Do Now, cover and recall, one next step")+'</nav>'}
+ return '<nav class="s9-qs'+(mini?' s9-qs-mini':' s9-qs-plate')+'" aria-label="Quick starts"><span class="mono">Start here</span>'+cont+b('data-s9qs="'+PLAY[0].id+'"',"Begin the play","The play text from 1.1, with glosses on the hard words",!c)+b('data-home="view:know"',"Revise for a test","Test yourself with the knowledge organiser")+b('data-s9soon',"I have a test soon","15 minutes: a Do Now, cover and recall, one next step")+(mini?"":b('data-s7go="last"',"Step by step","A calmer route: one job at a time"))+'</nav>'}
 function ribbon9(sway){const b=document.querySelector(".bar");if(!b)return;let r=b.querySelector(".s9-ribbon");
  if(!r){b.insertAdjacentHTML("beforeend",'<button type="button" class="s9-ribbon" aria-pressed="false"></button><span class="s9-kept" aria-hidden="true"></span>');r=b.querySelector(".s9-ribbon")}
  const m=mark9(),here=!!m&&m.h===location.hash&&S.view!=="home";
@@ -192,7 +192,7 @@ const _setView9=setView;
 let MENU9=false,MENU9T=false;
 function menu9(){const m=$("#s9-menu"),tabs=$(".bar .tabs");if(!m||!tabs||MENU9)return;MENU9=true;
  const gs=[[]];[...tabs.children].forEach(c=>{if(c.classList.contains("s9-sep"))gs.push([]);else if(c.matches(".tab[data-view]"))gs[gs.length-1].push(c)});
- const nm=["The play","Revise","Write","Teach"],it=t=>'<li'+(t.hidden?' hidden':'')+'><button type="button" data-s9nav="'+t.dataset.view+'"><b>'+esc(t.textContent.trim())+'</b><span>'+esc(t.title||"")+'</span></button></li>';
+ const nm=["Learn the play","Practise","The exam","Teach"],it=t=>'<li'+(t.hidden?' hidden':'')+'><button type="button" data-s9nav="'+t.dataset.view+'"><b>'+esc(t.textContent.trim())+'</b><span>'+esc(t.title||"")+'</span></button></li>';
  let h='<button type="button" class="s9-top" data-s9nav="home"><b>Title page</b></button>';
  gs.forEach((g,i)=>{if(g.length)h+='<div class="s9-mg"><button type="button" class="s9-mh" id="s9-mh-'+i+'" aria-expanded="false" aria-controls="s9-ml-'+i+'">'+(nm[i]||"More")+'</button><ul id="s9-ml-'+i+'" class="s9-ml" hidden aria-labelledby="s9-mh-'+i+'">'+g.map(it).join("")+'</ul></div>'});
  h+='<div class="s9-mg"><button type="button" class="s9-mh" id="s9-mh-t" aria-expanded="false" aria-controls="s9-ml-t">Tools</button><div class="s9-tl s9-ml" id="s9-ml-t" hidden role="group" aria-labelledby="s9-mh-t"><span class="seg" role="group" aria-label="Class"><button type="button" data-yr="9" aria-pressed="false">Year 9</button><button type="button" data-yr="10" aria-pressed="true">GCSE</button></span>'+

@@ -4495,6 +4495,16 @@ html[data-present] .gr12-role p{font-size:1.2rem}
 :root[data-calm] :root.yr-xmas .s9-endpaper::after{display:none}
 @media (prefers-reduced-motion:reduce){:root.yr-xmas .s9-endpaper::after{display:none}}
 @media print{:root.yr-xmas .s9-plate::before,:root.yr-xmas .s9-endpaper::after{display:none}}
+/* One row on a laptop (cross-site alignment, Dec 2026): from the Menu breakpoint up to 1399px the tabs and the tools
+   strip each fit on one line, as on the sister sites. Smaller tab type and gaps, and Search drops its hint words. */
+@media (min-width:1101px) and (max-width:1399px){
+  .bar .tabs{column-gap:clamp(8px,.95vw,14px)}
+  .bar .tab{font-size:1rem}
+  .bar .tools{column-gap:10px}
+  .bar .tools .srch-hint{display:none}
+}
+@media (min-width:1101px) and (max-width:1199px){.bar .tab{font-size:.95rem}.bar .tabs{column-gap:8px}}
+@media (min-width:1101px) and (max-width:1199px){.bar .tools{column-gap:6px}.bar .tools .seg-lab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 /* bigger labels and tap targets on phones; loads last, after the scene index. The all-width rules come first so the phone sizes below win at equal specificity. */
 .lrow .links button,#clear-trace,.linkish{min-height:24px}
 .rs6-b,.rs6-kind,.rs6-acc .mono,.step .sc-no small{font-size:.64rem}
@@ -6610,7 +6620,7 @@ function renderHelp(){
  const rest=HOWTO.filter(h=>!used.has(h));if(rest.length)groups.push(["And more",rest]);
  const K=[["← →","Previous or next moment (Timeline), scene (Play) or card (Context)"],["1 2 3","Story, Study or Stretch depth"],["/","Search everything"],["Enter","Open the top search result"],["?","Open this guide"],["Esc","Close a window or panel"]];
  $("#dlg-help").innerHTML='<div class="dlg-top"><div><p class="mono">How to use Hereafter</p><h2 id="help-title">Follow the red thread.</h2></div><button type="button" class="x" data-close>Close</button></div>'+
- '<ol class="hp-quick"><li><b>Choose your class.</b> <em>Year 9</em> or <em>GCSE</em>, in the header. It changes what you see.</li><li><b>Pick a way in.</b> Each tile on the title page opens one part; the tabs along the top do the same.</li><li><b>Make it comfortable.</b> <em>Settings</em> has quick set-ups, text size, a colour overlay, spacing and contrast.</li></ol>'+
+ '<ol class="hp-quick"><li><b>Choose your year and how much to show.</b> <em>Year 9</em> or <em>GCSE</em>, then <em>Story</em>, <em>Study</em> or <em>Stretch</em>, in the bar at the top. They change what you see.</li><li><b>Pick a way in.</b> Each tile on the title page opens one part; the tabs along the top do the same.</li><li><b>Make it comfortable.</b> <em>Settings</em> has quick set-ups, text size, a colour overlay, spacing and contrast.</li></ol>'+
  '<label class="hp-search" for="hp-q"><span class="sr-only">Search this guide</span><input type="search" id="hp-q" placeholder="Search this guide: quotations, games, overlay…" autocomplete="off"></label><p class="hp-none" hidden>Nothing matches. Try a shorter word.</p>'+
  groups.map(([g,items],i)=>'<details class="hp-g"'+(i===0?" open":"")+'><summary>'+esc(g)+' <span class="mono">'+items.length+'</span></summary><ol>'+items.map(h=>'<li><b>'+h[0]+'</b> '+h[1]+'</li>').join("")+'</ol></details>').join("")+
  '<details class="hp-g"><summary>Keyboard shortcuts</summary><dl class="hp-keys">'+K.map(([k,v])=>'<div><dt>'+k.split(" ").map(x=>'<kbd>'+x+'</kbd>').join(" ")+'</dt><dd>'+v+'</dd></div>').join("")+'</dl><p class="hp-note">Click the crown, top left, to return to the title page.</p></details>'+
@@ -10224,7 +10234,7 @@ const HT5=[["Start here",["Read the whole play","Move through the play","Choose 
  ["Finding your way, and fun",["Find anything","Make it comfortable","Props","Ask the weïrd sisters","Which character art thou?","Hunt for secrets"]]];
 function howtoHTML(){const used=new Set(),strip=s=>s.replace(/\.$/,"").trim();const groups=HT5.map(([g,names])=>[g,names.map(n=>HOWTO.find(h=>strip(h[0])===n)).filter(h=>h&&!used.has(h)&&used.add(h))]);
  const rest=HOWTO.filter(h=>!used.has(h));if(rest.length)groups.push(["And more",rest]);
- return '<div class="ht5-quick"><div><span class="ht5-n">1</span><p><b>Choose your class.</b> Year 9 or GCSE, in the header. It changes what you see.</p></div><div><span class="ht5-n">2</span><p><b>Open a moment or a scene.</b> Tap a dot on the red thread for one of 24 key moments, or read the whole play, scene by scene.</p></div><div><span class="ht5-n">3</span><p><b>Pick a depth.</b> Story, Study or Stretch, as much as you need.</p></div></div>'+
+ return '<div class="ht5-quick"><div><span class="ht5-n">1</span><p><b>Choose your year and how much to show.</b> Year 9 or GCSE, then Story, Study or Stretch, in the bar at the top. They change what you see.</p></div><div><span class="ht5-n">2</span><p><b>Open a moment or a scene.</b> Tap a dot on the red thread for one of 24 key moments, or read the whole play, scene by scene.</p></div><div><span class="ht5-n">3</span><p><b>Pick a depth.</b> Story, Study or Stretch, as much as you need.</p></div></div>'+
  '<div class="ht5-tools"><label class="sr-only" for="ht5-s">Find a feature</label><input id="ht5-s" class="qb-search" type="search" placeholder="Find a feature, e.g. flashcards, save, timer" autocomplete="off"><button type="button" class="small-btn" data-ht5="open">Open all</button><button type="button" class="small-btn" data-ht5="close">Close all</button></div><p class="mono ht5-none" hidden>Nothing matches. Try one word.</p>'+
  groups.map(([g,items],i)=>'<details class="ht5-g"'+(i===0?" open":"")+'><summary><span class="ht5-gn">'+esc(g)+'</span><span class="mono">'+items.length+'</span></summary><ol class="howto">'+items.map(h=>'<li><b>'+h[0]+'</b> '+h[1]+'</li>').join("")+'</ol></details>').join("")}
 function htFilter(q){q=fold(q.trim());let any=false;document.querySelectorAll("#home-body .ht5-g").forEach(d=>{let n=0;d.querySelectorAll("li").forEach(li=>{const m=!q||fold(li.textContent).includes(q);li.hidden=!m;if(m)n++});d.hidden=!n;if(q&&n)d.open=true;if(n)any=true});const no=document.querySelector("#home-body .ht5-none");if(no)no.hidden=any}
@@ -11931,7 +11941,7 @@ function mark9HTML(){const m=mark9();return m?'<span class="mono">Your ribbon is
    below 981px a compact copy (mini) sits under the title, so they show on a phone's first screen. */
 function qs9HTML(mini){const r=lsGet("lf-read"),c=r&&r!==PLAY[0].id&&SCI[r]!=null,b=(a,t,s,on)=>'<button type="button" class="btn s9-qsb'+(on?' red':'')+'" '+a+'><b>'+t+(on?'<i class="sr-only"> (suggested)</i>':'')+'</b><span>'+esc(s)+'</span></button>';
  const cont=c?b('data-s9qs="'+r+'"',"Continue reading","Back to "+r+" · "+PLAY[SCI[r]].t,true):"";
- return '<nav class="s9-qs'+(mini?' s9-qs-mini':' s9-qs-plate')+'" aria-label="Quick starts"><span class="mono">Start here</span>'+cont+b('data-s9qs="'+PLAY[0].id+'"',"Begin the play","The play text from 1.1, with glosses on the hard words",!c)+b('data-home="view:know"',"Revise for a test","Test yourself with the knowledge organiser")+b('data-s9soon',"I have a test soon","15 minutes: a Do Now, cover and recall, one next step")+'</nav>'}
+ return '<nav class="s9-qs'+(mini?' s9-qs-mini':' s9-qs-plate')+'" aria-label="Quick starts"><span class="mono">Start here</span>'+cont+b('data-s9qs="'+PLAY[0].id+'"',"Begin the play","The play text from 1.1, with glosses on the hard words",!c)+b('data-home="view:know"',"Revise for a test","Test yourself with the knowledge organiser")+b('data-s9soon',"I have a test soon","15 minutes: a Do Now, cover and recall, one next step")+(mini?"":b('data-s7go="last"',"Step by step","A calmer route: one job at a time"))+'</nav>'}
 function ribbon9(sway){const b=document.querySelector(".bar");if(!b)return;let r=b.querySelector(".s9-ribbon");
  if(!r){b.insertAdjacentHTML("beforeend",'<button type="button" class="s9-ribbon" aria-pressed="false"></button><span class="s9-kept" aria-hidden="true"></span>');r=b.querySelector(".s9-ribbon")}
  const m=mark9(),here=!!m&&m.h===location.hash&&S.view!=="home";
@@ -11966,7 +11976,7 @@ const _setView9=setView;
 let MENU9=false,MENU9T=false;
 function menu9(){const m=$("#s9-menu"),tabs=$(".bar .tabs");if(!m||!tabs||MENU9)return;MENU9=true;
  const gs=[[]];[...tabs.children].forEach(c=>{if(c.classList.contains("s9-sep"))gs.push([]);else if(c.matches(".tab[data-view]"))gs[gs.length-1].push(c)});
- const nm=["The play","Revise","Write","Teach"],it=t=>'<li'+(t.hidden?' hidden':'')+'><button type="button" data-s9nav="'+t.dataset.view+'"><b>'+esc(t.textContent.trim())+'</b><span>'+esc(t.title||"")+'</span></button></li>';
+ const nm=["Learn the play","Practise","The exam","Teach"],it=t=>'<li'+(t.hidden?' hidden':'')+'><button type="button" data-s9nav="'+t.dataset.view+'"><b>'+esc(t.textContent.trim())+'</b><span>'+esc(t.title||"")+'</span></button></li>';
  let h='<button type="button" class="s9-top" data-s9nav="home"><b>Title page</b></button>';
  gs.forEach((g,i)=>{if(g.length)h+='<div class="s9-mg"><button type="button" class="s9-mh" id="s9-mh-'+i+'" aria-expanded="false" aria-controls="s9-ml-'+i+'">'+(nm[i]||"More")+'</button><ul id="s9-ml-'+i+'" class="s9-ml" hidden aria-labelledby="s9-mh-'+i+'">'+g.map(it).join("")+'</ul></div>'});
  h+='<div class="s9-mg"><button type="button" class="s9-mh" id="s9-mh-t" aria-expanded="false" aria-controls="s9-ml-t">Tools</button><div class="s9-tl s9-ml" id="s9-ml-t" hidden role="group" aria-labelledby="s9-mh-t"><span class="seg" role="group" aria-label="Class"><button type="button" data-yr="9" aria-pressed="false">Year 9</button><button type="button" data-yr="10" aria-pressed="true">GCSE</button></span>'+
