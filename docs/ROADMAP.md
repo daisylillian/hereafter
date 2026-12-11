@@ -215,3 +215,9 @@ The Museum of Macbeth, the Trial of Macbeth, a rhythm lab and a sound score. (Ex
 ## Trial and feedback
 - ☐ Feed the Year 11 trial feedback sheets into this list. If pupils got lost, move Phase 5 (wayfinding) ahead of Phase 6 (teaching).
 - ☐ After each phase, a short observed test: find the witches' prediction; place a quotation in context; find evidence *against* "Macbeth becomes fearless"; improve a paragraph; return to yesterday's work.
+
+## Cross-site alignment (Daisy, 11 Dec 2026)
+From the four-site brainstorm (https://claude.ai/artifact/WsQeYqX8iwQQLCMJ2oEXxv): align what a pupil has to learn to use, keep and sharpen each site's look. Sets A to F, one PR per site per set.
+- ✓ Set A, names and wayfinding (live 11 Dec 2026): tabs and tools strip on one row on a laptop (`src/styles/35-proportions.css`); Step by step on the title page's Start here card (not the phone copy, which must fit the first screen); Menu groups Learn the play, Practise, The exam, Teach; How to use opens with "Choose your year and how much to show". Version 92.
+- ✓ Set E, AQA (live 11 Dec 2026): Before you finish in the exam room.
+- ☐ Set B: page shape and proportions. ☐ Set C: shared tools. ☐ Set D: Classroom and teachers. ☐ Set F: small faults and kit checks. ☐ More its own.
