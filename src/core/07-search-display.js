@@ -196,10 +196,12 @@ function applyOverlay(k,a){if(!OVC[k])k="off";a=Math.min(100,Math.max(10,+a||45)
  document.querySelectorAll("button[data-ov]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ov===k));const s=$("#ov-str");s.value=a;s.disabled=!on;$("#ov-out").textContent=a+"%";lsSet("lf-ov",k);lsSet("lf-ov-a",String(a))}
 function applySpacing(v){if(!["wide","wider"].includes(v))v="normal";const r=document.documentElement;if(v==="normal")delete r.dataset.spacing;else r.dataset.spacing=v;document.querySelectorAll("button[data-spacing]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.spacing===v));lsSet("lf-spacing",v)}
 function applyContrast(on){const r=document.documentElement;if(on)r.dataset.contrast="high";else delete r.dataset.contrast;$("#t-contrast").setAttribute("aria-pressed",!!on);lsSet("lf-contrast",on?"1":"0")}
+function applyBig(on){const r=document.documentElement;if(on)r.dataset.tap="large";else delete r.dataset.tap;const b=$("#t-big");if(b)b.setAttribute("aria-pressed",!!on);lsSet("lf-big",on?"1":"0")}
 document.addEventListener("click",ev=>{const t=ev.target;let b;
  if((b=t.closest("button[data-ov]"))){applyOverlay(b.dataset.ov,$("#ov-str").value);return}
  if((b=t.closest("button[data-spacing]"))){applySpacing(b.dataset.spacing);return}
- if(t.closest("#t-contrast"))applyContrast(document.documentElement.dataset.contrast!=="high")});
+ if(t.closest("#t-contrast"))applyContrast(document.documentElement.dataset.contrast!=="high");
+ if(t.closest("#t-big"))applyBig(document.documentElement.dataset.tap!=="large")});
 document.addEventListener("input",ev=>{if(ev.target.id==="ov-str")applyOverlay(document.documentElement.dataset.ov||"off",ev.target.value)});
 
 /* ================= CANDLELIGHT ================= */

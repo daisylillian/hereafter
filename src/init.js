@@ -13,6 +13,7 @@ applyCandle(lsGet("lf-candle")==="1");
 applyOverlay(lsGet("lf-ov")||"off",lsGet("lf-ov-a")||45);
 applySpacing(lsGet("lf-spacing")||"normal");
 applyContrast(lsGet("lf-contrast")==="1");
+applyBig(lsGet("lf-big")==="1");
 {const M=getMyX();if(M.length)lsSet("lf-myx",JSON.stringify(M));M.forEach(m=>{try{if(SCI[m[0]]!=null)makeExtract(m[0],m[1],m[2],false)}catch(e){}})}
 {const r=lsGet("lf-read");if(r&&SCI[r]!=null)R.si=SCI[r];const g=lsGet("lf-rgl");if(["tap","margin","off"].includes(g))R.gloss=g;R.colour=lsGet("lf-rcol")==="1"}
 applyYear(YR.get(),false);
