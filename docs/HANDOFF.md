@@ -228,3 +228,6 @@ The Settings panel (`fitDisp`, 07-search-display.js) opens rightwards when its b
 
 ## Through the year set (7 Dec 2026)
 Seasonal touches on all three sites, each in its own look (Commonplace: crayon lights on the red margin; Reckoning: gaslight bulbs on the red thread). Here: `src/features/year.js` above. Unobtrusive by design: nothing appears on arrival, the trim hangs below the masthead and waits to be tapped.
+
+## Cross-site set A (11 Dec 2026)
+Names and wayfinding aligned with the sister sites: tabs and tools strip on one row on a laptop (`src/styles/35-proportions.css`); Step by step on the title page's Start here card (not the phone copy, which must fit the first screen); Menu groups Learn the play, Practise, The exam, Teach; How to use opens with "Choose your year and how much to show". Version 92. Shared vocabulary from now on: **My notebook** (kept lines and notes), **Save or move my work** (the saving dialog), **How much to show** and **year** together as How to use's first step.
