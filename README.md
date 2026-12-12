@@ -102,3 +102,4 @@ Each published version is a commit. Add a row here whenever the live artifact is
 | 94 | 11 Dec 2026 | live 1797008242-356a | Small fixes (cross-site set F): a viewport tag in the page head, for when the page is hosted on the school website. |
 | 95 | 12 Dec 2026 | live 1797096162-143d | Comfort settings (cross-site set C, part 1): Bigger buttons in Settings (`lf-big`), so all four sites offer the same spacing, contrast and button choices. |
 | 96 | 12 Dec 2026 | live 1797103748-be7e | Lighting row like the sister sites: Auto, Fair day (“So foul and fair a day”) and Thick night (“Come, thick night”), replacing the Thick night button; the choice is kept (`lf-theme`). |
+| 97 | 12 Dec 2026 | live 1797108947-ebcc | The advent lights fit on phones: the side ornaments hide and the page sits a little lower so the bulbs clear the cover. |
