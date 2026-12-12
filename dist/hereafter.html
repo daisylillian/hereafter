@@ -1,4 +1,5 @@
 <title>Hereafter</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" media="print" id="hf-fonts">
@@ -4505,6 +4506,9 @@ html[data-present] .gr12-role p{font-size:1.2rem}
 }
 @media (min-width:1101px) and (max-width:1199px){.bar .tab{font-size:.95rem}.bar .tabs{column-gap:8px}}
 @media (min-width:1101px) and (max-width:1199px){.bar .tools{column-gap:6px}.bar .tools .seg-lab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+
+/* Bigger buttons (cross-site set C): larger tap targets, as on the sister sites. */
+:root[data-tap="large"] :is(button.tog,.seg button,.small-btn,.btn,.s9-qsb,[data-s7go]){min-height:44px}
 /* bigger labels and tap targets on phones; loads last, after the scene index. The all-width rules come first so the phone sizes below win at equal specificity. */
 .lrow .links button,#clear-trace,.linkish{min-height:24px}
 .rs6-b,.rs6-kind,.rs6-acc .mono,.step .sc-no small{font-size:.64rem}
@@ -4614,6 +4618,7 @@ html[data-present] .gr12-role p{font-size:1.2rem}
       <span class="disp-row"><span id="ov-lab">Colour overlay</span><span class="ov-sw" role="group" aria-labelledby="ov-lab"><button type="button" data-ov="off" aria-pressed="true" aria-label="Off overlay" title="Off" style="--sw:transparent"></button><button type="button" data-ov="cream" aria-pressed="false" aria-label="Cream overlay" title="Cream" style="--sw:#FFF1BF"></button><button type="button" data-ov="peach" aria-pressed="false" aria-label="Peach overlay" title="Peach" style="--sw:#FFD2AE"></button><button type="button" data-ov="rose" aria-pressed="false" aria-label="Rose overlay" title="Rose" style="--sw:#FFC3D0"></button><button type="button" data-ov="mint" aria-pressed="false" aria-label="Mint overlay" title="Mint" style="--sw:#C4EFD2"></button><button type="button" data-ov="blue" aria-pressed="false" aria-label="Blue overlay" title="Blue" style="--sw:#BCDDF7"></button><button type="button" data-ov="lavender" aria-pressed="false" aria-label="Lavender overlay" title="Lavender" style="--sw:#DCCAF5"></button><button type="button" data-ov="grey" aria-pressed="false" aria-label="Grey overlay" title="Grey" style="--sw:#CFCFCF"></button></span><label class="ov-str" for="ov-str"><span>Strength</span><input type="range" id="ov-str" min="10" max="100" step="5" value="45" disabled><output id="ov-out" for="ov-str">45%</output></label></span>
       <span class="disp-row"><span id="sp-lab">Line and letter spacing</span><span class="seg" role="group" aria-labelledby="sp-lab"><button type="button" data-spacing="normal" aria-pressed="true">Normal</button><button type="button" data-spacing="wide" aria-pressed="false">Wide</button><button type="button" data-spacing="wider" aria-pressed="false">Wider</button></span></span>
       <button type="button" class="tog" id="t-contrast" aria-pressed="false" title="Black and white, stronger colours, no paper texture">High contrast</button>
+      <button type="button" class="tog" id="t-big" aria-pressed="false" title="Larger tap targets">Bigger buttons</button>
       <button type="button" class="tog" id="t-clear" aria-pressed="false" title="Plainer font, larger text, no paper texture">Clear reading</button>
       <button type="button" class="tog" id="t-night" aria-pressed="false" title="Switch between light and dark">Thick night</button>
       <button type="button" class="tog" id="t-calm" aria-pressed="false" title="Turn off animations">Calmer motion</button>
@@ -6564,10 +6569,12 @@ function applyOverlay(k,a){if(!OVC[k])k="off";a=Math.min(100,Math.max(10,+a||45)
  document.querySelectorAll("button[data-ov]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ov===k));const s=$("#ov-str");s.value=a;s.disabled=!on;$("#ov-out").textContent=a+"%";lsSet("lf-ov",k);lsSet("lf-ov-a",String(a))}
 function applySpacing(v){if(!["wide","wider"].includes(v))v="normal";const r=document.documentElement;if(v==="normal")delete r.dataset.spacing;else r.dataset.spacing=v;document.querySelectorAll("button[data-spacing]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.spacing===v));lsSet("lf-spacing",v)}
 function applyContrast(on){const r=document.documentElement;if(on)r.dataset.contrast="high";else delete r.dataset.contrast;$("#t-contrast").setAttribute("aria-pressed",!!on);lsSet("lf-contrast",on?"1":"0")}
+function applyBig(on){const r=document.documentElement;if(on)r.dataset.tap="large";else delete r.dataset.tap;const b=$("#t-big");if(b)b.setAttribute("aria-pressed",!!on);lsSet("lf-big",on?"1":"0")}
 document.addEventListener("click",ev=>{const t=ev.target;let b;
  if((b=t.closest("button[data-ov]"))){applyOverlay(b.dataset.ov,$("#ov-str").value);return}
  if((b=t.closest("button[data-spacing]"))){applySpacing(b.dataset.spacing);return}
- if(t.closest("#t-contrast"))applyContrast(document.documentElement.dataset.contrast!=="high")});
+ if(t.closest("#t-contrast"))applyContrast(document.documentElement.dataset.contrast!=="high");
+ if(t.closest("#t-big"))applyBig(document.documentElement.dataset.tap!=="large")});
 document.addEventListener("input",ev=>{if(ev.target.id==="ov-str")applyOverlay(document.documentElement.dataset.ov||"off",ev.target.value)});
 
 /* ================= CANDLELIGHT ================= */
@@ -11769,7 +11776,7 @@ HOWTO.splice(0,HOWTO.length,
  ["Find more resources.","Videos, study guides, podcasts and full productions of the play. "+'<button type="button" class="linkish" data-sgo="view:resources">Open Resources →</button>'],
  ["Teach with it.","<em>Classroom</em> has a Do Now, exit tickets, discussion starters, a timer and <em>Run a lesson</em>. Set how far the class has read and nothing later appears; <em>Present</em> enlarges a scene for the board."],
  ["Find anything.","<em>Search</em> (or <kbd>/</kbd>) finds any scene, person, quotation, term or line. Press <kbd>Enter</kbd> to open the top result."],
- ["Make it comfortable.","<em>Settings</em> holds quick set-ups, your class, Read at, and the display choices: text size, a colour overlay and its strength, line and letter spacing, high contrast, a plainer font, dark mode (<em>Thick night</em>), calmer motion and a reading ruler. Your choices are remembered on this device."],
+ ["Make it comfortable.","<em>Settings</em> holds quick set-ups, your class, Read at, and the display choices: text size, a colour overlay and its strength, line and letter spacing, high contrast, bigger buttons, a plainer font, dark mode (<em>Thick night</em>), calmer motion and a reading ruler. Your choices are remembered on this device."],
  ["Look for hidden things.","The title page has the sisters’ prophecies, the day’s line, <em>Which character art thou?</em> and the Porter’s riddles. Every scene picture hides a prop to collect."]);
 HT5.splice(0,HT5.length,
  ["Start here",["Read the play","Choose your depth","Go step by step","Find anything","Make it comfortable"]],
@@ -13878,7 +13885,7 @@ const SW_EXACT={
  "lf3-layon-best":["scores","lo"],"lf8-gw-best":["scores","lo"],"lf4-cxbest":["scores","objmax"],
  "lf-eggs":["secrets","set"],"lf9-yr":["secrets","set"],"lf-props":["secrets","set"],"lf3-fam":["secrets","set"],"lf-witch":["secrets","flag"],"lf5-cq":["secrets","text"],
  "lf9-soon":["notes","text"],"lf9-reach":["ticks","hi"],"lf3-clf":["class","text"],"lf3-clim":["class","text"],"lf3-dnt":["class","text"],"lf3-names":["class","text"]};
-const SW_SETTINGS=new Set(["lf-size","lf-calm","lf-candle","lf-ov","lf-ov-a","lf-spacing","lf-contrast","lf-clear","lf-ruler","lf-witch-on","lf-depth","lf-year","lf-rgl","lf-rcol","lf-kfocus","lf-last","lf-read","lf5-hs","lf6-rs","lf6-lv","lf9-ko","lf9-ribbon","lf9-first","lf9-cn","lf4-cxsub","lf4-cxmode","lf4-cxcur","lf4-cxgame","lf8-tool","lf7-on","lf7-last","lf7-aim","lf7-tier","lf7-help","lf7-x","lf7-focus","lf7-round","lf7-plan"]);
+const SW_SETTINGS=new Set(["lf-size","lf-calm","lf-candle","lf-ov","lf-ov-a","lf-spacing","lf-contrast","lf-big","lf-clear","lf-ruler","lf-witch-on","lf-depth","lf-year","lf-rgl","lf-rcol","lf-kfocus","lf-last","lf-read","lf5-hs","lf6-rs","lf6-lv","lf9-ko","lf9-ribbon","lf9-first","lf9-cn","lf4-cxsub","lf4-cxmode","lf4-cxcur","lf4-cxgame","lf8-tool","lf7-on","lf7-last","lf7-aim","lf7-tier","lf7-help","lf7-x","lf7-focus","lf7-round","lf7-plan"]);
 const SW_PAT=[
  [/^lf-x-.*-ck\d+$/,"ticks","flag"],[/^lf-aock-/,"ticks","flag"],[/^lf8-pb-/,"ticks","flag"],
  [/^lf-x-/,"notes","text"],[/^lf-plan-/,"notes","text"],[/^lf-dec-/,"notes","text"],[/^lf4-cxw-/,"notes","text"],[/^lf7-n-/,"notes","text"],[/^lf8-fixta-/,"notes","text"],
@@ -13887,7 +13894,7 @@ const SW_PAT=[
  [/^lf3-lv-/,"settings","text"],
  [/^lf-[0-9a-z_]+-(m|i|f|a|l|solo)$/,"notes","text"]];   /* explosion lens notes: lf-<quotation id>-<lens>; keep last */
 /* values the page writes for itself at start-up: on this device they count as "not set", so a file's choice wins */
-const SW_DEFAULTS={"lf-size":"m","lf-calm":"0","lf-candle":"0","lf-ov":"off","lf-ov-a":"45","lf-spacing":"normal","lf-contrast":"0","lf-ruler":"0","lf-depth":"1","lf-year":"10","lf-clear":"0","lf-rcol":"0","lf-witch-on":"0"};
+const SW_DEFAULTS={"lf-size":"m","lf-calm":"0","lf-candle":"0","lf-ov":"off","lf-ov-a":"45","lf-spacing":"normal","lf-contrast":"0","lf-big":"0","lf-ruler":"0","lf-depth":"1","lf-year":"10","lf-clear":"0","lf-rcol":"0","lf-witch-on":"0"};
 /* the JSON each key needs, as its reader in src/ uses it: [container, test for one entry]. Container: a = array, o = object, x = the whole value, s = the raw string (not JSON).
    Looked up by key, then by kind. A file value of the wrong shape is left out (it would stop the page loading). "" (a cleared box) is always fine. */
 const swIsO=v=>!!v&&typeof v==="object"&&!Array.isArray(v),swS=x=>typeof x==="string",swN=x=>typeof x==="number"&&isFinite(x),swB=x=>typeof x==="boolean",swHas=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -14042,7 +14049,7 @@ function swReload(m,n,o){try{localStorage.setItem("lf-sw-return",JSON.stringify(
 
 /* ---------- the dialogue ---------- */
 const SW_LENS={m:"Meaning",i:"Imagery",f:"Feeling",a:"Writer’s aims",l:"Link",solo:"On your own"};
-const SW_NAMES={"lf-size":"Text size","lf-calm":"Calmer motion","lf-candle":"Candlelight","lf-ov":"Colour overlay","lf-ov-a":"Overlay strength","lf-spacing":"Line and letter spacing","lf-contrast":"High contrast","lf-clear":"Clear reading","lf-ruler":"Reading ruler","lf-witch-on":"Witching hour","lf-depth":"Read at","lf-year":"Class (Year 9 or GCSE)","lf-rgl":"Play: how glosses show","lf-rcol":"Play: speaker colours","lf-kfocus":"Organiser: test focus","lf-last":"Last timeline moment","lf-read":"Last scene read","lf9-ribbon":"Your ribbon","lf9-ko":"Organiser: open sections","lf5-hs":"Title page: open sections","lf6-rs":"Resources: open shelves","lf6-lv":"Resources: level","lf4-cxsub":"Context: part","lf4-cxmode":"Context: one card or all","lf4-cxcur":"Context: card","lf4-cxgame":"Context: game","lf8-tool":"Workshop: tool","lf7-on":"Step by step: on or off","lf7-last":"Step by step: where you were","lf7-aim":"Step by step: your target grade","lf7-tier":"Step by step: Show","lf7-help":"Step by step: help","lf7-x":"Step by step: extract","lf7-focus":"Step by step: paragraph focus","lf7-round":"Step by step: round","lf7-plan":"Step by step: plan","lf5-cq":"Which character art thou?","lf3-names":"Classroom: class list","lf9-soon":"Test soon: your note for next time","lf9-first":"First reading (no spoilers)","lf9-cn":"Content notes before scenes","lf9-reach":"First reading: read up to","lf3-clf":"Classroom: filters","lf3-clim":"Classroom: read up to","lf3-dnt":"Classroom: Do Now type"};
+const SW_NAMES={"lf-size":"Text size","lf-calm":"Calmer motion","lf-candle":"Candlelight","lf-ov":"Colour overlay","lf-ov-a":"Overlay strength","lf-spacing":"Line and letter spacing","lf-contrast":"High contrast","lf-big":"Bigger buttons","lf-clear":"Clear reading","lf-ruler":"Reading ruler","lf-witch-on":"Witching hour","lf-depth":"Read at","lf-year":"Class (Year 9 or GCSE)","lf-rgl":"Play: how glosses show","lf-rcol":"Play: speaker colours","lf-kfocus":"Organiser: test focus","lf-last":"Last timeline moment","lf-read":"Last scene read","lf9-ribbon":"Your ribbon","lf9-ko":"Organiser: open sections","lf5-hs":"Title page: open sections","lf6-rs":"Resources: open shelves","lf6-lv":"Resources: level","lf4-cxsub":"Context: part","lf4-cxmode":"Context: one card or all","lf4-cxcur":"Context: card","lf4-cxgame":"Context: game","lf8-tool":"Workshop: tool","lf7-on":"Step by step: on or off","lf7-last":"Step by step: where you were","lf7-aim":"Step by step: your target grade","lf7-tier":"Step by step: Show","lf7-help":"Step by step: help","lf7-x":"Step by step: extract","lf7-focus":"Step by step: paragraph focus","lf7-round":"Step by step: round","lf7-plan":"Step by step: plan","lf5-cq":"Which character art thou?","lf3-names":"Classroom: class list","lf9-soon":"Test soon: your note for next time","lf9-first":"First reading (no spoilers)","lf9-cn":"Content notes before scenes","lf9-reach":"First reading: read up to","lf3-clf":"Classroom: filters","lf3-clim":"Classroom: read up to","lf3-dnt":"Classroom: Do Now type"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k){if(SW_NAMES[k])return SW_NAMES[k];let m;
  if((m=k.match(/^lf-x-(\d+)-/))){const x=EXTRACTS.find(e=>String(e.id)===m[1]);const f=/-essay$/.test(k)?"your essay":/-thesis$/.test(k)?"your argument":/-q\d+$/.test(k)?"quotation note":"lens note";return "Extract practice · "+(x?swShort(x.t,40):"extract "+m[1])+" · "+f}
@@ -14164,6 +14171,7 @@ applyCandle(lsGet("lf-candle")==="1");
 applyOverlay(lsGet("lf-ov")||"off",lsGet("lf-ov-a")||45);
 applySpacing(lsGet("lf-spacing")||"normal");
 applyContrast(lsGet("lf-contrast")==="1");
+applyBig(lsGet("lf-big")==="1");
 {const M=getMyX();if(M.length)lsSet("lf-myx",JSON.stringify(M));M.forEach(m=>{try{if(SCI[m[0]]!=null)makeExtract(m[0],m[1],m[2],false)}catch(e){}})}
 {const r=lsGet("lf-read");if(r&&SCI[r]!=null)R.si=SCI[r];const g=lsGet("lf-rgl");if(["tap","margin","off"].includes(g))R.gloss=g;R.colour=lsGet("lf-rcol")==="1"}
 applyYear(YR.get(),false);
