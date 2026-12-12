@@ -250,8 +250,12 @@ $("#t-recall").onclick=function(){S.recall=!S.recall;this.setAttribute("aria-pre
 $("#t-present").onclick=function(){const on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);if(on){document.documentElement.dataset.present="1"}else delete document.documentElement.dataset.present;if(S.view!=="steps")window.scrollTo({top:0})};
 $("#t-clear").onclick=function(){const on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);if(on)document.documentElement.dataset.read="clear";else delete document.documentElement.dataset.read;lsSet("lf-clear",on?"1":"0")};
 function isDark(){const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
-function syncNight(){$("#t-night").setAttribute("aria-pressed",isDark())}
-$("#t-night").onclick=function(){document.documentElement.dataset.theme=isDark()?"light":"dark";syncNight()};
+/* Lighting, as on the sister sites (Daisy, 12 Dec 2026): Auto, Fair day ("So foul and fair a day") and Thick night ("Come, thick night"); kept in lf-theme */
+const HOST_TH=document.documentElement.getAttribute("data-theme");
+function applyTheme(v){if(v!=="light"&&v!=="dark")v="auto";const r=document.documentElement;if(v==="auto"){if(HOST_TH)r.setAttribute("data-theme",HOST_TH);else r.removeAttribute("data-theme")}else r.dataset.theme=v;
+ document.querySelectorAll("button[data-theme-set]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.themeSet===v));lsSet("lf-theme",v)}
+function syncNight(){applyTheme(lsGet("lf-theme")||"auto")}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("button[data-theme-set]");if(b)applyTheme(b.dataset.themeSet)});
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncNight)}catch(e){}
 $("#t-help").onclick=renderHelp;
 
