@@ -61,3 +61,10 @@
 :root[data-calm] :root.yr-xmas .s9-endpaper::after{display:none}
 @media (prefers-reduced-motion:reduce){:root.yr-xmas .s9-endpaper::after{display:none}}
 @media print{:root.yr-xmas .s9-plate::before,:root.yr-xmas .s9-endpaper::after{display:none}}
+
+/* on a phone the string has less room (Daisy, 12 Dec 2026): the ornaments at the hooks step aside so the 24 bulbs have
+   space, and the page below clears the bulbs instead of meeting them */
+@media (max-width:640px){
+ .yr-orn{display:none}
+ :root:has(.yr .yr-b) #main{padding-top:14px}
+}

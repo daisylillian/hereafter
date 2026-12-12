@@ -4496,6 +4496,13 @@ html[data-present] .gr12-role p{font-size:1.2rem}
 :root[data-calm] :root.yr-xmas .s9-endpaper::after{display:none}
 @media (prefers-reduced-motion:reduce){:root.yr-xmas .s9-endpaper::after{display:none}}
 @media print{:root.yr-xmas .s9-plate::before,:root.yr-xmas .s9-endpaper::after{display:none}}
+
+/* on a phone the string has less room (Daisy, 12 Dec 2026): the ornaments at the hooks step aside so the 24 bulbs have
+   space, and the page below clears the bulbs instead of meeting them */
+@media (max-width:640px){
+ .yr-orn{display:none}
+ :root:has(.yr .yr-b) #main{padding-top:14px}
+}
 /* One row on a laptop (cross-site alignment, Dec 2026): from the Menu breakpoint up to 1399px the tabs and the tools
    strip each fit on one line, as on the sister sites. Smaller tab type and gaps, and Search drops its hint words. */
 @media (min-width:1101px) and (max-width:1399px){
