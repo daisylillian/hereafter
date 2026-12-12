@@ -101,3 +101,4 @@ Each published version is a commit. Add a row here whenever the live artifact is
 | 93 | 11 Dec 2026 | live 1796995599-48ba | AQA set (cross-site set E): the AO guide (GCSE) ends with Before you finish, six questions for the last minutes, including extract and whole play, AO4, and leaving 50 minutes for the novel. |
 | 94 | 11 Dec 2026 | live 1797008242-356a | Small fixes (cross-site set F): a viewport tag in the page head, for when the page is hosted on the school website. |
 | 95 | 12 Dec 2026 | live 1797096162-143d | Comfort settings (cross-site set C, part 1): Bigger buttons in Settings (`lf-big`), so all four sites offer the same spacing, contrast and button choices. |
+| 96 | 12 Dec 2026 | live 1797103748-be7e | Lighting row like the sister sites: Auto, Fair day (“So foul and fair a day”) and Thick night (“Come, thick night”), replacing the Thick night button; the choice is kept (`lf-theme`). |
