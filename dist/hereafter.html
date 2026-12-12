@@ -4513,6 +4513,15 @@ html[data-present] .gr12-role p{font-size:1.2rem}
  .yr-orn{display:none}
  :root:has(.yr .yr-b) #main{padding-top:14px}
 }
+/* on a phone the 24 bulbs sit close, so a steady step in timing reads as a wave running along the string. Scatter
+   the start of each bulb (--j, a shuffled place in the cycle, YR_J in year.js) so a few glow at a time, as on a wide screen. */
+@media (max-width:640px){.yr-b.lit i,.yr-b.lit i::after{animation-delay:calc(var(--j) * -.115s)}}
+/* the end pieces sat over the first and last bulbs on a phone (Daisy, 12 Dec 2026): the string runs between them instead */
+@media (max-width:640px){
+ .yr:has(.yr-b){left:36px;right:20px}
+ .yr .yr-holly{left:-34px}
+ .yr .yr-bow{right:-18px}
+}
 /* One row on a laptop (cross-site alignment, Dec 2026): from the Menu breakpoint up to 1399px the tabs and the tools
    strip each fit on one line, as on the sister sites. Smaller tab type and gaps, and Search drops its hint words. */
 @media (min-width:1101px) and (max-width:1399px){
@@ -13865,12 +13874,14 @@ const YR_LANTERN='<svg viewBox="0 0 30 44" aria-hidden="true" focusable="false">
 const YR_HEART='<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="yr-red" d="M20 36C9 27 3 21 3 13C3 7 7 3 12 3C16 3 19 6 20 9C21 6 24 3 28 3C33 3 37 7 37 13C37 21 31 27 20 36Z"/><g transform="rotate(-38 20 20)"><path class="yr-ink" d="M18.6 -4H21.4V8H18.6ZM14 8H26V10.5H14Z"/><path class="yr-ink" d="M19 10.5H21L20.6 36L20 40L19.4 36Z"/></g></svg>';
 const YR_QUILL='<svg viewBox="0 0 30 48" aria-hidden="true" focusable="false"><path class="yr-ink" d="M22 1C12 6 7 16 8 30C9 26 11 24 13 23C11 27 11 30 12 33C16 25 22 13 22 1Z"/><path class="yr-ink" d="M8 30L7 40L9 36" fill="none" stroke-width="1.4"/><circle class="yr-red" cx="7.6" cy="45" r="2.2"/></svg>';
 function yrHang(k,svg,label,left,cls){return '<button type="button" class="yr-hang '+(cls||"")+'" data-yrt="'+k+'" style="left:'+left+'%" aria-label="'+esc(label)+'"><i class="yr-str" aria-hidden="true"></i>'+svg+'</button>'}
+/* each bulb's place in the twinkle: scattered so neighbours never glow in step */
+const YR_J=[3,19,7,17,11,20,9,2,21,14,1,12,6,16,10,5,23,15,4,22,13,0,8,18];
 function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();document.documentElement.classList.toggle("yr-xmas",!!T&&["advent","christmas","hogmanay","newyear"].includes(T.k));if(!T)return;const bar=document.querySelector(".bar");if(!bar)return;
  const f=yrFound();let h="";
  if(T.k==="advent"||T.k==="christmas"||T.k==="hogmanay"){const lit=T.k==="advent"?T.door:24;let w="M0 2";for(let i=0;i<24;i++)w+="Q"+(i*100+50)+" 22 "+(i*100+100)+" 2";
   h='<svg class="yr-wire" viewBox="0 0 2400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+w+'" vector-effect="non-scaling-stroke"/></svg>';
   for(let i=1;i<=24;i++){const x=(3+(i-.5)*(94/24)).toFixed(2),on=i<=lit,cls="yr-b"+(on?" lit":"")+(f.has("a"+i)?" open":"");
-   h+=(T.k==="advent"&&i===lit)?'<button type="button" class="'+cls+' today" data-yrt="door" data-door="'+i+'" style="left:'+x+'%;--i:'+i+'" aria-label="An advent light, lit for '+i+' December. Open today’s door"><i></i></button>':'<span class="'+cls+'" style="left:'+x+'%;--i:'+i+'" aria-hidden="true"><i></i></span>'}
+   h+=(T.k==="advent"&&i===lit)?'<button type="button" class="'+cls+' today" data-yrt="door" data-door="'+i+'" style="left:'+x+'%;--i:'+i+';--j:'+YR_J[i-1]+'" aria-label="An advent light, lit for '+i+' December. Open today’s door"><i></i></button>':'<span class="'+cls+'" style="left:'+x+'%;--i:'+i+';--j:'+YR_J[i-1]+'" aria-hidden="true"><i></i></span>'}
   /* holly and ivy, the evergreens of an Elizabethan Christmas, at alternate hooks */
   for(const k of [3,6,9,12,15,18,21]){h+='<span class="yr-orn'+(k%6?' yr-ivy':'')+'" style="left:'+(3+k*(94/24)).toFixed(2)+'%" aria-hidden="true">'+(k%6?YR_IVY:YR_HOLLY)+'</span>'}
   h+='<span class="yr-bow" aria-hidden="true">'+YR_BOW+'</span>';

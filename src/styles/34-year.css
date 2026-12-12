@@ -68,3 +68,12 @@
  .yr-orn{display:none}
  :root:has(.yr .yr-b) #main{padding-top:14px}
 }
+/* on a phone the 24 bulbs sit close, so a steady step in timing reads as a wave running along the string. Scatter
+   the start of each bulb (--j, a shuffled place in the cycle, YR_J in year.js) so a few glow at a time, as on a wide screen. */
+@media (max-width:640px){.yr-b.lit i,.yr-b.lit i::after{animation-delay:calc(var(--j) * -.115s)}}
+/* the end pieces sat over the first and last bulbs on a phone (Daisy, 12 Dec 2026): the string runs between them instead */
+@media (max-width:640px){
+ .yr:has(.yr-b){left:36px;right:20px}
+ .yr .yr-holly{left:-34px}
+ .yr .yr-bow{right:-18px}
+}
