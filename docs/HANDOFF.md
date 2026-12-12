@@ -237,3 +237,6 @@ On phones (640px and under) the side ornaments hide and the page drops a little 
 
 ## Set C part 2: shared tools (12 Dec 2026)
 Quotation cards: Explode, Read it in the play, Open the moment, Keep, Copy (Keep before Copy, as on the sister sites). Games: each group shows its line under the label, and `GBLURB` now holds a line for every game, shown for the chosen game under the groups (`.gg-now`).
+
+## Set D: Classroom and teacher notes (12 Dec 2026)
+Classroom board names match the sister sites: A line (was Quotation on the board), Explode a line (was Quote explosion), Timer (was Task timer). New Hinge question board (`src/features/hinge.js`, after groupwork.js in the manifest): one `mcqF` question, big, keeping to We have read up to and the filters; answer covered until shown.

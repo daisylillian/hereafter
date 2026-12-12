@@ -98,7 +98,7 @@ function bzTick(){const B=GM.bz;if(!B.run)return;B.left--;if(B.left<=0){B.run=fa
 /* ================= CLASSROOM ================= */
 let GLIM=24;const LIM=()=>GLIM;
 const CL={mode:"donow",limit:24,dn:null,shown:false,ex:null,exShown:false,disc:null,quote:null,t:{set:300,left:300,run:false,h:null}};
-const CL_MODES=[["donow","Do Now"],["exit","Exit ticket"],["disc","Discussion starter"],["quote","Quotation on the board"],["cold","Cold read"],["timer","Task timer"]];
+const CL_MODES=[["donow","Do Now"],["exit","Exit ticket"],["disc","Discussion starter"],["quote","A line"],["cold","Cold read"],["timer","Task timer"]];
 function renderCL(){const m=$("#cl-main");if(!m)return;
  if(CL.mode==="donow"){if(!CL.dn)clDoNow();m.innerHTML=donowHTML();return}
  if(CL.mode==="disc"){m.innerHTML=discHTML();return}
@@ -107,10 +107,10 @@ function renderCL(){const m=$("#cl-main");if(!m)return;
  if(CL.mode==="explode"){m.innerHTML=xBoardHTML();return}
  if(CL.mode==="lesson"){m.innerHTML=lessonHTML();return}
  if(CL.mode==="picker"){m.innerHTML=pickerHTML();return}
- if(CL.mode==="quote"){const x=QB.find(q=>q.key===CL.quote),e=byId(x.e);m.innerHTML='<div class="qz-card board qboard"><p class="qz-kind">Quotation on the board'+(fOn()?' · '+filterLabel():"")+'</p>'+noteHTML(CL.quoteNote)+'<blockquote class="qb-big">‘'+verse(x.q.t)+'’</blockquote><p class="who3">'+esc(x.q.s)+' · '+e.sc+' · '+esc(e.title)+'</p><div class="q-actions">'+(EXPLODE[x.key]?'<button type="button" class="btn red" data-explode="'+x.key+'">Explode it together</button>':"")+'<button type="button" class="btn" data-cl-quote>Another quotation</button></div></div>';return}
+ if(CL.mode==="quote"){const x=QB.find(q=>q.key===CL.quote),e=byId(x.e);m.innerHTML='<div class="qz-card board qboard"><p class="qz-kind">A line'+(fOn()?' · '+filterLabel():"")+'</p>'+noteHTML(CL.quoteNote)+'<blockquote class="qb-big">‘'+verse(x.q.t)+'’</blockquote><p class="who3">'+esc(x.q.s)+' · '+e.sc+' · '+esc(e.title)+'</p><div class="q-actions">'+(EXPLODE[x.key]?'<button type="button" class="btn red" data-explode="'+x.key+'">Explode it together</button>':"")+'<button type="button" class="btn" data-cl-quote>Another quotation</button></div></div>';return}
  if(CL.mode==="cold"){m.innerHTML=coldHTML().replace('<div class="cold-body">',noteHTML(CL.coldNote)+'<div class="cold-body">');return}
  if(CL.mode==="timer"){const T=CL.t;
-  m.innerHTML='<div class="qz-card board ctimer"><p class="qz-kind">Task timer</p><p class="ct-face'+(T.left===0?" done":T.left<=30?" low":"")+'" id="ct-face">'+(T.left?fmtTime(T.left):"Time")+'</p><div class="game-picks">'+[1,2,3,5,10,15].map(n=>'<button type="button" class="pick" data-ct-set="'+n*60+'" aria-pressed="'+(T.set===n*60)+'">'+n+' min</button>').join("")+'</div><div class="q-actions"><button type="button" class="btn red" data-ct-go>'+(T.run?"Pause":"Start")+'</button><button type="button" class="btn" data-ct-reset>Reset</button></div></div>'}}
+  m.innerHTML='<div class="qz-card board ctimer"><p class="qz-kind">Timer</p><p class="ct-face'+(T.left===0?" done":T.left<=30?" low":"")+'" id="ct-face">'+(T.left?fmtTime(T.left):"Time")+'</p><div class="game-picks">'+[1,2,3,5,10,15].map(n=>'<button type="button" class="pick" data-ct-set="'+n*60+'" aria-pressed="'+(T.set===n*60)+'">'+n+' min</button>').join("")+'</div><div class="q-actions"><button type="button" class="btn red" data-ct-go>'+(T.run?"Pause":"Start")+'</button><button type="button" class="btn" data-ct-reset>Reset</button></div></div>'}}
 function ctTick(){const T=CL.t;if(!T.run)return;T.left=Math.max(0,T.left-1);const f=$("#ct-face");if(f){f.textContent=T.left?fmtTime(T.left):"Time";f.classList.toggle("low",T.left>0&&T.left<=30);f.classList.toggle("done",T.left===0)}if(!T.left){T.run=false;clearInterval(T.h);const b=document.querySelector("[data-ct-go]");if(b)b.textContent="Start"}}
 
 /* ================= MORE SECRETS ================= */
