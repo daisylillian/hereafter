@@ -279,3 +279,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vig.night .glyph .vg-ink{fill:#0b0907}}
 :root[data-theme="dark"] .vig.night .glyph .vg-ink{fill:#0b0907}
 
+/* Set C part 2 (12 Dec 2026): each group and the chosen game say what they train, as on the sister sites */
+.ggroup .gg-d{margin:4px 0 0;font-size:.92rem;font-style:italic;color:var(--ink-3);line-height:1.35}
+.gg-now{margin:14px 0 0;padding:8px 12px;border:1px solid var(--rule);font-size:1rem;line-height:1.4}
+.gg-now b{font-weight:600}

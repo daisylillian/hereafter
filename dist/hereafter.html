@@ -1922,6 +1922,10 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vig.night .glyph .vg-ink{fill:#0b0907}}
 :root[data-theme="dark"] .vig.night .glyph .vg-ink{fill:#0b0907}
 
+/* Set C part 2 (12 Dec 2026): each group and the chosen game say what they train, as on the sister sites */
+.ggroup .gg-d{margin:4px 0 0;font-size:.92rem;font-style:italic;color:var(--ink-3);line-height:1.35}
+.gg-now{margin:14px 0 0;padding:8px 12px;border:1px solid var(--rule);font-size:1rem;line-height:1.4}
+.gg-now b{font-weight:600}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4496,6 +4500,13 @@ html[data-present] .gr12-role p{font-size:1.2rem}
 :root[data-calm] :root.yr-xmas .s9-endpaper::after{display:none}
 @media (prefers-reduced-motion:reduce){:root.yr-xmas .s9-endpaper::after{display:none}}
 @media print{:root.yr-xmas .s9-plate::before,:root.yr-xmas .s9-endpaper::after{display:none}}
+
+/* on a phone the string has less room (Daisy, 12 Dec 2026): the ornaments at the hooks step aside so the 24 bulbs have
+   space, and the page below clears the bulbs instead of meeting them */
+@media (max-width:640px){
+ .yr-orn{display:none}
+ :root:has(.yr .yr-b) #main{padding-top:14px}
+}
 /* One row on a laptop (cross-site alignment, Dec 2026): from the Menu breakpoint up to 1399px the tabs and the tools
    strip each fit on one line, as on the sister sites. Smaller tab type and gaps, and Search drops its hint words. */
 @media (min-width:1101px) and (max-width:1399px){
@@ -5842,7 +5853,7 @@ function renderQBResults(){
  const fq=frOn()&&!fr9S().all.qb,list=fq?list0.filter(x=>frIdOk(x.e)):list0,fqHid=list0.length-list.length;
  $("#qb-count").innerHTML=esc("Showing "+list.length+" of "+(fq?QB.filter(x=>frIdOk(x.e)).length:QB.length)+" quotations"+(S.recall?" · Recall is on: tap the gaps":""))+(fqHid?'<br><span class="fr9-more">'+fqHid+' more quotation'+(fqHid===1?' is':'s are')+' from scenes you have not read yet. <button type="button" class="small-btn" data-fr9all="qb">Show them</button></span>':"");
  $("#qb-results").innerHTML=list.length?list.map(x=>{const e=byId(x.e);const exKey=EXPLODE[x.key]?x.key:null;
-  return '<article class="qcard">'+(x.flex?'<span class="star" title="Flexible: works for many questions">★</span>':"")+'<blockquote>'+quoteHTML(x.q,true)+'</blockquote><p class="who3">'+esc(x.q.s)+' · '+e.sc+' · '+esc(e.title)+'</p><div class="tags">'+e.themes.map(id=>'<span class="tag small">'+esc(TR.theme.find(t=>t.id===id).name)+'</span>').join("")+'</div><div class="acts">'+(exKey?'<button type="button" class="small-btn red" data-explode="'+exKey+'">Explode</button>':"")+'<button type="button" class="small-btn" data-qip="'+QB.indexOf(x)+'" title="Open the Play tab at this line">Read it in the play</button><button type="button" class="small-btn" data-openev="'+e.id+'" title="Open this moment on the timeline">Open the moment</button><button type="button" class="small-btn" data-copy="'+esc("‘"+x.q.t+"’ ("+x.q.s+", "+e.sc+")")+'">Copy</button>'+sv5(x.q.t,x.q.s,e.sc.split("–")[0],exKey||"")+'</div></article>'}).join(""):'<p class="empty">No quotations match. Try fewer filters, or a different word.</p>';
+  return '<article class="qcard">'+(x.flex?'<span class="star" title="Flexible: works for many questions">★</span>':"")+'<blockquote>'+quoteHTML(x.q,true)+'</blockquote><p class="who3">'+esc(x.q.s)+' · '+e.sc+' · '+esc(e.title)+'</p><div class="tags">'+e.themes.map(id=>'<span class="tag small">'+esc(TR.theme.find(t=>t.id===id).name)+'</span>').join("")+'</div><div class="acts">'+(exKey?'<button type="button" class="small-btn red" data-explode="'+exKey+'">Explode</button>':"")+'<button type="button" class="small-btn" data-qip="'+QB.indexOf(x)+'" title="Open the Play tab at this line">Read it in the play</button><button type="button" class="small-btn" data-openev="'+e.id+'" title="Open this moment on the timeline">Open the moment</button>'+sv5(x.q.t,x.q.s,e.sc.split("–")[0],exKey||"")+'<button type="button" class="small-btn" data-copy="'+esc("‘"+x.q.t+"’ ("+x.q.s+", "+e.sc+")")+'">Copy</button></div></article>'}).join(""):'<p class="empty">No quotations match. Try fewer filters, or a different word.</p>';
 }
 
 /* ================= QUIZ ================= */
@@ -9294,7 +9305,8 @@ function bqSeat(id){const B=G3.bq;if(B.picked!=null)return;clearInterval(B.h);co
 GAME_MODES.push(["equiv","The Equivocator"],["pairs","Double, double"],["diagnose","Diagnose the line"],["moreless","More or less?"],["layon","Lay on, Macduff"],["banquet","The banquet"]);
 const NEWG=new Set(["equiv","pairs","diagnose","moreless","layon","banquet"]);
 const GGROUPS=[["Recall","Fast retrieval of the story",["round","blitz","order","where","equiv"]],["Quotations","Who, where and what next",["whosaid","finish","speech","pairs","banquet"]],["Language","Words, methods, effects",["diagnose","oldwords","insult"]],["Big picture","Choices, versions, patterns",["be","spin","moreless"]],["Exam skills","Analysis under pressure",["layon"]]];
-const GBLURB={equiv:"Stake crowns on true or false",pairs:"A memory game of matching pairs",diagnose:"Tap the words that do the work",moreless:"Real counts from the text; bank or risk",layon:"A boss fight on exam skills",banquet:"Seat quotations at their theme"};
+/* each game says in one line what it trains (Set C part 2, 12 Dec 2026: as on the sister sites) */
+const GBLURB={round:"Ten mixed questions on the story so far",blitz:"As many right answers as you can in a minute",whosaid:"Read the line, name the speaker",finish:"The start of a line: finish it",where:"Place a line in its act and scene",oldwords:"Shakespeare’s words in plain English",order:"Put the events in the order they happen",speech:"Put a famous speech back together",be:"Make Macbeth’s choices and see where they lead",spin:"Spot what a character twists, and what is true",insult:"Build Shakespearean insults from the play’s words",equiv:"Stake crowns on true or false",pairs:"A memory game of matching pairs",diagnose:"Tap the words that do the work",moreless:"Real counts from the text; bank or risk",layon:"A boss fight on exam skills",banquet:"Seat quotations at their theme"};
 function trophies(){const L=GAME_MODES.map(([k,l])=>{let v=null;
   if(k==="round")v=lsGet("lf-best")&&lsGet("lf-best")+"/10";else if(k==="blitz")v=lsGet("lf-bz")&&lsGet("lf-bz")+" in a minute";
   else if(["whosaid","finish","where","oldwords"].includes(k))v=+lsGet("lf-wgbest-"+k)?"streak "+lsGet("lf-wgbest-"+k):null;
@@ -9309,7 +9321,7 @@ function trophies(){const L=GAME_MODES.map(([k,l])=>{let v=null;
  return '<details class="trophies"><summary>Your trophy shelf · '+L.length+' of '+GAME_MODES.length+' games</summary>'+(L.length?'<ul>'+L.join("")+'</ul>':'<p>Play anything and your best appears here. Streaks are kept separately for each game.</p>')+'</details>'}
 function gameHead(){if(QZ.mode==='donow'||QZ.mode==='bodies')QZ.mode='round';const name=k=>(GAME_MODES.find(g=>g[0]===k)||[k,k])[1];
  return '<div class="arc-top"><div><h2>Play the play.</h2><p>Every game draws on the text, and every answer links back to its scene. Streaks are counted separately for each game.</p></div></div>'+
- '<div class="ggroups">'+GGROUPS.map(([g,d,ks])=>'<div class="ggroup"><p class="mono" title="'+esc(d)+'">'+esc(g)+'</p><div class="game-picks" role="group" aria-label="'+esc(g)+' games">'+ks.filter(k=>GAME_MODES.some(m=>m[0]===k)).map(k=>'<button type="button" class="pick'+(NEWG.has(k)?" new":"")+'" data-qz-mode="'+k+'" aria-pressed="'+(QZ.mode===k)+'"'+(GBLURB[k]?' title="'+esc(GBLURB[k])+'"':"")+'>'+esc(name(k))+'</button>').join("")+'</div></div>').join("")+'</div>'+trophies()}
+ '<div class="ggroups">'+GGROUPS.map(([g,d,ks])=>'<div class="ggroup"><p class="mono">'+esc(g)+'</p><p class="gg-d">'+esc(d)+'</p><div class="game-picks" role="group" aria-label="'+esc(g)+' games">'+ks.filter(k=>GAME_MODES.some(m=>m[0]===k)).map(k=>'<button type="button" class="pick'+(NEWG.has(k)?" new":"")+'" data-qz-mode="'+k+'" aria-pressed="'+(QZ.mode===k)+'"'+(GBLURB[k]?' title="'+esc(GBLURB[k])+'"':"")+'>'+esc(name(k))+'</button>').join("")+'</div></div>').join("")+'</div>'+(GBLURB[QZ.mode]?'<p class="gg-now"><b>'+esc(name(QZ.mode))+'.</b> '+esc(GBLURB[QZ.mode])+'.</p>':"")+trophies()}
 function g3Re(){const y=window.scrollY;renderQZ();window.scrollTo({top:y})}
 document.addEventListener("click",ev=>{const t=ev.target;let el;
  if((el=t.closest("[data-g3lv]"))){ev.stopImmediatePropagation();const [id,v]=el.dataset.g3lv.split(":");lsSet("lf3-lv-"+id,v);if(id==="equiv")G3.eq=null;if(id==="pairs")G3.pr=null;if(id==="diagnose")G3.dg=null;if(id==="banquet"){if(G3.bq)clearInterval(G3.bq.h);G3.bq=null}g3Re();return}
