@@ -234,3 +234,6 @@ Names and wayfinding aligned with the sister sites: tabs and tools strip on one 
 
 ## Advent lights on phones (12 Dec 2026)
 On phones (640px and under) the side ornaments hide and the page drops a little lower when the advent lights hang, so the bulbs clear the cover (12 Dec 2026).
+
+## Set C part 2: shared tools (12 Dec 2026)
+Quotation cards: Explode, Read it in the play, Open the moment, Keep, Copy (Keep before Copy, as on the sister sites). Games: each group shows its line under the label, and `GBLURB` now holds a line for every game, shown for the chosen game under the groups (`.gg-now`).
