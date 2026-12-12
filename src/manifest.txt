@@ -121,6 +121,7 @@ src/features/wayin.js
 src/features/revise.js
 src/features/plantogether.js
 src/features/groupwork.js
+src/features/hinge.js
 src/features/year.js
 src/features/savedwork.js
 src/init.js
