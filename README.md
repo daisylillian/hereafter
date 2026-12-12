@@ -104,3 +104,4 @@ Each published version is a commit. Add a row here whenever the live artifact is
 | 96 | 12 Dec 2026 | live 1797103748-be7e | Lighting row like the sister sites: Auto, Fair day (“So foul and fair a day”) and Thick night (“Come, thick night”), replacing the Thick night button; the choice is kept (`lf-theme`). |
 | 97 | 12 Dec 2026 | live 1797108947-ebcc | The advent lights fit on phones: the side ornaments hide and the page sits a little lower so the bulbs clear the cover. |
 | 98 | 12 Dec 2026 | live 1797109890-9325 | Set C part 2: quotation cards end Keep, Copy as on the sister sites; every game and game group says what it trains. |
+| 99 | 12 Dec 2026 | live 1797110666-88a2 | Set D: board names match the sister sites (A line, Explode a line, Timer) and a new Hinge question board. |
