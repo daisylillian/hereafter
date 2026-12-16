@@ -4538,6 +4538,11 @@ html[data-present] .gr12-role p{font-size:1.2rem}
 
 /* Bigger buttons (cross-site set C): larger tap targets, as on the sister sites. */
 :root[data-tap="large"] :is(button.tog,.seg button,.small-btn,.btn,.s9-qsb,[data-s7go]){min-height:44px}
+
+/* every control at least 24px each way on a phone (WCAG 2.2 target size; npm run check:a11y) */
+summary{min-height:24px}
+.aochip,.s7ao{min-height:24px;display:inline-flex;align-items:center}
+.rs6-yt{display:inline-block;line-height:24px;border-bottom:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 /* bigger labels and tap targets on phones; loads last, after the scene index. The all-width rules come first so the phone sizes below win at equal specificity. */
 .lrow .links button,#clear-trace,.linkish{min-height:24px}
 .rs6-b,.rs6-kind,.rs6-acc .mono,.step .sc-no small{font-size:.64rem}
