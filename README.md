@@ -106,3 +106,4 @@ Each published version is a commit. Add a row here whenever the live artifact is
 | 98 | 12 Dec 2026 | live 1797109890-9325 | Set C part 2: quotation cards end Keep, Copy as on the sister sites; every game and game group says what it trains. |
 | 99 | 12 Dec 2026 | live 1797110666-88a2 | Set D: board names match the sister sites (A line, Explode a line, Timer) and a new Hinge question board. |
 | 100 | 12 Dec 2026 | live 1797111713-e498 | Advent lights on phones: a few glow at a time (no wave), and the end pieces and the page no longer overlap the bulbs. |
+| 101 | 16 Dec 2026 | live 1797423305-9b38 | Phones: today's advent light has a bigger tap area (the bulb does not move). |
