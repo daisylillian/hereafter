@@ -4522,6 +4522,9 @@ html[data-present] .gr12-role p{font-size:1.2rem}
  .yr .yr-holly{left:-34px}
  .yr .yr-bow{right:-18px}
 }
+/* today's light: a tap area of 32px around the small bulb (the bulb itself does not move) */
+.yr-b.today{width:32px;height:34px;margin-left:-16px;z-index:2}
+.yr-b.today::after{left:6px}
 /* One row on a laptop (cross-site alignment, Dec 2026): from the Menu breakpoint up to 1399px the tabs and the tools
    strip each fit on one line, as on the sister sites. Smaller tab type and gaps, and Search drops its hint words. */
 @media (min-width:1101px) and (max-width:1399px){
