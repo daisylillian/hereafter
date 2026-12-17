@@ -7,5 +7,46 @@
   "prefix": "lf",
   "live": "https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti",
   "test": "https://claude.ai/artifact/6o7c2xJxLR76MtPdsrqn7R",
-  "source": "PLAY, the embedded Arden text"
+  "source": "PLAY, the embedded Arden text",
+  "a11y": {
+    "routes": [
+      "timeline",
+      "read",
+      "people",
+      "arcs",
+      "prophecies",
+      "trace",
+      "quotes",
+      "quiz",
+      "plan",
+      "extract",
+      "classroom",
+      "know",
+      "context",
+      "aos",
+      "resources",
+      "workshop",
+      "steps",
+      "steps-story",
+      "steps-quotes",
+      "steps-extract",
+      "steps-write",
+      "steps-exam",
+      "context-explore"
+    ],
+    "small": [
+      {
+        "sel": ".s9-ribbon",
+        "why": "the ribbon bookmark hanging from the page edge: drawn thin on purpose, and the place is also kept by Your trail"
+      },
+      {
+        "sel": ".tp-stop",
+        "why": "the full stop on the title page is a secret: small on purpose"
+      },
+      {
+        "sel": ".gw",
+        "why": "glossed words in the play text: each is a word of a line of verse, sized by that line"
+      }
+    ]
+  }
 }

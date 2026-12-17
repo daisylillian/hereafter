@@ -243,3 +243,7 @@ Classroom board names match the sister sites: A line (was Quotation on the board
 
 ## Tap areas (16 Dec 2026)
 Today's advent light has a 32px tap area on phones (the bulb does not move).
+
+## Phone and motion check (16 Dec 2026)
+- `tools/check-a11y.mjs` (kit 1.1.0, `npm run check:a11y`, its own CI job) walks the page at 390px from the title page and the routes in `site.json` `a11y.routes`, opens every fold, and fails on a control with no name, a control under 24 × 24px that is not inline in text, a console error, or anything still animating with reduced motion on. Deliberate exceptions live in `site.json` `a11y.small`, each with its reason.
+- Fixes it asked for: every `summary` at least 24px tall, AO chips (`.aochip`) and Step by step AO tags (`.s7ao`) 24px tall, the Resources Watch link (`.rs6-yt`) on a 24px line (in `src/styles/35-proportions.css`).
