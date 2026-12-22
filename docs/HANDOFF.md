@@ -247,3 +247,7 @@ Today's advent light has a 32px tap area on phones (the bulb does not move).
 ## Phone and motion check (16 Dec 2026)
 - `tools/check-a11y.mjs` (kit 1.1.0, `npm run check:a11y`, its own CI job) walks the page at 390px from the title page and the routes in `site.json` `a11y.routes`, opens every fold, and fails on a control with no name, a control under 24 × 24px that is not inline in text, a console error, or anything still animating with reduced motion on. Deliberate exceptions live in `site.json` `a11y.small`, each with its reason.
 - Fixes it asked for: every `summary` at least 24px tall, AO chips (`.aochip`) and Step by step AO tags (`.s7ao`) 24px tall, the Resources Watch link (`.rs6-yt`) on a 24px line (in `src/styles/35-proportions.css`).
+
+## Craft pass (22 Dec 2026)
+- **Night and day** (Arcs, last tab): the light in all 29 scenes as one long woodcut, a dagger where somebody is killed. Data `LIGHT` (`[scene, n|e|m|d|u, line, note]`) and `LIGHT_KILL` in `src/content/08-light.js`; drawing and page in `src/features/daylight.js` (`renderLight()`); styles in `src/styles/36-daylight.css`. `u` means the text does not say: do not guess the light for those scenes. The chosen scene is in `S.light` only, so nothing new is saved.
+- `check.mjs` checks every `LIGHT` line against `PLAY`; journey J22 clicks through it at both widths.

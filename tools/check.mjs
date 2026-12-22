@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -84,6 +84,7 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   for (const [sc, L] of Object.entries(T.WI12 || {})) L.forEach((d, n) => [d.wl, d.ol].forEach((l, i) => { items.push(["Who wants what " + sc + " #" + (n + 1) + "." + (i + 1), l[0], sc]); qw("Who wants what " + sc + " #" + (n + 1), sc, l[1]); }));
   for (const [sc, L] of Object.entries(T.UT12 || {})) L.forEach((d, n) => items.push(["Untangle " + sc + " #" + (n + 1), d.q.replace(/\{([^|}]+)\|[wvo]\}/g, "$1"), sc]));
   // Through the year (src/features/year.js): each day's quotation in its scene, and ‘quoted’ words in its note
+  for (const [sc, , q] of T.LIGHT || []) if (q) items.push(["Night and day " + sc, q, sc]);
   for (const [k, d] of Object.entries(T.YR12 || {})) { items.push(["Through the year " + k, d.q, d.sc]); qw("Through the year " + k, null, d.n); }
   // Draft, revise, compare (src/features/revise.js): any ‘quoted’ words in the example moves
   (T.RV12T || []).forEach(x => { for (const m of String(x[3]).matchAll(/‘([^’]+)’/g)) items.push(["Revision task " + x[0] + " (example)", m[1], null]); });
