@@ -255,7 +255,7 @@ Today's advent light has a 32px tap area on phones (the bulb does not move).
 ## Quality pass (22 Dec 2026)
 Improving what was there, no new tools.
 - **Always in reach** (`src/features/reach.js`, `src/styles/38-reach.css`). Where the tabs fold into the Menu (1100 px and narrower, or a very short window), a fixed strip `#reach` appears once the header has scrolled away: Menu with the page's name, Search, Top. Menu goes to the top and opens the real menu; closed with the button or Escape, it returns to the same place. Wider, the brand row scrolls away and the tabs and tools stay: `headPin()` measures the row and `--bar-pin` lifts `.bar`; `cx4BarH()` and `--barh` are now the height that stays in view (46 where the strip shows). Hereafter keeps its own `#totop` on wide screens. No storage.
-- **Your trail on a phone** is one line.
+- **Your trail on a phone** is one line: the last two places, with the rest behind “+N earlier”.
 - **Next step on every main page** (`src/features/pagenext.js`, `PNX`): two places to go, never one whose tab is put away. The Play keeps its own after each scene.
 - **Arcs line charts**: `chartGap()` shades between the two lines (red where the second is higher, hatched where the first is) and rings the crossings; each line is named at its start (`lab` in `CHARTS` moves a name), and each act has a woodcut sign (`CHART_ACT`). Styles in `src/styles/37-arcs.css`.
 - **Phones**: the scene buttons on Play and People sit seven to a row.

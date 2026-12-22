@@ -531,7 +531,7 @@ async function j9(page, calm) {
     const rss = [...document.querySelectorAll("#rd-text .rs")].filter(e => e.getBoundingClientRect().top <= r.bottom), last = rss[rss.length - 1];
     const vig = [...document.querySelectorAll(".view:not([hidden]) .vig-svg")][0];
     return { on: w.classList.contains("on"), vis: getComputedStyle(w).visibility, op: getComputedStyle(w).opacity, txt: p.textContent, w: p.querySelector(".w") ? p.querySelector(".w").textContent.replace(/^ · /, "") : "",
-      want: last ? last.firstChild.nodeValue.trim() : "", top: r.top, bottom: r.bottom, barBottom: bar.bottom, vigBottom: vig ? vig.getBoundingClientRect().bottom : null,
+      want: last ? last.firstChild.nodeValue.trim() : "", top: r.top, bottom: r.bottom, barBottom: bar.bottom, strip: document.getElementById("reach").getBoundingClientRect().bottom, vigBottom: vig ? vig.getBoundingClientRect().bottom : null,
       tVis: getComputedStyle(p.querySelector(".t")).display, hs: document.documentElement.scrollWidth > innerWidth, aria: w.getAttribute("aria-hidden"), z: getComputedStyle(w).zIndex };
   });
   ok(await page.evaluate(() => !!document.querySelector(".rd-page > .rd-where + #rd-text")), "the marker sits directly before the text, inside the leaf");
@@ -542,7 +542,7 @@ async function j9(page, calm) {
   ok(m.on && m.vis === "visible" && m.op === "1", "scrolled into the scene, the marker shows");
   ok(m.txt.includes("Act I · Scene 3"), "it names the act and scene: " + m.txt);
   ok(m.w !== "" && m.w === m.want, `it names the speaker the text has reached: ${m.w}`);
-  ok(narrow ? Math.abs(m.top) < 2 : Math.abs(m.top - m.barBottom) < 2, `it sits ${narrow ? "at the top of the screen" : "under the toolbar"} (${Math.round(m.top)}, toolbar ends ${Math.round(m.barBottom)})`);
+  ok(Math.abs(m.top - (narrow ? m.strip : m.barBottom)) < 2 && (!narrow || m.strip > 0), `it sits under the ${narrow ? "strip with Menu, Search and Top" : "toolbar"} (${Math.round(m.top)}, that ends ${Math.round(narrow ? m.strip : m.barBottom)})`);
   ok(m.vigBottom == null || m.vigBottom <= m.top + 1, "the illustration is not under it");
   ok(narrow ? m.tVis === "none" : m.tVis !== "none", narrow ? "the scene title is dropped on a phone" : "the scene title is shown");
   ok(!m.hs && Number(m.z) < 40, "no sideways scroll, and it stays below the toolbar (z-index " + m.z + ")");
@@ -1403,9 +1403,9 @@ async function j16(page, o) {
   // 10. a reload keeps it
   await page.reload(); await page.waitForSelector("#t-help", { state: "attached" }); await sync(); await sync();
   ok(JSON.stringify(await data()) === JSON.stringify(d9) && await page.evaluate(() => window.__x.TR11.i === 5), "after a reload: the same places and the same current one");
-  // 14. phones: the last three show, with +N earlier
+  // 14. phones: the last two show, with +N earlier
   if (narrow) {
-    ok(await page.evaluate(() => document.querySelectorAll("#tr11 .tr11-b:not(.tr11-more)").length) === 3 && await text(page, "#tr11 [data-tr11-more]") === "+3 earlier", "390px: three crumbs and +3 earlier");
+    ok(await page.evaluate(() => document.querySelectorAll("#tr11 .tr11-b:not(.tr11-more)").length) === 2 && await text(page, "#tr11 [data-tr11-more]") === "+4 earlier", "390px: two crumbs and +4 earlier");
     await page.click("#tr11 [data-tr11-more]");
     ok((await crumbs()).length === 6 && await page.evaluate(() => document.activeElement?.textContent === "Ambition"), "pressing it shows all six, focus in the trail");
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at 390px with the trail open");
@@ -1601,7 +1601,8 @@ async function j18(page) {
   await page.clock.runFor(6000);
   ok(!(await toast()).hidden, "6 s on, it is still there");
   await page.clock.runFor(3000);
-  ok((await toast()).hidden, "9 s on, with nothing holding it, the toast has closed by itself");
+  const held = await page.evaluate(() => { const t = document.getElementById("s7toast"); return t.hidden ? "" : ` (still up: hover ${t.matches(":hover")}, focus ${document.activeElement?.id || document.activeElement?.tagName}, text ${t.textContent.trim().slice(0, 60)})`; });
+  ok(!held, "9 s on, with nothing holding it, the toast has closed by itself" + held);
   // 7. Escape dismisses from the keyboard, and focus stays in the list
   await page.keyboard.press("Escape");   // closes the Settings panel if it is still open
   await page.evaluate(v => localStorage.setItem("lf-mine", v), JSON.stringify(MINE18)); await page.reload(); await page.waitForSelector("#t-help", { state: "attached" });

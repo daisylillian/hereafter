@@ -23,7 +23,7 @@
 @media (min-width:1101px) and (min-height:481px){.bar{top:calc(env(safe-area-inset-top,0px) - var(--bar-pin,0px))}}
 @media (max-width:1100px),(max-height:480px){.bar{position:relative;top:auto}}
 /* the trail on a phone: one line, the last place and this one */
-@media (max-width:640px){.tr11-h{display:none}.tr11,.tr11 ol{flex-wrap:nowrap}.tr11 li{flex:0 1 auto}.tr11 li:not(:nth-last-child(-n+2)):not(:first-child){display:none}.tr11 li:first-child:not(:nth-last-child(-n+2)){flex:none}.tr11-b{max-width:100%}.tr11-x{flex:none}}
+@media (max-width:640px){.tr11-h{display:none}.tr11,.tr11 ol:not(:has(li:nth-child(4))){flex-wrap:nowrap}.tr11 ol{flex:1 1 auto}.tr11 li{flex:0 1 auto}.tr11-b{max-width:100%}.tr11-more{flex:none;white-space:nowrap}.tr11-x{flex:none;align-self:flex-start}}
 /* ---------- Next step at the foot of the main pages (src/features/pagenext.js) ---------- */
 .pnx{margin:44px 0 0;padding:18px 0 0;border-top:3px double var(--ink)}
 .pnx[hidden]{display:none!important}
