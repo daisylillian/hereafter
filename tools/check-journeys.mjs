@@ -1730,6 +1730,14 @@ async function j21(page) {
   ok(await page.evaluate(() => !document.documentElement.dataset.clfs), "the button leaves it too");
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "no sideways scroll");
 }
+async function j22(page) {
+  await page.click('.arc-top button:has-text("Night and day")');
+  ok(await until(page, () => document.querySelectorAll("[data-light]").length === 29), "Arcs has Night and day, with all 29 scenes");
+  await page.click('[data-light="2.4"]');
+  ok(await page.getAttribute('[data-light="2.4"]', "aria-pressed") === "true" && /^2\.4/.test((await page.textContent(".lt-say .mono")).trim()), "choosing a scene shows its light and its line");
+  ok(await page.evaluate(() => document.activeElement?.dataset.light === "2.4"), "the keyboard stays on the scene chosen");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "no sideways scroll");
+}
 async function j20(page, o) {
   const w = page.viewportSize().width;
   const settingsToggle = async () => { await page.click("#t-display"); await page.click('[data-cn12="toggle"]'); await page.click("[data-rp9-close]"); };
@@ -1867,6 +1875,9 @@ await run("J20 Content notes, First reading (1280px)", { hash: "#read-4.1" }, p 
 
 await run("J21 Classroom board controls (1280px)", { hash: "#classroom" }, j21);
 await run("J21 Classroom board controls (390px)", { hash: "#classroom", viewport: { width: 390, height: 844 } }, j21);
+
+await run("J22 Night and day (1280px)", { hash: "#arcs" }, j22);
+await run("J22 Night and day (390px)", { hash: "#arcs", viewport: { width: 390, height: 844 } }, j22);
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));

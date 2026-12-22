@@ -67,6 +67,7 @@ src/styles/32-plantogether.css
 src/styles/33-groupwork.css
 src/styles/34-year.css
 src/styles/35-proportions.css
+src/styles/36-daylight.css
 src/styles/21-legible.css
 > </style>
 src/markup/02-header.html
@@ -90,6 +91,7 @@ src/core/08-dialogs-control.js
 src/content/05-play.js
 src/content/06-scene-steps.js
 src/content/07-content-notes.js
+src/content/08-light.js
 src/core/09-whole-play.js
 src/core/10-organiser.js
 src/core/11-arcs-mine-events.js
@@ -123,6 +125,7 @@ src/features/plantogether.js
 src/features/groupwork.js
 src/features/hinge.js
 src/features/year.js
+src/features/daylight.js
 src/features/savedwork.js
 src/init.js
 > </script>

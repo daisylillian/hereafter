@@ -168,9 +168,10 @@ function chartSVG(key){
  s+='</g><g clip-path="url(#rv)">'+marks(C.a,"m1","c")+marks(C.b,"m2","d")+'</g>';
  return s+'</svg>';
 }
-function arcSeg(){return '<div class="seg" role="group" aria-label="Choose a chart">'+[["cross","The Macbeths"],["crown","Crown &amp; conscience"],["bodies","The body count"],["voices","Who speaks"],["motifs","Motif map"]].map(([k,l])=>'<button type="button" data-chart="'+k+'" aria-pressed="'+(S.chart===k)+'">'+l+'</button>').join("")+'</div>'}
+function arcSeg(){return '<div class="seg" role="group" aria-label="Choose a chart">'+[["cross","The Macbeths"],["crown","Crown &amp; conscience"],["bodies","The body count"],["voices","Who speaks"],["motifs","Motif map"],["light","Night and day"]].map(([k,l])=>'<button type="button" data-chart="'+k+'" aria-pressed="'+(S.chart===k)+'">'+l+'</button>').join("")+'</div>'}
 function renderArcs(){
  if(frMore()&&!fr9S().show.arcs&&!renderArcs.busy){renderArcs.busy=1;try{renderArcs()}finally{renderArcs.busy=0}const b=$("#arcs-body");b.innerHTML=frCover(b.innerHTML,"The arcs follow each character to the end of the play.","arcs",frReadOn());return}
+ if(S.chart==="light"){renderLight();return}
  if(S.chart==="voices"||S.chart==="motifs"){renderArcs2();return}
  if(S.chart==="bodies"){$("#arcs-body").innerHTML='<div class="arc-top"><div><p class="lab">Violence across the play</p><h2>The body count</h2><p>Who dies, act by act, and whose hands are responsible.</p></div>'+arcSeg()+'</div><div style="margin-top:18px">'+bodiesHTML()+'</div>';return}
  const C=CHARTS[S.chart];
