@@ -1738,6 +1738,26 @@ async function j22(page) {
   ok(await page.evaluate(() => document.activeElement?.dataset.light === "2.4"), "the keyboard stays on the scene chosen");
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "no sideways scroll");
 }
+/* always in reach: the strip on a phone, the tabs on a laptop, and a Next step at the foot */
+async function j23(page) {
+  const w = page.viewportSize().width, down = () => page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
+  await down();
+  if (w > 1100) {
+    await page.waitForTimeout(200);
+    ok(await page.evaluate(() => { const r = document.querySelector(".bar .tabs").getBoundingClientRect(); return r.top >= 0 && r.bottom < 80; }), "the tabs stay in view");
+  } else {
+    ok(await until(page, () => !document.getElementById("reach").hidden), "scrolled down: Menu, Search and Top are in reach");
+    await page.click('[data-reach="menu"]');
+    ok(await until(page, () => scrollY === 0 && !document.getElementById("s9-menu").hidden), "Menu opens the real menu");
+    await page.keyboard.press("Escape");
+    ok(await until(page, () => Math.abs(scrollY - 1500) < 4), "closed without choosing: back to the same place");
+    await page.click('[data-reach="top"]');
+    ok(await until(page, () => scrollY === 0 && document.getElementById("reach").hidden), "Top goes to the top");
+  }
+  ok(await page.evaluate(() => document.querySelectorAll("#pnx .pnx-b").length) === 2, "the page ends with a Next step");
+  await page.click("#pnx .pnx-b");
+  ok(await until(page, () => location.hash.startsWith("#quiz") && scrollY === 0), "and it goes there");
+}
 async function j20(page, o) {
   const w = page.viewportSize().width;
   const settingsToggle = async () => { await page.click("#t-display"); await page.click('[data-cn12="toggle"]'); await page.click("[data-rp9-close]"); };
@@ -1878,6 +1898,9 @@ await run("J21 Classroom board controls (390px)", { hash: "#classroom", viewport
 
 await run("J22 Night and day (1280px)", { hash: "#arcs" }, j22);
 await run("J22 Night and day (390px)", { hash: "#arcs", viewport: { width: 390, height: 844 } }, j22);
+
+await run("J23 Always in reach (1280px)", { hash: "#quotes" }, j23);
+await run("J23 Always in reach (390px)", { hash: "#quotes", viewport: { width: 390, height: 844 } }, j23);
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));

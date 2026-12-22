@@ -251,3 +251,12 @@ Today's advent light has a 32px tap area on phones (the bulb does not move).
 ## Craft pass (22 Dec 2026)
 - **Night and day** (Arcs, last tab): the light in all 29 scenes as one long woodcut, a dagger where somebody is killed. Data `LIGHT` (`[scene, n|e|m|d|u, line, note]`) and `LIGHT_KILL` in `src/content/08-light.js`; drawing and page in `src/features/daylight.js` (`renderLight()`); styles in `src/styles/36-daylight.css`. `u` means the text does not say: do not guess the light for those scenes. The chosen scene is in `S.light` only, so nothing new is saved.
 - `check.mjs` checks every `LIGHT` line against `PLAY`; journey J22 clicks through it at both widths.
+
+## Quality pass (22 Dec 2026)
+Improving what was there, no new tools.
+- **Always in reach** (`src/features/reach.js`, `src/styles/38-reach.css`). Where the tabs fold into the Menu (1100 px and narrower, or a very short window), a fixed strip `#reach` appears once the header has scrolled away: Menu with the page's name, Search, Top. Menu goes to the top and opens the real menu; closed with the button or Escape, it returns to the same place. Wider, the brand row scrolls away and the tabs and tools stay: `headPin()` measures the row and `--bar-pin` lifts `.bar`; `cx4BarH()` and `--barh` are now the height that stays in view (46 where the strip shows). Hereafter keeps its own `#totop` on wide screens. No storage.
+- **Your trail on a phone** is one line.
+- **Next step on every main page** (`src/features/pagenext.js`, `PNX`): two places to go, never one whose tab is put away. The Play keeps its own after each scene.
+- **Arcs line charts**: `chartGap()` shades between the two lines (red where the second is higher, hatched where the first is) and rings the crossings; each line is named at its start (`lab` in `CHARTS` moves a name), and each act has a woodcut sign (`CHART_ACT`). Styles in `src/styles/37-arcs.css`.
+- **Phones**: the scene buttons on Play and People sit seven to a row.
+- Journey J23 covers the strip, the pinned tabs and the Next step.
