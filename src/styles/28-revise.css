@@ -1,5 +1,5 @@
 /* Draft, revise, compare: one paragraph, one revision task, then both side by side, under the Plan grid (src/features/revise.js) */
-.rv12{margin:24px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.rv12{margin:24px 0 0;padding:16px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .rv12 h3{margin:0 0 6px;font-family:var(--f-display);font-size:1.3rem;font-weight:600;color:var(--ink)}
 .rv12 h3:focus,.rv12 [tabindex="-1"]:focus{outline:none}
 .rv12-pil{color:var(--blood);margin-right:8px}

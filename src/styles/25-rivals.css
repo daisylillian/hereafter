@@ -1,5 +1,5 @@
 /* Rival readings: two readings side by side at 1.2, 1.5, 3.1 and 5.5 (src/features/rivals.js) */
-.rr12{margin:30px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.rr12{margin:30px 0 0;padding:16px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .rr12 h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .rr12 h4:focus{outline:none}
 .rr12-pil{color:var(--blood);margin-right:6px;font-family:var(--f-display);font-size:1.1rem;letter-spacing:0}

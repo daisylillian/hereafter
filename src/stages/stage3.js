@@ -533,9 +533,17 @@ function trophies(){const L=GAME_MODES.map(([k,l])=>{let v=null;
   const bs=+lsGet("lf3-"+k+"-bs");if(NEWG.has(k)&&bs)v=(v?v+" · ":"")+"streak "+bs;
   return v?'<li><b>'+esc(l)+'</b><span>'+esc(v)+'</span></li>':""}).filter(Boolean);
  return '<details class="trophies"><summary>Your trophy shelf · '+L.length+' of '+GAME_MODES.length+' games</summary>'+(L.length?'<ul>'+L.join("")+'</ul>':'<p>Play anything and your best appears here. Streaks are kept separately for each game.</p>')+'</details>'}
+/* a woodcut for every game: in the list, and larger over the game being played */
+const GGLYPH={round:"tally",blitz:"hourglass",order:"leaves",where:"book",equiv:"twoface",whosaid:"speaker",finish:"quill",speech:"strips",pairs:"cauldron",banquet:"ghostchair",diagnose:"flask",oldwords:"hornbook",insult:"goose",be:"dagger",spin:"flower",moreless:"scale",layon:"swords",fours:"fourgrid",guess:"hood"};
+/* on a phone the list folds away once a game is chosen, so the game is at the top */
+const ggPh=matchMedia("(max-width:640px)");let ggPicked=false;
+ggPh.addEventListener("change",()=>{const d=document.querySelector(".gg-fold");if(d)d.open=!ggPh.matches||!ggPicked});
+document.addEventListener("click",ev=>{if(!ev.target.closest||!ev.target.closest(".gg-b"))return;ggPicked=true;
+ if(ggPh.matches)setTimeout(()=>{const n=document.querySelector(".gg-now");if(!n)return;const d=document.querySelector(".gg-fold");if(d)d.open=false;window.scrollTo({top:Math.max(0,n.getBoundingClientRect().top+scrollY-70)});n.setAttribute("tabindex","-1");try{n.focus({preventScroll:true})}catch(e){}},0)});
 function gameHead(){if(QZ.mode==='donow'||QZ.mode==='bodies')QZ.mode='round';const name=k=>(GAME_MODES.find(g=>g[0]===k)||[k,k])[1];
- return '<div class="arc-top"><div><h2>Play the play.</h2><p>Every game draws on the text, and every answer links back to its scene. Streaks are counted separately for each game.</p></div></div>'+
- '<div class="ggroups">'+GGROUPS.map(([g,d,ks])=>'<div class="ggroup"><p class="mono">'+esc(g)+'</p><p class="gg-d">'+esc(d)+'</p><div class="game-picks" role="group" aria-label="'+esc(g)+' games">'+ks.filter(k=>GAME_MODES.some(m=>m[0]===k)).map(k=>'<button type="button" class="pick'+(NEWG.has(k)?" new":"")+'" data-qz-mode="'+k+'" aria-pressed="'+(QZ.mode===k)+'"'+(GBLURB[k]?' title="'+esc(GBLURB[k])+'"':"")+'>'+esc(name(k))+'</button>').join("")+'</div></div>').join("")+'</div>'+(GBLURB[QZ.mode]?'<p class="gg-now"><b>'+esc(name(QZ.mode))+'.</b> '+esc(GBLURB[QZ.mode])+'.</p>':"")+trophies()}
+ return '<div class="arc-top"><div><h2>Games to learn the play.</h2><p>Every game draws on the text, and every answer links back to its scene. Streaks are counted separately for each game.</p></div></div>'+
+ '<details class="gg-fold"'+(ggPh.matches&&ggPicked?'':' open')+'><summary>Choose another game</summary><div class="ggroups">'+GGROUPS.map(([g,d,ks])=>'<section class="ggroup" aria-label="'+esc(g)+' games"><h3>'+esc(g)+'</h3><p class="gg-d">'+esc(d)+'</p><ul>'+ks.filter(k=>GAME_MODES.some(m=>m[0]===k)).map(k=>'<li><button type="button" class="gg-b" data-qz-mode="'+k+'" aria-pressed="'+(QZ.mode===k)+'">'+G(GGLYPH[k])+'<span><b>'+esc(name(k))+'</b>'+(GBLURB[k]?'<span class="gg-w">'+esc(GBLURB[k])+'</span>':"")+'</span></button></li>').join("")+'</ul></section>').join("")+'</div></details>'+trophies()+
+ '<div class="gg-now">'+G(GGLYPH[QZ.mode])+'<div><h3>'+esc(name(QZ.mode))+'</h3>'+(GBLURB[QZ.mode]?'<p>'+esc(GBLURB[QZ.mode])+'.</p>':"")+'</div></div>'}
 function g3Re(){const y=window.scrollY;renderQZ();window.scrollTo({top:y})}
 document.addEventListener("click",ev=>{const t=ev.target;let el;
  if((el=t.closest("[data-g3lv]"))){ev.stopImmediatePropagation();const [id,v]=el.dataset.g3lv.split(":");lsSet("lf3-lv-"+id,v);if(id==="equiv")G3.eq=null;if(id==="pairs")G3.pr=null;if(id==="diagnose")G3.dg=null;if(id==="banquet"){if(G3.bq)clearInterval(G3.bq.h);G3.bq=null}g3Re();return}

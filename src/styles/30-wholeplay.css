@@ -1,10 +1,10 @@
 /* Extract and whole play (3.4), Closed-book precision (Organiser) and the Year 9 Way in (1.5, 1.7):
    src/features/wholeplay.js and src/features/wayin.js. Built on the scene work styles (.sk12-, 29-scenework.css). */
 .xw12-pool .xw12-m{flex:1 1 260px;min-width:0}
-.xw12-pool li.sk12-best{border-left:2px solid var(--blood);padding-left:10px}
+.xw12-pool li.sk12-best{border:1px solid var(--blood);padding:6px 10px}
 .cb12{margin-top:34px}
 .cb12-p{margin:0 0 4px;font-family:var(--f-display);font-size:1.08rem}
-.cb12-q{margin:0 0 6px;padding:8px 10px;border-left:3px solid var(--blood);background:var(--paper-2)}
+.cb12-q{margin:0 0 6px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper-2)}
 .cb12-t{display:block;font-size:.95rem;overflow-wrap:anywhere}
 .cb12-ways li.cb12-bad{border-left-style:dashed}
 .cb12-bad s{text-decoration-color:var(--blood);text-decoration-thickness:2px;color:var(--ink-2)}

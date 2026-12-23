@@ -65,7 +65,7 @@ mark.cx4-hit{background:color-mix(in srgb,var(--gilt) 35%,transparent);color:inh
 .cx4-ri.k2::after{background:var(--gilt);border-color:var(--gilt)}
 .cx4-ri.k3::after{background:var(--verdigris);border-color:var(--verdigris)}
 .cx4-ri:hover{background:var(--paper-2)}
-.cx4-ri[aria-current="true"]{background:var(--blood-wash);box-shadow:inset 3px 0 0 var(--blood)}
+.cx4-ri[aria-current="true"]{background:var(--blood-wash);box-shadow:inset 0 0 0 1px var(--blood)}
 .cx4-ri[aria-current="true"] .cx4-rt{color:var(--blood)}
 .cx4-shuf{margin-top:12px}
 .cx4-none{grid-column:1/-1;padding:28px 0;font-family:var(--f-display);font-size:1.2rem;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -95,7 +95,7 @@ mark.cx4-hit{background:color-mix(in srgb,var(--gilt) 35%,transparent);color:inh
 .cx4-ck input,.cx4-check input{accent-color:var(--verdigris);width:16px;height:16px;vertical-align:-2px}
 .cx4-note{font-size:.85rem;color:var(--ink-3);font-style:italic;margin-top:4px}
 .cx4-reveal{justify-self:start;align-self:flex-start;margin-top:4px}
-.cx4-yours{font-size:.98rem;line-height:1.35;padding:6px 10px;background:var(--paper-2);border-left:3px solid var(--woad)}
+.cx4-yours{font-size:.98rem;line-height:1.35;padding:6px 10px;background:var(--paper-2);border:1px solid var(--rule)}
 .cx4-yours b{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--woad);margin-right:6px;font-weight:500}
 .cx4-new{animation:turn .4s ease both}
 .cx4-dyk{position:relative;padding:12px 14px 12px 16px;background:color-mix(in srgb,var(--gilt) 12%,var(--paper));border:1px solid color-mix(in srgb,var(--gilt) 55%,transparent);border-radius:2px}
@@ -166,9 +166,9 @@ mark.cx4-hit{background:color-mix(in srgb,var(--gilt) 35%,transparent);color:inh
 .cx4-two{margin-top:22px}
 .cx4-pairs .linkish{font-size:.85rem;margin-left:4px}
 .cx4-frames{list-style:none;padding:0;display:grid;gap:4px}
-.cx4-frame{text-align:left;font-family:var(--f-display);font-style:italic;font-size:1.05rem;padding:4px 8px;border-left:3px solid var(--rule);width:100%}
+.cx4-frame{text-align:left;font-family:var(--f-display);font-style:italic;font-size:1.05rem;padding:6px 10px;border:1px solid var(--rule);width:100%}
 .cx4-frame:hover{border-color:var(--verdigris);background:var(--paper-2)}
-.cx4-check{margin-top:26px;padding:16px 18px;background:var(--paper-2);border-left:3px solid var(--verdigris)}
+.cx4-check{margin-top:26px;padding:16px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .cx4-check ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
 .cx4-check label{cursor:pointer}
 .cx4-fce{margin-top:28px;border-top:3px double var(--ink);padding-top:14px}

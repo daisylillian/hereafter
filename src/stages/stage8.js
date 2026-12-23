@@ -346,7 +346,7 @@ const W8BOX={build:"w8pb",models:"w8mod",fix:"w8fix",words:"w8voc"};
 
 /* ================= THE WORKSHOP VIEW ================= */
 function renderW8(){const b=$("#w8-body");if(!b)return;if(w8y9()&&W8Y9.includes(W8.tool))W8.tool="fix";const T=W8TOOLS.find(t=>t[0]===W8.tool);
- b.innerHTML='<div class="arc-top"><div><h2>Make the writing.</h2><p>'+(w8y9()?'Two tools for the step from knowing the play to writing about it: fix mistakes, and own the words.':'Four tools for the step from knowing the play to writing about it: build a paragraph, compare grades, fix mistakes, and own the words.')+'</p></div></div>'+
+ b.innerHTML='<div class="arc-top"><div><h2>Practise your writing.</h2><p>'+(w8y9()?'Two tools for the step from knowing the play to writing about it: fix mistakes, and own the words.':'Four tools for the step from knowing the play to writing about it: build a paragraph, compare grades, fix mistakes, and own the words.')+'</p></div></div>'+
  '<div class="w8tools" role="tablist" aria-label="Workshop tools">'+w8vis().map(t=>'<button type="button" role="tab" class="w8tool" data-w8tool="'+t[0]+'" aria-selected="'+(t[0]===W8.tool)+'">'+G(t[3])+'<b>'+t[1]+'</b><span>'+t[2]+'</span></button>').join("")+'</div>'+
  w8fr('<section class="w8main" aria-label="'+esc(T[1])+'"><h3 class="w8h">'+T[1]+'</h3><div data-w8box="'+W8BOX[W8.tool]+'">'+W8R[W8BOX[W8.tool]]()+'</div></section>')}
 /* First reading: the essays, models and word examples draw on the whole play, so the tool sits under a cover until the play is read */
@@ -463,7 +463,7 @@ document.addEventListener("input",ev=>{const t=ev.target;if(t.matches&&t.matches
 /* ================= WIRING ================= */
 GAME_MODES.push(["fours","Hidden fours"],["guess","Guess who?"]);
 NEWG.add("fours");NEWG.add("guess");
-GGROUPS.push(["Puzzles","Think in groups; ask good questions",["fours","guess"]]);
+GGROUPS.splice(3,0,["Puzzles","Think in groups; ask good questions",["fours","guess"]]);
 GBLURB.fours="Sixteen tiles, four hidden groups";GBLURB.guess="Ask yes-or-no questions to find the character";
 
 {const g=HT5.find(x=>x[0]==="Revision and exams");if(g)g[1].push("Use the workshop");const f=HT5.find(x=>/^Finding your way/.test(x[0]));if(f)f[1].push("Puzzle it out")}
