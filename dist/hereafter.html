@@ -1468,6 +1468,13 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 @media (min-width:1081px){.rd-side{top:calc(var(--barh,120px) + 16px);max-height:calc(100vh - var(--barh,120px) - 32px)}}
 .arc-top .seg{flex-wrap:wrap;max-width:100%}
 .rl.cue-hide::after{background:var(--paper-3);padding:0 4px}
+/* The quotation stays in sight while the five boxes scroll (src/features/pinquote.js) */
+.ex-pin{position:fixed;z-index:6;display:flex;align-items:center;gap:14px;min-height:46px;margin:0;padding:9px clamp(16px,3vw,30px);border:0;border-radius:0;text-align:left;cursor:pointer;background:var(--ink);color:var(--paper);border-bottom:3px double var(--paper)}
+.ex-pin[hidden]{display:none}
+.ex-pin span{flex:1;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:var(--f-display);font-size:1.12rem;line-height:1.25}
+.ex-pin svg{flex:none;width:18px;height:18px}
+.ex-pin:focus-visible{outline-offset:-4px}
+@media print{.ex-pin{display:none}}
 /* ===== STAGE 2 · teaching layers ===== */
 .aochip{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.08em;border:1.5px solid var(--ac,var(--ink-3));color:var(--ac,var(--ink-2));padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:2px;line-height:1.5;background:var(--paper)}
 .aochip:hover{background:var(--ac,var(--ink));color:var(--paper)}
@@ -14171,6 +14178,29 @@ function pnxDraw(){let n=$("#pnx");const L=(PNX[S.view]||[]).filter(o=>{const t=
  n.innerHTML=L.length?'<h2 id="pnx-h"><span aria-hidden="true">¶</span>Next step</h2><div class="pnx-row">'+L.map((o,i)=>'<button type="button" class="pnx-b" data-view-go="'+o[0]+'"><b>'+(i?"Or: ":"")+esc(o[1])+'</b><span>'+esc(o[2])+'</span></button>').join("")+'</div>':""}
 {const _pnxView=setView;setView=function(){const r=_pnxView.apply(this,arguments);pnxDraw();return r}}
 {const _pnxYear=applyYear;applyYear=function(){const r=_pnxYear.apply(this,arguments);pnxDraw();return r}}
+/* ================= THE QUOTATION STAYS IN SIGHT =================
+   In the Explode pop-up the five boxes run past the bottom of the screen, so by the third one the quotation has scrolled away.
+   Once it has, a slim copy sits along the top edge of the pop-up; tapping it goes back up. Nothing is stored. */
+{const d=$("#dlg-explode");
+ if(d){let pin=null,tick=0;
+  const words=()=>{const q=d.querySelector(".ex-q");return q&&(q.matches("blockquote")?q:q.querySelector("blockquote")||q)};
+  const place=()=>{tick=0;if(!pin||!pin.isConnected)return;const q=words();if(!q||!d.open){pin.hidden=true;return}
+   const R=d.getBoundingClientRect(),vv=window.visualViewport,edge=R.top+d.clientTop,top=Math.max(edge,vv?vv.offsetTop:0),show=q.getBoundingClientRect().bottom<top+30;
+   if(show){pin.style.top=top+"px";pin.style.left=R.left+d.clientLeft+"px";pin.style.width=d.clientWidth+"px"}
+   if(pin.hidden===show)pin.hidden=!show};
+  const soon=()=>{if(!tick){tick=1;requestAnimationFrame(place)}};
+  const fit=()=>{const q=words();if(!q||d.querySelector(".ex-pin"))return;
+   const t=q.innerText.replace(/\s*\n+\s*/g," / ").replace(/\s+/g," ").trim();if(!t)return;
+   pin=document.createElement("button");pin.type="button";pin.className="ex-pin";pin.hidden=true;pin.setAttribute("aria-label","Back up to the quotation: "+t);
+   pin.innerHTML='<span></span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 16V5M5 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+   pin.firstChild.textContent=t;
+   pin.addEventListener("click",e=>{e.stopPropagation();const still="calm" in document.documentElement.dataset||matchMedia("(prefers-reduced-motion:reduce)").matches;
+    d.scrollTo({top:0,behavior:still?"auto":"smooth"});const x=d.querySelector(".dlg-top button");if(x)x.focus({preventScroll:true})});
+   d.append(pin);soon()};
+  new MutationObserver(fit).observe(d,{childList:true});
+  d.addEventListener("scroll",soon,{passive:true});window.addEventListener("resize",soon);
+  if(window.visualViewport){visualViewport.addEventListener("resize",soon);visualViewport.addEventListener("scroll",soon)}
+  try{new ResizeObserver(soon).observe(d)}catch(e){}}}
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.

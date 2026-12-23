@@ -130,6 +130,7 @@ src/features/year.js
 src/features/daylight.js
 src/features/reach.js
 src/features/pagenext.js
+src/features/pinquote.js
 src/features/savedwork.js
 src/init.js
 > </script>
