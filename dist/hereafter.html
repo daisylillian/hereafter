@@ -527,6 +527,8 @@ button.term:hover,button.term[aria-expanded="true"]{color:var(--madder)}
 .qz-ask{font-family:var(--f-display);font-size:1.4rem;line-height:1.3;margin:14px 0 18px}
 .qz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .qz-opt{text-align:left;padding:13px 15px;border:1.5px solid var(--ink);border-radius:2px;font-size:1.05rem;background:var(--paper);display:flex;gap:12px;align-items:baseline}
+.qz-face{margin-left:auto;align-self:center;flex:none;width:44px;height:44px}.qz-face .glyph{display:block;width:100%;height:100%}
+.qz-opt:is(.right,.wrong) .qz-face{--ink:currentColor;--blood:currentColor}
 .qz-opt .ltr{font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3)}
 .qz-opt:not([disabled]):hover{background:var(--paper-2)}
 .qz-opt[disabled]{cursor:default;opacity:.55}
@@ -6119,7 +6121,10 @@ function renderQuiz(){
  if(QZ.mode==="insult"&&!GM.ins)newIns();
  renderQZ();
 }
-function optsHTML(q,picked,attr){return '<div class="qz-opts">'+q.opts.map((o,k)=>{let c="qz-opt";if(picked!=null){if(o===q.ans)c+=" right";else if(k===picked)c+=" wrong"}return '<button type="button" class="'+c+'" '+(picked!=null?'disabled':'data-'+attr+'="'+k+'"')+'><span class="ltr">'+"ABCD"[k]+'</span>'+esc(o)+'</button>'}).join("")+'</div>'}
+/* a question that asks who is speaking shows each one's woodcut beside the name */
+const FACEX={ladymacduff:"wren",donalbain:"smile",fleance:"fleeing",ross:"letter",porter:"door",lennox:"torch",doctor:"candle",captain:"helmet",angus:"robe"};
+const faceG=n=>{const k=Object.keys(SPNAME).find(k=>SPNAME[k]===n),g=k&&(PEOPLE[k]?PEOPLE[k].glyph:FACEX[k]);return g?'<span class="qz-face" aria-hidden="true">'+G(g)+'</span>':""};
+function optsHTML(q,picked,attr){return '<div class="qz-opts">'+q.opts.map((o,k)=>{let c="qz-opt";if(picked!=null){if(o===q.ans)c+=" right";else if(k===picked)c+=" wrong"}return '<button type="button" class="'+c+'" '+(picked!=null?'disabled':'data-'+attr+'="'+k+'"')+'><span class="ltr">'+"ABCD"[k]+'</span>'+esc(o)+(/^Who /.test(q.ask||"")?faceG(o):"")+'</button>'}).join("")+'</div>'}
 function renderQZ(){
  if(QZ.mode==="fours")return renderFours();if(QZ.mode==="guess")return renderGuess();
  const m=$("#qz-main");if(!m)return;

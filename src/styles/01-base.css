@@ -520,6 +520,8 @@ button.term:hover,button.term[aria-expanded="true"]{color:var(--madder)}
 .qz-ask{font-family:var(--f-display);font-size:1.4rem;line-height:1.3;margin:14px 0 18px}
 .qz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .qz-opt{text-align:left;padding:13px 15px;border:1.5px solid var(--ink);border-radius:2px;font-size:1.05rem;background:var(--paper);display:flex;gap:12px;align-items:baseline}
+.qz-face{margin-left:auto;align-self:center;flex:none;width:44px;height:44px}.qz-face .glyph{display:block;width:100%;height:100%}
+.qz-opt:is(.right,.wrong) .qz-face{--ink:currentColor;--blood:currentColor}
 .qz-opt .ltr{font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3)}
 .qz-opt:not([disabled]):hover{background:var(--paper-2)}
 .qz-opt[disabled]{cursor:default;opacity:.55}

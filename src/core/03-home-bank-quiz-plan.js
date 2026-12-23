@@ -122,7 +122,10 @@ function renderQuiz(){
  if(QZ.mode==="insult"&&!GM.ins)newIns();
  renderQZ();
 }
-function optsHTML(q,picked,attr){return '<div class="qz-opts">'+q.opts.map((o,k)=>{let c="qz-opt";if(picked!=null){if(o===q.ans)c+=" right";else if(k===picked)c+=" wrong"}return '<button type="button" class="'+c+'" '+(picked!=null?'disabled':'data-'+attr+'="'+k+'"')+'><span class="ltr">'+"ABCD"[k]+'</span>'+esc(o)+'</button>'}).join("")+'</div>'}
+/* a question that asks who is speaking shows each one's woodcut beside the name */
+const FACEX={ladymacduff:"wren",donalbain:"smile",fleance:"fleeing",ross:"letter",porter:"door",lennox:"torch",doctor:"candle",captain:"helmet",angus:"robe"};
+const faceG=n=>{const k=Object.keys(SPNAME).find(k=>SPNAME[k]===n),g=k&&(PEOPLE[k]?PEOPLE[k].glyph:FACEX[k]);return g?'<span class="qz-face" aria-hidden="true">'+G(g)+'</span>':""};
+function optsHTML(q,picked,attr){return '<div class="qz-opts">'+q.opts.map((o,k)=>{let c="qz-opt";if(picked!=null){if(o===q.ans)c+=" right";else if(k===picked)c+=" wrong"}return '<button type="button" class="'+c+'" '+(picked!=null?'disabled':'data-'+attr+'="'+k+'"')+'><span class="ltr">'+"ABCD"[k]+'</span>'+esc(o)+(/^Who /.test(q.ask||"")?faceG(o):"")+'</button>'}).join("")+'</div>'}
 function renderQZ(){
  if(QZ.mode==="fours")return renderFours();if(QZ.mode==="guess")return renderGuess();
  const m=$("#qz-main");if(!m)return;
