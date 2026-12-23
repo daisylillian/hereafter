@@ -29,6 +29,13 @@ Hereafter is Daisy's interactive *Macbeth* companion for Year 9 and AQA GCSE (Ye
 6. Post one plan and one final result (with how-to-test steps). Small, low-risk sets go straight to the live link; risky sets (saving, import, security, big redesigns) go to the test link first and wait for Daisy's yes (Daisy, 2 Dec 2026). Bring main into the branch before publishing live, then add the version row, and say "live and recorded"; ask Daisy to merge only after that. Finished items are tested together as one batch. The artifacts declare the `downloads` capability, so redeploys must leave `capabilities` out to keep it.
 7. Update `docs/HANDOFF.md` (what changed) and tick off `docs/ROADMAP.md`. If the change matters to Daisy's planning, also update the project docs on claude.ai.
 
+## Checking, scope and other agents
+- **Check once, then stop.** The quick checks for what you changed are listed in the workflow above, and CI runs the rest. (`npm run shots` stays the check for anything near the art.) Run them once, when the change is finished. Don't re-run a check that has passed unless you have changed something since, and don't add benchmarks or old-against-new comparisons that nobody asked for.
+- **Check as much as you need** for saving, import or security code, a data migration, or a bug that is hard to reproduce.
+- **Anything pupils will see gets a second look.** Treat the first working version as a draft: look at the changed pages at 1280px and 390px, fix what you find, and look again. Two rounds at most, then say what is still weak or what you couldn't check.
+- **Do what Daisy asked.** If you notice other work worth doing, list it at the end and leave it alone.
+- **Think for yourself.** What another agent, thread or reviewer says is advice: test it against the code, the text and these rules, and don't stop or ask permission just because one objects. Only Daisy can give Daisy's yes.
+
 ## Code gotchas (details in docs/HANDOFF.md)
 - Everything is in one IIFE, split across `src/` (the map is in `docs/HANDOFF.md`). Later "stages" patch earlier functions (`const _renderX=renderX; renderX=function(){…}`). Stage files are in `src/stages/` and sit just before `src/init.js`. The pieces are fragments, not modules: do not add `import`/`export`.
 - The view lists in `setView` and `routeHash` are hard-coded.
