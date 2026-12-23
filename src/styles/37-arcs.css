@@ -1,0 +1,21 @@
+/* ---------- the two-line charts on Arcs: shading between the lines, named lines, a sign over each act (22 Dec 2026) ---------- */
+.chart-box .gp-b,.legend .gp-b{fill:var(--blood);fill-opacity:.17}
+.chart-box .gp-a{fill:url(#gp-h)}
+.legend .gp-k{fill:var(--ink);fill-opacity:.22}
+.chart-box .gp-ln{stroke:var(--ink);stroke-width:1.1;stroke-opacity:.34}
+.gp-x{fill:none;stroke:var(--ink);stroke-width:1.6}
+.chart-box .l1{stroke-width:3}
+.chart-box .l2{stroke-width:3}
+.chart-box .nm1,.chart-box .nm2{font-family:var(--f-display)}
+.chart-box .nm1{fill:var(--ink)} .chart-box .nm2{fill:var(--blood)}
+.chart-box svg svg{min-width:0;display:inline;width:28px}
+/* on a phone the seven scenes of an act fit one row */
+@media (max-width:640px){
+ .rd-scs{display:grid;grid-template-columns:repeat(7,minmax(0,44px))}
+ .rd-sc{width:auto}
+ .pres-act{display:grid;grid-template-columns:1.5em repeat(7,minmax(0,40px));gap:3px}
+ .pres-act .ra{margin-right:0}
+ .pres-act .cell{width:auto}
+}
+@media (max-width:640px){.rd-actn{flex:none;width:2em}.rd-scs{flex:1 1 auto}}
+.chart-box .ann,.chart-box .nm1,.chart-box .nm2{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}

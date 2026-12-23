@@ -4541,7 +4541,7 @@ html[data-present] .gr12-role p{font-size:1.2rem}
 
 /* every control at least 24px each way on a phone (WCAG 2.2 target size; npm run check:a11y) */
 summary{min-height:24px}
-.aochip,.s7ao{min-height:24px;display:inline-flex;align-items:center}
+.aochip,.s7ao{min-height:25px;display:inline-flex;align-items:center}
 .rs6-yt{display:inline-block;line-height:24px;border-bottom:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 /* ================= Night and day (Arcs) =================
    The blocks keep their own ink and paper in both lightings (the light theme's --ink, --paper and --blood): night has to stay black. */
@@ -4618,6 +4618,69 @@ summary{min-height:24px}
 }
 @media (max-width:400px){.s9-spine{font-size:min(.82rem,calc((100vw - 120px) / 16.9))}}
 .bar .tools .depth-hint.hint-off{display:none}
+/* ---------- the two-line charts on Arcs: shading between the lines, named lines, a sign over each act (22 Dec 2026) ---------- */
+.chart-box .gp-b,.legend .gp-b{fill:var(--blood);fill-opacity:.17}
+.chart-box .gp-a{fill:url(#gp-h)}
+.legend .gp-k{fill:var(--ink);fill-opacity:.22}
+.chart-box .gp-ln{stroke:var(--ink);stroke-width:1.1;stroke-opacity:.34}
+.gp-x{fill:none;stroke:var(--ink);stroke-width:1.6}
+.chart-box .l1{stroke-width:3}
+.chart-box .l2{stroke-width:3}
+.chart-box .nm1,.chart-box .nm2{font-family:var(--f-display)}
+.chart-box .nm1{fill:var(--ink)} .chart-box .nm2{fill:var(--blood)}
+.chart-box svg svg{min-width:0;display:inline;width:28px}
+/* on a phone the seven scenes of an act fit one row */
+@media (max-width:640px){
+ .rd-scs{display:grid;grid-template-columns:repeat(7,minmax(0,44px))}
+ .rd-sc{width:auto}
+ .pres-act{display:grid;grid-template-columns:1.5em repeat(7,minmax(0,40px));gap:3px}
+ .pres-act .ra{margin-right:0}
+ .pres-act .cell{width:auto}
+}
+@media (max-width:640px){.rd-actn{flex:none;width:2em}.rd-scs{flex:1 1 auto}}
+.chart-box .ann,.chart-box .nm1,.chart-box .nm2{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+/* ---------- always in reach: the phone strip, the pinned tabs, Top (src/features/reach.js, 22 Dec 2026) ---------- */
+.reach[hidden]{display:none!important}
+.reach button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.reach svg{width:20px;height:20px;flex:none}
+@media (max-width:1100px),(max-height:480px){
+ .reach{position:fixed;left:0;right:0;top:0;z-index:45;display:flex;align-items:stretch;padding:env(safe-area-inset-top,0px) 6px 0;height:calc(46px + env(safe-area-inset-top,0px));background:var(--hide);color:#F5E9D2;border-bottom:3px double var(--gold);animation:rc-in .22s ease-out}
+ .rc-menu{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:9px;padding:0 10px;text-align:left}
+ .rc-m{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+ .rc-now{font-family:var(--f-display);font-style:italic;font-size:1rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .reach[data-nomenu] .rc-menu svg,.reach[data-nomenu] .rc-m{display:none}
+ .rc-ib{flex:none;width:46px;display:grid;place-items:center}
+ .rc-ib[hidden]{display:none}
+ .rc-t{display:none}
+ .reach button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+}
+@keyframes rc-in{from{transform:translateY(-100%)}}
+:root[data-calm] .reach{animation:none}
+@media (prefers-reduced-motion:reduce){.reach{animation:none!important}}
+@media print{.reach{display:none!important}}
+:root[data-present] .reach,[data-board] .reach,html[data-boardmode] .reach,html[data-printing] .reach{display:none!important}
+.reach svg{color:var(--gold)}
+@media (max-width:1100px),(max-height:480px){.totop{display:none!important}}
+@media (min-width:1101px) and (min-height:481px){.bar{top:calc(env(safe-area-inset-top,0px) - var(--bar-pin,0px))}}
+@media (max-width:1100px),(max-height:480px){.bar{position:relative;top:auto}}
+/* the trail on a phone: one line, the last place and this one */
+@media (max-width:640px){.tr11-h{display:none}.tr11,.tr11 ol:not(:has(li:nth-child(4))){flex-wrap:nowrap}.tr11 ol{flex:1 1 auto}.tr11 li{flex:0 1 auto}.tr11-b{max-width:100%}.tr11-more{flex:none;white-space:nowrap}.tr11-x{flex:none;align-self:flex-start}}
+/* ---------- Next step at the foot of the main pages (src/features/pagenext.js) ---------- */
+.pnx{margin:44px 0 0;padding:18px 0 0;border-top:3px double var(--ink)}
+.pnx[hidden]{display:none!important}
+.pnx h2{margin:0 0 12px;font-family:var(--f-display);font-size:1.5rem;font-weight:400;line-height:1.2}
+.pnx h2 span{color:var(--blood);margin-right:8px}
+.pnx-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pnx-b{display:grid;gap:2px;align-content:start;text-align:left;padding:12px 14px;border:1.5px solid var(--rule);border-radius:2px;color:var(--ink);cursor:pointer}
+.pnx-b b{font-family:var(--f-display);font-weight:400;font-size:1.2rem;line-height:1.25}
+.pnx-b span{color:var(--ink-2);font-size:.94rem}
+.pnx-b:first-child{border-color:var(--blood-fill);background:var(--blood-fill);color:var(--on-blood)}
+.pnx-b:first-child span{color:inherit}
+.pnx-b:hover{border-color:var(--ink)}
+.pnx-b:focus-visible{outline:2px solid var(--blood);outline-offset:3px}
+@media (max-width:640px){.pnx-row{grid-template-columns:1fr}}
+:root[data-sbs] .pnx{display:none!important}
+@media print{.pnx{display:none!important}}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -5436,12 +5499,12 @@ const PROPH=[
 const CHARTS={
  cross:{title:"The Macbeths cross",sub:"How in command of themselves and events each of them seems, scene by scene. They start far apart and change places.",
   a:{name:"Macbeth",pts:[[2,85],[3,58],[4,48],[7,40],[8,45],[9,14],[10,18],[11,60],[13,72],[14,70],[16,28],[17,86],[18,92],[21,68],[22,32],[23,52]]},
-  b:{name:"Lady Macbeth",pts:[[5,88],[6,90],[7,96],[9,78],[10,90],[11,62],[14,42],[16,58],[20,8],[22,0]]},
+  b:{name:"Lady Macbeth",lab:[-6,28],pts:[[5,88],[6,90],[7,96],[9,78],[10,90],[11,62],[14,42],[16,58],[20,8],[22,0]]},
   top:"In command",bot:"Broken",
   ann:[{s:"b",e:7,t:"‘When you durst do it’",p:"u"},{s:"a",e:9,t:"‘murder sleep’",p:"d"},{s:"b",e:14,t:"‘Naught’s had, all’s spent’",p:"d",a:"end"},{s:"a",e:13,t:"They change places",p:"u"},{s:"a",e:16,t:"The ghost",p:"d"},{s:"a",e:18,t:"‘firstlings of my heart’",p:"u"},{s:"b",e:20,t:"‘Out, damned spot’",p:"u",a:"start"}],
   read:[["What it shows","In Act 1 she leads and he hesitates. By Act 3 he acts alone and she is shut out. By Act 5 she has collapsed while he fights on."],["Why it matters","This reversal is one of the play’s key structures. Use it in any question about the Macbeths’ relationship or how either character changes."],["Argue it","This is one reading, not a fact. Is Lady Macbeth really ‘in command’ in 1.5, when she has to ask spirits for help? Where would you move her point?"]]},
  crown:{title:"Crown and conscience",sub:"Macbeth’s rank and power against his peace of mind. He gains the first by destroying the second.",
-  a:{name:"Rank & power",pts:[[2,55],[3,62],[4,62],[7,62],[9,64],[12,92],[13,94],[16,86],[17,94],[18,96],[19,84],[21,58],[22,42],[23,20],[24,0]]},
+  a:{name:"Rank & power",lab:[52,-40],pts:[[2,55],[3,62],[4,62],[7,62],[9,64],[12,92],[13,94],[16,86],[17,94],[18,96],[19,84],[21,58],[22,42],[23,20],[24,0]]},
   b:{name:"Peace of mind",pts:[[2,82],[3,56],[4,40],[7,30],[8,24],[9,8],[10,8],[11,18],[13,20],[14,8],[16,4],[17,34],[18,18],[21,14],[22,4],[23,20]]},
   top:"High",bot:"Low",
   ann:[{s:"a",e:12,t:"Crowned at Scone",p:"u"},{s:"b",e:9,t:"‘Sleep no more’",p:"d"},{s:"b",e:17,t:"False comfort",p:"u"},{s:"a",e:21,t:"‘a giant’s robe’",p:"u"},{s:"b",e:22,t:"‘Signifying nothing’",p:"d"}],
@@ -5766,6 +5829,20 @@ function renderTrail(){
 }
 
 /* ================= ARCS VIEW ================= */
+/* the shading between the two lines: which of them is higher, and the points where they change places.
+   Both lines are read off every quarter-slot where both exist. */
+function chartGap(C,X,Y){
+ const at=(ser,x)=>{const P=ser.pts.map(p=>[X(idx(p[0])),p[1]]);if(x<P[0][0]||x>P[P.length-1][0])return null;for(let i=1;i<P.length;i++)if(x<=P[i][0]){const a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return P[P.length-1][1]};
+ const ends=[C.a,C.b].map(q=>[X(idx(q.pts[0][0])),X(idx(q.pts[q.pts.length-1][0]))]);
+ const x0=Math.max(ends[0][0],ends[1][0]),x1=Math.min(ends[0][1],ends[1][1]),n=240,runs=[],cross=[];let cur=null,last=null;
+ for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,a=at(C.a,x),b=at(C.b,x),k=a>=b?"a":"b",p=[x,a,b];
+  if(cur&&cur.k!==k){const t=(last[2]-last[1])/((last[2]-last[1])-(b-a)),cx=last[0]+(x-last[0])*t,cv=last[1]+(a-last[1])*t,c=[cx,cv,cv];cur.p.push(c);cross.push([cx,Y(cv)]);runs.push(cur);cur={k:k,p:[c]}}
+  if(!cur)cur={k:k,p:[]};cur.p.push(p);last=p}
+ if(cur)runs.push(cur);
+ const d=q=>"M"+q.p.map(p=>p[0].toFixed(1)+" "+Y(p[1]).toFixed(1)).join("L")+"L"+q.p.slice().reverse().map(p=>p[0].toFixed(1)+" "+Y(p[2]).toFixed(1)).join("L")+"Z";
+ return {fill:runs.map(q=>'<path class="gp-'+q.k+'" d="'+d(q)+'"/>').join(""),ring:cross.map(c=>'<circle class="gp-x" cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="13"/>').join("")}}
+/* one woodcut sign over each act of the chart */
+const CHART_ACT=["witches","dagger","crown","cauldron","trees"];
 function chartSVG(key){
  const C=CHARTS[key],W=1000,L=24,R=24,T=74,pw=W-L-R,ph=326;
  const X=i=>L+(slot(i)+.5)*(pw/SLOTS),Y=v=>T+ph*(1-v/100);
@@ -5774,12 +5851,16 @@ function chartSVG(key){
  let s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-labelledby="chart-t chart-d"><title id="chart-t">'+esc(C.title)+'</title><desc id="chart-d">'+esc(C.sub)+'</desc>';
  ACTS.forEach((a,k)=>{const evs=EV.map((e,i)=>[e,i]).filter(([e])=>e.act===a.n);const x0=X(evs[0][1])-pw/SLOTS*.5,x1=X(evs[evs.length-1][1])+pw/SLOTS*.5;
   if(k%2===0)s+='<rect class="band" x="'+x0+'" y="'+T+'" width="'+(x1-x0)+'" height="'+ph+'"/>';
-  s+='<text x="'+((x0+x1)/2)+'" y="'+(T-50)+'" text-anchor="middle" font-size="11">'+a.r+' '+a.name.toUpperCase()+'</text>'});
+  const lb=a.r+' '+a.name.toUpperCase(),lw=lb.length*7.2;
+  s+=G(CHART_ACT[k]).replace('<svg ','<svg x="'+((x0+x1)/2-lw/2-18).toFixed(1)+'" y="'+(T-71)+'" width="28" height="28" ')+'<text x="'+((x0+x1)/2+15)+'" y="'+(T-52)+'" text-anchor="middle" font-size="11">'+lb+'</text>'});
+ const gap=chartGap(C,X,Y);
+ s+='<defs><pattern id="gp-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="gp-ln" d="M0 3H6"/></pattern></defs>';
  [0,50,100].forEach(v=>s+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/>');
  s+='<text x="'+(L+6)+'" y="'+(Y(100)+16)+'" font-size="11">↑ '+C.top.toUpperCase()+'</text><text x="'+(L+6)+'" y="'+(Y(0)-8)+'" font-size="11">↓ '+C.bot.toUpperCase()+'</text>';
  EV.forEach((e,i)=>{s+='<text x="'+X(i)+'" y="'+AX+'" text-anchor="middle" font-size="11">'+scLab(i)+'</text>'});
  const line=(ser,cls)=>'<path class="'+cls+'" d="'+ser.pts.map((p,k)=>(k?"L":"M")+X(idx(p[0])).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ")+'"/>';
- s+='<defs><clipPath id="rv"><rect class="revealrect" x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs><g clip-path="url(#rv)">'+line(C.a,"l1")+line(C.b,"l2")+'</g><g class="anns">';
+ s+='<defs><clipPath id="rv"><rect class="revealrect" x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs><g clip-path="url(#rv)">'+gap.fill+line(C.a,"l1")+line(C.b,"l2")+gap.ring+'</g><g class="anns">';
+ [[C.a,"nm1"],[C.b,"nm2"]].forEach(([ser,c])=>{const p=ser.pts[0],o=ser.lab||[-8,-14];s+='<text class="'+c+'" x="'+(X(idx(p[0]))+o[0]).toFixed(1)+'" y="'+(Y(p[1])+o[1]).toFixed(1)+'" font-size="18">'+esc(ser.name)+'</text>'});
  const marks=(ser,cls,shape)=>ser.pts.map(p=>{const e=byId(p[0]),x=X(idx(p[0])),y=Y(p[1]);const lab=esc(ser.name+" at "+e.sc+", "+e.title+". Open this scene.");
   return shape==="d"?'<path class="'+cls+'" tabindex="0" role="button" data-openev="'+p[0]+'" aria-label="'+lab+'" d="M'+x+' '+(y-8)+' L'+(x+8)+' '+y+' L'+x+' '+(y+8)+' L'+(x-8)+' '+y+'Z"><title>'+lab+'</title></path>':'<circle class="'+cls+'" tabindex="0" role="button" data-openev="'+p[0]+'" aria-label="'+lab+'" cx="'+x+'" cy="'+y+'" r="6.5"><title>'+lab+'</title></circle>'}).join("");
  C.ann.forEach(a=>{const ser=C[a.s],p=ser.pts.find(q=>q[0]===a.e);const x=X(idx(a.e)),y=Y(p[1]);const up=a.p==="u";const ty=up?y-22:y+32;const anchor=a.a||(x<L+90?"start":x>W-R-110?"end":"middle");const tx=x+(a.a==="start"?8:a.a==="end"?-8:0);
@@ -5799,7 +5880,7 @@ function renderArcs(){
  $("#arcs-body").innerHTML=
  '<div class="arc-top"><div><p class="lab">One reading of the play</p><h2>'+esc(C.title)+'</h2><p>'+esc(C.sub)+'</p></div>'+arcSeg()+'</div>'+
  '<div class="chart-box">'+chartSVG(S.chart)+'</div>'+
- '<div class="legend"><span><svg viewBox="0 0 34 12"><line x1="0" y1="6" x2="34" y2="6" stroke="currentColor" stroke-width="2.5"/><circle cx="17" cy="6" r="4.5" fill="currentColor"/></svg>'+esc(C.a.name)+' (solid, circles)</span><span style="color:var(--blood)"><svg viewBox="0 0 34 12"><line x1="0" y1="6" x2="34" y2="6" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M17 1 L22 6 L17 11 L12 6Z" fill="currentColor"/></svg>'+esc(C.b.name)+' (dashed, diamonds)</span><span>Click any point to open that scene</span></div>'+
+ '<div class="legend"><span><svg viewBox="0 0 34 12"><line x1="0" y1="6" x2="34" y2="6" stroke="currentColor" stroke-width="2.5"/><circle cx="17" cy="6" r="4.5" fill="currentColor"/></svg>'+esc(C.a.name)+' (solid, circles)</span><span style="color:var(--blood)"><svg viewBox="0 0 34 12"><line x1="0" y1="6" x2="34" y2="6" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M17 1 L22 6 L17 11 L12 6Z" fill="currentColor"/></svg>'+esc(C.b.name)+' (dashed, diamonds)</span><span><svg viewBox="0 0 34 12"><rect class="gp-b" width="15" height="12"/><rect class="gp-k" x="19" width="15" height="12"/></svg>Shading: '+esc(C.b.name)+' higher (red), '+esc(C.a.name)+' higher (grey)</span><span><svg viewBox="0 0 34 12"><circle class="gp-x" cx="17" cy="6" r="5"/></svg>The lines cross</span><span>Click any point to open that scene</span></div>'+
  '<div class="readit">'+C.read.map(r=>'<div><p class="mono">'+esc(r[0])+'</p><p>'+esc(r[1])+'</p></div>').join("")+'</div>'+table+
  '<div class="people">'+people+'</div>';
 }
@@ -6738,7 +6819,7 @@ function go(i,fromUser){
  scrollThread();
  announce("Moment "+(i+1)+" of "+EV.length+" ("+EV[i].sc+"): "+(frEvOk(EV[i])?EV[i].title:"not read yet"));
  if(fromUser){const h=$("#leaf > .fr9-cv > .fr9-top > p")||$("#leaf-title");if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}}}
- if(fromUser){const lf=$("#leaf");const r=lf.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.7){const top=lf.getBoundingClientRect().top+window.scrollY-$(".bar").offsetHeight-12;window.scrollTo({top,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
+ if(fromUser){const lf=$("#leaf");const r=lf.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.7){const top=lf.getBoundingClientRect().top+window.scrollY-(cx4BarH()||46)-12;window.scrollTo({top,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
 }
 function setTrace(type,id,toView){
  if(S.trace&&S.trace.type===type&&S.trace.id===id&&!toView){S.trace=null}else S.trace={type,id};
@@ -9958,7 +10039,8 @@ const cx4Best=()=>cx4J("lf4-cxbest",{});
 function cx4SetBest(g,v){const b=cx4Best();if(b[g]==null||v>b[g]){b[g]=v;lsSet("lf4-cxbest",JSON.stringify(b))}}
 function cx4MarkSeen(id){const s=cx4Seen();if(s.has(id))return;s.add(id);lsSet("lf4-cxseen",JSON.stringify([...s]));
  const all=cx4All();if(all.every(c=>s.has(c.id)))setTimeout(()=>toast("land","Context · grand tour","Every card explored",'<p>You have opened all '+all.length+' context cards. Now rate each one honestly, then test yourself in <em>Practise</em>.</p>','<button type="button" class="btn" data-cx4sub="practise">Practise →</button>'),700)}
-function cx4BarH(){const b=$(".bar");return b&&getComputedStyle(b).position==="sticky"?b.offsetHeight:0}
+/* the part of the header that stays on screen: all of it below the brand row (headPin, src/features/reach.js); 0 where it scrolls away */
+function cx4BarH(){const b=$(".bar");return b&&getComputedStyle(b).position==="sticky"?b.offsetHeight-headPin(b):0}
 const cx4C=id=>CTX.find(c=>c.id===id);
 function cx4All(){const y9=isY9();return CTX.filter(c=>!(y9&&c.id==="readings"&&S.depth<3))}
 function cx4Kinds(){const s=new Set();CTX.forEach(c=>c.k.split(" and ").forEach(w=>s.add(w.charAt(0).toUpperCase()+w.slice(1))));return ["all",...s]}
@@ -10156,7 +10238,7 @@ document.addEventListener("keydown",ev=>{if(S.view!=="context"||ev.metaKey||ev.c
 
 /* ---------- small things, everywhere ---------- */
 /* the masthead's height, for sticky things and jump targets */
-function syncBarH(){document.documentElement.style.setProperty("--barh",cx4BarH()+"px")}
+function syncBarH(){const h=cx4BarH(),st=document.documentElement.style;st.setProperty("--bar-pin",(h?headPin($(".bar")):0)+"px");st.setProperty("--barh",(h||46)+"px")}
 /* the observer reports the bar's first size itself, so startup forces no extra layout */
 try{new ResizeObserver(syncBarH).observe($(".bar"))}catch(e){syncBarH();window.addEventListener("resize",syncBarH)}
 /* back to the top */
@@ -11315,7 +11397,7 @@ function s7hiddenNote(){const b=$("#s7-body"),hn=$("#s7-hidden");if(!b||!hn)retu
 function renderS7(){const b=$("#s7-body");if(!b)return;document.documentElement.dataset.sbstier=S7.tier;s7bar();let h;const p=S7.page;
  if(p==="start")h=s7Start();else if(p==="teachers")h=s7Teach();else if(p==="quotes"&&S7.sub&&s7qById(S7.sub))h=s7QuotePage(S7.sub);else{const P=S7PAGES.find(x=>x.id===p)||S7PAGES[0];h=s7head(P)+'<div class="s7body">'+S7R[P.id]()+'</div>'+s7foot(P)}
  b.innerHTML='<div class="s7page" data-page="'+p+(p==="quotes"&&S7.sub?"-one":"")+'">'+h+'</div>';s7hiddenNote()}
-function s7scrollTo(el){if(!el)return;const top=el.getBoundingClientRect().top+window.scrollY-($(".bar")?$(".bar").offsetHeight:0)-14;window.scrollTo({top:Math.max(0,top),behavior:calm()?"auto":"smooth"})}
+function s7scrollTo(el){if(!el)return;const top=el.getBoundingClientRect().top+window.scrollY-(cx4BarH()||46)-14;window.scrollTo({top:Math.max(0,top),behavior:calm()?"auto":"smooth"})}
 function s7go(dest,opt){opt=opt||{};let [pg,anc]=String(dest||"start").split(":");
  if(pg==="last"){const l=(lsGet("lf7-last")||"start").split("-");pg=l[0];S7.sub=l[1]||null}else S7.sub=opt.sub||null;
  if(!S7P.includes(pg)){pg="start";S7.sub=null}S7.page=pg;lsSet("lf7-on","1");lsSet("lf7-last",pg+(S7.sub?"-"+S7.sub:""));
@@ -11743,7 +11825,7 @@ function renderW8(){const b=$("#w8-body");if(!b)return;if(w8y9()&&W8Y9.includes(
  w8fr('<section class="w8main" aria-label="'+esc(T[1])+'"><h3 class="w8h">'+T[1]+'</h3><div data-w8box="'+W8BOX[W8.tool]+'">'+W8R[W8BOX[W8.tool]]()+'</div></section>')}
 /* First reading: the essays, models and word examples draw on the whole play, so the tool sits under a cover until the play is read */
 function w8fr(h){return frMore()?frCover(h,"The Workshop’s essays and examples draw on the whole play, to the last scene.","workshop",frReadOn()):h}
-function w8setTool(t,scroll){if(w8y9()&&W8Y9.includes(t))t="fix";W8.tool=t;lsSet("lf8-tool",t);if(S.view==="workshop"){renderW8();setHash(true);if(scroll){const m=document.querySelector(".w8main");if(m){const top=m.getBoundingClientRect().top+scrollY-($(".bar")?$(".bar").offsetHeight:0)-12;scrollTo({top,behavior:calm()?"auto":"smooth"})}}}else{scrollTo({top:0});setView("workshop")}}
+function w8setTool(t,scroll){if(w8y9()&&W8Y9.includes(t))t="fix";W8.tool=t;lsSet("lf8-tool",t);if(S.view==="workshop"){renderW8();setHash(true);if(scroll){const m=document.querySelector(".w8main");if(m){const top=m.getBoundingClientRect().top+scrollY-(cx4BarH()||46)-12;scrollTo({top,behavior:calm()?"auto":"smooth"})}}}else{scrollTo({top:0});setView("workshop")}}
 
 /* ================= HIDDEN FOURS ================= */
 function w8foLoad(i){const P=W8FOURS[i];W8.fo={i,items:shuffle(P.g.flatMap((g,gi)=>g[2].map(t=>({t,gi})))),sel:[],solved:[],mist:0,tried:[],msg:"",over:false,last:null,def:false,why:"",alt:[]}}
@@ -12343,7 +12425,7 @@ function tr11Render(){const nav=tr11Nav();if(!nav)return;
   return !(c.si!=null&&!frSiOk(c.si))&&!(c.ei!=null&&EV[c.ei]&&!frEvOk(EV[c.ei]))}),off=S.view==="home"||S.view==="steps"||vis.length<2;
  let h="";
  if(!off){let show=vis,more=0;const p=vis.indexOf(TR11.i);
-  if(TR11MQ.matches&&!TR11.open&&vis.length>3&&p>=vis.length-3){more=vis.length-3;show=vis.slice(-3)}
+  if(TR11MQ.matches&&!TR11.open&&vis.length>2&&p>=vis.length-2){more=vis.length-2;show=vis.slice(-2)}
   h='<span class="tr11-h mono" aria-hidden="true">Your trail</span><ol>'+(more?'<li><button type="button" class="tr11-b tr11-more" data-tr11-more aria-label="Show '+more+' earlier place'+(more===1?"":"s")+'">+'+more+' earlier</button></li>':"")+
    show.map(i=>{const l=esc(tr11Lab(TR11.c[i]));return '<li>'+(i===TR11.i?'<span class="tr11-b" aria-current="location" tabindex="-1" title="'+l+'">'+l+'</span>':'<button type="button" class="tr11-b" data-tr11="'+i+'" title="'+l+'">'+l+'</button>')+'</li>'}).join("")+
    '</ol><button type="button" class="small-btn tr11-x" data-tr11-x aria-label="Clear your trail">Clear</button>'}
@@ -14033,6 +14115,62 @@ function renderLight(){
  if(sc)sc.scrollLeft=sx!=null?sx:b?b.offsetLeft-sc.clientWidth/2:0;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-light]");if(!b)return;S.light=b.dataset.light;renderLight();const n=$('[data-light="'+S.light+'"]');if(n)n.focus({preventScroll:true})});
+/* ================= ALWAYS IN REACH (22 Dec 2026) =================
+   Phones and tablets (wherever the tabs fold into the Menu): once the header has scrolled away, a slim strip holds the Menu (with the page's name), Search and Top.
+   Menu goes up to the real menu; closing it again without choosing goes back to the same place on the page.
+   Wider screens: the tabs and tools stay put (the header is pinned by its brand row's height) and (this site has its own Top button). Nothing is stored. */
+const RC_MQ=matchMedia("(max-width:1100px),(max-height:480px)");
+{const el=document.createElement("div");el.className="reach";el.id="reach";el.hidden=true;el.setAttribute("role","group");el.setAttribute("aria-label","Menu, search and top of page");
+ el.innerHTML='<button type="button" class="rc-menu" data-reach="menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6H21M3 12H21M3 18H21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="rc-m">Menu</span><span class="rc-now"></span></button>'+
+  '<button type="button" class="rc-ib" data-reach="search" aria-label="Search"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.8 12.8 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>'+
+  '<button type="button" class="rc-ib rc-top" data-reach="top" aria-label="Back to the top"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 3H16M10 18V7M5 11.5L10 6.5L15 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rc-t">Top</span></button>';
+ document.body.append(el);
+ const bar=()=>$(".bar"),btn=()=>$("#s9-mb"),menu=()=>$("#s9-menu"),seen=e=>!!e&&e.getClientRects().length>0,find=()=>[...document.querySelectorAll('#t-search')].find(seen);
+ const still=()=>calm()||matchMedia("(prefers-reduced-motion:reduce)").matches;
+ let tk=0,from=null,back=false;
+ const sync=()=>{tk=0;const b=bar();if(!b)return;const slim=RC_MQ.matches,m=menu(),show=slim?b.getBoundingClientRect().bottom<=0&&!(m&&!m.hidden):false;
+  if(show){const has=seen(btn()),n=el.querySelector(".rc-now"),t=((btn().querySelector(".s9-mbc")||{}).textContent||"").replace(/^,? *now on /,"")||"This page";if(n.textContent!==t)n.textContent=t;
+   el.toggleAttribute("data-nomenu",!has);el.querySelector('[data-reach="search"]').hidden=!find();
+   el.querySelector(".rc-menu").setAttribute("aria-label",has?"Menu. This page: "+t:"Back to the top of "+t)}
+  if(el.hidden===show)el.hidden=!show};
+ const soon=()=>{if(!tk){tk=1;requestAnimationFrame(sync)}};
+ window.addEventListener("scroll",soon,{passive:true});window.addEventListener("resize",soon);window.addEventListener("hashchange",soon);
+ el.addEventListener("click",e=>{const x=e.target.closest("[data-reach]");if(!x)return;e.stopPropagation();const k=x.dataset.reach;
+  if(k==="search"){const f=find();if(f)f.click();return}
+  if(k==="menu"&&seen(btn())){from=scrollY;window.scrollTo({top:0,behavior:"instant"});btn().click();back=false;return}
+  window.scrollTo({top:0,behavior:still()?"auto":"smooth"});const m=$("#main");if(m)try{m.focus({preventScroll:true})}catch(_){}});
+ /* closed with the Menu button or Escape, nothing chosen: back to where they were */
+ const onBtn=e=>!!(e.target instanceof Element&&e.target.closest("#s9-mb"));
+ window.addEventListener("pointerdown",e=>{back=onBtn(e)},true);
+ window.addEventListener("keydown",e=>{back=e.key==="Escape"||((e.key==="Enter"||e.key===" ")&&onBtn(e))},true);
+ const m0=menu();if(m0)new MutationObserver(()=>setTimeout(()=>{if(m0.hidden){if(from!=null&&back){const y=from;window.scrollTo({top:y,behavior:"instant"});sync();const b=el.querySelector(".rc-menu");if(!el.hidden)b.focus({preventScroll:true})}from=null}soon()},0)).observe(m0,{attributes:true,attributeFilter:["hidden"]})}
+/* how much of the header goes out of sight before it sticks: everything above the tabs (or above the Menu button where the tabs are folded away) */
+function headPin(h){const t=[$(".bar .tabs"),$("#s9-mb")].find(e=>e&&e.getClientRects().length);if(!h||!t)return 0;return Math.max(0,Math.round(t.getBoundingClientRect().top-h.getBoundingClientRect().top)-7)}
+/* ================= NEXT STEP AT THE FOOT OF EVERY MAIN PAGE (22 Dec 2026) =================
+   The Play has its own after each scene (nextstep.js). Every other page ends with two places to go next, first choice first.
+   One block after the views, refilled when the view changes. A page whose tab is put away (Year 9, First reading) is never offered. */
+const PNX={
+ timeline:[["read","Read the play","Every scene, with the hard words explained."],["trace","Trace a theme or character","Follow one thread from scene to scene."]],
+ people:[["trace","Trace a character","Their journey, moment by moment."],["arcs","See how they change","Characters and themes as charts."],["quotes","Find their quotations","The bank, sorted by speaker and theme."]],
+ know:[["quiz","Test what you know","Short games on the plot, people and quotations."],["quotes","Learn the quotations","Flashcards and the full bank."]],
+ context:[["quotes","Find a line it explains","Context earns its place beside a quotation."],["workshop","Use it in a paragraph","Build one, then check it."],["read","Read the play","See it at work in a scene."]],
+ quotes:[["quiz","Test yourself on them","Finish the line, name the speaker."],["workshop","Write about one","Turn a quotation into a paragraph."],["read","Find them in the play","Every scene, line by line."]],
+ trace:[["plan","Plan an essay on it","Turn the thread into an argument."],["arcs","See it as a chart","How characters rise and fall."],["quotes","Learn the quotations","Flashcards and the full bank."]],
+ arcs:[["trace","Trace one character","The moments behind the lines on the chart."],["plan","Plan an essay on change","Pick two moments and argue."],["people","Meet the characters","Who is bound to whom."]],
+ prophecies:[["trace","Trace a motif","Prophecy, blood, sleep and darkness."],["read","Read the scenes","Start with 1.3 or 4.1."]],
+ quiz:[["quotes","Learn the ones you missed","Flashcards and the full bank."],["extract","Try an extract","Practise against the clock."],["read","Back to the play","Reread a scene you were unsure of."]],
+ extract:[["workshop","Improve a paragraph","Take one you have just written."],["aos","See what earns marks","The assessment objectives, plainly."],["read","Read the whole scene","What comes before and after."]],
+ plan:[["workshop","Write the first paragraph","Build it step by step."],["extract","Practise an extract","Then put it against the clock."],["quotes","Choose your quotations","Find the lines that prove it."]],
+ workshop:[["extract","Try it in an exam answer","An extract, a question and a clock."],["aos","See what earns marks","The assessment objectives, plainly."],["quotes","Find another quotation","The bank, by theme and speaker."]],
+ aos:[["workshop","Practise a paragraph","Build one that meets them."],["extract","Try an extract question","Against the clock, when you are ready."]],
+ resources:[["read","Back to the play","Every scene, with the hard words explained."],["context","The world of the play","Why it mattered in 1606."],["people","Meet the characters","Who is bound to whom."]],
+ classroom:[["quiz","Games for the board","Retrieval games for the whole class."],["know","The knowledge organiser","One page to print or cover."]]};
+function pnxDraw(){let n=$("#pnx");const L=(PNX[S.view]||[]).filter(o=>{const t=$("#tab-"+o[0]);return t&&!t.hidden}).slice(0,2);
+ if(!n){n=document.createElement("section");n.id="pnx";n.className="pnx";n.setAttribute("aria-labelledby","pnx-h");$("#view-steps").after(n)}
+ n.hidden=!L.length;
+ n.innerHTML=L.length?'<h2 id="pnx-h"><span aria-hidden="true">¶</span>Next step</h2><div class="pnx-row">'+L.map((o,i)=>'<button type="button" class="pnx-b" data-view-go="'+o[0]+'"><b>'+(i?"Or: ":"")+esc(o[1])+'</b><span>'+esc(o[2])+'</span></button>').join("")+'</div>':""}
+{const _pnxView=setView;setView=function(){const r=_pnxView.apply(this,arguments);pnxDraw();return r}}
+{const _pnxYear=applyYear;applyYear=function(){const r=_pnxYear.apply(this,arguments);pnxDraw();return r}}
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.

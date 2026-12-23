@@ -351,7 +351,7 @@ function renderW8(){const b=$("#w8-body");if(!b)return;if(w8y9()&&W8Y9.includes(
  w8fr('<section class="w8main" aria-label="'+esc(T[1])+'"><h3 class="w8h">'+T[1]+'</h3><div data-w8box="'+W8BOX[W8.tool]+'">'+W8R[W8BOX[W8.tool]]()+'</div></section>')}
 /* First reading: the essays, models and word examples draw on the whole play, so the tool sits under a cover until the play is read */
 function w8fr(h){return frMore()?frCover(h,"The Workshop’s essays and examples draw on the whole play, to the last scene.","workshop",frReadOn()):h}
-function w8setTool(t,scroll){if(w8y9()&&W8Y9.includes(t))t="fix";W8.tool=t;lsSet("lf8-tool",t);if(S.view==="workshop"){renderW8();setHash(true);if(scroll){const m=document.querySelector(".w8main");if(m){const top=m.getBoundingClientRect().top+scrollY-($(".bar")?$(".bar").offsetHeight:0)-12;scrollTo({top,behavior:calm()?"auto":"smooth"})}}}else{scrollTo({top:0});setView("workshop")}}
+function w8setTool(t,scroll){if(w8y9()&&W8Y9.includes(t))t="fix";W8.tool=t;lsSet("lf8-tool",t);if(S.view==="workshop"){renderW8();setHash(true);if(scroll){const m=document.querySelector(".w8main");if(m){const top=m.getBoundingClientRect().top+scrollY-(cx4BarH()||46)-12;scrollTo({top,behavior:calm()?"auto":"smooth"})}}}else{scrollTo({top:0});setView("workshop")}}
 
 /* ================= HIDDEN FOURS ================= */
 function w8foLoad(i){const P=W8FOURS[i];W8.fo={i,items:shuffle(P.g.flatMap((g,gi)=>g[2].map(t=>({t,gi})))),sel:[],solved:[],mist:0,tried:[],msg:"",over:false,last:null,def:false,why:"",alt:[]}}

@@ -147,6 +147,20 @@ function renderTrail(){
 }
 
 /* ================= ARCS VIEW ================= */
+/* the shading between the two lines: which of them is higher, and the points where they change places.
+   Both lines are read off every quarter-slot where both exist. */
+function chartGap(C,X,Y){
+ const at=(ser,x)=>{const P=ser.pts.map(p=>[X(idx(p[0])),p[1]]);if(x<P[0][0]||x>P[P.length-1][0])return null;for(let i=1;i<P.length;i++)if(x<=P[i][0]){const a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return P[P.length-1][1]};
+ const ends=[C.a,C.b].map(q=>[X(idx(q.pts[0][0])),X(idx(q.pts[q.pts.length-1][0]))]);
+ const x0=Math.max(ends[0][0],ends[1][0]),x1=Math.min(ends[0][1],ends[1][1]),n=240,runs=[],cross=[];let cur=null,last=null;
+ for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,a=at(C.a,x),b=at(C.b,x),k=a>=b?"a":"b",p=[x,a,b];
+  if(cur&&cur.k!==k){const t=(last[2]-last[1])/((last[2]-last[1])-(b-a)),cx=last[0]+(x-last[0])*t,cv=last[1]+(a-last[1])*t,c=[cx,cv,cv];cur.p.push(c);cross.push([cx,Y(cv)]);runs.push(cur);cur={k:k,p:[c]}}
+  if(!cur)cur={k:k,p:[]};cur.p.push(p);last=p}
+ if(cur)runs.push(cur);
+ const d=q=>"M"+q.p.map(p=>p[0].toFixed(1)+" "+Y(p[1]).toFixed(1)).join("L")+"L"+q.p.slice().reverse().map(p=>p[0].toFixed(1)+" "+Y(p[2]).toFixed(1)).join("L")+"Z";
+ return {fill:runs.map(q=>'<path class="gp-'+q.k+'" d="'+d(q)+'"/>').join(""),ring:cross.map(c=>'<circle class="gp-x" cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="13"/>').join("")}}
+/* one woodcut sign over each act of the chart */
+const CHART_ACT=["witches","dagger","crown","cauldron","trees"];
 function chartSVG(key){
  const C=CHARTS[key],W=1000,L=24,R=24,T=74,pw=W-L-R,ph=326;
  const X=i=>L+(slot(i)+.5)*(pw/SLOTS),Y=v=>T+ph*(1-v/100);
@@ -155,12 +169,16 @@ function chartSVG(key){
  let s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-labelledby="chart-t chart-d"><title id="chart-t">'+esc(C.title)+'</title><desc id="chart-d">'+esc(C.sub)+'</desc>';
  ACTS.forEach((a,k)=>{const evs=EV.map((e,i)=>[e,i]).filter(([e])=>e.act===a.n);const x0=X(evs[0][1])-pw/SLOTS*.5,x1=X(evs[evs.length-1][1])+pw/SLOTS*.5;
   if(k%2===0)s+='<rect class="band" x="'+x0+'" y="'+T+'" width="'+(x1-x0)+'" height="'+ph+'"/>';
-  s+='<text x="'+((x0+x1)/2)+'" y="'+(T-50)+'" text-anchor="middle" font-size="11">'+a.r+' '+a.name.toUpperCase()+'</text>'});
+  const lb=a.r+' '+a.name.toUpperCase(),lw=lb.length*7.2;
+  s+=G(CHART_ACT[k]).replace('<svg ','<svg x="'+((x0+x1)/2-lw/2-18).toFixed(1)+'" y="'+(T-71)+'" width="28" height="28" ')+'<text x="'+((x0+x1)/2+15)+'" y="'+(T-52)+'" text-anchor="middle" font-size="11">'+lb+'</text>'});
+ const gap=chartGap(C,X,Y);
+ s+='<defs><pattern id="gp-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="gp-ln" d="M0 3H6"/></pattern></defs>';
  [0,50,100].forEach(v=>s+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/>');
  s+='<text x="'+(L+6)+'" y="'+(Y(100)+16)+'" font-size="11">↑ '+C.top.toUpperCase()+'</text><text x="'+(L+6)+'" y="'+(Y(0)-8)+'" font-size="11">↓ '+C.bot.toUpperCase()+'</text>';
  EV.forEach((e,i)=>{s+='<text x="'+X(i)+'" y="'+AX+'" text-anchor="middle" font-size="11">'+scLab(i)+'</text>'});
  const line=(ser,cls)=>'<path class="'+cls+'" d="'+ser.pts.map((p,k)=>(k?"L":"M")+X(idx(p[0])).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ")+'"/>';
- s+='<defs><clipPath id="rv"><rect class="revealrect" x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs><g clip-path="url(#rv)">'+line(C.a,"l1")+line(C.b,"l2")+'</g><g class="anns">';
+ s+='<defs><clipPath id="rv"><rect class="revealrect" x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs><g clip-path="url(#rv)">'+gap.fill+line(C.a,"l1")+line(C.b,"l2")+gap.ring+'</g><g class="anns">';
+ [[C.a,"nm1"],[C.b,"nm2"]].forEach(([ser,c])=>{const p=ser.pts[0],o=ser.lab||[-8,-14];s+='<text class="'+c+'" x="'+(X(idx(p[0]))+o[0]).toFixed(1)+'" y="'+(Y(p[1])+o[1]).toFixed(1)+'" font-size="18">'+esc(ser.name)+'</text>'});
  const marks=(ser,cls,shape)=>ser.pts.map(p=>{const e=byId(p[0]),x=X(idx(p[0])),y=Y(p[1]);const lab=esc(ser.name+" at "+e.sc+", "+e.title+". Open this scene.");
   return shape==="d"?'<path class="'+cls+'" tabindex="0" role="button" data-openev="'+p[0]+'" aria-label="'+lab+'" d="M'+x+' '+(y-8)+' L'+(x+8)+' '+y+' L'+x+' '+(y+8)+' L'+(x-8)+' '+y+'Z"><title>'+lab+'</title></path>':'<circle class="'+cls+'" tabindex="0" role="button" data-openev="'+p[0]+'" aria-label="'+lab+'" cx="'+x+'" cy="'+y+'" r="6.5"><title>'+lab+'</title></circle>'}).join("");
  C.ann.forEach(a=>{const ser=C[a.s],p=ser.pts.find(q=>q[0]===a.e);const x=X(idx(a.e)),y=Y(p[1]);const up=a.p==="u";const ty=up?y-22:y+32;const anchor=a.a||(x<L+90?"start":x>W-R-110?"end":"middle");const tx=x+(a.a==="start"?8:a.a==="end"?-8:0);
@@ -180,7 +198,7 @@ function renderArcs(){
  $("#arcs-body").innerHTML=
  '<div class="arc-top"><div><p class="lab">One reading of the play</p><h2>'+esc(C.title)+'</h2><p>'+esc(C.sub)+'</p></div>'+arcSeg()+'</div>'+
  '<div class="chart-box">'+chartSVG(S.chart)+'</div>'+
- '<div class="legend"><span><svg viewBox="0 0 34 12"><line x1="0" y1="6" x2="34" y2="6" stroke="currentColor" stroke-width="2.5"/><circle cx="17" cy="6" r="4.5" fill="currentColor"/></svg>'+esc(C.a.name)+' (solid, circles)</span><span style="color:var(--blood)"><svg viewBox="0 0 34 12"><line x1="0" y1="6" x2="34" y2="6" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M17 1 L22 6 L17 11 L12 6Z" fill="currentColor"/></svg>'+esc(C.b.name)+' (dashed, diamonds)</span><span>Click any point to open that scene</span></div>'+
+ '<div class="legend"><span><svg viewBox="0 0 34 12"><line x1="0" y1="6" x2="34" y2="6" stroke="currentColor" stroke-width="2.5"/><circle cx="17" cy="6" r="4.5" fill="currentColor"/></svg>'+esc(C.a.name)+' (solid, circles)</span><span style="color:var(--blood)"><svg viewBox="0 0 34 12"><line x1="0" y1="6" x2="34" y2="6" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M17 1 L22 6 L17 11 L12 6Z" fill="currentColor"/></svg>'+esc(C.b.name)+' (dashed, diamonds)</span><span><svg viewBox="0 0 34 12"><rect class="gp-b" width="15" height="12"/><rect class="gp-k" x="19" width="15" height="12"/></svg>Shading: '+esc(C.b.name)+' higher (red), '+esc(C.a.name)+' higher (grey)</span><span><svg viewBox="0 0 34 12"><circle class="gp-x" cx="17" cy="6" r="5"/></svg>The lines cross</span><span>Click any point to open that scene</span></div>'+
  '<div class="readit">'+C.read.map(r=>'<div><p class="mono">'+esc(r[0])+'</p><p>'+esc(r[1])+'</p></div>').join("")+'</div>'+table+
  '<div class="people">'+people+'</div>';
 }

@@ -88,7 +88,7 @@ function go(i,fromUser){
  scrollThread();
  announce("Moment "+(i+1)+" of "+EV.length+" ("+EV[i].sc+"): "+(frEvOk(EV[i])?EV[i].title:"not read yet"));
  if(fromUser){const h=$("#leaf > .fr9-cv > .fr9-top > p")||$("#leaf-title");if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}}}
- if(fromUser){const lf=$("#leaf");const r=lf.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.7){const top=lf.getBoundingClientRect().top+window.scrollY-$(".bar").offsetHeight-12;window.scrollTo({top,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
+ if(fromUser){const lf=$("#leaf");const r=lf.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.7){const top=lf.getBoundingClientRect().top+window.scrollY-(cx4BarH()||46)-12;window.scrollTo({top,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
 }
 function setTrace(type,id,toView){
  if(S.trace&&S.trace.type===type&&S.trace.id===id&&!toView){S.trace=null}else S.trace={type,id};

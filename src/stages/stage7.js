@@ -761,7 +761,7 @@ function s7hiddenNote(){const b=$("#s7-body"),hn=$("#s7-hidden");if(!b||!hn)retu
 function renderS7(){const b=$("#s7-body");if(!b)return;document.documentElement.dataset.sbstier=S7.tier;s7bar();let h;const p=S7.page;
  if(p==="start")h=s7Start();else if(p==="teachers")h=s7Teach();else if(p==="quotes"&&S7.sub&&s7qById(S7.sub))h=s7QuotePage(S7.sub);else{const P=S7PAGES.find(x=>x.id===p)||S7PAGES[0];h=s7head(P)+'<div class="s7body">'+S7R[P.id]()+'</div>'+s7foot(P)}
  b.innerHTML='<div class="s7page" data-page="'+p+(p==="quotes"&&S7.sub?"-one":"")+'">'+h+'</div>';s7hiddenNote()}
-function s7scrollTo(el){if(!el)return;const top=el.getBoundingClientRect().top+window.scrollY-($(".bar")?$(".bar").offsetHeight:0)-14;window.scrollTo({top:Math.max(0,top),behavior:calm()?"auto":"smooth"})}
+function s7scrollTo(el){if(!el)return;const top=el.getBoundingClientRect().top+window.scrollY-(cx4BarH()||46)-14;window.scrollTo({top:Math.max(0,top),behavior:calm()?"auto":"smooth"})}
 function s7go(dest,opt){opt=opt||{};let [pg,anc]=String(dest||"start").split(":");
  if(pg==="last"){const l=(lsGet("lf7-last")||"start").split("-");pg=l[0];S7.sub=l[1]||null}else S7.sub=opt.sub||null;
  if(!S7P.includes(pg)){pg="start";S7.sub=null}S7.page=pg;lsSet("lf7-on","1");lsSet("lf7-last",pg+(S7.sub?"-"+S7.sub:""));

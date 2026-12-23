@@ -109,3 +109,5 @@ Each published version is a commit. Add a row here whenever the live artifact is
 | 101 | 16 Dec 2026 | live 1797423305-9b38 | Phones: today's advent light has a bigger tap area (the bulb does not move). |
 | 102 | 16 Dec 2026 | live 1797427294-f7b9 | Phones: AO chips, Step by step AO tags, fold headings and the Resources Watch links are at least 24px to tap; new shared check `check:a11y`. |
 | 103 | 22 Dec 2026 | live 1797903483-1e3e | Arcs: Night and day, a woodcut of the light in all 29 scenes, with a dagger where somebody is killed. |
+| 104 | 22 Dec 2026 | live 1797908248-6db7 | Menu, Search and Top always in reach; Next step at the foot of every main page; Arcs charts shaded between the lines; seven scene buttons to a row on phones. |
+| 105 | 22 Dec 2026 | live 1797908397-82d7 | The small AO buttons are a pixel taller, so they never measure under 24px on a phone. |

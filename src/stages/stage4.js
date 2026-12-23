@@ -89,7 +89,8 @@ const cx4Best=()=>cx4J("lf4-cxbest",{});
 function cx4SetBest(g,v){const b=cx4Best();if(b[g]==null||v>b[g]){b[g]=v;lsSet("lf4-cxbest",JSON.stringify(b))}}
 function cx4MarkSeen(id){const s=cx4Seen();if(s.has(id))return;s.add(id);lsSet("lf4-cxseen",JSON.stringify([...s]));
  const all=cx4All();if(all.every(c=>s.has(c.id)))setTimeout(()=>toast("land","Context · grand tour","Every card explored",'<p>You have opened all '+all.length+' context cards. Now rate each one honestly, then test yourself in <em>Practise</em>.</p>','<button type="button" class="btn" data-cx4sub="practise">Practise →</button>'),700)}
-function cx4BarH(){const b=$(".bar");return b&&getComputedStyle(b).position==="sticky"?b.offsetHeight:0}
+/* the part of the header that stays on screen: all of it below the brand row (headPin, src/features/reach.js); 0 where it scrolls away */
+function cx4BarH(){const b=$(".bar");return b&&getComputedStyle(b).position==="sticky"?b.offsetHeight-headPin(b):0}
 const cx4C=id=>CTX.find(c=>c.id===id);
 function cx4All(){const y9=isY9();return CTX.filter(c=>!(y9&&c.id==="readings"&&S.depth<3))}
 function cx4Kinds(){const s=new Set();CTX.forEach(c=>c.k.split(" and ").forEach(w=>s.add(w.charAt(0).toUpperCase()+w.slice(1))));return ["all",...s]}
@@ -287,7 +288,7 @@ document.addEventListener("keydown",ev=>{if(S.view!=="context"||ev.metaKey||ev.c
 
 /* ---------- small things, everywhere ---------- */
 /* the masthead's height, for sticky things and jump targets */
-function syncBarH(){document.documentElement.style.setProperty("--barh",cx4BarH()+"px")}
+function syncBarH(){const h=cx4BarH(),st=document.documentElement.style;st.setProperty("--bar-pin",(h?headPin($(".bar")):0)+"px");st.setProperty("--barh",(h||46)+"px")}
 /* the observer reports the bar's first size itself, so startup forces no extra layout */
 try{new ResizeObserver(syncBarH).observe($(".bar"))}catch(e){syncBarH();window.addEventListener("resize",syncBarH)}
 /* back to the top */

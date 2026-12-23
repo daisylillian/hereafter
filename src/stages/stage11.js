@@ -64,7 +64,7 @@ function tr11Render(){const nav=tr11Nav();if(!nav)return;
   return !(c.si!=null&&!frSiOk(c.si))&&!(c.ei!=null&&EV[c.ei]&&!frEvOk(EV[c.ei]))}),off=S.view==="home"||S.view==="steps"||vis.length<2;
  let h="";
  if(!off){let show=vis,more=0;const p=vis.indexOf(TR11.i);
-  if(TR11MQ.matches&&!TR11.open&&vis.length>3&&p>=vis.length-3){more=vis.length-3;show=vis.slice(-3)}
+  if(TR11MQ.matches&&!TR11.open&&vis.length>2&&p>=vis.length-2){more=vis.length-2;show=vis.slice(-2)}
   h='<span class="tr11-h mono" aria-hidden="true">Your trail</span><ol>'+(more?'<li><button type="button" class="tr11-b tr11-more" data-tr11-more aria-label="Show '+more+' earlier place'+(more===1?"":"s")+'">+'+more+' earlier</button></li>':"")+
    show.map(i=>{const l=esc(tr11Lab(TR11.c[i]));return '<li>'+(i===TR11.i?'<span class="tr11-b" aria-current="location" tabindex="-1" title="'+l+'">'+l+'</span>':'<button type="button" class="tr11-b" data-tr11="'+i+'" title="'+l+'">'+l+'</button>')+'</li>'}).join("")+
    '</ol><button type="button" class="small-btn tr11-x" data-tr11-x aria-label="Clear your trail">Clear</button>'}
