@@ -1764,6 +1764,23 @@ async function j23(page) {
   await page.click("#pnx .pnx-b");
   ok(await until(page, () => location.hash.startsWith("#quiz") && scrollY === 0), "and it goes there");
 }
+// ---------- J24: Stage it, from the scene and from Games; the exam's half-title; woodcuts in the Menu ----------
+async function j24(page) {
+  await page.click(".sg-door .btn");
+  ok(await page.isVisible(".sg-st.shut"), "the scene's door opens Stage it with the curtain down");
+  await page.click('[data-sg12="o:1"]');
+  ok(await page.isVisible(".sg-st:not(.shut)") && /It is harder to believe/.test(await page.textContent("#sg-say")), "a choice raises the curtain and says what it gives up");
+  await page.click('[data-sg12="lit:day"]');
+  ok(await page.isVisible(".sg-st.lit-day"), "the light changes");
+  await page.fill("#sg-ta", "He reaches for nothing."); await page.click('[data-sg12="next"]'); await page.click('[data-sg12="k:1"]'); await page.click('[data-sg12="o:2"]');
+  ok(await page.inputValue("#sg-ta") === "He reaches for nothing.", "the sentence waits for this visit");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "no sideways scroll");
+  await page.evaluate(() => { location.hash = "aos"; }); await page.waitForTimeout(250);
+  ok(await page.$$eval(".ht-way li", l => l.length) === 4, "the half-title has the four steps");
+  await page.click('.ht-way [data-aonav="view:extract"]');
+  ok(await page.isVisible("#view-extract"), "a step opens its page");
+  if (page.viewportSize().width < 1100) { await page.click("#s9-mb"); ok(await page.$$eval("#s9-menu li .glyph", g => g.length) === 16, "every page in the Menu has a woodcut"); }
+}
 async function j20(page, o) {
   const w = page.viewportSize().width;
   const settingsToggle = async () => { await page.click("#t-display"); await page.click('[data-cn12="toggle"]'); await page.click("[data-rp9-close]"); };
@@ -1907,6 +1924,9 @@ await run("J22 Night and day (390px)", { hash: "#arcs", viewport: { width: 390, 
 
 await run("J23 Always in reach (1280px)", { hash: "#quotes" }, j23);
 await run("J23 Always in reach (390px)", { hash: "#quotes", viewport: { width: 390, height: 844 } }, j23);
+
+await run("J24 Stage it, the exam half-title and the Menu woodcuts (1280px)", { hash: "#read-2.1" }, j24);
+await run("J24 Stage it, the exam half-title and the Menu woodcuts (390px)", { hash: "#read-2.1", viewport: { width: 390, height: 844 } }, j24);
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));

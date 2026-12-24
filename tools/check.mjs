@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,SG12:SG12.map(m=>({sc:m.sc,t:m.t,o:m.o})),PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -60,6 +60,7 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   (T.CQ5 || []).forEach((q, n) => q[1].forEach(o => [o[0], o[3]].forEach(t => { const m = /^‘(.*)’$/.exec(t || ""); if (m) items.push(["Character quiz question " + (n + 1), m[1], null]); })));
   // Rival readings (src/features/rivals.js): every evidence line, in its scene
   for (const [sc, d] of Object.entries(T.RR12 || {})) d.ev.forEach((e, i) => items.push(["Rival readings " + sc + " #" + (i + 1), e[0], sc]));
+  (T.SG12 || []).forEach(m => m.o.forEach(o => items.push(["Stage it " + m.t, o.l, m.sc])));
   // Weigh the evidence (src/features/evidence.js): every line of both tasks, in its scene
   [["Evidence against", T.EV12A], ["Best evidence of three", T.EV12B]].forEach(([nm, L]) => (L || []).forEach((d, n) => d.l.forEach((x, i) => items.push([nm + " " + (n + 1) + " #" + (i + 1), x[0], x[1]]))));
   // Interpretation clinic (src/features/clinic.js): every line for and against each claim, in its scene
@@ -160,6 +161,9 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
     // Rival readings: each line must be an exact quotation of its scene (line breaks as " / ")
     for (const [sc, d] of Object.entries(T.RR12 || {})) { if (!exactText[sc]) { fail(`Rival readings ${sc}: not a scene in the play`); continue; }
       d.ev.forEach(e => { if (!exactText[sc].includes(e[0])) fail(`Rival readings ${sc}: not an exact quotation of the scene — “${e[0]}”`); if (!d[e[1]]) fail(`Rival readings ${sc}: unknown reading ${e[1]}`); }); }
+    // Stage it: three stagings for each moment, each with a line that is an exact quotation of its scene, a reading and a cost
+    (T.SG12 || []).forEach(m => { if (!exactText[m.sc]) return fail(`Stage it ${m.t}: ${m.sc} is not a scene in the play`); if (m.o.length !== 3) fail(`Stage it ${m.t}: needs three stagings`);
+      m.o.forEach(o => { if (!exactText[m.sc].includes(o.l)) fail(`Stage it ${m.t}: not an exact quotation of ${m.sc} — “${o.l}”`); if (!o.d || !o.r || !o.c) fail(`Stage it ${m.t}: a staging lacks what we see, a reading or a cost`); }); });
     // Weigh the evidence: each line an exact quotation of its scene; one line against each claim; a full ranking with a reason per line
     [["Evidence against", T.EV12A], ["Best evidence of three", T.EV12B]].forEach(([nm, L]) => (L || []).forEach((d, n) => {
       d.l.forEach(x => { if (!exactText[x[1]]) fail(`${nm} ${n + 1}: ${x[1]} is not a scene in the play`); else if (!exactText[x[1]].includes(x[0])) fail(`${nm} ${n + 1}: not an exact quotation of ${x[1]} — “${x[0]}”`); });
