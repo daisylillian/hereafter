@@ -31,6 +31,7 @@
  .s9-menu li button:has(>.glyph){display:grid;grid-template-columns:34px 1fr;column-gap:11px;align-content:center;align-items:center}
  .s9-menu li button>.glyph{grid-row:1/3;width:34px;color:var(--ink);--blood:#E2584B;--blend:normal;--paper:#571D1F}
  .s9-menu li button>b{align-self:end}.s9-menu li button>span{align-self:start}
+ @media(max-width:640px){.s9-menu li button:has(>.glyph){grid-template-columns:24px 1fr;column-gap:8px}.s9-menu li button>.glyph{grid-row:1;width:24px}.s9-menu li button>b{align-self:center}.s9-menu li button>span{grid-column:1/-1}}
 }
 
 /* ---------- Stage it ---------- */
