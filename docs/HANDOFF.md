@@ -5,12 +5,12 @@ How the code works and where things live. What changed in each version is in the
 **Links**
 - Live: https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti ("Anyone with the link")
 - Test copy, titled "Hereafter Bound Edition": https://claude.ai/artifact/6o7c2xJxLR76MtPdsrqn7R
-- Repository: github.com/daisylillian/hereafter (private)
+- Repository: github.com/daisylillian/hereafter (public: nothing private in code, commits or PRs)
 - Poetry companion (separate project): https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV
 
 **Status:** Hereafter has been trialled with a class (an independent Year 11 cover lesson, mixed attainment, projected grades 4–8). It works well, and the next round is improvement, not a rebuild. It will move to the school website; until then the artifact link is its home. The department, the head of department and the senior team have received it well. The HoD has asked for *An Inspector Calls* and poetry editions.
 
-Current live version: 79 (see the README Versions table); v79 added the "Now use it" transfer task after every game and First reading covers for the tools.
+Current live version: the last row of the README Versions table.
 
 ---
 
