@@ -155,7 +155,7 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 - `src/stages/stage9.js`: the Bindery art `A9` (8 KB) is functions, not plain data.
 - `src/content/04-more-data.js` holds several unrelated sets (act summaries, people, terms, `QB`, glyph data, and an empty `HOWTO` array that stages fill). These could be split into one file each by cutting alone.
 
-**Changing the page.** Find the piece with `grep -rn "text" src/`, edit it, then `npm run check`. Publishing is a separate step; see the roadmap.
+**Changing the page.** Find the piece with `grep -rn "text" src/`, edit it, then run the quick checks in `CLAUDE.md` (workflow, step 3). Publishing is a separate step; see the roadmap.
 
 ---
 
