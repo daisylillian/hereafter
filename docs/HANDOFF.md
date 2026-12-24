@@ -5,12 +5,12 @@ How the code works and where things live. What changed in each version is in the
 **Links**
 - Live: https://claude.ai/artifact/6gbjgX2du3sFfGMkfE2eti ("Anyone with the link")
 - Test copy, titled "Hereafter Bound Edition": https://claude.ai/artifact/6o7c2xJxLR76MtPdsrqn7R
-- Repository: github.com/daisylillian/hereafter (private)
+- Repository: github.com/daisylillian/hereafter (public: nothing private in code, commits or PRs)
 - Poetry companion (separate project): https://claude.ai/artifact/MkpDggeLjA6CdqWbVQP7bV
 
 **Status:** Hereafter has been trialled with a class (an independent Year 11 cover lesson, mixed attainment, projected grades 4–8). It works well, and the next round is improvement, not a rebuild. It will move to the school website; until then the artifact link is its home. The department, the head of department and the senior team have received it well. The HoD has asked for *An Inspector Calls* and poetry editions.
 
-Current live version: 79 (see the README Versions table); v79 added the "Now use it" transfer task after every game and First reading covers for the tools.
+Current live version: the last row of the README Versions table.
 
 ---
 
@@ -155,7 +155,7 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 - `src/stages/stage9.js`: the Bindery art `A9` (8 KB) is functions, not plain data.
 - `src/content/04-more-data.js` holds several unrelated sets (act summaries, people, terms, `QB`, glyph data, and an empty `HOWTO` array that stages fill). These could be split into one file each by cutting alone.
 
-**Changing the page.** Find the piece with `grep -rn "text" src/`, edit it, then `npm run check`. Publishing is a separate step; see the roadmap.
+**Changing the page.** Find the piece with `grep -rn "text" src/`, edit it, then run the quick checks in `CLAUDE.md` (workflow, step 3). Publishing is a separate step; see the roadmap.
 
 ---
 
