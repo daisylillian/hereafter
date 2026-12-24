@@ -78,6 +78,7 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 | `src/styles/27-clinic.css` | Styles for the Interpretation clinic block under Weigh the evidence |
 | `src/styles/28-revise.css` | Styles for the Draft, revise, compare block in Plan |
 | `src/styles/30-wholeplay.css` | Styles for Extract and whole play, Closed-book precision and the Year 9 Way in |
+| `src/styles/39-folio.css` | Styles for the running heads, the half-title, the Menu woodcuts and Stage it |
 | `src/styles/21-legible.css` | Bigger labels and tap targets on phones (loads last) |
 | `src/markup/02-header.html` | Masthead and tabs |
 | `src/markup/03-views.html` | `<main>` and the view containers |
@@ -132,6 +133,8 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 | `src/features/year.js` | Built 7 Dec 2026, Through the year. `yrTrim()` hangs a trim (`#yr`) from the foot of the masthead (`.bar`) on certain days: advent lights 1 Dec to 6 Jan (24 bulbs, one more lit each day to the 24th; today's bulb opens door n = the play's moment `EV[n-1]`, with ← and → through earlier doors; from the 25th the holly opens the Christmas card, or Hogmanay on 31 Dec and 1 Jan), bats 24–31 Oct, Guy Fawkes' lantern 2–6 Nov, heart and dagger 7–14 Feb, quill 23–26 Apr. Day cards (`YR12`) use `toast()`; First reading covers a card from an unread scene. Found days and doors are kept in `lf9-yr` (secrets, set). `porterList` is wrapped to add a Through the year list. Clicks are taken in a window capture listener (`data-yrt`, `data-yrdoor`, `data-yrread`; not `data-yr`, which is the Year 9 / GCSE switch). `tools/check.mjs` checks `YR12` quotations and quoted note words. Styles: `src/styles/34-year.css` (calm and reduced motion: still; hidden in print). Lit bulbs glow with a halo (`i::after`) and dim only to brightness .82; the trim hides while the menu or a panel is open (`.bar:has([aria-expanded="true"])`). Over Christmas (advent to 6 Jan) `yrTrim` sets `yr-xmas` on `<html>`: holly on the title-page plate (`.s9-plate::before`) and slow snow on the endpaper (`.s9-endpaper::after`, off under calm and reduced motion). To see another day, set the browser's date (Playwright `page.clock.setFixedTime`). |
 | `src/features/wayin.js` | Year 9 mode only (built 22 Oct): Way in at 1.5 and 1.7, before Rival readings / scene work. Who wants what, right now? (`WI12`: character, desire, obstacle, each with its line) and Untangle a sentence (`UT12`: `{words|w}` who, `{words|v}` does, `{words|o}` to whom/what; plain order and everyday words). Wraps `renderRead`; nothing saved; `tools/check.mjs` checks the lines. Styles for both files: `src/styles/30-wholeplay.css` (reuses `.sk12-`) |
 | `src/features/revise.js` | Draft, revise, compare (Plan, after `.plan-grid`; built 21 Oct; live as version 81, 21 Oct 2026): draft → one task from `RV12T` (picked by a pattern check of the draft: quotation, word-level zoom, hedge, link, else sharpen the opening; "A different task" cycles) → draft and revision side by side with a word diff (`rv12Diff`). Wraps `renderPlanOut`; state per question (`rv12S`, key `P.e:P.f`) for this visit only, nothing saved |
+| `src/features/stageit.js` | Stage it: six moments to direct (Games, and a door in the Play) |
+| `src/features/folio.js` | 1623 running heads, the exam's half-title, woodcuts in the Menu |
 | `src/features/savedwork.js` | Saved work: export, import, merge, undo, dialogue, warning; joined before `init.js` |
 | `src/init.js` | INIT: start-up, routing, the IIFE's closing `})();` |
 
@@ -272,3 +275,9 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **Exploding a line**: the quotation stays in view while a pupil writes in the five boxes (`src/features/pinquote.js` sets `--pin-h`).
 - **Headings** say what the page is for (“Games to learn the play.”, “The characters, and how they are linked.”).
 - No coloured stripes down the left edge of a box anywhere: a box is ruled all round.
+
+## More its own, and new tools (24 Dec 2026)
+- **Running heads** (`src/features/folio.js`, `FH23`): one line in 1623 spelling over every main page, with a page number (the First Folio prints *Macbeth* on pages 131 to 151). The plain heading underneath still says what the page is for; change the joke, never the heading.
+- **The exam's half-title** (`ht23()` in the same file): at the top of the AO guide, GCSE only. The question set out like an old title page, beside four steps that open Extract, Plan, Workshop and Quotes. The minutes are labelled advice.
+- **Menu**: a woodcut beside each page (`MG23`), added in `menuCur9`.
+- **Stage it** (`src/features/stageit.js`): a game mode (`QZ.mode==="stage"`, Big picture group) and a door to it in the Play before Next step at 1.3, 2.1, 2.2, 3.4, 5.1 and 5.9. Data in `SG12`: six moments, three stagings each with what we see (`d`), what it could suggest (`r`, a reading), its line (`l`, exact, checked) and what it gives up (`c`); `f` moves the candlelight. The pictures are `SG12A`, built from `sg12Fig` (one cloaked figure with options) and the `GL` glyphs, in fixed print colours so that they look the same in the dark. Light: `SG12L`. Nothing is saved; `SG12S` lasts for the visit. Styles for all of this: `src/styles/39-folio.css`. Journey J24.

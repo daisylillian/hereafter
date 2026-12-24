@@ -71,6 +71,7 @@ src/styles/36-daylight.css
 src/styles/21-legible.css
 src/styles/37-arcs.css
 src/styles/38-reach.css
+src/styles/39-folio.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -129,6 +130,8 @@ src/features/groupwork.js
 src/features/hinge.js
 src/features/year.js
 src/features/daylight.js
+src/features/stageit.js
+src/features/folio.js
 src/features/reach.js
 src/features/pagenext.js
 src/features/pinquote.js

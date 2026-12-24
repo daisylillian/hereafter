@@ -80,3 +80,5 @@
 /* today's light: a tap area of 32px around the small bulb (the bulb itself does not move) */
 .yr-b.today{width:32px;height:34px;margin-left:-16px;z-index:2}
 .yr-b.today::after{left:6px}
+/* on 24 December today's light is the last on the string and hung over the trail's Clear button: the trail starts below the lights */
+@media (min-width:641px){:root:has(.yr .yr-b.today) #main .tr11{margin-top:44px}}

@@ -2,7 +2,7 @@
 
 ## Next up (threads read this first)
 *Update this block whenever an item is ticked or started; it is the next five unticked items in order, so nobody has to scan the whole file. Items needing Daisy or real pupils (school hosting, label testing, school-laptop speed) are not listed.*
-*Agreed next (Daisy, 22 Dec 2026):* the 1623 half-title for the Exam room and woodcut emblems in the Menu. Craft pass done 22 Dec 2026 (Night and day, in Arcs). Quality pass done the same day (Menu, Search and Top always in reach, Next step on every page, clearer Arcs charts). Improving what exists done 23 Dec 2026 (woodcuts for every person on the map and every game, a new people map, the stair on Step by step, quotation cards, Plan and Prophecies).
+*More its own, done 24 Dec 2026:* the exam’s 1623 half-title, woodcuts in the Menu, running heads in Folio spelling, and Stage it. Craft pass done 22 Dec 2026 (Night and day, in Arcs). Quality pass done the same day (Menu, Search and Top always in reach, Next step on every page, clearer Arcs charts). Improving what exists done 23 Dec 2026 (woodcuts for every person on the map and every game, a new people map, the stair on Step by step, quotation cards, Plan and Prophecies).
 
 1. ☐ Try before the reveal (model answers and reveals). Phase 6.
 2. ☐ Teachers: a note per major scene (T07). Phase 6.
