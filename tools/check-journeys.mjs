@@ -35,6 +35,10 @@ const text = (page, sel) => page.evaluate(s => { const e = document.querySelecto
 const store = (page, k) => page.evaluate(k => localStorage.getItem(k), k);
 const open = page => page.evaluate(() => [...document.querySelectorAll("dialog[open]")].map(d => d.id));
 const activeId = page => page.evaluate(() => document.activeElement?.id || null);
+// For journeys run with opts.clock. Aim for a time on the page's own clock and measure that it is reached: in Playwright 1.56 (put right in 1.57) a real-time tick that is under way
+// when runFor jumps sets the clock back when it ends, so runFor(6000) then runFor(3000) could leave the page only 3 s on, and a message due to close at 8 s stayed up (23 Dec 2026).
+const clockNow = page => page.evaluate(() => Date.now());
+const clockTo = async (page, t) => { for (let i = 0, left; i < 10 && (left = t - await clockNow(page)) > 0; i++) await page.clock.runFor(left); };
 const page_ = page => page.evaluate(() => { const e = document.querySelector("#s7-body .s7page"); return e ? e.dataset.page : null; });
 
 // Below 641px the tabs fold into a Menu button: nav() clicks the tab where it shows, and otherwise goes through the Menu. year() does the same for the Year 9 / GCSE switch.
@@ -1260,7 +1264,7 @@ async function j15(page, o) {
   const bank = async q => { await go("#quotes"); if (await page.getAttribute('[data-qv="bank"]', "aria-pressed") !== "true") await page.click('[data-qv="bank"]'); await page.fill("#qb-search", q); await page.waitForTimeout(150); return page.locator("#qb-results .qcard", { hasText: q }).first(); };
   // 1. a bank card: Stars, hide your fires
   let card = await bank("Stars, hide your fires");
-  ok(await card.locator("[data-qip]").count() === 1 && (await card.locator(".acts button").allTextContents()).join(" · ").startsWith("Explode · Read it in the play · Open the moment"), "the bank card has Read it in the play, after Explode: " + (await card.locator(".acts button").allTextContents()).join(" · "));
+  ok(await card.locator("[data-qip]").count() === 1 && (await card.locator(".acts button").allTextContents()).join(" · ").startsWith("Explode · Read it · ") && await card.locator(".who3 [data-openev]").count() === 1, "the bank card has Read it after Explode, and its moment is a link in the line under the quotation: " + (await card.locator(".acts button").allTextContents()).join(" · "));
   await card.locator("[data-qip]").click();
   ok(await hashIs(page, "#read-1.4"), "it opens #read-1.4");
   ok(await waitLanded(), "the keyboard is on a line of the play");
@@ -1537,7 +1541,7 @@ async function j18(page) {
   await page.waitForTimeout(700);   // the toast slides in
   ok(await inside() && await noSide(), `the toast is inside the screen and the page does not scroll sideways at ${w}px`);
   if (w < 641) ok(await page.evaluate(() => document.querySelector("#s7toast [data-ud12]").getBoundingClientRect().height >= 43.5), "the Undo button is at least 44px tall");
-  await page.clock.runFor(30000);
+  await clockTo(page, await clockNow(page) + 30000);
   T = await toast();
   ok(!T.hidden && T.hasUndo && T.undoFocused, "with keyboard focus on Undo the offer waits (30 s later it is still there)");
   // 2. Undo: the same list in the same order, focus on the restored item, and a moment's confirmation
@@ -1557,7 +1561,7 @@ async function j18(page) {
   // 4. Remove, save the same quotation again from the bank, then Undo: no duplicate. The clock is paused so a slow runner cannot lose the offer.
   await page.click('[data-mine-del="0"]');
   ok((await mineList()).length === 1, "removed again, one left");
-  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 100));
+  await page.clock.pauseAt(await clockNow(page) + 1000);   // a second ahead: a slow runner must not ask for a time already gone
   await page.click('[data-qv="bank"]'); await page.fill("#qb-search", "Is this a dagger"); await page.clock.runFor(500); await page.waitForTimeout(250);
   await page.locator("#qb-results .qcard", { hasText: "Is this a dagger" }).first().locator("[data-sv5]").click();
   ok((await mineList()).length === 2, "saved again from the bank: two");
@@ -1598,9 +1602,10 @@ async function j18(page) {
   await page.click("#t-display"); await page.keyboard.press("Escape");
   ok(!(await toast()).hidden && (await toast()).hasUndo, "Escape in the Settings panel does not dismiss the Undo");
   await page.mouse.move(2, 2);
-  await page.clock.runFor(6000);
+  const from = await clockNow(page);
+  await clockTo(page, from + 6000);
   ok(!(await toast()).hidden, "6 s on, it is still there");
-  await page.clock.runFor(3000);
+  await clockTo(page, from + 9000);
   const held = await page.evaluate(() => { const t = document.getElementById("s7toast"); return t.hidden ? "" : ` (still up: hover ${t.matches(":hover")}, focus ${document.activeElement?.id || document.activeElement?.tagName}, text ${t.textContent.trim().slice(0, 60)})`; });
   ok(!held, "9 s on, with nothing holding it, the toast has closed by itself" + held);
   // 7. Escape dismisses from the keyboard, and focus stays in the list

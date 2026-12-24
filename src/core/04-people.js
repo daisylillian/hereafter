@@ -92,23 +92,33 @@ const PEOPLE={
   avoid:["Don’t skip 4.3. It is long, but it is where the play defines a good king.","Don’t assume the ending is entirely happy. Order is restored by violence."],
   question:"Starting with the extract, explore how Shakespeare presents Malcolm as a good king."}
 };
-const MAP={nodes:{witches:[150,110,"The Witches"],lady:[500,80,"Lady Macbeth"],duncan:[850,110,"Duncan"],banquo:[150,300,"Banquo"],macbeth:[500,280,"Macbeth"],malcolm:[850,300,"Malcolm"],fleance:[150,470,"Fleance"],ladymacduff:[380,470,"Lady Macduff"],macduff:[620,470,"Macduff"],donalbain:[850,470,"Donalbain"]},
+/* nodes: [x, y, name, where the name sits ("up", "down", or below to one "side" or "left")]; map-ph places them for a narrow screen */
+const MAP={nodes:{witches:[120,118,"The Witches","up"],lady:[478,104,"Lady Macbeth","up"],duncan:[850,118,"Duncan","up"],banquo:[120,350,"Banquo","side"],macbeth:[490,346,"Macbeth","left"],malcolm:[776,366,"Malcolm","down"],fleance:[120,590,"Fleance","down"],ladymacduff:[322,590,"Lady Macduff","down"],macduff:[652,590,"Macduff","down"],donalbain:[900,590,"Donalbain","down"]},
+ ph:{witches:[84,104],lady:[290,104],duncan:[508,104],banquo:[76,338],macbeth:[272,338],malcolm:[452,356],fleance:[76,620],ladymacduff:[222,566],macduff:[378,620],donalbain:[524,566]},
+ art:{fleance:"fleeing",ladymacduff:"wren",donalbain:"smile"},
  edges:[["macbeth","lady","family","Married: partners, then strangers"],["macbeth","duncan","violence","Murders his king and cousin (2.2)"],["macbeth","banquo","violence","Has his friend murdered (3.3)"],["witches","macbeth","tempt","Tempt him with prophecies (1.3, 4.1)"],["witches","banquo","tempt","Promise his sons will be kings (1.3)"],["macbeth","ladymacduff","violence","Has her and her son murdered (4.2)"],["macduff","macbeth","violence","Kills the tyrant (5.8)"],["macbeth","malcolm","rival","Takes the crown that should be his"],["lady","duncan","violence","Plans his murder; he looks like her father"],["duncan","malcolm","family","Father and heir"],["duncan","donalbain","family","Father and younger son"],["banquo","fleance","family","Father and son"],["macduff","ladymacduff","family","Husband and wife"],["macduff","malcolm","ally","Allies, after Malcolm tests him (4.3)"]]};
 const EDGE_KEY=[["family","Family"],["violence","Violence"],["tempt","Temptation"],["ally","Alliance"],["rival","Rivalry"]];
 function nm(id){return (MAP.nodes[id]||[0,0,(CH[id]||{n:id}).n])[2]}
 function presentIn(id,e){return e.chars.includes(id)||(id==="banquo"&&e.chars.includes("ghost"))||(id==="witches"&&e.chars.includes("apparitions"))}
 /* First reading: a link whose label cites a scene beyond the reach is left out */
 const mapEdges=()=>frOn()?MAP.edges.filter(e=>frCited(e[3])<=frAt()):MAP.edges;
+const mapPh=matchMedia("(max-width:640px)");
+/* a small dagger on each violent link, pointing at the person harmed */
+const MAPDAG='<path d="M19 0 L-3 -5.6 L-3 5.6Z"/><path d="M-7 -11h4v22h-4z"/><path d="M-19 -2.8h12.5v5.6h-12.5z"/>';
 function mapSVG(){
+ const ph=mapPh.matches,R=ph?47:52,W=ph?600:1000,H=ph?722:690,at=id=>ph?MAP.ph[id]:MAP.nodes[id];
  const sel=S.mapSel,rel=e=>e[0]===sel||e[1]===sel,linked=new Set([sel]);mapEdges().forEach(e=>{if(rel(e)){linked.add(e[0]);linked.add(e[1])}});
- let s='<svg viewBox="0 0 1000 560" role="group" aria-label="Relationship map. Choose a character to see their relationships.">';
- mapEdges().forEach(e=>{const a=MAP.nodes[e[0]],b=MAP.nodes[e[1]];s+='<line class="me '+e[2]+(rel(e)?" on":" off")+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'});
- Object.entries(MAP.nodes).forEach(([id,[x,y,label]])=>{const page=!!PEOPLE[id],r=page?40:28;
-  s+='<g class="mn'+(id===sel?" sel":"")+(linked.has(id)?"":" off")+'" data-mapsel="'+id+'" role="button" tabindex="0" aria-label="'+esc(label)+(page?": show relationships and character page":": show relationships")+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'+(page?'<g class="glyph mapglyph" transform="translate('+(x-24)+' '+(y-24)+') scale(.48)"><g filter="url(#rough)">'+GL[PEOPLE[id].glyph]()+'</g></g>':"")+'<text x="'+x+'" y="'+(y+r+24)+'" text-anchor="middle">'+esc(label)+'</text></g>'});
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Relationship map. Choose a character to see their relationships.">';
+ mapEdges().slice().sort((a,b)=>rel(a)-rel(b)).forEach(e=>{const a=at(e[0]),b=at(e[1]),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),k=(R+25)/L;
+  s+='<g class="mel'+(rel(e)?" on":" off")+'"><line class="me '+e[2]+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'+(e[2]==="violence"?'<g class="medag" transform="translate('+(b[0]-dx*k).toFixed(1)+' '+(b[1]-dy*k).toFixed(1)+') rotate('+(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)+')"><rect x="-23" y="-9" width="42" height="18"/>'+MAPDAG+'</g>':"")+'</g>'});
+ Object.entries(MAP.nodes).forEach(([id,n])=>{const [x,y]=at(id),label=n[2],page=!!PEOPLE[id],k=R*1.24/100,off=R*.62,pos=n[3];
+  s+='<g class="mn'+(id===sel?" sel":"")+(linked.has(id)?"":" off")+'" data-mapsel="'+id+'" role="button" tabindex="0" aria-label="'+esc(label)+(page?": show relationships and character page":": show relationships")+'"><circle cx="'+x+'" cy="'+y+'" r="'+R+'"/><g class="glyph mapglyph" transform="translate('+(x-off)+' '+(y-off)+') scale('+k+')"><g filter="url(#rough)">'+GL[page?PEOPLE[id].glyph:MAP.art[id]]()+'</g></g>'+
+   (pos==="side"&&!ph?'<text x="'+(x+R*.62)+'" y="'+(y+R+16)+'">':pos==="left"?'<text x="'+(x-(ph?30:58))+'" y="'+(y+R+(ph?20:14))+'" text-anchor="end">':'<text x="'+x+'" y="'+(pos==="up"?y-R-15:y+R+29)+'" text-anchor="middle">')+esc(label)+'</text></g>'});
  return s+'</svg>';
 }
+mapPh.addEventListener("change",()=>{const m=document.querySelector("#people-body .map-box");if(m)m.innerHTML=mapSVG()});
 function relPanelHTML(){const sel=S.mapSel,id=S.person,rels=mapEdges().filter(e=>e[0]===sel||e[1]===sel),later=frOn()&&MAP.edges.some(e=>(e[0]===sel||e[1]===sel)&&frCited(e[3])>frAt());
- return '<div class="rel-panel"><p class="lab">Relationships</p><h3>'+esc(nm(sel))+'</h3><ul class="rel-list">'+rels.map(e=>{const o=e[0]===sel?e[1]:e[0];return '<li><i class="sw '+e[2]+'"></i><div><b>'+esc(nm(o))+'</b><span>'+esc(e[3])+'</span></div></li>'}).join("")+'</ul>'+(later?'<p class="rel-note">Some links come later in the play.</p>':"")+'<div class="edge-key">'+EDGE_KEY.map(k=>'<span><i class="sw '+k[0]+'"></i>'+k[1]+'</span>').join("")+'</div>'+(PEOPLE[sel]?"":'<p class="rel-note">'+esc(nm(sel))+' does not have a full page. The page below still shows '+esc(nm(id))+'.</p>')+'</div>'}
+ return '<div class="rel-panel"><p class="lab">Relationships</p><h3>'+esc(nm(sel))+'</h3><ul class="rel-list">'+rels.map(e=>{const o=e[0]===sel?e[1]:e[0];return '<li><i class="sw '+e[2]+'"></i><div><b>'+esc(nm(o))+'</b><span>'+esc(e[3])+'</span></div></li>'}).join("")+'</ul>'+(later?'<p class="rel-note">Some links come later in the play.</p>':"")+'<div class="edge-key">'+EDGE_KEY.map(k=>'<span><i class="sw '+k[0]+'"></i>'+k[1]+'</span>').join("")+'<span class="ek-d"><svg viewBox="-20 -12 40 24" aria-hidden="true">'+MAPDAG+'</svg>points at the victim</span></div>'+(PEOPLE[sel]?"":'<p class="rel-note">'+esc(nm(sel))+' does not have a full page. The page below still shows '+esc(nm(id))+'.</p>')+'</div>'}
 function personPageHTML(){const id=S.person,P0=PEOPLE[id],T=TR.character.find(c=>c.id===id);
  const quotes=QB.filter(x=>speakerName(x.q.s)===nm(id));
  const pres=ACTS.map(a=>'<div class="pres-act"><span class="ra">'+a.r+'</span>'+EV.filter(e=>e.act===a.n).map(e=>{const on=presentIn(id,e);return '<button type="button" class="cell'+(on?" on":"")+'" data-openev="'+e.id+'" title="'+esc(e.sc+" "+e.title)+(on?" (on stage)":"")+'" aria-label="'+esc(e.sc+" "+e.title+(on?", on stage":", not on stage"))+'">'+scLab(EV.indexOf(e)).split(".")[1]+'</button>'}).join("")+'</div>').join("");
@@ -131,7 +141,7 @@ function personPageHTML(){const id=S.person,P0=PEOPLE[id],T=TR.character.find(c=
  return '<article class="person-page" aria-labelledby="pp-name">'+(frMore()?frCover(inner,nm(id)+"’s page follows them through the whole play.","person:"+id):inner)+'</article>'}
 function renderPeople(){const id=S.person;
  $("#people-body").innerHTML=
- '<div class="arc-top"><div><p class="lab">Dramatis personae</p><h2>Who is bound to whom.</h2><p>Choose anyone on the map to see their relationships. The seven main characters each have a full page below.</p></div><div class="person-picks">'+Object.keys(PEOPLE).map(p=>'<button type="button" class="pick" data-mapsel="'+p+'" aria-pressed="'+(p===id)+'">'+esc(nm(p))+'</button>').join("")+'</div></div>'+
+ '<div class="arc-top"><div><p class="lab">Dramatis personae</p><h2>The characters, and how they are linked.</h2><p>Choose anyone on the map to see their relationships. The seven main characters each have a full page below.</p></div><div class="person-picks">'+Object.keys(PEOPLE).map(p=>'<button type="button" class="pick" data-mapsel="'+p+'" aria-pressed="'+(p===id)+'">'+esc(nm(p))+'</button>').join("")+'</div></div>'+
  '<div class="ppl-top"><div class="map-box">'+mapSVG()+'</div>'+relPanelHTML()+'</div>'+personPageHTML();
 }
 /* a tap on the map or a name: redraw the map and the panel, and the page only when the person changes */

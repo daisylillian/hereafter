@@ -82,6 +82,7 @@ src/content/02-trails.js
 src/content/03-echoes-charts.js
 src/content/04-more-data.js
 src/core/01-glyphs-state.js
+src/core/01-woodcuts.js
 src/features/savedwork-version.js
 src/core/02-thread-views.js
 src/core/03-home-bank-quiz-plan.js
@@ -130,6 +131,7 @@ src/features/year.js
 src/features/daylight.js
 src/features/reach.js
 src/features/pagenext.js
+src/features/pinquote.js
 src/features/savedwork.js
 src/init.js
 > </script>

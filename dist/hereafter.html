@@ -127,7 +127,7 @@ g.glyph{fill:var(--ink)}
 .node:hover i{transform:translateX(-50%) scale(1.35)}
 .node.lit i{border-color:var(--blood);background:var(--blood)}
 .node.lit span{color:var(--blood)}
-.node.dim{opacity:.28}
+.node.dim i{opacity:.32}
 .node[aria-current="true"] i{width:17px;height:17px;top:-3px;background:var(--blood);border-color:var(--blood);box-shadow:0 0 0 4px var(--paper),0 0 0 5.5px var(--blood)}
 .node[aria-current="true"] span{color:var(--ink);font-weight:500}
 .node .tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-family:var(--f-display);font-size:.9rem;white-space:nowrap;padding:3px 8px;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .15s}
@@ -190,7 +190,7 @@ button.chip:hover{background:var(--ink);color:var(--paper)}
 .btn .ico{width:15px;height:15px}
 .gap{display:inline-block;min-width:3.5ch;border-bottom:2px solid var(--blood);color:transparent;font:inherit;line-height:1;cursor:pointer;background:var(--blood-wash);padding:0 .15em;text-indent:0}
 .gap.shown{color:var(--blood);background:none}
-.then{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:16px 18px;background:var(--paper-2);border-left:3px solid var(--blood)}
+.then{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:16px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .then .hand{font-size:1.6rem;line-height:1;color:var(--blood);font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols",serif}
 .then p{font-size:1.05rem}
 .then .go{margin-top:8px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blood);border-bottom:1px solid currentColor}
@@ -272,7 +272,8 @@ button.chip:hover{background:var(--ink);color:var(--paper)}
 /* ---------- arcs ---------- */
 .arc-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
 .arc-top h2{font-family:var(--f-display);font-size:clamp(2.4rem,5vw,3.8rem);line-height:1}
-.arc-top p{font-family:var(--f-display);font-size:1.2rem;max-width:44ch;margin-top:6px}
+.arc-top .tog,.arc-top .btn,.arc-top .seg button{min-height:36px}
+.arc-top p{font-family:var(--f-display);font-size:1.2rem;max-width:64ch;margin-top:6px}
 .chart-box{margin-top:18px;overflow-x:auto;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding-block:10px}
 .chart-box svg{display:block;width:100%;min-width:720px;height:auto}
 .chart-box text{font-family:var(--f-mono);fill:var(--ink-2)}
@@ -306,19 +307,18 @@ details.alt td,details.alt th{border-bottom:1px solid var(--rule);padding:4px 10
 .person .btn{align-self:flex-start;margin-top:6px}
 
 /* ---------- prophecies ledger ---------- */
-.ledger-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:end}
 .ledger-intro h2{font-family:var(--f-display);font-size:clamp(2.4rem,5vw,3.8rem);line-height:1}
-.ledger-intro p{font-family:var(--f-display);font-size:1.2rem;line-height:1.35}
+.ledger-intro p{font-family:var(--f-display);font-size:1.2rem;line-height:1.35;max-width:74ch;margin:8px 0 14px}
 .ledger-intro p b{color:var(--blood);font-weight:400}
 .ledger{margin-top:24px;border-top:3px double var(--ink)}
-.lrow{display:grid;grid-template-columns:120px repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid var(--ink)}
+.lrow{display:grid;grid-template-columns:148px minmax(0,1.15fr) repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid var(--ink)}
 .lrow > div{padding:14px 16px;border-right:1px solid var(--rule);min-width:0}
 .lrow > div:last-child{border-right:0}
 .lrow.head > div{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);padding-block:10px}
 .lrow.head > div span{display:block;font-family:var(--f-display);text-transform:none;letter-spacing:0;font-size:.9rem;font-style:italic;color:var(--ink-3)}
 .lrow .who2{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.lrow .who2 .glyph{width:64px;height:64px}
-.lrow .who2 .mono{color:var(--ink-3);font-size:.62rem}
+.lrow .who2 .glyph{width:84px;height:84px;overflow:visible}
+.lrow .who2 .mono{color:var(--ink-2);font-family:var(--f-body);font-size:.95rem;line-height:1.3;letter-spacing:0;text-transform:none}
 .said blockquote{margin:0;font-family:var(--f-display);font-size:1.18rem;line-height:1.25}
 .said .mono{color:var(--ink-3);display:block;margin-top:6px;font-size:.62rem}
 .lrow .ml{display:none}
@@ -339,6 +339,8 @@ dialog::backdrop{background:rgba(20,16,12,.62)}
 .ex-q{grid-area:q;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 10px;border-block:3px double var(--rule)}
 .ex-q blockquote{margin:0;font-family:var(--f-display);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2}
 .ex-q .mono{margin-top:12px;color:var(--ink-3)}
+/* on a wide screen the quotation keeps its place between the boxes while the page scrolls */
+@media (min-width:821px){.ex-q{align-self:start;position:sticky;top:18px;background:var(--leaf)}}
 .lens{border:1px solid var(--rule);border-top:4px solid var(--lc);padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--paper);min-width:0}
 .lens[data-l="m"]{grid-area:m;--lc:var(--woad)}
 .lens[data-l="i"]{grid-area:i;--lc:var(--murrey)}
@@ -351,7 +353,7 @@ dialog::backdrop{background:rgba(20,16,12,.62)}
 .lens-name{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lc);font-weight:500}
 .lens-q{font-family:var(--f-display);font-style:italic;font-size:1.02rem;line-height:1.3}
 .lens textarea{width:100%;min-height:62px;resize:vertical;font:inherit;font-size:.95rem;background:var(--leaf);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:7px 9px}
-.lens .model{font-size:.95rem;line-height:1.4;border-left:3px solid var(--lc);padding-left:10px}
+.lens .model{font-size:.95rem;line-height:1.4;border:1px solid color-mix(in srgb,var(--lc) 45%,var(--rule));padding:7px 10px}
 .lens .showm{align-self:flex-start;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lc);border-bottom:1px solid currentColor}
 .explode[data-lvl="2"] .lens-q,.explode[data-lvl="3"] .lens-q,.explode[data-lvl="3"] .lens-name{display:none}
 .explode[data-lvl="4"] .lens{display:none}
@@ -360,7 +362,7 @@ dialog::backdrop{background:rgba(20,16,12,.62)}
 .solo textarea{width:100%;min-height:120px;font:inherit;background:var(--leaf);color:var(--ink);border:1px dashed var(--ink-3);padding:10px;border-radius:2px}
 .ex-foot{margin-top:18px;display:grid;gap:12px}
 .ex-foot .tip{font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
-.writing{padding:14px 16px;background:var(--paper-2);border-left:3px solid var(--ink)}
+.writing{padding:14px 16px;background:var(--paper-2);border:1px solid var(--ink)}
 .writing p{font-style:italic}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
 .cmp > div{padding:18px;border:1px solid var(--rule);background:var(--paper);display:flex;flex-direction:column;gap:8px}
@@ -386,10 +388,10 @@ kbd{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--ink-3);bor
   .lrow{grid-template-columns:1fr}
   .lrow.head{display:none}
   .lrow > div{border-right:0;padding:8px 0}
+  .lrow > .hap{padding:10px 12px;margin-top:6px}
   .lrow{padding:14px 0}
   .lrow .ml{display:block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
   .lrow .who2{flex-direction:row;align-items:center}
-  .ledger-intro{grid-template-columns:1fr}
   .explode{grid-template-columns:1fr;grid-template-areas:"q" "m" "i" "f" "a" "l"}
   .cmp{grid-template-columns:1fr}
 }
@@ -399,6 +401,12 @@ kbd{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--ink-3);bor
   .title-row{grid-template-columns:minmax(0,1fr) 72px}
   .title-row .glyph{width:72px;height:72px}
   .pick-row{grid-template-columns:1fr}
+  /* a phone's filters are one row each, moved sideways, so the quotations start near the top */
+  .qb-filters{gap:8px}
+  .qb-filters .pick-row{gap:4px}
+  .qb-filters .opts{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px calc(100% - 34px),transparent)}
+  .qb-filters .opts::-webkit-scrollbar{display:none}
+  .qb-filters .pick{flex:0 0 auto}
   .step{grid-template-columns:52px minmax(0,1fr)}
   .step .sc-no{width:52px;height:52px;font-size:.72rem}
   .trail::before{left:25px}
@@ -423,7 +431,7 @@ kbd{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--ink-3);bor
 .term{font-family:var(--f-display);font-size:1.08rem;line-height:1.35;text-align:left}
 button.term{border-bottom:1.5px dotted var(--madder)}
 button.term:hover,button.term[aria-expanded="true"]{color:var(--madder)}
-.def{margin-top:8px;font-size:.95rem;line-height:1.4;color:var(--madder);border-left:3px solid var(--madder);padding-left:10px}
+.def{margin-top:8px;font-size:.95rem;line-height:1.4;color:var(--madder);border:1px solid color-mix(in srgb,var(--madder) 40%,var(--rule));padding:6px 10px}
 .ctx-t{font-family:var(--f-display);font-size:1.08rem}
 .ctx-x{font-family:var(--f-body)!important;font-size:.92rem!important;line-height:1.45!important;color:var(--ink-2);margin-top:4px}
 .direct{margin-top:26px;padding:18px 20px;border:1.5px solid var(--ink);background:var(--paper)}
@@ -433,7 +441,7 @@ button.term:hover,button.term[aria-expanded="true"]{color:var(--madder)}
 .dir-opt{padding:9px 13px;border:1.5px solid var(--ink);border-radius:2px;font-size:1rem;text-align:left;background:var(--leaf)}
 .dir-opt:hover{background:var(--paper-2)}
 .dir-opt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.dir-eff{margin-top:14px;font-family:var(--f-display);font-size:1.2rem;line-height:1.35;padding-left:14px;border-left:3px solid var(--blood)}
+.dir-eff{margin-top:14px;font-family:var(--f-display);font-size:1.2rem;line-height:1.35;padding:10px 0;border-block:1px solid var(--rule)}
 .dir-note{margin-top:10px;font-size:.88rem;color:var(--ink-3);font-style:italic}
 
 /* ---------- title page ---------- */
@@ -499,6 +507,12 @@ button.term:hover,button.term[aria-expanded="true"]{color:var(--madder)}
 .qcard .star{position:absolute;top:16px;right:0;color:var(--gilt);font-size:1.1rem}
 .who3{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .tag.small{font-size:.8rem;padding:1px 6px}
+.qcard .tags{gap:0}
+.qcard .tag.small{border:0;padding:0;background:none;font-size:.92rem;font-style:italic;color:var(--ink-2)}
+.qcard .tag.small+.tag.small::before{content:"·";margin:0 .4em;font-style:normal}
+.qcard .acts{margin-top:auto;padding-top:4px}
+.q-ev{display:inline;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-align:left;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.q-ev:hover{color:var(--blood);text-decoration-color:currentColor}
 .qcard .acts{display:flex;gap:6px;flex-wrap:wrap}
 .small-btn{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border:1.5px solid var(--ink);border-radius:2px}
 .small-btn:hover{background:var(--ink);color:var(--paper)}
@@ -513,13 +527,15 @@ button.term:hover,button.term[aria-expanded="true"]{color:var(--madder)}
 .qz-ask{font-family:var(--f-display);font-size:1.4rem;line-height:1.3;margin:14px 0 18px}
 .qz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .qz-opt{text-align:left;padding:13px 15px;border:1.5px solid var(--ink);border-radius:2px;font-size:1.05rem;background:var(--paper);display:flex;gap:12px;align-items:baseline}
+.qz-face{margin-left:auto;align-self:center;flex:none;width:44px;height:44px}.qz-face .glyph{display:block;width:100%;height:100%}
+.qz-opt:is(.right,.wrong) .qz-face{--ink:currentColor;--blood:currentColor}
 .qz-opt .ltr{font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3)}
 .qz-opt:not([disabled]):hover{background:var(--paper-2)}
 .qz-opt[disabled]{cursor:default;opacity:.55}
 .qz-opt.right{background:var(--verdigris);border-color:var(--verdigris);color:var(--leaf);opacity:1}
 .qz-opt.right .ltr,.qz-opt.wrong .ltr{color:inherit}
 .qz-opt.wrong{background:var(--blood-fill);border-color:var(--blood-fill);color:var(--on-blood);opacity:1}
-.qz-fb{margin-top:18px;padding:14px 16px;border-left:3px solid var(--verdigris);background:var(--paper)}
+.qz-fb{margin-top:18px;padding:14px 16px;border:1.5px solid var(--verdigris);background:var(--paper)}
 .qz-fb.bad{border-color:var(--blood)}
 .qz-fb .mono{color:var(--verdigris);margin-bottom:4px}
 .qz-fb.bad .mono{color:var(--blood)}
@@ -570,6 +586,10 @@ select{font-family:var(--f-body);font-size:1rem;letter-spacing:0;text-transform:
 .plan-box > .mono{color:var(--blood)}
 .plan-box h3{font-family:var(--f-display);font-size:1.45rem;line-height:1.1}
 .plan-box .lab{margin:6px 0 0}
+.plan-mine{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:8px 40px;align-items:start}
+.plan-mine>.mono,.plan-mine>h3{grid-column:1/-1}
+.pm-l,.pm-r{display:flex;flex-direction:column;gap:10px}
+@media (max-width:760px){.plan-mine{grid-template-columns:minmax(0,1fr)}}
 .pmom{padding-top:10px;border-top:1px solid var(--rule)}
 .pmom.on{border:2px solid var(--blood);padding:10px 12px;background:var(--blood-wash)}
 .pmom .mono{color:var(--ink-3)}
@@ -600,26 +620,39 @@ select{font-family:var(--f-body);font-size:1rem;letter-spacing:0;text-transform:
 .ord-n{font-weight:500;font-size:.9rem!important;color:var(--on-blood)!important;z-index:1}
 
 /* ---------- people ---------- */
-.person-picks{display:flex;flex-wrap:wrap;gap:6px;max-width:520px;justify-content:flex-end}
+.person-picks{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .ppl-top{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(250px,1fr);gap:26px;margin-top:20px;align-items:start}
+#people-body .arc-top{display:block}
+#people-body .arc-top p:not(.lab){max-width:none}
+#people-body .person-picks{justify-content:flex-start;margin-top:12px}
+.ppq{display:flex;flex-direction:column}
+.ppq .acts{margin-top:auto;padding-top:8px}
 .map-box{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);overflow-x:auto}
-.map-box svg{display:block;width:100%;min-width:620px;height:auto}
+.map-box svg{display:block;width:100%;height:auto}
+.map-box .glyph{overflow:visible}
 .me{stroke-width:2.5;transition:opacity .25s}
 .me.family{stroke:var(--ink)}
 .me.violence{stroke:var(--blood)}
 .me.tempt{stroke:var(--murrey);stroke-dasharray:9 6}
 .me.ally{stroke:var(--verdigris);stroke-dasharray:3 6;stroke-linecap:round}
 .me.rival{stroke:var(--ink-2);stroke-dasharray:1 7;stroke-linecap:round;stroke-width:3.5}
-.me.off{opacity:.13}
-.me.on{stroke-width:4}
+.mel{transition:opacity .25s}
+.mel.off{opacity:.16}
+.mel.on .me{stroke-width:4}
+.medag path{fill:var(--blood)}
+.medag rect{fill:var(--paper)}
+.mel.off .medag{display:none}
+.edge-key .ek-d svg{width:30px;height:16px;margin-right:6px;vertical-align:-3px;fill:var(--blood)}
 .mn{cursor:pointer;transition:opacity .25s}
 .mn circle{fill:var(--leaf);stroke:var(--ink);stroke-width:2}
-.mn text{font-family:var(--f-display);font-size:21px;fill:var(--ink)}
-.mn.off{opacity:.35}
+.mn text{font-family:var(--f-display);font-size:26px;fill:var(--ink)}
+.mn.off circle{stroke:var(--rule)}
+.mn.off .mapglyph{opacity:.38}
+.mn.off text{fill:var(--ink-3)}
 .mn:hover circle,.mn:focus circle{stroke:var(--blood);stroke-width:3}
 .mn:focus{outline:none}
 .mn.sel circle{stroke:var(--blood);stroke-width:4;fill:var(--leaf)}
-.mn text{paint-order:stroke;stroke:var(--paper);stroke-width:6px;stroke-linejoin:round}
+.mn text{paint-order:stroke;stroke:var(--paper);stroke-width:9px;stroke-linejoin:round}
 .mn.sel text{fill:var(--blood)}
 .rel-panel{border-top:3px double var(--ink);padding-top:12px}
 .rel-panel h3{font-family:var(--f-display);font-size:1.8rem;line-height:1}
@@ -652,7 +685,7 @@ select{font-family:var(--f-body);font-size:1rem;letter-spacing:0;text-transform:
 .cell.on{background:var(--blood-fill);border-color:var(--blood-fill);color:var(--on-blood)}
 .cell:hover{border-color:var(--ink)}
 .pp-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px}
-.purpose{padding:16px 18px;border-left:3px solid var(--blood);background:var(--paper-2);font-family:var(--f-display);font-size:1.25rem;line-height:1.38}
+.purpose{padding:16px 18px;border:1px solid var(--ink);outline:1px solid var(--rule);outline-offset:-5px;background:var(--paper-2);font-family:var(--f-display);font-size:1.25rem;line-height:1.38}
 .traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 22px}
 .trait{border-top:3px double var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:6px}
 .trait h4{font-family:var(--f-display);font-size:1.3rem;line-height:1.1}
@@ -667,11 +700,11 @@ select{font-family:var(--f-body);font-size:1rem;letter-spacing:0;text-transform:
 .argue{margin-top:12px;font-style:italic;color:var(--ink-2)}
 .argue .mono{font-style:normal;color:var(--woad);margin-right:6px}
 .ladder{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.ladder li{padding:12px 14px;border-left:3px solid var(--rule)}
+.ladder li{padding:12px 14px;border:1px solid var(--rule)}
 .ladder li .mono{color:var(--ink-3)}
 .ladder li p{margin-top:4px}
-.ladder .lv5{border-left-color:var(--ink-2);margin-left:14px}
-.ladder .lv6{border-left-color:var(--blood);margin-left:28px;background:var(--blood-wash)}
+.ladder .lv5{border-color:var(--ink-3);margin-left:16px}
+.ladder .lv6{border-color:var(--ink);margin-left:32px;background:var(--leaf)}
 .ladder .lv6 .mono{color:var(--blood)}
 .ladder-note{margin-top:10px;font-size:.92rem;font-style:italic;color:var(--ink-2)}
 .journey-list{list-style:none;padding:0;margin:0 0 12px;border-left:3px dotted var(--blood)}
@@ -860,7 +893,7 @@ select{font-family:var(--f-body);font-size:1rem;letter-spacing:0;text-transform:
 .be-list li.same{color:var(--ink)}
 .be-list li.diff{color:var(--verdigris)}
 .be-list em{display:block;color:var(--ink-3);font-size:.9rem}
-.be-point{margin-top:18px;padding:14px 16px;background:var(--paper-2);border-left:3px solid var(--blood)}
+.be-point{margin-top:18px;padding:14px 16px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .be-point .mono{color:var(--blood);margin-bottom:4px}
 .be-q{margin-top:8px}
 .broadsheet{margin:14px 0 4px;padding:18px 20px;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-5px;background:var(--paper);text-align:center}
@@ -891,7 +924,7 @@ select{font-family:var(--f-body);font-size:1rem;letter-spacing:0;text-transform:
 .t-act ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .t-act li b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.05rem}
 .t-act li span{font-size:.84rem;color:var(--ink-2)}
-.t-act li{padding-left:9px;border-left:3px solid var(--ink-3)}
+.t-act li{padding-top:5px;border-top:2px solid var(--ink-3)}
 .t-act li.m{border-color:var(--blood)}
 .t-act li.h{border-color:var(--murrey)}
 .t-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
@@ -1144,7 +1177,7 @@ html.has-sel .rd-text .rl,html.has-sel .rd-text .gw{scroll-margin-bottom:120px}
 .rd-where p{margin:0 calc(-1*clamp(20px,3.4vw,44px));padding:5px clamp(20px,3.4vw,44px);height:30px;box-sizing:border-box;background:var(--leaf,var(--paper));color:var(--ink);border-bottom:1px solid var(--rule);font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s}
 .rt-g{display:inline-flex;align-items:center;gap:8px}
 .rd-tools select{padding:6px 8px;font-size:.95rem}
-.cue-bar{margin:12px 0 4px;padding:12px 14px;background:var(--paper-2);border-left:3px solid var(--blood)}
+.cue-bar{margin:12px 0 4px;padding:12px 14px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .cue-bar p{font-family:var(--f-display);font-size:1.05rem}
 .cue-bar .q-actions{margin-top:8px}
 .rd-text{font-family:var(--f-display);font-size:1.16rem;line-height:1.5;margin-top:14px;max-width:44rem}
@@ -1374,7 +1407,7 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .dc-steps{margin:16px 0 0;padding-left:1.4rem;display:grid;gap:14px}
 .dc-steps>li>b{font-family:var(--f-display);font-weight:400;font-size:1.2rem}
 .dc-chunks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.dc-chunks span{background:var(--paper-2);border-left:3px solid var(--woad);padding:3px 8px;font-family:var(--f-display);font-size:1.05rem}
+.dc-chunks span{background:var(--paper-2);border:1px solid var(--rule);padding:3px 8px;font-family:var(--f-display);font-size:1.05rem}
 .dc-p{color:var(--ink-2);margin-top:4px}
 .dc-p .mono{color:var(--verdigris);margin-right:6px}
 .dc-sw{margin:6px 0 0;padding-left:1.1rem;columns:2 220px}
@@ -1383,7 +1416,7 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .ko-ul{margin:0;padding-left:1.2rem;display:grid;gap:4px}
 .ko-ul.tick{list-style:none;padding-left:0}
 .ko-ul.tick li::before{content:"✓ ";color:var(--verdigris)}
-.ko-model{background:var(--paper-2);border-left:3px solid var(--blood);padding:14px 16px;display:grid;gap:8px}
+.ko-model{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2);padding:14px 16px;display:grid;gap:8px}
 .ko-model p{line-height:1.5}
 .ko-model .mono{color:var(--blood);margin-right:6px}
 .frames{font-family:var(--f-display);font-size:1.05rem}
@@ -1415,12 +1448,12 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .aos em{font-family:var(--f-mono);font-style:normal;font-size:.8rem}
 .aos p{grid-column:2/-1;font-size:.9rem;color:var(--ink-2)}
 .lvls{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.lvls li{display:grid;grid-template-columns:auto 1fr;gap:0 12px;border-left:3px solid var(--blood);padding:4px 10px}
+.lvls li{display:grid;grid-template-columns:auto 1fr;gap:0 12px;border:1px solid var(--ink);padding:9px 12px}
 .lvls b{font-family:var(--f-display);font-weight:400;font-size:1.35rem}
 .lvls .mono{color:var(--ink-3);align-self:center}
 .lvls p{grid-column:1/-1;color:var(--ink-2)}
-.lvls li:nth-child(1){border-color:var(--rule)}.lvls li:nth-child(2){border-color:var(--gilt)}
-.bad,.good{padding:10px 14px;background:var(--paper-2);border-left:3px solid var(--blood);font-family:var(--f-display);font-size:1.05rem}
+.lvls li:nth-child(1){border-color:var(--rule)}.lvls li:nth-child(2){border-color:var(--ink-3)}
+.bad,.good{padding:10px 14px;background:var(--paper-2);border:1px solid var(--blood);font-family:var(--f-display);font-size:1.05rem}
 .good{border-color:var(--verdigris)}
 .bad b{color:var(--blood);font-weight:400}.good b{color:var(--verdigris);font-weight:400}
 .ko-exp .kx{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
@@ -1468,6 +1501,13 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 @media (min-width:1081px){.rd-side{top:calc(var(--barh,120px) + 16px);max-height:calc(100vh - var(--barh,120px) - 32px)}}
 .arc-top .seg{flex-wrap:wrap;max-width:100%}
 .rl.cue-hide::after{background:var(--paper-3);padding:0 4px}
+/* The quotation stays in sight while the five boxes scroll (src/features/pinquote.js) */
+.ex-pin{position:fixed;z-index:6;display:flex;align-items:center;gap:14px;min-height:46px;margin:0;padding:9px clamp(16px,3vw,30px);border:0;border-radius:0;text-align:left;cursor:pointer;background:var(--ink);color:var(--paper);border-bottom:3px double var(--paper)}
+.ex-pin[hidden]{display:none}
+.ex-pin span{flex:1;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:var(--f-display);font-size:1.12rem;line-height:1.25}
+.ex-pin svg{flex:none;width:18px;height:18px}
+.ex-pin:focus-visible{outline-offset:-4px}
+@media print{.ex-pin{display:none}}
 /* ===== STAGE 2 · teaching layers ===== */
 .aochip{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.08em;border:1.5px solid var(--ac,var(--ink-3));color:var(--ac,var(--ink-2));padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:2px;line-height:1.5;background:var(--paper)}
 .aochip:hover{background:var(--ac,var(--ink));color:var(--paper)}
@@ -1477,6 +1517,8 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 /* explode dialog additions */
 .xnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:8px 0;border-block:1px solid var(--rule)}
 .xnav .mono{color:var(--ink-3);text-align:center}
+.xnav .small-btn{white-space:nowrap}
+@media (max-width:480px){.xn-x{display:none}}
 .xsup,.xst{margin-top:16px;border:1.5px dashed var(--woad);border-radius:2px;padding:10px 14px;background:var(--paper)}
 .xst{border-color:var(--verdigris)}
 .xsup summary,.xst summary{cursor:pointer;font-family:var(--f-display);font-size:1.05rem}
@@ -1488,11 +1530,11 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .xwords div{border-top:1px solid var(--rule);padding-top:5px}
 .xwords dt{font-family:var(--f-display);font-weight:700;color:var(--madder)}
 .xwords dd{margin:0;font-size:.95rem}
-.xsteps{margin-top:10px;font-size:.92rem;color:var(--ink-2)}
-.xsteps .mono{color:var(--woad);margin-right:6px}
+p.xsteps{display:block;margin-top:10px;font-size:.92rem;color:var(--ink-2)}
+p.xsteps .mono{color:var(--woad);margin-right:6px}
 .xuse{margin-top:22px;padding-top:18px;border-top:3px double var(--ink);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px 30px}
 .xuse-arg,.xmore{grid-column:1}
-.xuse-ctx{grid-column:2;grid-row:1/span 2;background:var(--paper-2);border-left:3px solid var(--verdigris);padding:12px 14px;display:flex;flex-direction:column;gap:6px;align-self:start}
+.xuse-ctx{grid-column:2;grid-row:1/span 2;background:var(--paper-2);border:1px solid var(--rule);padding:12px 14px;display:flex;flex-direction:column;gap:6px;align-self:start}
 .xuse-ctx h4{font-family:var(--f-display);font-size:1.25rem}
 .xuse-ctx p{line-height:1.45}
 .xuse .xst{grid-column:1/-1;margin-top:0}
@@ -1532,7 +1574,7 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .cx-fact summary{cursor:pointer}
 .cx-fact summary .mono{color:var(--ink-3)}
 .cx-fact p{margin-top:4px;font-size:.95rem;line-height:1.5;color:var(--ink-2)}
-.cx-why{background:var(--paper-2);border-left:3px solid var(--verdigris);padding:9px 12px}
+.cx-why{background:var(--paper-2);border:1px solid var(--rule);padding:9px 12px}
 .cx-why .mono{color:var(--verdigris);margin-bottom:3px}
 .cx-why p:last-child{line-height:1.45}
 .cx-weave{display:grid;gap:6px}
@@ -1561,7 +1603,7 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .ko-ul.cross{list-style:none;padding-left:0}
 .ko-ul.cross li::before{content:"✗ ";color:var(--blood)}
 .aoladder{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.aoladder li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:10px 12px;background:var(--paper);border-left:4px solid var(--ink-3)}
+.aoladder li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:10px 12px;background:var(--paper);border:1px solid var(--ink-3)}
 .aoladder li.r0{border-color:var(--blood)}.aoladder li.r1{border-color:var(--gilt)}.aoladder li.r2{border-color:var(--verdigris)}
 .aoladder li .mono{padding-top:4px}
 .aoladder li.r0 .mono{color:var(--blood)}.aoladder li.r1 .mono{color:var(--gilt)}.aoladder li.r2 .mono{color:var(--verdigris)}
@@ -1637,7 +1679,7 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .link-hints{margin-top:14px;display:grid;gap:8px}
 .link-hints p{line-height:1.4}
 .link-hints .mono{color:var(--blood);margin-right:6px}
-.xsteps .mono{display:inline}
+p.xsteps .mono{display:inline}
 .xuse-ctx .linkish,.cxcard .linkish{align-self:flex-start}
 .cx-steps li{align-items:start}
 .cx-steps b{padding-top:6px}
@@ -1738,11 +1780,32 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .fam-rat{right:auto;left:-6px;top:auto;bottom:-26px}
 .snail svg{animation:none!important}
 /* ---------- games ---------- */
-.ggroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 22px;margin-top:14px}
-.ggroup .mono{color:var(--ink-3);border-bottom:1px solid var(--rule);padding-bottom:4px}
-.ggroup .game-picks{margin-top:8px}
-.pick.new::after{content:"new";font-family:var(--f-mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;margin-left:6px;color:var(--blood);vertical-align:2px}
-.pick.new[aria-pressed="true"]::after{color:inherit}
+#view-quiz .arc-top p{max-width:74ch}
+.gg-fold{margin-top:16px;border-top:3px double var(--ink);padding:12px 0 2px}
+.gg-fold>summary{display:none}
+.ggroups{columns:4 220px;column-gap:26px}
+.ggroup{break-inside:avoid;padding-bottom:12px}
+.ggroup h3{font-family:var(--f-display);font-weight:400;font-size:1.35rem;line-height:1.1;margin:0}
+.ggroup ul{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--rule)}
+.ggroup li{border-bottom:1px solid var(--rule)}
+.gg-b{display:grid;grid-template-columns:42px minmax(0,1fr);gap:11px;align-items:center;width:100%;min-height:62px;padding:7px 6px;text-align:left}
+.gg-b .glyph{width:42px;height:42px;overflow:visible;transition:transform .25s ease}
+.gg-b b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.12rem;line-height:1.15}
+.gg-w{display:block;margin-top:1px;font-size:.86rem;line-height:1.25;color:var(--ink-2)}
+.gg-b:hover{background:var(--paper-2)}
+.gg-b:hover .glyph{transform:rotate(-5deg) scale(1.06)}
+.gg-b[aria-pressed="true"]{background:var(--leaf);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.gg-b[aria-pressed="true"] b{color:var(--blood)}
+@media (max-width:640px){
+ .gg-fold>summary{display:flex;align-items:center;min-height:44px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+ .gg-fold[open]>summary{display:none}
+ .gg-fold:not([open]){padding:0}
+ .ggroups{columns:1}
+ .ggroup .gg-d,.gg-w{display:none}
+ .ggroup ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin-top:5px}
+ .gg-b{grid-template-columns:36px minmax(0,1fr);gap:9px;min-height:52px;padding:5px 2px}
+ .gg-b .glyph{width:36px;height:36px}
+}
 .trophies{margin-top:14px;border-top:3px double var(--rule);padding-top:8px}
 .trophies summary{cursor:pointer;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
 .trophies ul{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 18px}
@@ -1793,7 +1856,7 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .pr-card.got .pr-face{color:var(--ink)}
 .pr-log{margin:14px 0 0;padding-left:1.3rem;display:grid;gap:4px;color:var(--ink-2);font-size:.95rem}
 @media (max-width:640px){.pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-card{min-height:96px}}
-.dg-rx{margin-top:14px;padding:12px 16px;border-left:3px solid var(--woad);background:var(--paper)}
+.dg-rx{margin-top:14px;padding:12px 16px;border:1px solid var(--woad);background:var(--paper)}
 .dg-rx .mono{color:var(--woad)}
 .dg-ask{font-family:var(--f-display);font-size:1.5rem;margin-top:4px}
 .dg-ask b{font-weight:400;color:var(--blood)}
@@ -1861,11 +1924,11 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .bq-clock.low{animation:pulse .5s ease-in-out infinite}
 /* ---------- classroom ---------- */
 .cl-tools{display:flex;gap:6px;flex-wrap:wrap}
-.cl-filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin-top:16px;padding:12px 14px;background:var(--paper-2);border-left:3px solid var(--blood)}
+.cl-filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin-top:16px;padding:12px 14px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .cl-filters select{max-width:260px}
 .cl-clear{align-self:center}
 .cl-count{flex-basis:100%;color:var(--ink-3)}
-.cl-note{margin:10px 0 0;padding:6px 10px;border-left:3px solid var(--gilt);background:var(--paper);font-style:italic;color:var(--ink-2)}
+.cl-note{margin:10px 0 0;padding:6px 10px;border:1px solid var(--rule);background:var(--paper);font-style:italic;color:var(--ink-2)}
 .cl-keys{margin-top:14px;color:var(--ink-3)}
 .cl-fmt{margin:0 0 14px}
 .pl-main{font-family:var(--f-display);font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.2;margin-top:12px;max-width:32ch;text-wrap:balance}
@@ -1924,8 +1987,13 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 
 /* Set C part 2 (12 Dec 2026): each group and the chosen game say what they train, as on the sister sites */
 .ggroup .gg-d{margin:4px 0 0;font-size:.92rem;font-style:italic;color:var(--ink-3);line-height:1.35}
-.gg-now{margin:14px 0 0;padding:8px 12px;border:1px solid var(--rule);font-size:1rem;line-height:1.4}
-.gg-now b{font-weight:600}
+.gg-now{display:flex;align-items:center;gap:16px;margin:24px 0 0}
+.gg-now:focus{outline:none}
+.gg-now .btn{margin-left:auto;flex:0 0 auto}
+.gg-now .glyph{width:76px;height:76px;flex:0 0 auto;overflow:visible}
+.gg-now h3{font-family:var(--f-display);font-weight:400;font-size:2.1rem;line-height:1}
+.gg-now p{margin-top:4px;color:var(--ink-2);line-height:1.4}
+@media (max-width:640px){.gg-now .btn{display:none}.gg-now{gap:12px;margin-top:18px}.gg-now .glyph{width:60px;height:60px}.gg-now h3{font-size:1.8rem}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2017,7 +2085,7 @@ mark.cx4-hit{background:color-mix(in srgb,var(--gilt) 35%,transparent);color:inh
 .cx4-ri.k2::after{background:var(--gilt);border-color:var(--gilt)}
 .cx4-ri.k3::after{background:var(--verdigris);border-color:var(--verdigris)}
 .cx4-ri:hover{background:var(--paper-2)}
-.cx4-ri[aria-current="true"]{background:var(--blood-wash);box-shadow:inset 3px 0 0 var(--blood)}
+.cx4-ri[aria-current="true"]{background:var(--blood-wash);box-shadow:inset 0 0 0 1px var(--blood)}
 .cx4-ri[aria-current="true"] .cx4-rt{color:var(--blood)}
 .cx4-shuf{margin-top:12px}
 .cx4-none{grid-column:1/-1;padding:28px 0;font-family:var(--f-display);font-size:1.2rem;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -2047,7 +2115,7 @@ mark.cx4-hit{background:color-mix(in srgb,var(--gilt) 35%,transparent);color:inh
 .cx4-ck input,.cx4-check input{accent-color:var(--verdigris);width:16px;height:16px;vertical-align:-2px}
 .cx4-note{font-size:.85rem;color:var(--ink-3);font-style:italic;margin-top:4px}
 .cx4-reveal{justify-self:start;align-self:flex-start;margin-top:4px}
-.cx4-yours{font-size:.98rem;line-height:1.35;padding:6px 10px;background:var(--paper-2);border-left:3px solid var(--woad)}
+.cx4-yours{font-size:.98rem;line-height:1.35;padding:6px 10px;background:var(--paper-2);border:1px solid var(--rule)}
 .cx4-yours b{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--woad);margin-right:6px;font-weight:500}
 .cx4-new{animation:turn .4s ease both}
 .cx4-dyk{position:relative;padding:12px 14px 12px 16px;background:color-mix(in srgb,var(--gilt) 12%,var(--paper));border:1px solid color-mix(in srgb,var(--gilt) 55%,transparent);border-radius:2px}
@@ -2118,9 +2186,9 @@ mark.cx4-hit{background:color-mix(in srgb,var(--gilt) 35%,transparent);color:inh
 .cx4-two{margin-top:22px}
 .cx4-pairs .linkish{font-size:.85rem;margin-left:4px}
 .cx4-frames{list-style:none;padding:0;display:grid;gap:4px}
-.cx4-frame{text-align:left;font-family:var(--f-display);font-style:italic;font-size:1.05rem;padding:4px 8px;border-left:3px solid var(--rule);width:100%}
+.cx4-frame{text-align:left;font-family:var(--f-display);font-style:italic;font-size:1.05rem;padding:6px 10px;border:1px solid var(--rule);width:100%}
 .cx4-frame:hover{border-color:var(--verdigris);background:var(--paper-2)}
-.cx4-check{margin-top:26px;padding:16px 18px;background:var(--paper-2);border-left:3px solid var(--verdigris)}
+.cx4-check{margin-top:26px;padding:16px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .cx4-check ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
 .cx4-check label{cursor:pointer}
 .cx4-fce{margin-top:28px;border-top:3px double var(--ink);padding-top:14px}
@@ -2547,12 +2615,12 @@ main,.bar{transition:filter 1.2s}
 @keyframes s7pulse{50%{transform:scale(1.2)}}
 .s7hint{color:var(--ink-2);font-size:.95rem;margin-top:12px}
 .s7p{margin-top:6px}
-.s7do{background:var(--paper-2);border-left:4px solid var(--ink);padding:10px 14px;margin:6px 0 14px;max-width:none!important}
-.s7stem{color:var(--murrey);border-left:3px solid var(--murrey);padding:4px 0 4px 12px;margin:10px 0;font-size:1rem}
+.s7do{background:var(--paper-2);border:1.5px solid var(--ink);padding:10px 14px;margin:6px 0 14px;max-width:none!important}
+.s7stem{color:var(--murrey);border:1px dashed color-mix(in srgb,var(--murrey) 55%,var(--rule));padding:7px 12px;margin:10px 0;font-size:1rem}
 .s7stem .mono{display:block;color:var(--murrey);opacity:.85;margin-bottom:1px}
 .s7or{font-family:var(--f-mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;opacity:.7;margin:0 4px}
 .s7def,.s7kw dd{color:var(--madder)}
-.s7model{margin-top:10px;padding:12px 16px;background:var(--leaf);border:1px solid var(--rule);border-left:4px solid var(--ink-3)}
+.s7model{margin-top:10px;padding:12px 16px;background:var(--leaf);border:1px solid var(--ink-3)}
 .s7model p{margin:0}
 #view-steps textarea,#view-steps input[type=text]{width:100%;font:inherit;font-size:1rem;line-height:1.5;color:var(--ink);background:var(--leaf);border:1.5px dashed var(--ink-3);border-radius:2px;padding:10px 12px;margin-top:6px;resize:vertical}
 #view-steps textarea:focus,#view-steps input[type=text]:focus{border-style:solid;border-color:var(--ink);outline:none;box-shadow:0 0 0 3px var(--blood-wash)}
@@ -2627,7 +2695,9 @@ main,.bar{transition:filter 1.2s}
 .s7motto{font-family:var(--f-display);font-style:italic;font-size:1.45rem;line-height:1.3;margin-top:18px;color:var(--ink)}
 .s7motto .mono{display:block;font-style:normal;color:var(--blood);margin-top:6px}
 .s7wink{margin-top:12px;color:var(--ink-2);font-size:1.1rem}
-.s7feet{width:100%;max-width:420px;height:auto;margin-inline:auto;display:block}
+.s7stairs{width:100%;max-width:460px;height:auto;margin-inline:auto;display:block}
+.s7rise.done{fill:var(--gilt)}
+.s7rn text{font-family:var(--f-display);fill:var(--paper)}
 .s7fp{animation:s7fp .5s ease calc(var(--i)*.28s + .2s) both}
 .s7fp.r{fill:var(--blood);mix-blend-mode:var(--blend)}
 @keyframes s7fp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -2666,8 +2736,11 @@ main,.bar{transition:filter 1.2s}
 .s7people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .s7pp{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:16px;border:1px solid var(--rule);background:var(--paper);animation:s7in .5s ease both}
 .s7pp .glyph{width:58px;height:58px}
-.s7pp h3{font-size:1.45rem;margin-bottom:4px}
-.s7pp dl{margin:8px 0 0;display:grid;gap:4px;font-size:.95rem}
+.s7pp>div{display:contents}
+.s7pp h3{align-self:center}
+.s7pp p,.s7pp dl{grid-column:1/-1}
+.s7pp h3{font-size:1.45rem}
+.s7pp dl{margin:0;display:grid;gap:8px;font-size:.95rem;align-content:start}
 .s7pp dt{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .s7pp dd{margin:0}
 .s7spine{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;position:relative}
@@ -2748,7 +2821,7 @@ main,.bar{transition:filter 1.2s}
 .s7qcb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:10px}
 .s7qcb .s7hear{margin-top:0}
 .s7swapbox{display:grid;gap:8px;margin:6px 0}
-.s7bad,.s7good{padding:10px 14px;border-left:4px solid;margin:0}
+.s7bad,.s7good{padding:10px 14px;border:1.5px solid;margin:0}
 .s7bad{border-color:var(--ink-3);color:var(--ink-2);background:var(--paper-2)}
 .s7good{border-color:var(--verdigris);background:var(--leaf)}
 .s7bad .mono,.s7good .mono{display:block;margin-bottom:2px}
@@ -2798,7 +2871,7 @@ main,.bar{transition:filter 1.2s}
 .s7say>div{border-top:1px solid var(--rule);padding-top:10px}
 .s7full{margin:4px 0;font-family:var(--f-display);font-size:1.35rem;line-height:1.3;text-indent:-.3em}
 .s7plainp{font-size:1.15rem}
-.s7careful{margin-top:12px;padding:8px 12px;background:var(--paper-2);border-left:3px solid var(--gilt);font-size:.95rem}
+.s7careful{margin-top:12px;padding:8px 12px;background:var(--paper-2);border:1px solid var(--rule);font-size:.95rem}
 .s7kw{margin:4px 0 0;display:grid;gap:8px}
 .s7kw dt{font-weight:700}
 .s7kw dd{margin:0}
@@ -2891,7 +2964,7 @@ main,.bar{transition:filter 1.2s}
 .s7find{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .s7fc{width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--rule);background:var(--paper);border-radius:2px;display:flex;flex-direction:column;gap:6px}
 .s7fc:hover:not(:disabled){border-color:var(--ink)}
-.s7fc.on{border-color:var(--ink);background:var(--leaf);box-shadow:inset 4px 0 0 var(--ink)}
+.s7fc.on{border-color:var(--ink);background:var(--leaf);box-shadow:inset 0 0 0 1px var(--ink)}
 .s7fc:disabled{cursor:default;opacity:1;color:inherit}
 .s7fch{display:flex;gap:10px;align-items:center}
 .s7fch .mono{color:var(--ink-3)}
@@ -2913,7 +2986,7 @@ main,.bar{transition:filter 1.2s}
 .s7kc{border:1px solid var(--ink);background:var(--leaf);padding:16px 18px}
 .s7kc blockquote{margin:0 0 10px;font-family:var(--f-display);font-size:1.5rem;line-height:1.2;color:var(--blood)}
 .s7kc dl{margin:0;display:grid;gap:10px}
-.s7kc dl div{border-left:3px solid var(--lc);padding-left:10px}
+.s7kc dl div{border-top:1px solid color-mix(in srgb,var(--lc) 45%,var(--rule));padding-top:7px}
 .s7kc dl div[data-l="i"]{--lc:var(--murrey)}
 .s7kc dl div[data-l="a"]{--lc:var(--verdigris)}
 .s7kc dt{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lc)}
@@ -2923,7 +2996,7 @@ main,.bar{transition:filter 1.2s}
 .s7lk .mono{color:var(--ink-3)}
 .s7rel{width:46px;height:46px;border-radius:50%;border:2px solid var(--blood);color:var(--blood);display:inline-flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;flex:0 0 auto;background:var(--paper)}
 .s7choices{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.s7choices li{display:flex;flex-direction:column;padding:10px 12px;border-left:3px solid var(--gilt);background:var(--paper)}
+.s7choices li{display:flex;flex-direction:column;padding:10px 12px;border:1px solid var(--rule);background:var(--paper)}
 .s7choices b{font-family:var(--f-display);font-weight:400;font-size:1.25rem;color:var(--murrey)}
 
 /* step 4: jobs */
@@ -2944,7 +3017,7 @@ main,.bar{transition:filter 1.2s}
 @keyframes s7word{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
 .s7pbq{font-family:var(--f-display);font-size:1.3rem;line-height:1.3;margin:6px 0 10px}
 .s7pbq .lab{display:block}
-.s7because p{margin:0 0 6px;padding:10px 14px;border-left:4px solid}
+.s7because p{margin:0 0 6px;padding:10px 14px;border:1.5px solid}
 .s7b0{border-color:var(--ink-3);background:var(--paper-2);color:var(--ink-2)}
 .s7b1{border-color:var(--murrey);background:var(--leaf);animation:s7in .35s ease both}
 .s7b2{border-color:var(--verdigris);background:var(--leaf);animation:s7in .35s ease both}
@@ -2959,7 +3032,7 @@ main,.bar{transition:filter 1.2s}
 .s7rounds button[aria-pressed="true"]{background:var(--blood-fill);color:var(--on-blood);border-color:var(--blood-fill)}
 .s7say1{display:inline;color:var(--ink-2)}
 .s7jw{display:grid;gap:10px}
-.s7job{padding:12px 16px;border:1.5px solid var(--rule);border-left:8px solid var(--jc);background:var(--paper)}
+.s7job{padding:12px 16px;border:1.5px solid color-mix(in srgb,var(--jc) 60%,var(--rule));background:var(--paper)}
 .s7job.own{background:var(--leaf)}
 .s7jh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .s7jh b{font-family:var(--f-display);font-weight:400;font-size:1.35rem;color:var(--jc)}
@@ -2993,7 +3066,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .s7bcol .mono{color:var(--ink-3);min-height:1.3em}
 .s7bcol button{text-align:left;padding:9px 11px;border:1.5px solid var(--rule);border-radius:2px;background:var(--paper);font-size:1rem;line-height:1.3}
 .s7bcol button:hover{border-color:var(--ink)}
-.s7bcol button[aria-pressed="true"]{border-color:var(--murrey);background:var(--leaf);box-shadow:inset 3px 0 0 var(--murrey)}
+.s7bcol button[aria-pressed="true"]{border-color:var(--murrey);background:var(--leaf);box-shadow:inset 0 0 0 1px var(--murrey)}
 .s7built{margin-top:16px;font-family:var(--f-display);font-size:1.35rem;line-height:1.35;animation:s7in .3s ease both}
 .s7built b{font-weight:400;color:var(--murrey)}
 .s7bfb{margin-top:6px;font-weight:700}
@@ -3027,7 +3100,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 [data-k="0"]{--kc:var(--woad)}[data-k="1"]{--kc:var(--gilt)}[data-k="2"]{--kc:var(--murrey)}[data-k="3"]{--kc:var(--blood)}[data-k="4"]{--kc:var(--verdigris)}
 .s7dl{position:absolute;left:0;bottom:calc(100% - 2px);font-family:var(--f-mono);font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;background:var(--kc);color:var(--paper);padding:1px 5px;border-radius:2px;white-space:nowrap;line-height:1.4;animation:s7in .25s ease both}
 .s7dex{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:6px}
-.s7dex li{padding:8px 12px;border-left:4px solid var(--kc);background:var(--paper);animation:s7in .3s ease both}
+.s7dex li{padding:8px 12px;border:1px solid var(--kc);background:var(--paper);animation:s7in .3s ease both}
 .s7dex b{color:var(--kc)}
 .s7thesis{margin-top:20px}
 .s7plan{display:grid;gap:10px}
@@ -3046,12 +3119,12 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .s7stuck li{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1.5px solid var(--ink);background:var(--paper)}
 .s7stuck b{font-family:var(--f-display);font-weight:400;font-size:1.3rem;color:var(--blood);line-height:1.15}
 .s7aofull{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.s7aofull li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:14px 16px;border:1px solid var(--rule);border-left:6px solid var(--ac);background:var(--paper)}
+.s7aofull li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:14px 16px;border:1px solid var(--rule);background:var(--paper)}
 .s7aofull .s7aob{align-self:start;text-align:center}
 .s7aofull h3{font-size:1.35rem}
 .s7aofull p{margin-top:4px}
 .s7aofull .mono{color:var(--ink-3);margin-right:6px}
-.s7aofull .s7eg{border-left:2px solid var(--ac);padding-left:8px}
+.s7aofull .s7eg{border-top:1px solid var(--rule);padding-top:6px;margin-top:6px}
 .s7levels{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .s7levels li{margin-left:calc(var(--i)*2.2rem);padding:12px 16px;border:1.5px solid var(--ink);border-bottom-width:5px;background:var(--paper);animation:s7in .4s ease calc(var(--i)*.1s) both}
 .s7lvh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
@@ -3065,8 +3138,8 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .s7pql>li p{font-family:var(--f-display);font-size:1.2rem;line-height:1.3}
 .s7pql>li .s7row{margin-top:8px}
 .s7mod p{margin:8px 0;font-size:1rem}
-.s7ok{border-left:3px solid var(--verdigris);padding-left:10px}
-.s7nx{border-left:3px solid var(--gilt);padding-left:10px}
+.s7ok{border-top:1px solid var(--verdigris);padding-top:7px}
+.s7nx{border-top:1px solid var(--gilt);padding-top:7px}
 .s7tl{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}
 
 /* teachers */
@@ -3145,7 +3218,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
  .s7hg{display:none}
  .s7num{font-size:4.4rem}
  .s7hero{grid-template-columns:1fr}
- .s7heroart{order:-1;max-width:260px}
+ .s7heroart{order:-1;width:100%;max-width:300px;margin-inline:auto}
  .s7short{grid-template-columns:1fr;padding:18px}
  .s7sl span{font-size:1.1rem}
  .s7two,.s7say,.s7kgrid,.s7links,.s7ladders,.s7ctx,.s7pql,.s7xctx,.s7words{grid-template-columns:1fr}
@@ -3225,7 +3298,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .s7why .s7model{margin-top:8px}
 .s7cmp5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .s7cmp5>div{padding:14px 16px;border:1px solid var(--rule);background:var(--paper)}
-.s7cmp5>div:last-child{border-color:var(--woad);border-left:4px solid var(--woad);background:var(--leaf)}
+.s7cmp5>div:last-child{border-color:var(--ink);background:var(--leaf)}
 @media (max-width:700px){.s7aimg,.s7cmp5{grid-template-columns:1fr}.s7whyr{grid-template-columns:1fr}.s7wb{text-align:left}.s7whyr .s7rel{transform:rotate(90deg)}}
 .s7tl .s7link{font-family:var(--s7f);font-size:inherit;letter-spacing:0;text-transform:none;padding:0}
 
@@ -3246,7 +3319,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .w8chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .w8tick{color:var(--verdigris)}
 .w8chips button[aria-pressed="true"] .w8tick{color:inherit}
-.w8q{padding:12px 16px;background:var(--paper-2);border-left:3px solid var(--blood);font-family:var(--f-display);font-size:1.12rem;line-height:1.35;max-width:62rem}
+.w8q{padding:12px 16px;background:var(--paper-2);border:1px solid var(--ink);font-family:var(--f-display);font-size:1.12rem;line-height:1.35;max-width:62rem}
 .w8q .lab{display:block}
 .w8do{margin:12px 0;max-width:60rem;color:var(--ink-2)}
 .w8do b{color:var(--ink)}
@@ -3257,7 +3330,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .w8box{margin-top:16px;padding:14px 16px;border:1px solid var(--rule);background:var(--leaf)}
 .w8two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 24px}
 .w8empty{color:var(--ink-3);font-style:italic;padding:10px 4px}
-.w8fb{margin-top:12px;padding:12px 16px;border-left:3px solid var(--gilt);background:var(--paper-2)}
+.w8fb{margin-top:12px;padding:12px 16px;border:1.5px solid var(--gilt);background:var(--paper-2)}
 .w8fb.ok{border-color:var(--verdigris)}
 .w8fb p+p,.w8fb p+ul{margin-top:6px}
 .w8why{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
@@ -3271,9 +3344,10 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .w8zone>.mono{color:var(--ink-3);display:flex;justify-content:space-between;margin-bottom:8px}
 .w8zone.over{border-color:var(--blood);background:var(--blood-wash)}
 .w8para{border-style:solid;border-color:var(--ink)}
+@media (min-width:761px){.w8para{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow-y:auto}}
 .w8list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .w8tray .w8list{flex-direction:row;flex-wrap:wrap}
-.w8chip{--kc:var(--ink-3);position:relative;display:flex;flex-direction:column;gap:2px;padding:8px 30px 8px 12px;border:1.5px solid var(--ink);border-left:5px solid var(--kc);border-radius:2px;background:var(--paper);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;line-height:1.35;font-size:.98rem}
+.w8chip{--kc:var(--ink-3);position:relative;display:flex;flex-direction:column;gap:2px;padding:8px 30px 8px 12px;border:1.5px solid var(--ink);border-radius:2px;background:var(--paper);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;line-height:1.35;font-size:.98rem}
 .w8tray .w8chip{max-width:100%}
 .w8chip:hover{box-shadow:0 2px 0 var(--ink)}
 .w8chip:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
@@ -3338,8 +3412,8 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .w8picked{font-style:italic;color:var(--ink-2);margin:4px 0 8px}
 .w8unflag{border-style:dashed!important}
 .w8fixes{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px;max-width:56rem;counter-reset:fx}
-.w8fixes li{padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--verdigris);background:var(--leaf)}
-.w8fixes li.miss{border-left-color:var(--blood)}
+.w8fixes li{padding:12px 14px;border:1px solid var(--verdigris);background:var(--leaf)}
+.w8fixes li.miss{border-color:var(--blood)}
 .w8bad .mono{display:block;color:var(--ink-3);margin-bottom:4px}
 .w8strike{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--blood) 55%,transparent)}
 .w8whyx{margin-top:6px;font-size:.94rem}
@@ -3354,7 +3428,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .w8vtools{gap:10px}
 .w8search input{font:inherit;font-size:.95rem;padding:8px 10px;border:1.5px solid var(--ink);border-radius:2px;background:var(--leaf);color:var(--ink);min-width:min(280px,70vw)}
 .w8tiers{margin:4px 0 14px;font-size:.92rem;color:var(--ink-2)}
-.w8tiers p{padding:10px 12px;border-left:3px solid var(--woad);background:var(--paper-2)}
+.w8tiers p{padding:10px 12px;border:1px solid var(--woad);background:var(--paper-2)}
 .w8tiers p:last-child{border-color:var(--murrey)}
 .w8vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .w8v{border:1.5px solid var(--rule);border-top:4px solid var(--woad);background:var(--leaf);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
@@ -3375,7 +3449,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .w8fam{display:flex;flex-wrap:wrap;gap:4px;align-items:baseline;font-size:.86rem}
 .w8fam .mono{width:100%;color:var(--ink-3);font-size:.6rem}
 .w8fam span:not(.mono){padding:1px 7px;border-radius:9px;background:var(--paper-2)}
-.w8ex{margin:0;padding:6px 10px;border-left:3px solid var(--blood);font-size:.92rem;line-height:1.4}
+.w8ex{margin:0;padding:7px 0;border-top:1px solid var(--rule);font-size:.92rem;line-height:1.4}
 .w8ex.play{font-family:var(--f-display);font-size:1rem}
 .w8ex.model{border-color:var(--gilt);color:var(--ink-2)}
 .w8ex .mono{display:block;font-family:var(--f-mono);font-size:.58rem;color:var(--ink-3);margin-bottom:2px}
@@ -3408,7 +3482,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .w8fodef textarea{display:block;width:100%;min-height:58px;resize:vertical;font:inherit;font-size:.95rem;background:var(--paper-2);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
 .w8foalt{margin-top:12px;padding:10px 12px;border:1px dashed var(--ink-3)}
 .w8foalt ul{list-style:none;margin:6px 0;padding:0}
-.w8foalt li{margin:0 0 6px;padding-left:10px;border-left:2px solid var(--blood)}
+.w8foalt li{margin:0 0 6px;padding-top:6px;border-top:1px solid var(--rule)}
 .w8foalt li b{display:block;font-family:var(--f-display)}
 .w8foalt li span{font-size:.92rem;color:var(--ink-2)}
 .w8fonote{margin:4px 0 0;font-size:.88rem;font-style:italic;color:var(--ink-2)}
@@ -3803,7 +3877,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .s9-priv[open] summary::before{content:"\2212"}
 .s9-priv summary:hover{color:var(--blood)}
 .s9-priv[open] summary{color:var(--ink)}
-.s9-priv p{margin:0 0 8px;padding-left:12px;border-left:2px solid var(--blood)}
+.s9-priv p{margin:0 0 8px;padding-top:7px;border-top:1px solid var(--rule)}
 .s9-priv b{color:var(--ink)}
 @media (max-width:820px){.colophon.s9-col{grid-template-columns:1fr;justify-items:center;text-align:center}.s9-school{justify-content:center}}
 @media print{
@@ -3819,7 +3893,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 
 /* ---------- Folio footnote, bookplate extras, secrets ---------- */
 .s9-fn{font:inherit;color:var(--blood);font-style:normal;vertical-align:super;font-size:.75em;line-height:0;padding:0 2px;border-bottom:1px dotted currentColor}
-.s9-note{margin-top:8px;width:min(100%,460px);text-align:left;font-family:var(--f-body);font-style:normal;font-size:.92rem;line-height:1.45;color:var(--ink-2);border-left:2px solid var(--blood);padding:4px 0 4px 12px}
+.s9-note{margin-top:8px;width:min(100%,460px);text-align:left;font-family:var(--f-body);font-style:normal;font-size:.92rem;line-height:1.45;color:var(--ink-2);border-top:1px solid var(--rule);padding:7px 0 0}
 .s9-note b{font-family:var(--f-mono);font-weight:500;font-size:.7rem;color:var(--blood);margin-right:6px}
 .s9-depth{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
 .s9-depth .seg-lab{color:var(--ink-3)}
@@ -4089,7 +4163,7 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 .ns12-why{margin:0;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
 .ns12-more{margin-top:14px}
 .ns12-more > summary,.ns12-ans > summary{cursor:pointer;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);padding:8px 0;min-height:24px}
-.ns12-p{border-left:3px solid var(--rule);padding:2px 0 2px 12px;margin:12px 0}
+.ns12-p{border-top:1px solid var(--rule);padding:8px 0 0;margin:12px 0}
 .ns12-p h5{margin:0 0 4px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blood)}
 .ns12-p p{margin:0 0 6px}
 .ns12-note{font-size:.88rem;color:var(--ink-2);font-style:italic}
@@ -4101,7 +4175,7 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 @media (prefers-reduced-motion:reduce){.ns12 *{transition:none;animation:none}}
 :root[data-calm="1"] .ns12 *{transition:none;animation:none}
 @media print{.ns12{display:none!important}}
-.cn12{border:1.5px solid var(--ink-3);border-left:4px solid var(--blood);background:var(--paper-2);padding:12px 16px;margin:0 0 16px}
+.cn12{border:1.5px solid var(--ink-3);background:var(--paper-2);padding:12px 16px;margin:0 0 16px}
 .cn12-h{margin:0 0 6px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
 .cn12-t{margin:0;font-family:var(--f-display);font-size:1.05rem;color:var(--ink)}
 .cn12 .q-actions{margin-top:10px}
@@ -4109,7 +4183,7 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 @media (prefers-reduced-motion:reduce){.cn12{transition:none;animation:none}}
 @media print{.cn12{display:none!important}}
 /* Now use it: the transfer task at the end of every game (src/features/transfer.js) */
-.tr12{margin:18px 0 0;padding:14px 16px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.tr12{margin:18px 0 0;padding:14px 16px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .tr12 h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .tr12-pil{color:var(--blood);margin-right:6px;font-family:var(--f-display);font-size:1.1rem;letter-spacing:0}
 .tr12-lead{margin:0 0 2px;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
@@ -4122,7 +4196,7 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 :root[data-calm="1"] .tr12 *{transition:none;animation:none}
 @media print{.tr12{display:none!important}}
 /* Rival readings: two readings side by side at 1.2, 1.5, 3.1 and 5.5 (src/features/rivals.js) */
-.rr12{margin:30px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.rr12{margin:30px 0 0;padding:16px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .rr12 h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .rr12 h4:focus{outline:none}
 .rr12-pil{color:var(--blood);margin-right:6px;font-family:var(--f-display);font-size:1.1rem;letter-spacing:0}
@@ -4159,7 +4233,7 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 :root[data-calm="1"] .rr12 *{transition:none;animation:none}
 @media print{.rr12{display:none!important}}
 /* Weigh the evidence: evidence against, and best evidence of three, under the Quotation bank (src/features/evidence.js) */
-.ev12{margin:30px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.ev12{margin:30px 0 0;padding:16px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .ev12 h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .ev12-pil{color:var(--blood);margin-right:6px;font-family:var(--f-display);font-size:1.1rem;letter-spacing:0}
 .ev12-lead{margin:0 0 12px;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
@@ -4199,7 +4273,7 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 :root[data-calm="1"] .ev12 *{transition:none;animation:none}
 @media print{.ev12{display:none!important}}
 /* Interpretation clinic: repair an over-confident claim, under Weigh the evidence in the Quotation bank (src/features/clinic.js) */
-.cl12{margin:22px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.cl12{margin:22px 0 0;padding:16px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .cl12 h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .cl12 h4:focus,.cl12 [tabindex="-1"]:focus{outline:none}
 .cl12-pil{color:var(--blood);margin-right:6px;font-family:var(--f-display);font-size:1rem;letter-spacing:0}
@@ -4245,7 +4319,7 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 :root[data-calm="1"] .cl12 *{transition:none;animation:none}
 @media print{.cl12{display:none!important}}
 /* Draft, revise, compare: one paragraph, one revision task, then both side by side, under the Plan grid (src/features/revise.js) */
-.rv12{margin:24px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.rv12{margin:24px 0 0;padding:16px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .rv12 h3{margin:0 0 6px;font-family:var(--f-display);font-size:1.3rem;font-weight:600;color:var(--ink)}
 .rv12 h3:focus,.rv12 [tabindex="-1"]:focus{outline:none}
 .rv12-pil{color:var(--blood);margin-right:8px}
@@ -4277,7 +4351,7 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 :root[data-calm="1"] .rv12 *{transition:none;animation:none}
 @media print{.rv12{display:none!important}}
 /* Scene work: What the paraphrase loses (1.3), Persuasion in 1.7, Scene hinges (src/features/scenework.js); modelled on the Interpretation clinic */
-.sk12{margin:30px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.sk12{margin:30px 0 0;padding:16px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .sk12+.sk12{margin-top:18px}
 .sk12 h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .sk12 h4:focus,.sk12 [tabindex="-1"]:focus{outline:none}
@@ -4296,7 +4370,7 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 .sk12-lab-a{color:var(--blood)}
 .sk12-notes,.sk12-opts,.sk12-pool{list-style:none;margin:0;padding:0}
 .sk12-notes li{margin:0 0 10px;padding-left:10px;border-left:2px solid var(--rule)}
-.sk12-red li,.sk12-notes li.sk12-best{border-left-color:var(--blood)}
+.sk12-red li,.sk12-notes li.sk12-best{border-left-color:var(--ink-2)}
 .sk12-qt{display:block;font-family:var(--f-display);font-style:italic;font-size:1.02rem;overflow-wrap:anywhere}
 .sk12-qt::before{content:"‘"}.sk12-qt::after{content:"’"}
 .sk12-sc{display:block;font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3);margin-top:2px}
@@ -4336,7 +4410,7 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 .tk12{margin:30px 0 0}
 .tk12+.tk12{margin-top:14px}
 .tk12>.rr12,.tk12>.sk12{margin-top:0;border-top:0}
-.tk12-sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;min-height:44px;box-sizing:border-box;padding:10px 18px;cursor:pointer;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.tk12-sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;min-height:44px;box-sizing:border-box;padding:10px 18px;cursor:pointer;border:1px solid var(--ink-3);background:var(--paper-2)}
 .tk12-sum:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
 .tk12-t{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .tk12-p{flex:1 1 14em;min-width:0;font-family:var(--f-display);font-style:italic;color:var(--ink-2);overflow-wrap:anywhere}
@@ -4345,10 +4419,10 @@ button.tr11-b:hover{color:var(--blood);border-color:var(--blood)}
 /* Extract and whole play (3.4), Closed-book precision (Organiser) and the Year 9 Way in (1.5, 1.7):
    src/features/wholeplay.js and src/features/wayin.js. Built on the scene work styles (.sk12-, 29-scenework.css). */
 .xw12-pool .xw12-m{flex:1 1 260px;min-width:0}
-.xw12-pool li.sk12-best{border-left:2px solid var(--blood);padding-left:10px}
+.xw12-pool li.sk12-best{border:1px solid var(--blood);padding:6px 10px}
 .cb12{margin-top:34px}
 .cb12-p{margin:0 0 4px;font-family:var(--f-display);font-size:1.08rem}
-.cb12-q{margin:0 0 6px;padding:8px 10px;border-left:3px solid var(--blood);background:var(--paper-2)}
+.cb12-q{margin:0 0 6px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper-2)}
 .cb12-t{display:block;font-size:.95rem;overflow-wrap:anywhere}
 .cb12-ways li.cb12-bad{border-left-style:dashed}
 .cb12-bad s{text-decoration-color:var(--blood);text-decoration-thickness:2px;color:var(--ink-2)}
@@ -4370,14 +4444,14 @@ button.ut12-t.ut12-w,button.ut12-t.ut12-v,button.ut12-t.ut12-o{border-color:var(
 .rq12-w{font:inherit;font-family:var(--f-display);font-style:italic;font-size:1.02rem;color:var(--ink);background:var(--leaf);border:1px solid var(--rule);border-radius:2px;padding:5px 9px;min-height:36px;cursor:pointer}
 .rq12-w[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .rq12-w.rq12-sg{border-color:var(--blood);border-bottom-width:3px;text-decoration:underline;text-decoration-color:var(--blood);text-decoration-thickness:2px;text-underline-offset:4px}
-.rq12-sug{margin:8px 0 10px;padding:8px 10px;border-left:3px solid var(--blood);background:var(--paper-2)}
+.rq12-sug{margin:8px 0 10px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper-2)}
 .rq12-sug:focus{outline:none}
 .rq12 textarea{display:block;width:100%;min-height:70px;resize:vertical;font:inherit;font-size:.98rem;line-height:1.5;background:var(--leaf);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:10px 12px}
 @media (max-width:640px){.rq12-w{min-height:44px}.rq12 .btn{min-height:44px}}
 .rq12-w[aria-pressed="true"].rq12-sg{outline:2px solid var(--blood);outline-offset:2px;text-decoration-color:var(--paper)}
 @media print{.pt12{display:none!important}}
 /* Does the plan hold together? (src/features/plantogether.js), under the Plan grid */
-.pt12{margin:24px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.pt12{margin:24px 0 0;padding:16px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .pt12 h3{margin:0 0 6px;font-family:var(--f-display);font-size:1.3rem;font-weight:600;color:var(--ink)}
 .pt12 h3:focus,.pt12 [tabindex="-1"]:focus{outline:none}
 .pt12-pil{color:var(--blood);margin-right:8px}
@@ -4403,9 +4477,9 @@ button.ut12-t.ut12-w,button.ut12-t.ut12-v,button.ut12-t.ut12-o{border-color:var(
 :root[data-calm="1"] .pt12 *{transition:none;animation:none}
 /* Group work: False friends, Set the question (Read view) and the Group card (Classroom) (src/features/groupwork.js); borrows the .sk12 look */
 .ff12-line{margin:0 0 8px;padding:0 0 0 10px;border-left:2px solid var(--rule);font-family:var(--f-display);font-style:italic;font-size:1.08rem;overflow-wrap:anywhere}
-.ff12-res{margin-top:8px;padding:8px 10px;border-left:3px solid var(--blood);background:var(--paper-2)}
+.ff12-res{margin-top:8px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper-2)}
 .ff12-res:focus{outline:none}
-.ff12-right{border-color:var(--blood);box-shadow:inset 3px 0 0 var(--blood)}
+.ff12-right{border-color:var(--blood);box-shadow:inset 0 0 0 1px var(--blood)}
 .sk12-opt[disabled]{cursor:default;opacity:1;color:var(--ink-2)}
 .sk12-opt[disabled].ff12-right{color:var(--ink);font-weight:600}
 .sq12-x{padding:8px 10px;border:1px dashed var(--ink-3);background:var(--paper-2)}
@@ -4415,12 +4489,12 @@ button.ut12-t.ut12-w,button.ut12-t.ut12-v,button.ut12-t.ut12-o{border-color:var(
 .sq12-pk[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .sq12-sug{border-top-color:var(--blood)}
 #sq12-hints:focus,#sq12-sug:focus{outline:none}
-.gr12-pass{margin:10px 0;padding:10px 14px;border-left:3px solid var(--ink);background:var(--leaf)}
+.gr12-pass{margin:10px 0;padding:10px 14px;border:1px solid var(--ink);background:var(--leaf)}
 .gr12-l{margin:0 0 3px;font-family:var(--f-display);font-size:1.15rem;line-height:1.5;overflow-wrap:anywhere}
 .gr12-l b{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-right:6px}
 .gr12-qq{margin:12px 0 6px;font-family:var(--f-display);font-size:1.3rem;font-weight:600}
 .gr12-r{margin:0 0 8px;font-family:var(--f-display);font-size:1.1rem;line-height:1.5}
-.gr12-rd,.gr12-cx{margin:10px 0;padding:8px 12px;border-left:3px solid var(--blood);background:var(--paper-2)}
+.gr12-rd,.gr12-cx{margin:10px 0;padding:8px 12px;border:1px solid var(--rule);background:var(--paper-2)}
 .gr12-sheet{margin-top:18px}
 .gr12-roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
 .gr12-role{padding:10px 12px;border:1px solid var(--rule);border-top:2px solid var(--ink);background:var(--leaf)}
@@ -5660,6 +5734,27 @@ function scLab(i){const p=EV[i].sc.split("–");return i&&p[1]&&EV[i-1].sc.split
 function traceItem(){if(!S.trace)return null;const t=TR[S.trace.type].find(t=>t.id===S.trace.id);return t&&frOn()&&!fr9S().all.trace?frTrace(t):t}
 function announce(t){$("#announce").textContent=t}
 
+
+/* ================= WOODCUTS (people with no page of their own, and the games) =================
+   Same cutting as GL in 01-glyphs-state.js: ink by default, .p paper, .r the one blood red, .g gilt,
+   .s/.sp/.sr strokes in ink, paper and red. Each has to read at 36px. */
+Object.assign(GL,{
+ /* people: the wren of 4.2 on her nest; Fleance running, his father's torch dropped; 'There's daggers in men's smiles' */
+wren:()=>'<path d="M31 34 Q31 21 43 21 Q52 21 58 28 Q66 33 71 36 L84 9 L93 13 L85 45 Q80 62 58 63 Q36 63 32 45 Q30 40 31 34Z"/><path d="M33 27 L15 20 L32 34Z M32 34 L17 40 L34 40Z"/><circle class="p" cx="42" cy="32" r="4.6"/><circle cx="41.4" cy="32" r="2.1"/><path class="sp" stroke-width="2.4" d="M52 41 Q64 39 76 45 M53 48 Q62 47 71 53"/><path class="sp" stroke-width="2" d="M79 29 L86 32 M82 21 L89 24"/><path class="r" d="M58 73 L63 57 L70 63 L75 55 L79 73Z"/><path d="M8 66 Q50 76 92 66 Q84 97 50 98 Q16 97 8 66Z"/><path class="sp" stroke-width="2.2" d="M16 74 Q50 84 84 74 M22 83 Q50 92 78 83"/><path class="s" stroke-width="2.6" d="M8 66 L2 61 M92 66 L99 62 M12 72 L4 74 M88 73 L97 76"/>',
+ fleeing:()=>'<path class="g" d="M24 4 A16 16 0 1 0 39 28 A13 13 0 1 1 24 4Z"/><path d="M57 12 Q66 5 74 11 Q79 16 77 22 L80 27 L76 28 Q75 33 69 33 L66 37 L58 33 Q53 28 54 20 L49 14Z"/><path class="p" d="M71 19 l3.4 .6 l-2.6 2z"/><path d="M58 32 L68 35 Q74 46 65 61 L48 56 Q48 42 58 32Z"/><path d="M59 32 Q37 27 14 44 Q22 45 26 49 Q31 47 35 53 Q42 52 49 58Z"/><path class="sp" stroke-width="2" d="M54 38 Q40 38 28 45 M52 45 Q44 45 37 50"/><path d="M66 36 L79 47 L91 39 L96 44 L80 57 L63 48Z"/><path d="M53 53 L65 56 L80 66 L74 84 L86 87 L86 92 L65 91 L69 70 L51 64Z"/><path d="M49 54 L61 61 L47 79 L26 81 L20 72 L25 70 L30 74 L42 71Z"/><path d="M2 93 L22 88 L23 93 L4 98Z"/><path class="r" d="M21 97 Q12 87 22 79 Q21 86 27 86 Q29 82 28 79 Q38 90 29 97Z"/>',
+ smile:()=>'<path d="M2 32 Q26 45 50 38 Q74 45 98 32 Q90 84 50 88 Q10 84 2 32Z"/><path class="p" d="M13 43 Q32 50 50 45 Q68 50 87 43 Q78 76 50 79 Q22 76 13 43Z"/><path d="M20 45 L30 46.4 L27 63Z M34 46.6 L45 45.4 L41 70Z M55 45.4 L66 46.6 L59 70Z M70 46.4 L80 45 L73 63Z"/><path d="M44.4 44 H55.6 L52 76 L50 80 L48 76Z"/><path class="r" d="M47.4 62 L52.8 62 L52 76 L50 80 L48 76Z"/><path class="r" d="M50 89 q4 6 0 10 q-4 -4 0 -10Z"/><path class="s" stroke-width="4" d="M2 32 Q4 24 0 19 M98 32 Q96 24 100 19"/>',
+ /* games */
+ tally:()=>'<path d="M8 20 L14 17 L13 82 L9 84Z M18 18 L24 20 L23 84 L19 81Z M28 20 L34 17 L33 81 L29 84Z M38 18 L44 21 L43 83 L39 81Z"/><path d="M1 72 L49 24 L51 30 L4 78Z"/><path d="M58 20 L64 17 L63 82 L59 84Z M68 18 L74 20 L73 84 L69 81Z M78 20 L84 17 L83 81 L79 84Z M88 18 L94 21 L93 83 L89 81Z"/><path class="r" d="M52 74 L98 25 L101 31 L55 80Z"/>',
+ hourglass:()=>'<path d="M16 4h68v10H16z M16 86h68v10H16z"/><path d="M21 14h6v72h-6z M73 14h6v72h-6z"/><path d="M31 14 H69 Q70 38 54 50 Q70 62 69 86 H31 Q30 62 46 50 Q30 38 31 14Z"/><path class="p" d="M37 14 H63 Q63 36 50 46 Q37 36 37 14Z M50 54 Q63 64 63 86 H37 Q37 64 50 54Z"/><path class="r" d="M39.6 27 H60.4 Q57 39 50 45 Q43 39 39.6 27Z M37 86 Q40 74 50 69 Q60 74 63 86Z"/><path class="sr" stroke-width="2.2" d="M50 44 V72"/>',
+ leaves:()=>'<path d="M3 57 L31 55 L32 96 L4 98Z"/><path class="sp" stroke-width="4.6" d="M17.4 65 V88"/><path d="M36 34 L64 32 L65 75 L37 77Z"/><path class="sp" stroke-width="4.6" d="M46 43 V66 M55 43 V66"/><path class="r" d="M69 7 L97 5 L98 52 L70 54Z"/><path class="sp" stroke-width="4.6" d="M76 17 V43 M83.6 17 V43 M91 17 V43"/><path class="s" stroke-width="2.6" d="M10 44 Q12 30 24 25 M24 25 l-7 -.6 M24 25 l-3 6 M43 22 Q46 10 58 6 M58 6 l-7 -1 M58 6 l-3 6"/>',
+ twoface:()=>'<path d="M50 3 Q88 4 87 42 Q86 72 60 92 L40 92 Q14 72 13 42 Q12 4 50 3Z"/><path class="p" d="M52 9 Q81 11 81 42 Q80 68 58 86 L52 86Z"/><path class="p" d="M20 41 Q32 30 43 42 Q31 50 20 41Z"/><path d="M58 42 Q69 30 80 41 Q69 50 58 42Z"/><path d="M52 45 L61 60 L52 62Z"/><path class="p" d="M48 45 L39 60 L48 62Z"/><path class="p" d="M24 62 Q34 77 66 68 L62 78 Q36 86 24 62Z"/><path class="p" d="M42 72 H58 V92 H42Z"/><path class="r" d="M45 73 H55 V86 Q56 94 65 97 Q56 100 50 92 Q44 100 35 97 Q44 94 45 86Z"/>',
+ speaker:()=>'<path d="M16 97 L18 78 Q4 64 6 42 Q9 12 38 9 Q60 9 63 28 L72 45 L64 49 L65 55 L59 58 L63 64 L57 73 L44 74 L47 97Z"/><path class="p" d="M45 34 Q53 29 59 36 Q52 41 45 34Z"/><path class="sp" stroke-width="2.4" d="M14 32 Q20 20 34 17 M16 44 Q22 30 36 26"/><path class="r" d="M66 61 Q80 47 98 50 L98 58 Q88 58 82 62 L99 66 L98 80 Q80 76 66 61Z"/><path class="sp" stroke-width="2" d="M76 60 Q84 54 92 54 M82 68 L92 72"/>',
+ strips:()=>'<path d="M4 14 L70 8 L74 13 L71 19 L75 27 L7 33 L4 27 L8 21Z"/><path class="sp" stroke-width="2.6" d="M15 24 L44 21.4 M50 21 L63 19.6"/><path class="r" d="M24 42 L94 40 L97 46 L93 51 L97 60 L26 62 L28 55 L23 49Z"/><path class="sp" stroke-width="2.6" d="M36 52 L58 51.4 M64 51.2 L84 50.6"/><path d="M6 73 L82 71 L79 78 L83 84 L80 92 L8 95 L4 87 L9 81Z"/><path class="sp" stroke-width="2.6" d="M18 84.6 L34 84 M40 83.8 L70 82.6"/>',
+ flask:()=>'<path d="M34 2 H66 V10 H62 V34 Q84 43 84 67 Q84 97 50 97 Q16 97 16 67 Q16 43 38 34 V10 H34Z"/><path class="p" d="M44 11 H56 V39 Q77 46 77 67 Q77 90 50 90 Q23 90 23 67 Q23 46 44 39Z"/><path class="r" d="M23.6 63 Q36 55 50 62 T76.4 62 Q80 90 50 90 Q20 90 23.6 63Z"/><circle class="p" cx="41" cy="74" r="4"/><circle class="p" cx="57" cy="80" r="2.8"/><circle class="p" cx="60" cy="69" r="2"/><path class="s" stroke-width="2.6" d="M49 17 H55 M49 25 H55 M49 33 H55"/>',
+ hornbook:()=>'<path d="M18 5 H82 V68 H60 L63 90 Q50 101 37 90 L40 68 H18Z"/><path class="p" d="M26 13 H74 V60 H26Z"/><path class="r" d="M37.6 16 H42.4 L49.4 35 H44 L42.8 31.4 H37 L35.8 35 H30.6Z M38.2 27.6 H41.6 L39.9 22.4Z" fill-rule="evenodd"/><path class="s" stroke-width="3" d="M53 20 H69 M53 27 H69 M53 34 H65 M31 43 H69 M31 51.4 H62"/><circle class="p" cx="50" cy="86" r="4"/><path class="sp" stroke-width="1.8" d="M21 8 h4 M75 8 h4 M21 65 h4 M75 65 h4"/>',
+ fourgrid:()=>{let s="";const R=new Set(["0,1","2,0","3,2","1,3"]);for(let i=0;i<4;i++)for(let j=0;j<4;j++)s+='<path'+(R.has(i+","+j)?' class="r"':"")+' d="M'+(5+i*23.4)+' '+(5+j*23.4)+'h19.6v19.6h-19.6z"/>';return s},
+ hood:()=>'<path d="M8 97 Q9 62 28 50 Q22 6 52 3 Q80 8 72 50 Q91 62 92 97Z"/><path class="p" d="M34 44 Q32 19 51 18 Q68 20 66 44 Q63 62 50 64 Q37 62 34 44Z"/><path class="sr" stroke-width="5.4" d="M43 35 Q43 27 50 27 Q58 27.4 57.4 35 Q57 40 50.6 42.6 V47"/><circle class="r" cx="50.4" cy="55" r="3.4"/><path class="sp" stroke-width="2.2" d="M50 72 V95 M30 72 Q26 82 25 95 M70 72 Q74 82 75 95"/>'
+});
 /* ================= SAVED WORK · VERSION ================= */
 /* Saved work lives in localStorage under lf-, lf3- … lf9- keys (map: docs/HANDOFF.md, "Saved work").
    lf-ver records the shape of that data: 1 is the shape as of version 55 (Oct 2026), and a missing lf-ver means 1.
@@ -5889,7 +5984,7 @@ function renderArcs(){
 function hideC(html,prompt){return S.predict?'<button type="button" class="cellhide" data-reveal>'+esc(prompt)+' Tap to check.</button><div hidden>'+html+'</div>':html}
 function renderLedger(){
  $("#ledger").innerHTML=
- '<div class="ledger-intro"><div><h2>Said, heard, done.</h2></div><div><p>The witches <b>never tell Macbeth to kill anyone</b>. Follow each prophecy across the page: what is said, what Macbeth hears in it, what he does, and what actually happens.</p><button type="button" class="tog" id="t-predict" aria-pressed="'+!!S.predict+'" style="margin-top:12px">Predict first: hide the answers</button></div></div>'+
+ '<div class="ledger-intro"><h2>What the witches say, and what comes true.</h2><p>The witches <b>never tell Macbeth to kill anyone</b>. Follow each prophecy across the page: what is said, what Macbeth hears in it, what he does, and what actually happens.</p><button type="button" class="tog" id="t-predict" aria-pressed="'+!!S.predict+'" >Predict first: hide the answers</button></div>'+
  '<div class="ledger" role="table" aria-label="Prophecies"><div class="lrow head" role="row"><div role="columnheader">Who, when</div><div role="columnheader">Said<span>the exact words</span></div><div role="columnheader">Heard<span>what Macbeth takes it to mean</span></div><div role="columnheader">Did<span>what he does about it</span></div><div role="columnheader">Happened<span>how it really comes true</span></div></div>'+
  PROPH.map((p,pi)=>{if(!frSiOk(SCI[p.sc]==null?0:SCI[p.sc]))return '<div class="lrow fr9-lrow" role="row"><div role="cell" class="fr9-lr">A later prophecy ('+p.sc+')</div></div>';const fl=p.ev.some(id=>!frIdOk(id)),cv=(h,l,k)=>fl?frCover(h,"This comes later in the play.","ph:"+pi+":"+k):h;return '<div class="lrow" role="row"><div class="who2" role="cell">'+(p.g==="kings"?'<button type="button" class="lensglyph" data-kings aria-label="The line of kings">'+G(p.g)+'</button>':G(p.g))+'<span class="mono">'+esc(p.who)+'<br>'+p.sc+'</span></div><div class="said" role="cell"><span class="ml">Said</span><blockquote>‘'+verse(p.said)+'’</blockquote></div><div role="cell"><span class="ml">Heard</span>'+hideC(esc(p.heard),"What will Macbeth take it to mean?")+'</div><div role="cell"><span class="ml">Did</span>'+cv(hideC(esc(p.did),"What will he do?"),0,"did")+'</div><div class="hap" role="cell"><span class="ml">Happened</span>'+cv(hideC(esc(p.hap)+'<div class="links">'+p.ev.map(id=>'<button type="button" data-openev="'+id+'" aria-label="Open '+esc(byId(id).title)+'">'+byId(id).sc+'</button>').join("")+'</div>',"How does it really come true?"),0,"hap")+'</div></div>'}).join("")+
  '</div><div class="ledger-foot"><span>'+(frSiOk(SCI["5.5"])?'Equivocation: words that are true, and still mislead. The Porter jokes about it in 2.3; by 5.5 Macbeth begins ‘To doubt th’equivocation of the fiend, / That lies like truth’.':'Equivocation: words that are true, and still mislead.')+'</span><button type="button" class="btn" data-trace="motif:equivocation" data-goview="trace">Trace equivocation →</button></div>';
@@ -5947,7 +6042,7 @@ function renderHome(){
  '<section class="home-sec"><p class="lab">Context · AO3</p><h2>The play and its first audiences.</h2><p class="home-intro">Use context to explain an idea in the play, not as a bolt-on sentence. Open a card to see what it changes and how to weave it in.</p><div class="ctx">'+CTX.map(c=>'<div><h3>'+esc(c.t)+'</h3><p>'+esc(c.one)+'</p><div class="sclinks"><button type="button" data-ctxgo="'+c.id+'">Open the card →</button>'+c.ev.slice(0,2).map(id=>'<button type="button" data-openev="'+id+'">'+byId(id).sc+' '+esc(frEvTitle(byId(id)))+'</button>').join("")+'</div></div>').join("")+'</div></section>'+
  '<section class="home-sec">'+porterList()+'</section>'+
  '<section class="home-sec">'+propsTableHTML()+'</section>'+
- '<section class="home-sec"><p class="lab">How to use it</p><h2>Follow the red thread.</h2>'+howtoHTML()+'</section>';
+ '<section class="home-sec"><p class="lab">How to use it</p><h2>Find your way around.</h2>'+howtoHTML()+'</section>';
  const hb=$("#home-body");
  /* every long section folds */
  [...hb.querySelectorAll(":scope > .home-sec")].forEach(sec=>{if(sec.dataset.hs)return;const lab=sec.querySelector(".lab");if(!lab)return;const id=HSLAB[lab.textContent.trim().toLowerCase()];if(!id)return;
@@ -5966,7 +6061,7 @@ function renderBank(){
  const sp=[["all","Everyone"],["macbeth","Macbeth"],["lady","Lady Macbeth"],["witches","Witches & apparitions"],["banquo","Banquo"],["macduff","Macduff"],["malcolm","Malcolm"],["others","Others"]];
  const pick=(k,v,l,on)=>'<button type="button" class="pick" data-qf="'+k+':'+v+'" aria-pressed="'+on+'">'+esc(l)+'</button>';
  $("#quotes-body").innerHTML=
- '<div class="arc-top"><div><h2>Say it, then prove it.</h2><p>Every key quotation in the play, with who says it and where. Learn a few flexible ones well: the starred quotations work for many different questions.</p></div><label class="qb-searchlab" for="qb-search"><span class="mono">Search words, speakers, scenes</span><input id="qb-search" class="qb-search" type="search" placeholder="e.g. blood, hereafter, 3.4" value="'+esc(QF.s)+'"></label></div>'+
+ '<div class="arc-top"><div><h2>Quotations to learn.</h2><p>Every key quotation in the play, with who says it and where. Learn a few flexible ones well: the starred quotations work for many different questions.</p></div><label class="qb-searchlab" for="qb-search"><span class="mono">Search words, speakers, scenes</span><input id="qb-search" class="qb-search" type="search" placeholder="e.g. blood, hereafter, 3.4" value="'+esc(QF.s)+'"></label></div>'+
  '<div class="picker qb-filters">'+
   '<div class="pick-row"><span class="mono">Who says it</span><div class="opts">'+sp.map(([v,l])=>pick("sp",v,l,QF.sp===v)).join("")+'</div></div>'+
   '<div class="pick-row"><span class="mono">Theme</span><div class="opts">'+pick("th","all","Any theme",QF.th==="all")+TR.theme.map(t=>pick("th",t.id,t.name,QF.th===t.id)).join("")+'</div></div>'+
@@ -5986,7 +6081,7 @@ function renderQBResults(){
  const fq=frOn()&&!fr9S().all.qb,list=fq?list0.filter(x=>frIdOk(x.e)):list0,fqHid=list0.length-list.length;
  $("#qb-count").innerHTML=esc("Showing "+list.length+" of "+(fq?QB.filter(x=>frIdOk(x.e)).length:QB.length)+" quotations"+(S.recall?" · Recall is on: tap the gaps":""))+(fqHid?'<br><span class="fr9-more">'+fqHid+' more quotation'+(fqHid===1?' is':'s are')+' from scenes you have not read yet. <button type="button" class="small-btn" data-fr9all="qb">Show them</button></span>':"");
  $("#qb-results").innerHTML=list.length?list.map(x=>{const e=byId(x.e);const exKey=EXPLODE[x.key]?x.key:null;
-  return '<article class="qcard">'+(x.flex?'<span class="star" title="Flexible: works for many questions">★</span>':"")+'<blockquote>'+quoteHTML(x.q,true)+'</blockquote><p class="who3">'+esc(x.q.s)+' · '+e.sc+' · '+esc(e.title)+'</p><div class="tags">'+e.themes.map(id=>'<span class="tag small">'+esc(TR.theme.find(t=>t.id===id).name)+'</span>').join("")+'</div><div class="acts">'+(exKey?'<button type="button" class="small-btn red" data-explode="'+exKey+'">Explode</button>':"")+'<button type="button" class="small-btn" data-qip="'+QB.indexOf(x)+'" title="Open the Play tab at this line">Read it in the play</button><button type="button" class="small-btn" data-openev="'+e.id+'" title="Open this moment on the timeline">Open the moment</button>'+sv5(x.q.t,x.q.s,e.sc.split("–")[0],exKey||"")+'<button type="button" class="small-btn" data-copy="'+esc("‘"+x.q.t+"’ ("+x.q.s+", "+e.sc+")")+'">Copy</button></div></article>'}).join(""):'<p class="empty">No quotations match. Try fewer filters, or a different word.</p>';
+  return '<article class="qcard">'+(x.flex?'<span class="star" title="Flexible: works for many questions">★</span>':"")+'<blockquote>'+quoteHTML(x.q,true)+'</blockquote><p class="who3">'+esc(x.q.s)+' · <button type="button" class="q-ev" data-openev="'+e.id+'" title="Open this moment on the timeline">'+e.sc+' · '+esc(e.title)+'</button></p><div class="tags">'+e.themes.map(id=>'<span class="tag small">'+esc(TR.theme.find(t=>t.id===id).name)+'</span>').join("")+'</div><div class="acts">'+(exKey?'<button type="button" class="small-btn red" data-explode="'+exKey+'">Explode</button>':"")+'<button type="button" class="small-btn" data-qip="'+QB.indexOf(x)+'" title="Open the Play tab at this line" aria-label="Read it in the play">Read it</button>'+sv5(x.q.t,x.q.s,e.sc.split("–")[0],exKey||"")+'<button type="button" class="small-btn" data-copy="'+esc("‘"+x.q.t+"’ ("+x.q.s+", "+e.sc+")")+'">Copy</button></div></article>'}).join(""):'<p class="empty">No quotations match. Try fewer filters, or a different word.</p>';
 }
 
 /* ================= QUIZ ================= */
@@ -6026,7 +6121,10 @@ function renderQuiz(){
  if(QZ.mode==="insult"&&!GM.ins)newIns();
  renderQZ();
 }
-function optsHTML(q,picked,attr){return '<div class="qz-opts">'+q.opts.map((o,k)=>{let c="qz-opt";if(picked!=null){if(o===q.ans)c+=" right";else if(k===picked)c+=" wrong"}return '<button type="button" class="'+c+'" '+(picked!=null?'disabled':'data-'+attr+'="'+k+'"')+'><span class="ltr">'+"ABCD"[k]+'</span>'+esc(o)+'</button>'}).join("")+'</div>'}
+/* a question that asks who is speaking shows each one's woodcut beside the name */
+const FACEX={ladymacduff:"wren",donalbain:"smile",fleance:"fleeing",ross:"letter",porter:"door",lennox:"torch",doctor:"candle",captain:"helmet",angus:"robe"};
+const faceG=n=>{const k=Object.keys(SPNAME).find(k=>SPNAME[k]===n),g=k&&(PEOPLE[k]?PEOPLE[k].glyph:FACEX[k]);return g?'<span class="qz-face" aria-hidden="true">'+G(g)+'</span>':""};
+function optsHTML(q,picked,attr){return '<div class="qz-opts">'+q.opts.map((o,k)=>{let c="qz-opt";if(picked!=null){if(o===q.ans)c+=" right";else if(k===picked)c+=" wrong"}return '<button type="button" class="'+c+'" '+(picked!=null?'disabled':'data-'+attr+'="'+k+'"')+'><span class="ltr">'+"ABCD"[k]+'</span>'+esc(o)+(/^Who /.test(q.ask||"")?faceG(o):"")+'</button>'}).join("")+'</div>'}
 function renderQZ(){
  if(QZ.mode==="fours")return renderFours();if(QZ.mode==="guess")return renderGuess();
  const m=$("#qz-main");if(!m)return;
@@ -6062,7 +6160,7 @@ function renderQZ(){
 const P={e:7,f:"theme:ambition"};
 function renderPlan(){
  const fo=(type,lab)=>'<optgroup label="'+lab+'">'+TR[type].map(t=>'<option value="'+type+':'+t.id+'"'+(P.f===type+":"+t.id?" selected":"")+'>'+esc(t.name)+'</option>').join("")+'</optgroup>';
- $("#plan-body").innerHTML='<div class="arc-top"><div><p class="lab">Paper 1, Section A</p><h2>Microscope and telescope.</h2><p>Choose an extract and a focus. The planner lays out the extract (microscope), the moments before and after it on that thread (telescope), and context that explains it.</p></div></div>'+
+ $("#plan-body").innerHTML='<div class="arc-top"><div><p class="lab">Paper 1, Section A</p><h2>Plan an essay.</h2><p>Choose an extract and a focus. The planner lays out the extract (microscope), the moments before and after it on that thread (telescope), and context that explains it.</p></div></div>'+
  '<div class="plan-controls"><label for="plan-e">The extract<select id="plan-e">'+EV.map(e=>'<option value="'+e.id+'"'+(e.id===P.e?" selected":"")+'>'+e.sc+' · '+esc(e.title)+'</option>').join("")+'</select></label><label for="plan-f">The focus of the question<select id="plan-f">'+fo("character","Characters")+fo("theme","Themes")+fo("motif","Motifs")+'</select></label><button type="button" class="btn" data-plan-rand>Random question</button></div><div id="plan-out"></div>';
  renderPlanOut();
 }
@@ -6083,7 +6181,7 @@ function renderPlanOut(){
   '<div class="plan-box"><p class="mono">Microscope · the extract</p><h3>'+ev.sc+' · '+esc(ev.title)+'</h3>'+(on?'<div class="pmom on"><p class="mono">On the '+esc(t.name)+' thread</p><blockquote>‘'+verse(on.q)+'’</blockquote><p>'+esc(on.n)+'</p></div>':'<p class="plan-warn">This scene is not on the '+esc(t.name)+' thread. That can still work: ask how the extract sets up, delays or contrasts with the moments on the right.</p>')+'<div class="pmom"><p class="mono">Key quotation</p><blockquote>‘'+verse(ev.q.t)+'’</blockquote><p>Method: '+esc(ev.method)+'</p></div>'+(EXPLODE[ev.id]?'<button type="button" class="btn red" data-explode="'+ev.id+'" style="align-self:flex-start">Explode this quotation</button>':"")+'</div>'+
   '<div class="plan-box"><p class="mono">Telescope · the whole play</p><h3>Before and after</h3>'+(pickB.length?'<p class="lab">Before the extract</p>'+pickB.map(mom).join(""):'<p class="plan-warn">Nothing on this thread comes before the extract. Your argument can begin here.</p>')+(pickA.length?'<p class="lab">After the extract</p>'+pickA.map(mom).join(""):'<p class="plan-warn">Nothing on this thread comes after the extract. Ask what the ending has done to it.</p>')+'<button type="button" class="btn" data-trace="'+P.f+'" data-goview="trace" style="align-self:flex-start">See the whole thread →</button></div>'+
   '<div class="plan-box"><p class="mono">Context that explains · AO3</p><h3>Only if it helps</h3>'+(ctxs.length?ctxs.map(c=>'<div class="pmom"><p class="mono">'+esc(c.t)+'</p><p>'+esc(c.x)+'</p><p class="good"><b>✓ Woven in</b> '+esc(c.good)+'</p><button type="button" class="linkish" data-ctxgo="'+c.id+'">Open the card →</button></div>').join(""):'<p class="plan-warn">No card fits closely. Context is only 6 of the 30 marks: explain an idea in the play rather than adding a fact.</p>')+'</div>'+
-  '<div class="plan-box"><p class="mono">My argument</p><h3>Answer the question first</h3><p class="lab">Sentence starters</p><ul class="frames">'+frames.map(f=>'<li>'+esc(f)+'</li>').join("")+'</ul><label class="sr-only" for="plan-thesis">My argument</label><textarea id="plan-thesis" data-plan-note="'+key+'" placeholder="One or two sentences that answer the question…">'+esc(lsGet(key)||"")+'</textarea>'+swHereNote()+'<p class="lab">Final check</p><div class="checks">'+checks.map((c,k)=>'<label><input type="checkbox" id="pc-'+k+'"> '+esc(c)+'</label>').join("")+'</div></div>'+
+  '<div class="plan-box plan-mine"><p class="mono">My argument</p><h3>Answer the question first</h3><div class="pm-l"><p class="lab">Sentence starters</p><ul class="frames">'+frames.map(f=>'<li>'+esc(f)+'</li>').join("")+'</ul><label class="sr-only" for="plan-thesis">My argument</label><textarea id="plan-thesis" data-plan-note="'+key+'" placeholder="One or two sentences that answer the question…">'+esc(lsGet(key)||"")+'</textarea>'+swHereNote()+'</div><div class="pm-r"><p class="lab">Final check</p><div class="checks">'+checks.map((c,k)=>'<label><input type="checkbox" id="pc-'+k+'"> '+esc(c)+'</label>').join("")+'</div></div></div>'+
  '</div>'+aoStrip("Before you write: check the AOs");
 }
 
@@ -6181,23 +6279,33 @@ const PEOPLE={
   avoid:["Don’t skip 4.3. It is long, but it is where the play defines a good king.","Don’t assume the ending is entirely happy. Order is restored by violence."],
   question:"Starting with the extract, explore how Shakespeare presents Malcolm as a good king."}
 };
-const MAP={nodes:{witches:[150,110,"The Witches"],lady:[500,80,"Lady Macbeth"],duncan:[850,110,"Duncan"],banquo:[150,300,"Banquo"],macbeth:[500,280,"Macbeth"],malcolm:[850,300,"Malcolm"],fleance:[150,470,"Fleance"],ladymacduff:[380,470,"Lady Macduff"],macduff:[620,470,"Macduff"],donalbain:[850,470,"Donalbain"]},
+/* nodes: [x, y, name, where the name sits ("up", "down", or below to one "side" or "left")]; map-ph places them for a narrow screen */
+const MAP={nodes:{witches:[120,118,"The Witches","up"],lady:[478,104,"Lady Macbeth","up"],duncan:[850,118,"Duncan","up"],banquo:[120,350,"Banquo","side"],macbeth:[490,346,"Macbeth","left"],malcolm:[776,366,"Malcolm","down"],fleance:[120,590,"Fleance","down"],ladymacduff:[322,590,"Lady Macduff","down"],macduff:[652,590,"Macduff","down"],donalbain:[900,590,"Donalbain","down"]},
+ ph:{witches:[84,104],lady:[290,104],duncan:[508,104],banquo:[76,338],macbeth:[272,338],malcolm:[452,356],fleance:[76,620],ladymacduff:[222,566],macduff:[378,620],donalbain:[524,566]},
+ art:{fleance:"fleeing",ladymacduff:"wren",donalbain:"smile"},
  edges:[["macbeth","lady","family","Married: partners, then strangers"],["macbeth","duncan","violence","Murders his king and cousin (2.2)"],["macbeth","banquo","violence","Has his friend murdered (3.3)"],["witches","macbeth","tempt","Tempt him with prophecies (1.3, 4.1)"],["witches","banquo","tempt","Promise his sons will be kings (1.3)"],["macbeth","ladymacduff","violence","Has her and her son murdered (4.2)"],["macduff","macbeth","violence","Kills the tyrant (5.8)"],["macbeth","malcolm","rival","Takes the crown that should be his"],["lady","duncan","violence","Plans his murder; he looks like her father"],["duncan","malcolm","family","Father and heir"],["duncan","donalbain","family","Father and younger son"],["banquo","fleance","family","Father and son"],["macduff","ladymacduff","family","Husband and wife"],["macduff","malcolm","ally","Allies, after Malcolm tests him (4.3)"]]};
 const EDGE_KEY=[["family","Family"],["violence","Violence"],["tempt","Temptation"],["ally","Alliance"],["rival","Rivalry"]];
 function nm(id){return (MAP.nodes[id]||[0,0,(CH[id]||{n:id}).n])[2]}
 function presentIn(id,e){return e.chars.includes(id)||(id==="banquo"&&e.chars.includes("ghost"))||(id==="witches"&&e.chars.includes("apparitions"))}
 /* First reading: a link whose label cites a scene beyond the reach is left out */
 const mapEdges=()=>frOn()?MAP.edges.filter(e=>frCited(e[3])<=frAt()):MAP.edges;
+const mapPh=matchMedia("(max-width:640px)");
+/* a small dagger on each violent link, pointing at the person harmed */
+const MAPDAG='<path d="M19 0 L-3 -5.6 L-3 5.6Z"/><path d="M-7 -11h4v22h-4z"/><path d="M-19 -2.8h12.5v5.6h-12.5z"/>';
 function mapSVG(){
+ const ph=mapPh.matches,R=ph?47:52,W=ph?600:1000,H=ph?722:690,at=id=>ph?MAP.ph[id]:MAP.nodes[id];
  const sel=S.mapSel,rel=e=>e[0]===sel||e[1]===sel,linked=new Set([sel]);mapEdges().forEach(e=>{if(rel(e)){linked.add(e[0]);linked.add(e[1])}});
- let s='<svg viewBox="0 0 1000 560" role="group" aria-label="Relationship map. Choose a character to see their relationships.">';
- mapEdges().forEach(e=>{const a=MAP.nodes[e[0]],b=MAP.nodes[e[1]];s+='<line class="me '+e[2]+(rel(e)?" on":" off")+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'});
- Object.entries(MAP.nodes).forEach(([id,[x,y,label]])=>{const page=!!PEOPLE[id],r=page?40:28;
-  s+='<g class="mn'+(id===sel?" sel":"")+(linked.has(id)?"":" off")+'" data-mapsel="'+id+'" role="button" tabindex="0" aria-label="'+esc(label)+(page?": show relationships and character page":": show relationships")+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'+(page?'<g class="glyph mapglyph" transform="translate('+(x-24)+' '+(y-24)+') scale(.48)"><g filter="url(#rough)">'+GL[PEOPLE[id].glyph]()+'</g></g>':"")+'<text x="'+x+'" y="'+(y+r+24)+'" text-anchor="middle">'+esc(label)+'</text></g>'});
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Relationship map. Choose a character to see their relationships.">';
+ mapEdges().slice().sort((a,b)=>rel(a)-rel(b)).forEach(e=>{const a=at(e[0]),b=at(e[1]),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),k=(R+25)/L;
+  s+='<g class="mel'+(rel(e)?" on":" off")+'"><line class="me '+e[2]+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'+(e[2]==="violence"?'<g class="medag" transform="translate('+(b[0]-dx*k).toFixed(1)+' '+(b[1]-dy*k).toFixed(1)+') rotate('+(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)+')"><rect x="-23" y="-9" width="42" height="18"/>'+MAPDAG+'</g>':"")+'</g>'});
+ Object.entries(MAP.nodes).forEach(([id,n])=>{const [x,y]=at(id),label=n[2],page=!!PEOPLE[id],k=R*1.24/100,off=R*.62,pos=n[3];
+  s+='<g class="mn'+(id===sel?" sel":"")+(linked.has(id)?"":" off")+'" data-mapsel="'+id+'" role="button" tabindex="0" aria-label="'+esc(label)+(page?": show relationships and character page":": show relationships")+'"><circle cx="'+x+'" cy="'+y+'" r="'+R+'"/><g class="glyph mapglyph" transform="translate('+(x-off)+' '+(y-off)+') scale('+k+')"><g filter="url(#rough)">'+GL[page?PEOPLE[id].glyph:MAP.art[id]]()+'</g></g>'+
+   (pos==="side"&&!ph?'<text x="'+(x+R*.62)+'" y="'+(y+R+16)+'">':pos==="left"?'<text x="'+(x-(ph?30:58))+'" y="'+(y+R+(ph?20:14))+'" text-anchor="end">':'<text x="'+x+'" y="'+(pos==="up"?y-R-15:y+R+29)+'" text-anchor="middle">')+esc(label)+'</text></g>'});
  return s+'</svg>';
 }
+mapPh.addEventListener("change",()=>{const m=document.querySelector("#people-body .map-box");if(m)m.innerHTML=mapSVG()});
 function relPanelHTML(){const sel=S.mapSel,id=S.person,rels=mapEdges().filter(e=>e[0]===sel||e[1]===sel),later=frOn()&&MAP.edges.some(e=>(e[0]===sel||e[1]===sel)&&frCited(e[3])>frAt());
- return '<div class="rel-panel"><p class="lab">Relationships</p><h3>'+esc(nm(sel))+'</h3><ul class="rel-list">'+rels.map(e=>{const o=e[0]===sel?e[1]:e[0];return '<li><i class="sw '+e[2]+'"></i><div><b>'+esc(nm(o))+'</b><span>'+esc(e[3])+'</span></div></li>'}).join("")+'</ul>'+(later?'<p class="rel-note">Some links come later in the play.</p>':"")+'<div class="edge-key">'+EDGE_KEY.map(k=>'<span><i class="sw '+k[0]+'"></i>'+k[1]+'</span>').join("")+'</div>'+(PEOPLE[sel]?"":'<p class="rel-note">'+esc(nm(sel))+' does not have a full page. The page below still shows '+esc(nm(id))+'.</p>')+'</div>'}
+ return '<div class="rel-panel"><p class="lab">Relationships</p><h3>'+esc(nm(sel))+'</h3><ul class="rel-list">'+rels.map(e=>{const o=e[0]===sel?e[1]:e[0];return '<li><i class="sw '+e[2]+'"></i><div><b>'+esc(nm(o))+'</b><span>'+esc(e[3])+'</span></div></li>'}).join("")+'</ul>'+(later?'<p class="rel-note">Some links come later in the play.</p>':"")+'<div class="edge-key">'+EDGE_KEY.map(k=>'<span><i class="sw '+k[0]+'"></i>'+k[1]+'</span>').join("")+'<span class="ek-d"><svg viewBox="-20 -12 40 24" aria-hidden="true">'+MAPDAG+'</svg>points at the victim</span></div>'+(PEOPLE[sel]?"":'<p class="rel-note">'+esc(nm(sel))+' does not have a full page. The page below still shows '+esc(nm(id))+'.</p>')+'</div>'}
 function personPageHTML(){const id=S.person,P0=PEOPLE[id],T=TR.character.find(c=>c.id===id);
  const quotes=QB.filter(x=>speakerName(x.q.s)===nm(id));
  const pres=ACTS.map(a=>'<div class="pres-act"><span class="ra">'+a.r+'</span>'+EV.filter(e=>e.act===a.n).map(e=>{const on=presentIn(id,e);return '<button type="button" class="cell'+(on?" on":"")+'" data-openev="'+e.id+'" title="'+esc(e.sc+" "+e.title)+(on?" (on stage)":"")+'" aria-label="'+esc(e.sc+" "+e.title+(on?", on stage":", not on stage"))+'">'+scLab(EV.indexOf(e)).split(".")[1]+'</button>'}).join("")+'</div>').join("");
@@ -6220,7 +6328,7 @@ function personPageHTML(){const id=S.person,P0=PEOPLE[id],T=TR.character.find(c=
  return '<article class="person-page" aria-labelledby="pp-name">'+(frMore()?frCover(inner,nm(id)+"’s page follows them through the whole play.","person:"+id):inner)+'</article>'}
 function renderPeople(){const id=S.person;
  $("#people-body").innerHTML=
- '<div class="arc-top"><div><p class="lab">Dramatis personae</p><h2>Who is bound to whom.</h2><p>Choose anyone on the map to see their relationships. The seven main characters each have a full page below.</p></div><div class="person-picks">'+Object.keys(PEOPLE).map(p=>'<button type="button" class="pick" data-mapsel="'+p+'" aria-pressed="'+(p===id)+'">'+esc(nm(p))+'</button>').join("")+'</div></div>'+
+ '<div class="arc-top"><div><p class="lab">Dramatis personae</p><h2>The characters, and how they are linked.</h2><p>Choose anyone on the map to see their relationships. The seven main characters each have a full page below.</p></div><div class="person-picks">'+Object.keys(PEOPLE).map(p=>'<button type="button" class="pick" data-mapsel="'+p+'" aria-pressed="'+(p===id)+'">'+esc(nm(p))+'</button>').join("")+'</div></div>'+
  '<div class="ppl-top"><div class="map-box">'+mapSVG()+'</div>'+relPanelHTML()+'</div>'+personPageHTML();
 }
 /* a tap on the map or a name: redraw the map and the panel, and the page only when the person changes */
@@ -6736,11 +6844,11 @@ function renderExplode(id){
  const X=EXPLODE[id],d=$("#dlg-explode");
  const lens=LENS.map(([k,name])=>{const L=X.L[k];const note=lsGet("lf-"+id+"-"+k)||"";return '<div class="lens" data-l="'+k+'"><div class="lens-top"><span class="lens-ico" aria-hidden="true">'+ICON[k]+'</span><span class="lens-name">'+name+'</span>'+(LENSAO[k]?'<span class="lens-ao">'+LENSAO[k].filter(aoVisible).map(a=>aoChip(a)).join("")+'</span>':"")+'</div><p class="lens-q">'+esc(L[0])+'</p><label class="sr-only" for="n-'+id+'-'+k+'">Your note: '+name+'</label><textarea id="n-'+id+'-'+k+'" data-note="'+id+'-'+k+'" placeholder="Your note…">'+esc(note)+'</textarea><button type="button" class="showm" data-model>Show a model note</button><p class="model" hidden>'+esc(L[1])+'</p></div>'}).join("");
  const keys=XKEYS(),pos=keys.indexOf(String(id));
- const nav=pos>=0?'<div class="xnav"><button type="button" class="small-btn" data-explode="'+keys[(pos-1+keys.length)%keys.length]+'" aria-label="Previous quotation">← Earlier</button><span class="mono">'+(pos+1)+' of '+keys.length+' in play order</span><button type="button" class="small-btn" data-explode="'+keys[(pos+1)%keys.length]+'" aria-label="Next quotation">Later →</button></div>':'';
+ const nav=pos>=0?'<div class="xnav"><button type="button" class="small-btn" data-explode="'+keys[(pos-1+keys.length)%keys.length]+'" aria-label="Previous quotation">← Earlier</button><span class="mono">'+(pos+1)+' of '+keys.length+'<span class="xn-x"> in play order</span></span><button type="button" class="small-btn" data-explode="'+keys[(pos+1)%keys.length]+'" aria-label="Next quotation">Later →</button></div>':'';
  const sup=X.p?'<details class="xsup"'+(S.depth===1?" open":"")+'><summary><span class="mono">Help me read it</span> Plain English and key words</summary><p class="xplain">'+esc(X.p)+'</p>'+(X.k&&X.k.length?'<dl class="xwords">'+X.k.map(w=>'<div><dt>'+esc(w[0])+'</dt><dd>'+esc(w[1])+'</dd></div>').join("")+'</dl>':'')+'<p class="xsteps"><span class="mono">Then</span> 1 Say it in your own words. 2 Pick the most important word. 3 Open one lens at a time.</p></details>':'';
  const own=!String(id).startsWith("u"),parts=String(X.s||"").split(" · ");
  const save='<div class="sv5-wrap">'+sv5(X.q,parts[0],own?xSc(id):(parts[1]||"").split(".").slice(0,2).join("."),own?id:"","small-btn",true)+'</div>';
- d.innerHTML='<div class="dlg-top"><div><p class="mono">I am exploding the quote</p><h2 id="ex-title">Five lenses. Prompts, not boxes.</h2></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div class="seg" role="group" aria-label="How much help"><button type="button" data-lvl="1" aria-pressed="'+(S.lvl===1)+'">Guided</button><button type="button" data-lvl="2" aria-pressed="'+(S.lvl===2)+'">Prompted</button><button type="button" data-lvl="3" aria-pressed="'+(S.lvl===3)+'">Icons</button><button type="button" data-lvl="4" aria-pressed="'+(S.lvl===4)+'">Alone</button></div><button type="button" class="x" data-close>Close</button></div></div>'+nav+xfr(id,own,sup+
+ d.innerHTML='<div class="dlg-top"><div><p class="mono">I am exploding the quote</p><h2 id="ex-title">Five ways to look at one line.</h2></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div class="seg" role="group" aria-label="How much help"><button type="button" data-lvl="1" aria-pressed="'+(S.lvl===1)+'">Guided</button><button type="button" data-lvl="2" aria-pressed="'+(S.lvl===2)+'">Prompted</button><button type="button" data-lvl="3" aria-pressed="'+(S.lvl===3)+'">Icons</button><button type="button" data-lvl="4" aria-pressed="'+(S.lvl===4)+'">Alone</button></div><button type="button" class="x" data-close>Close</button></div></div>'+nav+xfr(id,own,sup+
  '<div class="explode" data-lvl="'+S.lvl+'"><div class="ex-q"><blockquote>‘'+verse(X.q)+'’</blockquote><p class="mono">'+esc(X.s)+'</p>'+save+'</div>'+lens+'<div class="solo"><label class="mono" for="solo-'+id+'">Your analysis: meaning, image, feeling, aim, link</label><textarea id="solo-'+id+'" data-note="'+id+'-solo" placeholder="Picture the five icons around the quotation. Which lenses open it up?">'+esc(lsGet("lf-"+id+"-solo")||"")+'</textarea><button type="button" class="btn" data-lvl="3" style="align-self:flex-start">Show me the icons</button></div></div>'+
  '<div class="ex-foot"><p class="tip">You do not need all five every time. Keep moving from the word, to the speech, to the whole play.</p><button type="button" class="reveal" data-writing><span class="mono">Into writing</span>Try turning your notes into two or three sentences first. Then tap to compare with a model.</button><div class="writing" hidden><p class="lab">A model, not the answer</p><p>'+esc(X.w)+'</p></div></div>'+(own?explodeUse(id,X):""));
  openDlg(d);
@@ -6770,7 +6878,7 @@ function renderHelp(){
  const groups=HT5.map(([g,names])=>[g,names.map(n=>HOWTO.find(h=>strip(h[0])===n)).filter(h=>h&&!used.has(h)&&used.add(h))]).filter(g=>g[1].length);
  const rest=HOWTO.filter(h=>!used.has(h));if(rest.length)groups.push(["And more",rest]);
  const K=[["← →","Previous or next moment (Timeline), scene (Play) or card (Context)"],["1 2 3","Story, Study or Stretch depth"],["/","Search everything"],["Enter","Open the top search result"],["?","Open this guide"],["Esc","Close a window or panel"]];
- $("#dlg-help").innerHTML='<div class="dlg-top"><div><p class="mono">How to use Hereafter</p><h2 id="help-title">Follow the red thread.</h2></div><button type="button" class="x" data-close>Close</button></div>'+
+ $("#dlg-help").innerHTML='<div class="dlg-top"><div><p class="mono">How to use Hereafter</p><h2 id="help-title">Find your way around.</h2></div><button type="button" class="x" data-close>Close</button></div>'+
  '<ol class="hp-quick"><li><b>Choose your year and how much to show.</b> <em>Year 9</em> or <em>GCSE</em>, then <em>Story</em>, <em>Study</em> or <em>Stretch</em>, in the bar at the top. They change what you see.</li><li><b>Pick a way in.</b> Each tile on the title page opens one part; the tabs along the top do the same.</li><li><b>Make it comfortable.</b> <em>Settings</em> has quick set-ups, text size, a colour overlay, spacing and contrast.</li></ol>'+
  '<label class="hp-search" for="hp-q"><span class="sr-only">Search this guide</span><input type="search" id="hp-q" placeholder="Search this guide: quotations, games, overlay…" autocomplete="off"></label><p class="hp-none" hidden>Nothing matches. Try a shorter word.</p>'+
  groups.map(([g,items],i)=>'<details class="hp-g"'+(i===0?" open":"")+'><summary>'+esc(g)+' <span class="mono">'+items.length+'</span></summary><ol>'+items.map(h=>'<li><b>'+h[0]+'</b> '+h[1]+'</li>').join("")+'</ol></details>').join("")+
@@ -7523,7 +7631,7 @@ function qChip(n,withText){const q=koQ(n);if(!q)return "";return '<button type="
 function coverable(html,label){return S.recall?'<button type="button" class="cover" data-cover aria-label="Reveal: '+esc(label||"answer")+'">Tap to reveal</button><span hidden>'+html+'</span>':html}
 function koQuoteCard(q,tag){return '<li class="kq"><div class="kq-top"><span class="kq-n">Q'+q.n+'</span><span class="kq-tags">'+q.t.map(t=>'<span class="kt" data-kt="'+t+'" title="'+esc(KOTAG[YR.get()][t])+'">'+t+'</span>').join("")+'</span><span class="mono">'+esc(q.sp)+' · '+q.sc+'</span></div><blockquote>'+coverable('‘'+verse(q.q)+'’',"quotation "+q.n)+'</blockquote><div class="kq-acts">'+kcHTML(q.n)+'<button type="button" class="small-btn" data-koread="'+q.n+'">Read it in the play</button><button type="button" class="small-btn" data-koexp="'+q.n+'">Explode it</button></div></li>'}
 function renderKnow(){const y=YR.get();
- const head='<div class="arc-top"><div><p class="lab">'+(y===9?"Year 9 · Summer 2":"Year 10 · AQA Paper 1, Section A")+'</p><h2>'+(y===9?"Know the play.":"Know it. Argue it.")+'</h2><p>'+(y===9?"Your knowledge organiser, made interactive. Tap a quotation to read it in the play.":"Your knowledge organiser, made interactive. Every quotation opens in the full text.")+'</p></div><div class="ko-ctl"><span class="seg" role="group" aria-label="Which organiser"><button type="button" data-yr="9" aria-pressed="'+(y===9)+'">Year 9</button><button type="button" data-yr="10" aria-pressed="'+(y===10)+'">GCSE</button></span><button type="button" class="tog" data-korecall aria-pressed="'+S.recall+'" title="Cover quotations and definitions so you can test yourself">Cover and recall</button><button type="button" class="btn red" data-koquiz>Test me</button></div></div>';
+ const head='<div class="arc-top"><div><p class="lab">'+(y===9?"Year 9 · Summer 2":"Year 10 · AQA Paper 1, Section A")+'</p><h2>'+"The play on one page."+'</h2><p>'+(y===9?"Your knowledge organiser, made interactive. Tap a quotation to read it in the play.":"Your knowledge organiser, made interactive. Every quotation opens in the full text.")+'</p></div><div class="ko-ctl"><span class="seg" role="group" aria-label="Which organiser"><button type="button" data-yr="9" aria-pressed="'+(y===9)+'">Year 9</button><button type="button" data-yr="10" aria-pressed="'+(y===10)+'">GCSE</button></span><button type="button" class="tog" data-korecall aria-pressed="'+S.recall+'" title="Cover quotations and definitions so you can test yourself">Cover and recall</button><button type="button" class="btn red" data-koquiz>Test me</button></div></div>';
  const big=y===9?'<div class="ko-big"><p class="mono">Our enquiry question</p><p class="ko-bq">What gives a ruler the right to rule, and what happens when power is stolen?</p></div>':'<div class="ko-big"><p class="mono">The big question</p><p class="ko-bq">Will ‘brave Macbeth’ master his ‘vaulting ambition’, or let the desire for power master him?</p></div>';
  const quiz=KON.quiz?koQuizHTML():"";
  const kb=$("#know-body"),body=revHub()+(quiz?'<div id="ko-quiz">'+quiz+'</div>':'<div id="ko-quiz"></div>')+(y===9?know9():know10());
@@ -8856,7 +8964,7 @@ function ctxGameHTML(){const G=CTXHOW.game;if(!CV.game)CV.game={k:0,picked:null,
 const AV={sel:"AO1",hl:null,spot:null};
 function aoList(){return AOG.aos.filter(a=>!isY9()||a.y9)}
 function renderAOs(){const y9=isY9(),L=aoList();if(!L.find(a=>a.ao===AV.sel))AV.sel=L[0].ao;const A=L.find(a=>a.ao===AV.sel);
- const head='<div class="arc-top"><div><p class="lab">'+(y9?"Year 9 · focus on AO1 and AO3":"AQA GCSE Literature · Paper 1, Section A")+'</p><h2>'+(y9?"Say it. Prove it. Explain why.":"Argue. Analyse. Context. Accuracy.")+'</h2><p>'+(y9?"Two skills to master this year: what you think about the play, and how life in 1606 helps explain it.":"What you think, how Shakespeare does it, why it mattered, and how well you write it. Tap an AO.")+'</p></div></div>';
+ const head='<div class="arc-top"><div><p class="lab">'+(y9?"Year 9 · focus on AO1 and AO3":"AQA GCSE Literature · Paper 1, Section A")+'</p><h2>'+(y9?"What makes a good answer.":"What each mark is for.")+'</h2><p>'+(y9?"Two skills to master this year: what you think about the play, and how life in 1606 helps explain it.":"What you think, how Shakespeare does it, why it mattered, and how well you write it. Tap an AO.")+'</p></div></div>';
  const strip='<div class="aostrip" role="tablist" aria-label="Assessment objectives">'+L.map(a=>'<button type="button" role="tab" class="aotab" data-aosel="'+a.ao+'" aria-selected="'+(a.ao===AV.sel)+'" style="--ac:var(--'+a.c+')"><span class="mono">'+a.ao+'</span><b>'+esc(a.name)+'</b>'+(y9?'':'<span class="aopct"><i style="width:'+(+a.pct/42.5*100)+'%"></i></span><em>'+a.pct+'% of GCSE · '+a.mk+' marks here</em>')+'</button>').join("")+'</div>'+(y9?'<p class="ao-note"><span class="mono">Year 9</span> AO2 (analysing Shakespeare’s language and methods) becomes a main focus at GCSE. For now, aim for a clear point, a short quotation, an inference, and context that explains.</p>':'');
  const lad=(y9&&A.ladder9)||A.ladder,frames=(y9&&A.frames9)||A.frames;
  const body='<section class="aobody" style="--ac:var(--'+A.c+')"><header><span class="mono">'+A.ao+'</span><h3>'+esc(A.full)+'</h3><p class="ao-plain">'+esc((y9&&A.plain9)||A.plain)+'</p></header>'+
@@ -9489,9 +9597,19 @@ function trophies(){const L=GAME_MODES.map(([k,l])=>{let v=null;
   const bs=+lsGet("lf3-"+k+"-bs");if(NEWG.has(k)&&bs)v=(v?v+" · ":"")+"streak "+bs;
   return v?'<li><b>'+esc(l)+'</b><span>'+esc(v)+'</span></li>':""}).filter(Boolean);
  return '<details class="trophies"><summary>Your trophy shelf · '+L.length+' of '+GAME_MODES.length+' games</summary>'+(L.length?'<ul>'+L.join("")+'</ul>':'<p>Play anything and your best appears here. Streaks are kept separately for each game.</p>')+'</details>'}
+/* a woodcut for every game: in the list, and larger over the game being played */
+const GGLYPH={round:"tally",blitz:"hourglass",order:"leaves",where:"book",equiv:"twoface",whosaid:"speaker",finish:"quill",speech:"strips",pairs:"cauldron",banquet:"ghostchair",diagnose:"flask",oldwords:"hornbook",insult:"goose",be:"dagger",spin:"flower",moreless:"scale",layon:"swords",fours:"fourgrid",guess:"hood"};
+/* choosing a game brings it to the top of the window; on a phone the list folds away as well */
+const ggPh=matchMedia("(max-width:640px)");let ggPicked=false;
+ggPh.addEventListener("change",()=>{const d=document.querySelector(".gg-fold");if(d)d.open=!ggPh.matches||!ggPicked});
+document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;
+ if(t.closest("[data-ggall]")){const d=document.querySelector(".gg-fold");if(d){d.open=true;window.scrollTo({top:Math.max(0,d.getBoundingClientRect().top+scrollY-(ggPh.matches?64:130))});const b=d.querySelector('.gg-b[aria-pressed="true"]');if(b)try{b.focus({preventScroll:true})}catch(e){}}return}
+ if(!t.closest(".gg-b"))return;ggPicked=true;
+ setTimeout(()=>{const n=document.querySelector(".gg-now"),d=document.querySelector(".gg-fold");if(!n)return;if(d&&ggPh.matches)d.open=false;window.scrollTo({top:Math.max(0,n.getBoundingClientRect().top+scrollY-(ggPh.matches?70:172))});n.setAttribute("tabindex","-1");try{n.focus({preventScroll:true})}catch(e){}},0)});
 function gameHead(){if(QZ.mode==='donow'||QZ.mode==='bodies')QZ.mode='round';const name=k=>(GAME_MODES.find(g=>g[0]===k)||[k,k])[1];
- return '<div class="arc-top"><div><h2>Play the play.</h2><p>Every game draws on the text, and every answer links back to its scene. Streaks are counted separately for each game.</p></div></div>'+
- '<div class="ggroups">'+GGROUPS.map(([g,d,ks])=>'<div class="ggroup"><p class="mono">'+esc(g)+'</p><p class="gg-d">'+esc(d)+'</p><div class="game-picks" role="group" aria-label="'+esc(g)+' games">'+ks.filter(k=>GAME_MODES.some(m=>m[0]===k)).map(k=>'<button type="button" class="pick'+(NEWG.has(k)?" new":"")+'" data-qz-mode="'+k+'" aria-pressed="'+(QZ.mode===k)+'"'+(GBLURB[k]?' title="'+esc(GBLURB[k])+'"':"")+'>'+esc(name(k))+'</button>').join("")+'</div></div>').join("")+'</div>'+(GBLURB[QZ.mode]?'<p class="gg-now"><b>'+esc(name(QZ.mode))+'.</b> '+esc(GBLURB[QZ.mode])+'.</p>':"")+trophies()}
+ return '<div class="arc-top"><div><h2>Games to learn the play.</h2><p>Every game draws on the text, and every answer links back to its scene. Streaks are counted separately for each game.</p></div></div>'+
+ '<details class="gg-fold"'+(ggPh.matches&&ggPicked?'':' open')+'><summary>Choose another game</summary><div class="ggroups">'+GGROUPS.map(([g,d,ks])=>'<section class="ggroup" aria-label="'+esc(g)+' games"><h3>'+esc(g)+'</h3><p class="gg-d">'+esc(d)+'</p><ul>'+ks.filter(k=>GAME_MODES.some(m=>m[0]===k)).map(k=>'<li><button type="button" class="gg-b" data-qz-mode="'+k+'" aria-pressed="'+(QZ.mode===k)+'">'+G(GGLYPH[k])+'<span><b>'+esc(name(k))+'</b>'+(GBLURB[k]?'<span class="gg-w">'+esc(GBLURB[k])+'</span>':"")+'</span></button></li>').join("")+'</ul></section>').join("")+'</div></details>'+trophies()+
+ '<div class="gg-now">'+G(GGLYPH[QZ.mode])+'<div><h3>'+esc(name(QZ.mode))+'</h3>'+(GBLURB[QZ.mode]?'<p>'+esc(GBLURB[QZ.mode])+'.</p>':"")+'</div><button type="button" class="btn" data-ggall>All games ↑</button></div>'}
 function g3Re(){const y=window.scrollY;renderQZ();window.scrollTo({top:y})}
 document.addEventListener("click",ev=>{const t=ev.target;let el;
  if((el=t.closest("[data-g3lv]"))){ev.stopImmediatePropagation();const [id,v]=el.dataset.g3lv.split(":");lsSet("lf3-lv-"+id,v);if(id==="equiv")G3.eq=null;if(id==="pairs")G3.pr=null;if(id==="diagnose")G3.dg=null;if(id==="banquet"){if(G3.bq)clearInterval(G3.bq.h);G3.bq=null}g3Re();return}
@@ -10157,7 +10275,7 @@ const CX4SUBS=[["explore","Cards","letter"],["timeline","Timeline","sunrise"],["
 function renderContext(){const y9=isY9();cx4Hush();
  const sub=CX4.sub,n=cx4All().length,meta={explore:n+" cards",timeline:"1040 to now",method:"Three steps",practise:"Three games"};
  const panel=sub==="timeline"?cx4TimelineHTML():sub==="method"?cx4Fr9(cx4MethodHTML(),"The examples here are drawn from the whole play.","ctxm"):sub==="practise"?cx4Fr9(cx4PractiseHTML(),"These games use moments from the whole play.","ctxp"):cx4ExploreHTML();
- $("#context-body").innerHTML='<div class="arc-top cx4-top"><div><p class="lab">AO3 · '+(y9?"Year 9":"15% of GCSE Literature · 6 marks on Macbeth")+'</p><h2>Why it mattered then.</h2><p>'+(y9?"Life in 1606: kings, God, witches, men and women. Use it to explain the play, and to answer our enquiry question.":"Context should change the reading, not decorate it. Every card shows a fact, what it changes, and how to weave it into a sentence.")+'</p></div>'+
+ $("#context-body").innerHTML='<div class="arc-top cx4-top"><div><p class="lab">AO3 · '+(y9?"Year 9":"15% of GCSE Literature · 6 marks on Macbeth")+'</p><h2>The world of 1606.</h2><p>'+(y9?"Life in 1606: kings, God, witches, men and women. Use it to explain the play, and to answer our enquiry question.":"Context should change the reading, not decorate it. Every card shows a fact, what it changes, and how to weave it into a sentence.")+'</p></div>'+
  '<div class="cx4-prog"><div id="cx4-prog">'+cx4ProgHTML()+'</div>'+aoChip("AO3","AO3 in the AO guide →")+'</div></div>'+
  '<div class="cx4-nav" role="tablist" aria-label="Context sections">'+CX4SUBS.map(s=>'<button type="button" role="tab" class="cx4-tab" id="cx4t-'+s[0]+'" aria-controls="cx4p" aria-selected="'+(sub===s[0])+'" tabindex="'+(sub===s[0]?0:-1)+'" data-cx4sub="'+s[0]+'">'+G(s[2])+'<span><b>'+s[1]+'</b><span class="mono">'+meta[s[0]]+'</span></span></button>').join("")+'</div>'+
  '<div class="cx4-panel" id="cx4p" role="tabpanel" aria-labelledby="cx4t-'+sub+'" tabindex="-1">'+panel+'</div>'}
@@ -11161,12 +11279,26 @@ function s7ta(key,rows,lab,ph){return '<textarea rows="'+(rows||2)+'" data-s7n="
 function s7model(id,text,lab){return '<button type="button" class="s7small" data-s7show="'+id+'" aria-expanded="false">'+(lab||"Show the model")+'</button><div class="s7model" id="'+id+'" hidden><p>'+esc(text)+'</p></div>'}
 function s7gaps(t){return esc(t).replace(/\[\[(.+?)\]\]/g,(m,w)=>'<button type="button" class="s7gap" data-s7gap aria-label="Hidden word. Tap to see it."><span>'+w+'</span></button>')}
 
-/* ---------- footprints, for the title ---------- */
-function s7feet(){const sole="M0 -13 C6 -13 8 -5 7 2 C6 8 5 10 5 13 C5 17 2.5 19 0 19 C-3 19 -5 17 -5 13 C-5 9 -7 5 -7 -1 C-7 -8 -5 -13 0 -13Z";
- const toes='<circle cx="-4.6" cy="-17.5" r="2.6"/><circle cx="-0.8" cy="-19.6" r="2.2"/><circle cx="2.6" cy="-19" r="2"/><circle cx="5.4" cy="-17" r="1.8"/><circle cx="7.2" cy="-14" r="1.5"/>';
- let s='<svg class="s7feet glyph" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><g filter="url(#rough)">';
- for(let i=0;i<8;i++){const L=i%2===0,x=30+36*i+(L?-6:6),y=180-19.5*i+(L?-11:11);s+='<g class="s7fp'+(i===7?' r':'')+'" style="--i:'+i+'"><g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate(61)'+(L?' scale(-1 1)':'')+' scale(1.05)"><path d="'+sole+'"/>'+toes+'</g></g>'}
- return s+'</g></svg>'}
+/* ---------- the stair, for the title: five steps up to Duncan's door, with bare feet on the treads and the dagger of 2.1 in the air ---------- */
+const S7SOLE="M0 -13 C6 -13 8 -5 7 2 C6 8 5 10 5 13 C5 17 2.5 19 0 19 C-3 19 -5 17 -5 13 C-5 9 -7 5 -7 -1 C-7 -8 -5 -13 0 -13Z",
+ S7TOES='<circle cx="-4.6" cy="-17.5" r="2.6"/><circle cx="-0.8" cy="-19.6" r="2.2"/><circle cx="2.6" cy="-19" r="2"/><circle cx="5.4" cy="-17" r="1.8"/><circle cx="7.2" cy="-14" r="1.5"/>';
+function s7stair(){const hw=[205,184,165,148,133,120],y=[322,291,270,243,225.5,201.5,187,165.5,153.5,134.5,123],c=230,f=n=>n.toFixed(1);
+ const lit=(yy)=>{const t=(yy-123)/199;return [228-6*t,270+52*t]};
+ let s='<svg class="s7stairs glyph" viewBox="0 0 460 366" aria-hidden="true" focusable="false"><g filter="url(#rough)">';
+ s+='<path class="s" stroke-width="2.4" d="M28 40 H70 M28 40 V58 M96 118 H128 M128 118 V104 M20 150 H50 M50 150 V168 M392 128 H430 M430 128 V146 M410 26 H440 M410 26 V42 M372 166 H396 M56 196 H74 M410 208 H438 M410 208 V222"/>';
+ s+='<path d="M168 126 V60 Q168 8 230 5 Q292 8 292 60 V126Z"/><path class="p" d="M181 126 V62 Q181 20 230 17 Q279 20 279 62 V126Z"/><path class="r" d="M184 126 V63 Q184 23 230 20 Q276 23 276 63 V126Z"/>';
+ s+='<path d="M181 126 V62 Q181 28 206 20 L230 30 V120 Z"/><path class="sp" stroke-width="2" d="M194 34 V122 M206 27 V121 M218 30 V120"/><path class="sp" stroke-width="2.4" d="M183 58 H229 M183 98 H229"/><circle class="sp" stroke-width="2.6" cx="223" cy="80" r="4"/>';
+ for(let k=0;k<5;k++){const yf=y[2*k+1],yb=y[2*k+2],a=hw[k],b=hw[k+1],yr=y[2*k],F=lit(yf),B=lit(yb),done=s7done(S7PAGES[k].id)===3;
+  s+='<path class="ps" stroke-width="2.4" d="M'+(c-a)+' '+yf+' L'+(c-b)+' '+yb+' H'+(c+b)+' L'+(c+a)+' '+yf+'Z"/><path class="r" d="M'+f(F[0])+' '+(yf-1)+' L'+f(B[0])+' '+(yb+1)+' H'+f(B[1])+' L'+f(F[1])+' '+(yf-1)+'Z"/>';
+  s+='<path class="s7rise'+(done?" done":"")+'" d="M'+(c-a)+' '+yf+' H'+(c+a)+' V'+yr+' H'+(c-a)+'Z"/><path class="sp" stroke-width="1.8" d="M'+(c-a*.55)+' '+(yf+3)+' V'+(yr-3)+' M'+(c+a*.6)+' '+(yf+3)+' V'+(yr-3)+'"/>'}
+ s+='<path class="s" stroke-width="2.6" d="M4 322 H456"/>';
+ s+='<path d="M352 58 H372 L366 72 H358Z M359 72 H365 L364 116 H360Z M356 88 H368 V93 H356Z"/><g class="flame"><path class="r" d="M362 58 Q344 46 356 28 Q358 38 364 34 Q364 24 372 18 Q370 32 376 40 Q380 52 362 58Z"/></g>';
+ s+='<g class="s7fp" style="--i:9"><g transform="translate(92 88) rotate(-7)"><path class="sr" stroke-width="2.8" stroke-linejoin="round" d="M56 0 L10 -8 L10 8Z M10 -17 H4 V17 H10Z M4 -4 H-22 V4 H4Z"/><circle class="sr" stroke-width="2.8" cx="-28" cy="0" r="5"/></g></g></g>';
+ const foot=(i,x,yy,k,L,p)=>'<g class="s7fp'+(p?' p':'')+'" style="--i:'+i+'"><g transform="translate('+x+' '+yy+') scale('+(L?-k:k)+' '+(k*(p?.42:.56)).toFixed(2)+') rotate(5)"><path d="'+S7SOLE+'"/>'+S7TOES+'</g></g>';
+ s+='<g filter="url(#rough)">'+foot(0,228,352,1.15,1)+foot(1,268,337,1.08,0);
+ [[238,281,.92,1],[270,235,.82,0],[241,194.8,.74,1],[262,160,.62,0],[244,129.2,.54,1]].forEach((q,i)=>{s+=foot(i+2,q[0],q[1],q[2],q[3],1)});
+ s+='</g><g class="s7rn">'+[0,1,2,3,4].map(k=>'<text x="'+(c-hw[k]*.78).toFixed(0)+'" y="'+f((y[2*k]+y[2*k+1])/2+[8,7,6.2,5.6,5][k])+'" font-size="'+[25,22,19.5,17.5,15.5][k]+'" text-anchor="middle">'+(k+1)+'</text>').join("")+'</g>';
+ return s+'</svg>'}
 GL.feet=()=>{const sole="M0 -13 C6 -13 8 -5 7 2 C6 8 5 10 5 13 C5 17 2.5 19 0 19 C-3 19 -5 17 -5 13 C-5 9 -7 5 -7 -1 C-7 -8 -5 -13 0 -13Z",toes='<circle cx="-4.6" cy="-17.5" r="2.6"/><circle cx="-0.8" cy="-19.6" r="2.2"/><circle cx="2.6" cy="-19" r="2"/><circle cx="5.4" cy="-17" r="1.8"/><circle cx="7.2" cy="-14" r="1.5"/>';return '<g transform="translate(34 60) rotate(-10) scale(-1.75 1.75)"><path d="'+sole+'"/>'+toes+'</g><g transform="translate(68 42) rotate(10) scale(1.75)"><g class="r"><path d="'+sole+'"/>'+toes+'</g></g>'};
 
 /* ---------- page frame ---------- */
@@ -11185,7 +11317,7 @@ function s7foot(P){const c=s7chk()[P.id]||[],all=P.chk.every((_,i)=>c[i]),i=S7PA
 function s7Start(){const next=S7PAGES.find(P=>s7done(P.id)<3);const last=lsGet("lf7-last");
  const stones=S7PAGES.map(P=>{const d=s7done(P.id);return '<li class="s7stone'+(d===3?" done":d?" part":"")+'" style="--i:'+(P.n-1)+'"><button type="button" data-s7go="'+P.id+'"><span class="s7sn">'+P.n+'</span><span class="s7sg">'+G(P.g)+'</span><b>'+P.h+'</b><span class="s7sgoal">'+esc(P.goal)+'</span><span class="s7sst mono">'+(d===3?"Done ✓":d?d+" of 3 ticked":"Not started")+'</span></button></li>'}).join("");
  return '<header class="s7hero"><div class="s7ht"><p class="s7kick"><span class="mono">Hereafter · for grades 4 and 5</span></p><h1 class="s7title" id="s7h1" tabindex="-1">Step by step</h1>'+
- '<p class="s7motto">‘Thou sure and firm-set earth,<br>Hear not my steps’<span class="mono">Macbeth, 2.1</span></p><p class="s7wink">Macbeth hoped nobody would hear his steps. Here, every step you take counts.</p></div><div class="s7heroart">'+s7feet()+'</div></header>'+
+ '<p class="s7motto">‘Thou sure and firm-set earth,<br>Hear not my steps’<span class="mono">Macbeth, 2.1</span></p><p class="s7wink">Macbeth hoped nobody would hear his steps. Here, every step you take counts.</p></div><div class="s7heroart">'+s7stair()+'</div></header>'+
  '<div class="s7short"><p class="lab">In short</p><p class="s7sl"><span>This is a calmer way through Macbeth.</span><span>There are five steps.</span><span>Each step has a few things to learn, and one thing to do.</span></p>'+s7hear("This is a calmer way through Macbeth. There are five steps. Each step has a few things to learn, and one thing to do.")+'</div>'+
  '<section class="s7sec s7plain" id="s7-path"><header class="s7sh"><h2>Your five steps</h2><p class="s7sub">Do them in order. Tick the boxes at the end of each step.</p></header><ol class="s7path">'+stones+'</ol>'+
  '<div class="s7aim" role="group" aria-label="Which grade are you working towards?"><p class="lab">Which grade are you working towards?</p><div class="s7aimg">'+[4,5].map(g=>{const A=S7AIM[g],on=lsGet("lf7-aim")===String(g);return '<button type="button" class="s7aimc'+(on?" on":"")+'" data-s7aim="'+g+'" aria-pressed="'+on+'"><span class="s7aimn">'+g+'</span><span class="s7aimt"><b>'+A.h+'</b><span>'+A.d+'</span><span class="mono">'+(g===4?"Shows: Must know. Add Useful when you are ready.":"Shows: everything, including Stretch.")+'</span></span></button>'}).join("")+'</div></div>'+
@@ -11820,7 +11952,7 @@ const W8BOX={build:"w8pb",models:"w8mod",fix:"w8fix",words:"w8voc"};
 
 /* ================= THE WORKSHOP VIEW ================= */
 function renderW8(){const b=$("#w8-body");if(!b)return;if(w8y9()&&W8Y9.includes(W8.tool))W8.tool="fix";const T=W8TOOLS.find(t=>t[0]===W8.tool);
- b.innerHTML='<div class="arc-top"><div><h2>Make the writing.</h2><p>'+(w8y9()?'Two tools for the step from knowing the play to writing about it: fix mistakes, and own the words.':'Four tools for the step from knowing the play to writing about it: build a paragraph, compare grades, fix mistakes, and own the words.')+'</p></div></div>'+
+ b.innerHTML='<div class="arc-top"><div><h2>Practise your writing.</h2><p>'+(w8y9()?'Two tools for the step from knowing the play to writing about it: fix mistakes, and own the words.':'Four tools for the step from knowing the play to writing about it: build a paragraph, compare grades, fix mistakes, and own the words.')+'</p></div></div>'+
  '<div class="w8tools" role="tablist" aria-label="Workshop tools">'+w8vis().map(t=>'<button type="button" role="tab" class="w8tool" data-w8tool="'+t[0]+'" aria-selected="'+(t[0]===W8.tool)+'">'+G(t[3])+'<b>'+t[1]+'</b><span>'+t[2]+'</span></button>').join("")+'</div>'+
  w8fr('<section class="w8main" aria-label="'+esc(T[1])+'"><h3 class="w8h">'+T[1]+'</h3><div data-w8box="'+W8BOX[W8.tool]+'">'+W8R[W8BOX[W8.tool]]()+'</div></section>')}
 /* First reading: the essays, models and word examples draw on the whole play, so the tool sits under a cover until the play is read */
@@ -11937,7 +12069,7 @@ document.addEventListener("input",ev=>{const t=ev.target;if(t.matches&&t.matches
 /* ================= WIRING ================= */
 GAME_MODES.push(["fours","Hidden fours"],["guess","Guess who?"]);
 NEWG.add("fours");NEWG.add("guess");
-GGROUPS.push(["Puzzles","Think in groups; ask good questions",["fours","guess"]]);
+GGROUPS.splice(3,0,["Puzzles","Think in groups; ask good questions",["fours","guess"]]);
 GBLURB.fours="Sixteen tiles, four hidden groups";GBLURB.guess="Ask yes-or-no questions to find the character";
 
 {const g=HT5.find(x=>x[0]==="Revision and exams");if(g)g[1].push("Use the workshop");const f=HT5.find(x=>/^Finding your way/.test(x[0]));if(f)f[1].push("Puzzle it out")}
@@ -14156,14 +14288,14 @@ const PNX={
  context:[["quotes","Find a line it explains","Context earns its place beside a quotation."],["workshop","Use it in a paragraph","Build one, then check it."],["read","Read the play","See it at work in a scene."]],
  quotes:[["quiz","Test yourself on them","Finish the line, name the speaker."],["workshop","Write about one","Turn a quotation into a paragraph."],["read","Find them in the play","Every scene, line by line."]],
  trace:[["plan","Plan an essay on it","Turn the thread into an argument."],["arcs","See it as a chart","How characters rise and fall."],["quotes","Learn the quotations","Flashcards and the full bank."]],
- arcs:[["trace","Trace one character","The moments behind the lines on the chart."],["plan","Plan an essay on change","Pick two moments and argue."],["people","Meet the characters","Who is bound to whom."]],
+ arcs:[["trace","Trace one character","The moments behind the lines on the chart."],["plan","Plan an essay on change","Pick two moments and argue."],["people","Meet the characters","Who they are, and how they are linked."]],
  prophecies:[["trace","Trace a motif","Prophecy, blood, sleep and darkness."],["read","Read the scenes","Start with 1.3 or 4.1."]],
  quiz:[["quotes","Learn the ones you missed","Flashcards and the full bank."],["extract","Try an extract","Practise against the clock."],["read","Back to the play","Reread a scene you were unsure of."]],
  extract:[["workshop","Improve a paragraph","Take one you have just written."],["aos","See what earns marks","The assessment objectives, plainly."],["read","Read the whole scene","What comes before and after."]],
  plan:[["workshop","Write the first paragraph","Build it step by step."],["extract","Practise an extract","Then put it against the clock."],["quotes","Choose your quotations","Find the lines that prove it."]],
  workshop:[["extract","Try it in an exam answer","An extract, a question and a clock."],["aos","See what earns marks","The assessment objectives, plainly."],["quotes","Find another quotation","The bank, by theme and speaker."]],
  aos:[["workshop","Practise a paragraph","Build one that meets them."],["extract","Try an extract question","Against the clock, when you are ready."]],
- resources:[["read","Back to the play","Every scene, with the hard words explained."],["context","The world of the play","Why it mattered in 1606."],["people","Meet the characters","Who is bound to whom."]],
+ resources:[["read","Back to the play","Every scene, with the hard words explained."],["context","The world of the play","Why it mattered in 1606."],["people","Meet the characters","Who they are, and how they are linked."]],
  classroom:[["quiz","Games for the board","Retrieval games for the whole class."],["know","The knowledge organiser","One page to print or cover."]]};
 function pnxDraw(){let n=$("#pnx");const L=(PNX[S.view]||[]).filter(o=>{const t=$("#tab-"+o[0]);return t&&!t.hidden}).slice(0,2);
  if(!n){n=document.createElement("section");n.id="pnx";n.className="pnx";n.setAttribute("aria-labelledby","pnx-h");$("#view-steps").after(n)}
@@ -14171,6 +14303,29 @@ function pnxDraw(){let n=$("#pnx");const L=(PNX[S.view]||[]).filter(o=>{const t=
  n.innerHTML=L.length?'<h2 id="pnx-h"><span aria-hidden="true">¶</span>Next step</h2><div class="pnx-row">'+L.map((o,i)=>'<button type="button" class="pnx-b" data-view-go="'+o[0]+'"><b>'+(i?"Or: ":"")+esc(o[1])+'</b><span>'+esc(o[2])+'</span></button>').join("")+'</div>':""}
 {const _pnxView=setView;setView=function(){const r=_pnxView.apply(this,arguments);pnxDraw();return r}}
 {const _pnxYear=applyYear;applyYear=function(){const r=_pnxYear.apply(this,arguments);pnxDraw();return r}}
+/* ================= THE QUOTATION STAYS IN SIGHT =================
+   In the Explode pop-up the five boxes run past the bottom of the screen, so by the third one the quotation has scrolled away.
+   Once it has, a slim copy sits along the top edge of the pop-up; tapping it goes back up. Nothing is stored. */
+{const d=$("#dlg-explode");
+ if(d){let pin=null,tick=0;
+  const words=()=>{const q=d.querySelector(".ex-q");return q&&(q.matches("blockquote")?q:q.querySelector("blockquote")||q)};
+  const place=()=>{tick=0;if(!pin||!pin.isConnected)return;const q=words();if(!q||!d.open){pin.hidden=true;return}
+   const R=d.getBoundingClientRect(),vv=window.visualViewport,edge=R.top+d.clientTop,top=Math.max(edge,vv?vv.offsetTop:0),show=q.getBoundingClientRect().bottom<top+30;
+   if(show){pin.style.top=top+"px";pin.style.left=R.left+d.clientLeft+"px";pin.style.width=d.clientWidth+"px"}
+   if(pin.hidden===show)pin.hidden=!show};
+  const soon=()=>{if(!tick){tick=1;requestAnimationFrame(place)}};
+  const fit=()=>{const q=words();if(!q||d.querySelector(".ex-pin"))return;
+   const t=q.innerText.replace(/\s*\n+\s*/g," / ").replace(/\s+/g," ").trim();if(!t)return;
+   pin=document.createElement("button");pin.type="button";pin.className="ex-pin";pin.hidden=true;pin.setAttribute("aria-label","Back up to the quotation: "+t);
+   pin.innerHTML='<span></span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 16V5M5 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+   pin.firstChild.textContent=t;
+   pin.addEventListener("click",e=>{e.stopPropagation();const still="calm" in document.documentElement.dataset||matchMedia("(prefers-reduced-motion:reduce)").matches;
+    d.scrollTo({top:0,behavior:still?"auto":"smooth"});const x=d.querySelector(".dlg-top button");if(x)x.focus({preventScroll:true})});
+   d.append(pin);soon()};
+  new MutationObserver(fit).observe(d,{childList:true});
+  d.addEventListener("scroll",soon,{passive:true});window.addEventListener("resize",soon);
+  if(window.visualViewport){visualViewport.addEventListener("resize",soon);visualViewport.addEventListener("scroll",soon)}
+  try{new ResizeObserver(soon).observe(d)}catch(e){}}}
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.

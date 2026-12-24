@@ -7,6 +7,8 @@
 /* explode dialog additions */
 .xnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:8px 0;border-block:1px solid var(--rule)}
 .xnav .mono{color:var(--ink-3);text-align:center}
+.xnav .small-btn{white-space:nowrap}
+@media (max-width:480px){.xn-x{display:none}}
 .xsup,.xst{margin-top:16px;border:1.5px dashed var(--woad);border-radius:2px;padding:10px 14px;background:var(--paper)}
 .xst{border-color:var(--verdigris)}
 .xsup summary,.xst summary{cursor:pointer;font-family:var(--f-display);font-size:1.05rem}
@@ -18,11 +20,11 @@
 .xwords div{border-top:1px solid var(--rule);padding-top:5px}
 .xwords dt{font-family:var(--f-display);font-weight:700;color:var(--madder)}
 .xwords dd{margin:0;font-size:.95rem}
-.xsteps{margin-top:10px;font-size:.92rem;color:var(--ink-2)}
-.xsteps .mono{color:var(--woad);margin-right:6px}
+p.xsteps{display:block;margin-top:10px;font-size:.92rem;color:var(--ink-2)}
+p.xsteps .mono{color:var(--woad);margin-right:6px}
 .xuse{margin-top:22px;padding-top:18px;border-top:3px double var(--ink);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px 30px}
 .xuse-arg,.xmore{grid-column:1}
-.xuse-ctx{grid-column:2;grid-row:1/span 2;background:var(--paper-2);border-left:3px solid var(--verdigris);padding:12px 14px;display:flex;flex-direction:column;gap:6px;align-self:start}
+.xuse-ctx{grid-column:2;grid-row:1/span 2;background:var(--paper-2);border:1px solid var(--rule);padding:12px 14px;display:flex;flex-direction:column;gap:6px;align-self:start}
 .xuse-ctx h4{font-family:var(--f-display);font-size:1.25rem}
 .xuse-ctx p{line-height:1.45}
 .xuse .xst{grid-column:1/-1;margin-top:0}
@@ -62,7 +64,7 @@
 .cx-fact summary{cursor:pointer}
 .cx-fact summary .mono{color:var(--ink-3)}
 .cx-fact p{margin-top:4px;font-size:.95rem;line-height:1.5;color:var(--ink-2)}
-.cx-why{background:var(--paper-2);border-left:3px solid var(--verdigris);padding:9px 12px}
+.cx-why{background:var(--paper-2);border:1px solid var(--rule);padding:9px 12px}
 .cx-why .mono{color:var(--verdigris);margin-bottom:3px}
 .cx-why p:last-child{line-height:1.45}
 .cx-weave{display:grid;gap:6px}
@@ -91,7 +93,7 @@
 .ko-ul.cross{list-style:none;padding-left:0}
 .ko-ul.cross li::before{content:"✗ ";color:var(--blood)}
 .aoladder{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.aoladder li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:10px 12px;background:var(--paper);border-left:4px solid var(--ink-3)}
+.aoladder li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:10px 12px;background:var(--paper);border:1px solid var(--ink-3)}
 .aoladder li.r0{border-color:var(--blood)}.aoladder li.r1{border-color:var(--gilt)}.aoladder li.r2{border-color:var(--verdigris)}
 .aoladder li .mono{padding-top:4px}
 .aoladder li.r0 .mono{color:var(--blood)}.aoladder li.r1 .mono{color:var(--gilt)}.aoladder li.r2 .mono{color:var(--verdigris)}
@@ -167,7 +169,7 @@
 .link-hints{margin-top:14px;display:grid;gap:8px}
 .link-hints p{line-height:1.4}
 .link-hints .mono{color:var(--blood);margin-right:6px}
-.xsteps .mono{display:inline}
+p.xsteps .mono{display:inline}
 .xuse-ctx .linkish,.cxcard .linkish{align-self:flex-start}
 .cx-steps li{align-items:start}
 .cx-steps b{padding-top:6px}

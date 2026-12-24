@@ -1,5 +1,5 @@
 /* Interpretation clinic: repair an over-confident claim, under Weigh the evidence in the Quotation bank (src/features/clinic.js) */
-.cl12{margin:22px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--blood);background:var(--paper-2)}
+.cl12{margin:22px 0 0;padding:16px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
 .cl12 h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .cl12 h4:focus,.cl12 [tabindex="-1"]:focus{outline:none}
 .cl12-pil{color:var(--blood);margin-right:6px;font-family:var(--f-display);font-size:1rem;letter-spacing:0}

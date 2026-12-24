@@ -91,6 +91,7 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 | `src/features/savedwork-version.js` | Saved-data version, migration hooks, `swFail`; joined after `core/01` |
 | `src/core/02-thread-views.js` | Thread, Timeline, Trace, Arcs, Prophecies views; leaf helpers |
 | `src/core/03-home-bank-quiz-plan.js` | Title page, quotation bank, quiz, Plan |
+| `src/core/01-woodcuts.js` | More woodcut glyphs: people with no page, and the games (23 Dec 2026) |
 | `src/core/04-people.js` | People: data, map, panel |
 | `src/core/05-extracts-secrets.js` | Extract practice (`EXTRACTS`), the Porter's secrets |
 | `src/core/06-games-classroom.js` | Games, Classroom, more secrets |
@@ -188,7 +189,7 @@ The page is built from `src/` in the order of `src/manifest.txt`. A manifest lin
 - **Settings panel** (`src/features/prefs.js`): quick set-ups and proxies.
 - **Search:** the visible Search control, results in context and the play place marker are in the Play and Search code; the toolbar height has hard-coded baselines (`BAR_BASE`) in journey J8.
 - **Step by step** keys: `lf7-on`, `lf7-last`, `lf7-tier`, `lf7-aim`, `lf7-chk`; data `S7SPINE`, `S7Q`, `S7X` and others in `src/stages/stage7.js`.
-- **Checks:** `npm run check` ends with the journeys (`tools/check-journeys.mjs`, J1 onwards, real clicks). `JOURNEY=J18 node tools/check-journeys.mjs` runs only journeys whose names start with J18; `node tools/check-journeys.mjs <page.html>` tests any built page. Some journeys fake the page clock (`clock: true`).
+- **Checks:** `npm run check` ends with the journeys (`tools/check-journeys.mjs`, J1 onwards, real clicks). `JOURNEY=J18 node tools/check-journeys.mjs` runs only journeys whose names start with J18; `node tools/check-journeys.mjs <page.html>` tests any built page. Some journeys fake the page clock (`clock: true`). In those, move time on with `clockTo(page, t)`, never two bare `page.clock.runFor` calls: in the pinned Playwright 1.56.1 the clock can be set back between them (put right in 1.57), which is why J18 failed now and then until 23 Dec 2026.
 - **J9** (the place marker) measures the Next step block (`.ns12`) when there is one, else the footer.
 - **`window.__x`:** insert it before `/* ================= INIT ================= */` in a copy of `dist/` to read state in tests (J8 reads `LINES` and `LBS`).
 - **`npm run shots`** (`tools/shots.mjs`) renders all 29 illustrations still and mid-animation and compares with `dist/hereafter.html` at HEAD. Options: `--ref <rev>`, `--file <page.html>`, `--out <dir>`. Exit 1 lists changed scenes with before/after/diff images.
@@ -260,3 +261,14 @@ Improving what was there, no new tools.
 - **Arcs line charts**: `chartGap()` shades between the two lines (red where the second is higher, hatched where the first is) and rings the crossings; each line is named at its start (`lab` in `CHARTS` moves a name), and each act has a woodcut sign (`CHART_ACT`). Styles in `src/styles/37-arcs.css`.
 - **Phones**: the scene buttons on Play and People sit seven to a row.
 - Journey J23 covers the strip, the pinned tabs and the Next step.
+
+## Improving what exists (23 Dec 2026)
+Every page of the four sites looked at again on a laptop and a phone, light and dark, and the weak parts redone. No new tools and nothing new saved. The 29 scene illustrations are untouched.
+- **Woodcuts** (`src/core/01-woodcuts.js`): thirteen more glyphs in `GL`, cut like the rest: a wren for Lady Macduff, Fleance fleeing, a smile with a dagger in it for Donalbain, and ten for the games. Every person on the map and every game now has one (`MAP.art`, `GGLYPH`).
+- **The people map** (`src/core/04-people.js`): positions, name sides and a layout for narrow screens in `MAP` (`nodes`, `ph`); a small dagger on each violent link points at the person harmed.
+- **Games** (`src/stages/stage3.js`): a woodcut beside each game in the list and over the game being played; choosing one brings it to the top of the window, and on a phone the list folds away behind “Choose another game”. **Who said it?** shows the speaker’s woodcut beside each name (`faceG(name)`, with `FACEX` for people who have no page, in `src/core/03-home-bank-quiz-plan.js`).
+- **Step by step** opens on a stair of five steps up to Duncan’s door (`s7stair()` in `src/stages/stage7.js`); a step turns gilt when its three ticks are kept, and the bare footprints go up it once.
+- **Quotation cards** keep their four buttons on one row; filters are one row each on a phone; **Plan** gives My argument the full width; **Prophecies** laid out again.
+- **Exploding a line**: the quotation stays in view while a pupil writes in the five boxes (`src/features/pinquote.js` sets `--pin-h`).
+- **Headings** say what the page is for (“Games to learn the play.”, “The characters, and how they are linked.”).
+- No coloured stripes down the left edge of a box anywhere: a box is ruled all round.

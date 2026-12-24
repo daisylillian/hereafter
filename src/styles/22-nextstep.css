@@ -7,7 +7,7 @@
 .ns12-why{margin:0;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
 .ns12-more{margin-top:14px}
 .ns12-more > summary,.ns12-ans > summary{cursor:pointer;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);padding:8px 0;min-height:24px}
-.ns12-p{border-left:3px solid var(--rule);padding:2px 0 2px 12px;margin:12px 0}
+.ns12-p{border-top:1px solid var(--rule);padding:8px 0 0;margin:12px 0}
 .ns12-p h5{margin:0 0 4px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blood)}
 .ns12-p p{margin:0 0 6px}
 .ns12-note{font-size:.88rem;color:var(--ink-2);font-style:italic}
