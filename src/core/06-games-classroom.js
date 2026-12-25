@@ -25,7 +25,7 @@ const DEC=[
 const HEAD=[
  {e:11,spin:"KING’S OWN SERVANTS SLAY HIM IN HIS BED; LOYAL MACBETH AVENGES HIS LORD IN RIGHTEOUS FURY",truth:"Macbeth murders the sleeping king, then kills the only witnesses"},
  {e:11,spin:"DUNCAN’S SONS FLEE THE COUNTRY: GUILT SUSPECTED",truth:"Duncan’s sons run for their lives from a murderer they cannot yet name"},
- {e:12,spin:"MACBETH CROWNED AT SCONE AMID GREAT REJOICING",truth:"Darkness at noon as a killer takes the throne; Macduff stays away"},
+ {e:12,spin:"MACBETH CROWNED AT SCONE AMID GREAT REJOICING",truth:"Darkness by day as a killer takes the throne; Macduff stays away"},
  {e:13,spin:"KING WELCOMES GENERAL BANQUO AS CHIEF GUEST AT TONIGHT’S FEAST",truth:"King plots Banquo’s death while inviting him to supper"},
  {e:15,spin:"GENERAL BANQUO SLAIN BY THIEVES ON THE ROAD; HIS SON SOUGHT FOR QUESTIONING",truth:"The king’s hired killers murder Banquo; Fleance escapes in the dark"},
  {e:16,spin:"KING TAKEN ILL AT STATE BANQUET; GUESTS SENT HOME EARLY",truth:"Macbeth shouts at an empty chair in front of the whole court"},

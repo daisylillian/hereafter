@@ -306,5 +306,6 @@ The list, what is next and where the new pieces are: `docs/CHRISTMAS-LIST.md`.
 - **Birnam Wood** (`birnam.js`, not to be confused with `wood.js`, the title page’s wood): counts the pages and scenes opened in this visit, 12 to the castle, and saves nothing.
 - **Keyboard** (`keepfocus.js`, early in the manifest because it must hear the key before the older handlers stop it): after a key press the focus returns to the same control when its part of the page has been drawn again.
 - **Print** (`paper.js`, `62-print.css`): Ctrl+P on any page prints light, without the controls. The sheets keep their own rules.
+- **Choose eight** (`eight.js`, `EIGHTQ` in `24-eight.js`): Quotes, sixth tool. Twelve topics, each with the bank keys that help; a topic is covered by two lines from different acts. The choice is kept for the visit only; Save uses My quotations as it is.
 - **Days** (`year.js`): `YR_SOLO` holds the small hanging picture for a day that isn't Christmas. Each day shows on every page, by the date on the pupil's device.
 - **Test-link pieces**: a manifest line starting `#test ` is left out of the live build and put in by `node tools/test-build.mjs out.html`. The journey and saved-work checks take a page path, so check that page too.

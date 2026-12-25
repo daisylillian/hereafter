@@ -17,7 +17,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☑ Printable sheets: the teaching page, a scene at a glance, a rehearsal script by beat
 - ☑ **Class quiz**: three pictures on the board give every pupil the same ten questions
 - ◐ **Three for today** (saved work): built, on the test link until Daisy says yes. Its pieces are marked `#test` in `src/manifest.txt`; `node tools/test-build.mjs` makes the page. To put it live, take the marks off and drop the two “until it goes live” conditions in the checks
-- ☑ A literary accuracy review: 38 corrections. ☐ Still to read: stages 5, 6, 9, 10 and 11, `stageit.js`, core 06, 10 and 11
+- ☑ A literary accuracy review: 38 corrections. The rest (stages 5, 6, 9, 10 and 11, `stageit.js`, core 06, 10 and 11) read on Christmas Day: one more correction
 
 ## Round two
 **Learning and exam**
@@ -104,5 +104,6 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 | Birnam Wood at the foot of a page | `src/features/birnam.js`, `src/styles/61-birnam.css` |
 | The keyboard’s place, arrow keys on tabs | `src/features/keepfocus.js`, `src/features/tabkeys.js` |
 | Printing any page; high contrast | `src/features/paper.js`, `src/styles/62-print.css` |
+| Choose eight (Quotes) | `src/content/24-eight.js`, `src/features/eight.js`, `src/styles/63-eight.css` |
 | Days on the title page | `src/features/year.js` (`YR12`, `YR_ORDER`, `YR_WIN`, `YR_SOLO`), `src/styles/34-year.css` |
 | Pictures, movement and reviews in the games | `src/features/gamestage.js`, `src/styles/51-gamestage.css` |

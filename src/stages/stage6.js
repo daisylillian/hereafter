@@ -100,7 +100,7 @@ function renderRes6(){const b=$("#res-body");if(!b)return;const seen=rs6Seen();
  '<p class="rs6-key"><span>Unmarked: for everyone</span><span><span class="rs6-b rs6-s">Story</span> extra help with what happens</span><span><span class="rs6-b rs6-x">Stretch</span> for going further</span><span><span class="rs6-b rs6-g">GCSE</span> made for the AQA exam</span></p>'+
  secs.map(({s,n})=>'<section class="home-sec rs6-sec" id="rs6s-'+s.id+'"><details class="hs5" data-rs6d="'+s.id+'"'+(rs6Open(s.id)?" open":"")+'><summary class="hs5-sum"><span class="rs6-si">'+G(s.g)+'</span><span class="hs5-t"><span class="lab">'+esc(s.lab)+'</span><h2>'+esc(s.h)+'</h2></span><span class="mono hs5-hint">'+n+' '+(n===1?"resource":"resources")+'</span><span class="hs5-tw mono" aria-hidden="true"><span class="o">Open</span><span class="c">Close</span></span></summary><div class="hs5-body"><p class="home-intro">'+esc(s.d)+'</p>'+s.grp.map(g=>rs6Group(s,g,seen)).join("")+'</div></details></section>').join("")+
  (secs.length?"":'<p class="empty">Nothing on this shelf. Try <button type="button" class="linkish" data-rs6lv="all">All</button>.</p>')+
- '<p class="rs6-fine mono">Links open in a new tab. Outside sites are not part of Hereafter; tell your teacher if one has moved.</p>';
+ '<p class="rs6-fine mono">Links open in a new tab. Outside sites are not part of this guide; tell your teacher if one has moved.</p>';
  b.querySelectorAll("details[data-rs6d]").forEach(d=>d.addEventListener("toggle",()=>{const o=lj5("lf6-rs",{});o[d.dataset.rs6d]=d.open;sj5("lf6-rs",o)}));
  if(RS6ST.jump){const j=RS6ST.jump;RS6ST.jump=null;requestAnimationFrame(()=>rs6Jump(j))}}
 function rs6Jump(id){let target,sec;const it=rs6It(id);

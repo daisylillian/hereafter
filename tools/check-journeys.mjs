@@ -1120,6 +1120,7 @@ async function j14(page, o) {
   ok(await until(page, () => document.getElementById("rd-title")?.textContent.trim() === "The Porter and the discovery") && await reach() === "2.3", "Next opens 2.3 and moves the reach to 2.3");
   ok((await inner(".rd-turn .red")).trim() === "Next: 2.4 →", "and Next now reads Next: 2.4");
   // a jump ahead asks first
+  const act4 = page.locator('[data-ract="4"]'); if (await act4.isVisible()) await act4.click();   // on a phone the index shows one act at a time
   await page.evaluate(() => { const b = document.querySelector('.rd-sc[data-rsc="' + window.__x.SCI["4.1"] + '"]'); b.scrollIntoView({ block: "center" }); });
   await page.click('.rd-sc[data-rsc="' + await page.evaluate(() => window.__x.SCI["4.1"]) + '"]');
   ok(await page.isVisible(".fr9-jump") && /jumped ahead to 4\.1\. You had read up to 2\.3/.test(await inner(".fr9-jump")), "jumping to 4.1 shows the bar: " + (await inner(".fr9-jump")).replace(/\s+/g, " ").slice(0, 80));
@@ -2260,6 +2261,21 @@ async function j41(page) {
   ok(await far() > p1 && await page.locator(".bw-q q").count() === 1, "each new page brings the wood nearer, with a line from the play"); await nav(page, "timeline"); ok(await page.locator(".bw").isHidden(), "the title page keeps its own wood");
 }
 await run("J41 Keyboard, print, wood (1280px)", { hash: "#quotes", viewport: { width: 1280, height: 800 } }, j41);
+
+// ---------- J42: Choose eight ----------
+async function j42(page) {
+  await page.click('[data-qv="eight"]'); ok(await page.locator(".e8-show li").count() === 8 && await page.locator(".e8-qs li").count() === 12 && await page.locator(".e8-show .on").count() === 0, "eight places in the line and twelve topics");
+  const pick = async (act, k) => { await page.click('[data-e8act="' + act + '"]'); await page.click('.e8-l[data-e8="' + k + '"]'); };
+  await pick(1, "5"); ok(/Seven more/.test(await text(page, ".e8-say")) && await page.locator(".e8-qs .half").count() === 5 && await page.locator(".e8-qs .lit").count() === 0, "one line gives five topics a start");
+  await pick(2, "10b"); ok(await page.locator(".e8-qs .lit").count() === 2, "a second line from another act covers two");
+  for (const [a, k] of [[1, "x3c"], [3, "13"], [3, "x14b"], [3, "16"], [4, "19b"], [5, "23b"]]) await pick(a, k);
+  ok(await page.locator(".e8-qs .lit").count() === 12 && await page.locator(".e8-doom").isVisible(), "eight lines can cover all twelve");
+  await page.click('[data-e8act="1"]'); await page.click('.e8-l[aria-pressed="false"]'); ok(await page.locator(".e8-show .on").count() >= 8 && await page.locator(".e8-qs .lit").count() === 12, "a ninth is turned away");
+  const n = await page.evaluate(() => JSON.parse(localStorage.getItem("lf-mine") || "[]").length); await page.click('[data-e8do="save"]'); ok(await page.evaluate(() => JSON.parse(localStorage.getItem("lf-mine")).length) === n + 8, "they can be saved to My quotations");
+  await page.locator(".e8-x").first().click(); ok(await page.locator(".e8-show li.on").count() === 7, "and one can be taken out");
+}
+await run("J42 Choose eight (1520px)", { hash: "#quotes", viewport: { width: 1520, height: 700 } }, j42);
+await run("J42 Choose eight (390px)", { hash: "#quotes", viewport: { width: 390, height: 844 } }, j42);
 
 // ---------- J29: Three for today ----------
 async function j29(page) {
