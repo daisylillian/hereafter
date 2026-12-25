@@ -58,7 +58,10 @@ function glossSpans(s){ /* returns map rowIndex -> [[start,end,gi]] */
    if(k>=0){const arr=out[ri]=out[ri]||[];if(!arr.some(x=>k<x[1]&&k+f.length>x[0])){arr.push([k,k+f.length,gi]);return}}}
  });return out}
 let GSC=null,GSI=-1;
-function rowHTML(t,spans){let o="",i=0;(spans||[]).slice().sort((a,b)=>a[0]-b[0]).forEach(([a,b,gi])=>{o+=inl(t.slice(i,a))+'<button type="button" class="gw" data-gw="'+gi+'">'+inl(t.slice(a,b))+'</button>';i=b});return o+inl(t.slice(i))}
+function rowHTML(t,spans){let o="",i=0;(spans||[]).slice().sort((a,b)=>a[0]-b[0]).forEach(([a,b,gi])=>{
+ if(a>i&&t[a-1]==="’"&&(a===1||t[a-2]===" "))a--; /* ’Tis keeps its apostrophe */
+ const w=inl(t.slice(a,b)),ph=/ /.test(t.slice(a,b)); /* a phrase is a span, because a button can’t wrap from one line to the next */
+ o+=inl(t.slice(i,a))+(ph?'<span role="button" tabindex="0" class="gw" data-gw="'+gi+'">'+w+'</span>':'<button type="button" class="gw" data-gw="'+gi+'">'+w+'</button>');i=b});return o+inl(t.slice(i))}
 function inl(t){return esc(t).replace(/\[([^\]]*)\]/g,'<i class="sd">[$1]</i>').replace(/ \/ /g,"<br>")}
 
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)}
@@ -90,7 +93,7 @@ function renderRead(){
  const selA=R.sel?Math.min(R.sel.a,R.sel.b):-1,selB=R.sel?Math.max(R.sel.a,R.sel.b):-1;
  s.r.forEach((r,ri)=>{
   if(r[0]==="s"){sp=spKey(r[1],s.id);const lab=r[1].replace(/\s*([\[(].*)$/,"");const extra=(r[1].match(/[\[(].*$/)||[""])[0];html+='<p class="rs" data-sp="'+sp+'"'+(sp==="porter"?' data-remember role="button" tabindex="0"':sp==="seyton"?' data-seyton role="button" tabindex="0"':"")+'>'+esc(lab)+(extra?' <em>'+esc(extra)+'</em>':"")+'</p>';return}
-  if(r[0]==="d"){html+='<p class="rd-d">['+rowHTML(r[1],GSC[ri])+']</p>';return}
+  if(r[0]==="d"){html+='<p class="rd-d">['+rowHTML(r[1],GSC[ri]).replace(/\b([A-Z])([A-Z]{2,})\b/g,(_,a,b)=>a+b.toLowerCase())+']</p>';return}
   const isP=r[0]==="p",num=show.has(ri)?r[2]:"",cont=!isP&&r[3];
   const cls=["rl",isP?"rp":"",cont?"cont":"",isP&&r[3]?"letter":"",cueRows.has(ri)&&!R.cueShown.has(ri)?"cue-hide":"",cueCues.has(ri)?"cue-cue":"",R.cue&&!cueRows.has(ri)&&!cueCues.has(ri)?"cue-dim":"",ri>=selA&&ri<=selB?"sel":""].filter(Boolean).join(" ");
   html+='<div class="'+cls+'" data-r="'+ri+'" data-sp="'+sp+'" tabindex="0"><span class="rn" aria-hidden="'+(num?"false":"true")+'">'+(num||"")+'</span><span class="rt">'+rowHTML(r[1],R.gloss==="off"?null:GSC[ri])+'</span></div>';

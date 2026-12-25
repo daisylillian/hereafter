@@ -299,5 +299,6 @@ The list, what is next and where the new pieces are: `docs/CHRISTMAS-LIST.md`.
 - **Arcs** (`arcsmore.js`): `DEATHS` says how each death reaches us (on stage, offstage, told); `SAIDAGAIN` holds ten words that pass between characters.
 - **Make a claim** (`CLAIMS`): the first of the three `ask` questions is always the one to argue; the page mixes the order. The fourth stop of the dial always goes too far, and its line is the one that breaks it.
 - **At Hell Gate** (`GATE`): the riddles are this guide's and the page says so; each caller needs a line for letting them in and one for sending them away.
+- **Margin notes** (`MARGIN`): three methods for each scene as [words, method, note]; the words must sit in one line of the scene. They float beside the line from 1240px and fold under it below that. A glossed phrase of more than one word is a `span role="button"`, because a button can’t wrap; `margin.js` gives it Enter and Space.
 - **Days** (`year.js`): `YR_SOLO` holds the small hanging picture for a day that isn't Christmas. Each day shows on every page, by the date on the pupil's device.
 - **Test-link pieces**: a manifest line starting `#test ` is left out of the live build and put in by `node tools/test-build.mjs out.html`. The journey and saved-work checks take a page path, so check that page too.

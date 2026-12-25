@@ -27,7 +27,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☑ A whole essay, planned and annotated, that opens a paragraph at a time
 - ☑ Same words, different mouth: echoes between characters (‘fair is foul’ and ‘so foul and fair’)
 - ☑ Shown, heard or reported: which violence we see, and why the rest is told
-- ☐ Methods by scene: what Shakespeare is doing here, and three to name with confidence
+- ☑ Methods by scene: what Shakespeare is doing here, and three to name with confidence
 - ☑ Interpretation dial: soften or strengthen a claim (might, suggests, insists) and see what it now has to prove
 - ☑ The question under the question: turn any exam wording into a claim you can argue
 
@@ -62,7 +62,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 **Finding your way, phones, reach**
 - ☑ On a phone, Menu beside the title so that the page starts sooner
 - ☐ One or two lines of introduction on a phone, not four
-- ☐ A long phrase with a gloss wraps like ordinary text on a phone (3.4, ‘Tis better thee without’)
+- ☑ A long phrase with a gloss wraps like ordinary text on a phone (3.4, ‘Tis better thee without’)
 - ☐ Arrow keys on every row of tabs
 - ☐ Hear a whole speech, with the line marked as it is read
 
@@ -98,5 +98,6 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 | Deaths seen, heard or told; Said again | `src/content/19-echo.js`, `src/features/arcsmore.js`, `src/styles/55-arcsmore.css` |
 | Make a claim | `src/content/20-claims.js`, `src/features/claims.js`, `src/styles/56-claims.css` |
 | At Hell Gate | `src/content/21-gate.js`, `src/features/gate.js`, `src/styles/57-gate.css` |
+| Margin notes in the Play; reading tools folded on a phone | `src/content/22-margin.js`, `src/features/margin.js`, `src/styles/58-margin.css` |
 | Days on the title page | `src/features/year.js` (`YR12`, `YR_ORDER`, `YR_WIN`, `YR_SOLO`), `src/styles/34-year.css` |
 | Pictures, movement and reviews in the games | `src/features/gamestage.js`, `src/styles/51-gamestage.css` |

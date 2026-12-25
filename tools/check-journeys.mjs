@@ -29,6 +29,8 @@ let fixed = false;  // a known issue that no longer reproduces
 const T0 = Date.now();
 
 // Smooth scrolling fires scroll events, and the gloss popover closes once its word is out of view or behind the toolbar: wait until the page stops moving.
+/* on a phone the Play's reading tools are folded: open them first, as a pupil would */
+const readTools = async p => { const f = p.locator(".rt-fold:not([open]) > summary"); if (await f.count()) await f.click(); };
 const settle = p => p.evaluate(() => new Promise(r => { let l = -1, s = 0, n = 0; const t = () => { if (scrollY === l) { if (++s >= 3) return r(); } else { s = 0; l = scrollY; } if (++n > 120) return r(); requestAnimationFrame(t); }; t(); }));
 const hashIs = async (page, h) => { try { await page.waitForFunction(h => location.hash === h, h, { timeout: 3000 }); return true; } catch { return false; } };
 const until = async (page, fn, arg) => { try { await page.waitForFunction(fn, arg, { timeout: 3000 }); return true; } catch { return false; } };
@@ -566,13 +568,13 @@ async function j9(page, calm) {
   ok(narrow ? m.tVis === "none" : m.tVis !== "none", narrow ? "the scene title is dropped on a phone" : "the scene title is shown");
   ok(!m.hs && Number(m.z) < 40, "no sideways scroll, and it stays below the toolbar (z-index " + m.z + ")");
   // learn lines as Macbeth: the marker never shows hidden line text
-  await page.selectOption("#rd-cue", "macbeth"); await settle(page);
+  await readTools(page); await page.selectOption("#rd-cue", "macbeth"); await settle(page);
   await to('#rd-text .rl:nth-of-type(40)'); await to('#rd-text .rl:nth-of-type(80)'); m = await mk();
   const hidden = await page.evaluate(() => [...document.querySelectorAll("#rd-text .rl.cue-hide .rt")].map(e => e.textContent.trim()).filter(t => t.length > 3));
   ok(hidden.length > 0, "learn-lines mode hides some lines");
   ok(m.on && m.txt.includes("Act I · Scene 3") && m.w === m.want, "with Learn lines on, the marker still updates: " + m.txt);
   ok(hidden.every(t => !m.txt.includes(t)), "and shows none of the hidden line text");
-  await page.selectOption("#rd-cue", ""); await settle(page);
+  await readTools(page); await page.selectOption("#rd-cue", ""); await settle(page);
   // the next scene
   await to('#rd-text .rl:nth-of-type(20)'); await to(".rd-turn", 10);
   // the marker gives way to whichever comes first: the Next step block (.ns12) or the Next scene buttons
@@ -696,13 +698,13 @@ async function j10(page, calm) {
   ok(clipW === "‘Stars, hide’ (Macbeth, 1.4)", "a drag from inside “Stars” to inside “hide” copies whole words: " + clipW);
   await collapse();
   // 1c. Learn lines: no toolbar when the selection touches a hidden row
-  await page.selectOption("#rd-cue", "macbeth"); await settle(page);
+  await readTools(page); await page.selectOption("#rd-cue", "macbeth"); await settle(page);
   const hid = await page.evaluate(() => { const h = document.querySelector("#rd-text .rl.cue-hide"); if (!h) return false; const rows = [...document.querySelectorAll("#rd-text .rl")], i = rows.indexOf(h), a = rows.slice(0, i).reverse().find(x => !x.classList.contains("cue-hide") && x.querySelector(".rt") && x.querySelector(".rt").textContent.trim().length > 4) || h;
     h.scrollIntoView({ block: "center", behavior: "instant" }); const r = document.createRange(); r.setStart(a.querySelector(".rt"), 0); r.setEnd(h.querySelector(".rt"), h.querySelector(".rt").childNodes.length); const g = getSelection(); g.removeAllRanges(); g.addRange(r); return a !== h ? "across" : "inside"; });
   ok(!!hid, "Learn lines as Macbeth hides some of his lines in 1.4, and a Range touches one (" + hid + ")");
   await page.waitForTimeout(400);
   ok(!(await pickState()).shown, "with Learn lines on, a selection that touches a hidden line shows no toolbar");
-  await collapse(); await page.selectOption("#rd-cue", ""); await settle(page);
+  await readTools(page); await collapse(); await page.selectOption("#rd-cue", ""); await settle(page);
   // 2. one word: Find
   ok(await selectWords("fires"), "a Range over the word “fires”"); await page.waitForTimeout(300);
   p = await pickState();
@@ -1511,7 +1513,7 @@ async function j17(page, o) {
     await page.focus('.rd-th[data-rpic="0"]'); await page.keyboard.press("Escape");
     ok(await page.evaluate(() => document.getElementById("rd-pics").hidden) && await page.evaluate(() => document.activeElement.matches("[data-rpics]")), "Escape closes the panel and focus returns to Choose by picture");
     // 6. Highlight bars
-    await page.selectOption("#rd-mot", await page.evaluate(() => document.querySelector("#rd-mot option:not([value=''])").value));
+    await readTools(page); await page.selectOption("#rd-mot", await page.evaluate(() => document.querySelector("#rd-mot option:not([value=''])").value));
     await page.focus("[data-rpics]"); await page.keyboard.press("Enter");
     ok(await page.evaluate(() => { const b = [...document.querySelectorAll("#rd-pics .rd-th i")]; return b.length === 29 && b.every(i => /--h/.test(i.getAttribute("style"))); }), "Highlight on: each picture has a bar with --h");
   } else {
@@ -2193,6 +2195,19 @@ async function j36(page) {
 }
 await run("J36 At Hell Gate (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j36);
 await run("J36 At Hell Gate (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j36);
+
+// ---------- J37: the Play: methods in the margin; phrases that wrap; tools folded on a phone ----------
+async function j37(page, phone) {
+  await page.waitForSelector(".mg"); ok(await page.locator(".mg").count() === 3 && await page.locator(".mg[open]").count() === (phone ? 0 : 3), "three notes, " + (phone ? "folded under their lines" : "open beside their lines"));
+  if (phone) { await page.locator(".mg summary").first().click(); ok(/hard sound three times/.test(await text(page, ".mg[open] .mg-b")), "a tap opens one"); }
+  else { const r = await page.evaluate(() => { const m = document.querySelector(".mg"), l = m.nextElementSibling, a = m.getBoundingClientRect(), b = l.querySelector(".rt").getBoundingClientRect(); return { side: a.left >= b.right - 1, level: Math.abs(a.top - b.top) < 12, line: l.textContent }; }); ok(r.side && r.level && /cabined, cribbed, confined/.test(r.line), "the first stands level with its line: " + JSON.stringify(r)); }
+  const g = page.locator("#rd-text span.gw", { hasText: "Tis better thee without" }); await g.scrollIntoViewIfNeeded(); await g.focus(); await page.keyboard.press("Enter"); await settle(page);
+  ok(/^’Tis/.test(await g.textContent()) && await page.locator("#gpop").isVisible(), "a glossed phrase keeps its apostrophe, and Enter opens it"); await page.keyboard.press("Escape");
+  if (phone) { ok(!await page.locator("[data-mg]").isVisible(), "the reading tools are folded"); await page.click(".rt-fold summary"); }
+  await page.click("[data-mg]"); ok(!await page.locator(".mg").count() && await page.locator("[data-mg]").getAttribute("aria-pressed") === "false" && await page.locator("[data-mg]").isVisible(), "the notes can be put away");
+}
+await run("J37 Margin notes (1520px)", { hash: "#read-3.4", viewport: { width: 1520, height: 700 } }, p => j37(p, false));
+await run("J37 Margin notes (390px)", { hash: "#read-3.4", viewport: { width: 390, height: 844 } }, p => j37(p, true));
 
 // ---------- J29: Three for today ----------
 async function j29(page) {
