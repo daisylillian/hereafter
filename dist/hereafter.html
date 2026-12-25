@@ -4621,6 +4621,10 @@ html[data-present] .gr12-role p{font-size:1.2rem}
 summary{min-height:24px}
 .aochip,.s7ao{min-height:25px;display:inline-flex;align-items:center}
 .rs6-yt{display:inline-block;line-height:24px;border-bottom:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#pk-b{display:none}
+@media (max-width:640px){#pk-b{display:block;width:100%;margin:4px 0 18px}#picker:not(.pk-on){display:none}
+ /* Arcs: a row for each person, two to a line */
+ #view-arcs .people{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}#view-arcs .person{padding:14px 0}#view-arcs .person .fromto,#view-arcs .person .role{display:none}#view-arcs .person h3{font-size:1.35rem}#view-arcs .person .th{font-size:1rem;line-height:1.25;flex:1}#view-arcs .person .btn{padding:7px 8px;font-size:.8rem;white-space:nowrap;letter-spacing:.02em}}
 /* ================= Night and day (Arcs) =================
    The blocks keep their own ink and paper in both lightings (the light theme's --ink, --paper and --blood): night has to stay black. */
 .lt-scroll,.lt-key{--lt-ink:#1C1713;--lt-paper:#F3EDE1;--lt-blank:#D8CBB0;--lt-red:#B3201F}
@@ -16327,6 +16331,11 @@ document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.
 /* The scene's heading and its picture share a line on a laptop (44-scale.css), so the first lines of the play come sooner */
 {const _rr=renderRead;renderRead=function(){const v=_rr.apply(this,arguments),t=document.querySelector("#read-body .rd-page>.rd-top"),f=t&&t.nextElementSibling;
  if(f&&f.classList.contains("vig-read")){const h=document.createElement("div");h.className="rd-hd";t.before(h);h.append(t,f)}return v}}
+/* Trace on a phone: the 26 threads wait behind one button, so that the thread itself comes first */
+{const _rp=renderPicker;renderPicker=function(){const v=_rp.apply(this,arguments),p=$("#picker");let b=$("#pk-b");
+ if(!b){b=document.createElement("button");b.type="button";b.id="pk-b";b.className="btn";b.setAttribute("aria-controls","picker");p.before(b);b.addEventListener("click",()=>pkOpen(b.getAttribute("aria-expanded")!=="true"))}
+ pkOpen(!S.trace);return v}}
+function pkOpen(on){const b=$("#pk-b");if(!b)return;b.setAttribute("aria-expanded",on);b.textContent=on?"Hide the list":"Choose another character, theme or motif";$("#picker").classList.toggle("pk-on",on)}
 /* ================= BRIEF CANDLES (25 Dec 2026) =================
    Name the scene from six clues. Six candles burn; each new clue, and each wrong guess, puts one out. The day's scene is chosen by the date, so it is
    the same for everybody; yesterday's stays open, and there is always another. A wrong guess says whether to look earlier or later.

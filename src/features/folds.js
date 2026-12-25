@@ -24,3 +24,8 @@ document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.
 /* The scene's heading and its picture share a line on a laptop (44-scale.css), so the first lines of the play come sooner */
 {const _rr=renderRead;renderRead=function(){const v=_rr.apply(this,arguments),t=document.querySelector("#read-body .rd-page>.rd-top"),f=t&&t.nextElementSibling;
  if(f&&f.classList.contains("vig-read")){const h=document.createElement("div");h.className="rd-hd";t.before(h);h.append(t,f)}return v}}
+/* Trace on a phone: the 26 threads wait behind one button, so that the thread itself comes first */
+{const _rp=renderPicker;renderPicker=function(){const v=_rp.apply(this,arguments),p=$("#picker");let b=$("#pk-b");
+ if(!b){b=document.createElement("button");b.type="button";b.id="pk-b";b.className="btn";b.setAttribute("aria-controls","picker");p.before(b);b.addEventListener("click",()=>pkOpen(b.getAttribute("aria-expanded")!=="true"))}
+ pkOpen(!S.trace);return v}}
+function pkOpen(on){const b=$("#pk-b");if(!b)return;b.setAttribute("aria-expanded",on);b.textContent=on?"Hide the list":"Choose another character, theme or motif";$("#picker").classList.toggle("pk-on",on)}

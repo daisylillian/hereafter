@@ -2106,9 +2106,10 @@ async function j31(page) {
   const w = page.viewportSize().width;
   const gaps = await page.evaluate(() => { const X = window.__x; return [X.TR.motif.filter(m => (X.PLATES[m.id] || []).length !== m.steps.length).map(m => m.id), X.QB.filter(q => !X.qPlate(q.q.t)).map(q => q.q.t)]; });
   ok(!gaps[0].length && !gaps[1].length, "every step of a motif and every bank quotation has a picture " + JSON.stringify(gaps));
-  await page.click('[data-trace="motif:sleep"]');
+  const pk = async () => { const b = page.locator('#pk-b[aria-expanded="false"]:visible'); if (await b.count()) await b.click(); }; await pk();
+  await page.click('[data-trace="motif:sleep"]'); await pk();
   if (w > 1000) { await page.click('[data-tp="3"]'); ok(/^3\.4/.test(await text(page, "#tp-cap")) && await page.locator(".step.now .sc-no").innerText().then(t => t.startsWith("3.4")), "choosing a small picture shows it and marks its step");
-    await page.click('[data-trace="character:banquo"]'); ok(await page.locator("#tp-pic .vig-svg").count() === 1 && await page.locator("[data-tp]").count() === 0, "a character's thread shows the scene instead"); await page.click('[data-trace="motif:sleep"]'); await page.click("[data-tpgame]"); }
+    await pk(); await page.click('[data-trace="character:banquo"]'); ok(await page.locator("#tp-pic .vig-svg").count() === 1 && await page.locator("[data-tp]").count() === 0, "a character's thread shows the scene instead"); await page.click('[data-trace="motif:sleep"]'); await page.click("[data-tpgame]"); }
   else { ok(await page.locator(".step .tp-in:visible").count() === 5, "on a phone each step carries its picture"); await page.evaluate(() => { location.hash = "#quiz"; }); if (await page.locator(".gg-fold:not([open]) > summary").count()) await page.click(".gg-fold > summary"); await page.click('[data-qz-mode="plates"]'); }
   const right = r => page.evaluate(r => { const R = window.__x.RP, q = R.q[R.i]; return q.o.findIndex(o => (o === q.x) === r); }, r);
   for (let i = 0; i < 8; i++) { await page.click(`[data-rp="pick:${await right(i !== 2)}"]`); await page.click('[data-rp="next"]'); }
