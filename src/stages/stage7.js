@@ -528,7 +528,8 @@ function s7gaps(t){return esc(t).replace(/\[\[(.+?)\]\]/g,(m,w)=>'<button type="
 /* ---------- the stair, for the title: five steps up to Duncan's door, with bare feet on the treads and the dagger of 2.1 in the air ---------- */
 const S7SOLE="M0 -13 C6 -13 8 -5 7 2 C6 8 5 10 5 13 C5 17 2.5 19 0 19 C-3 19 -5 17 -5 13 C-5 9 -7 5 -7 -1 C-7 -8 -5 -13 0 -13Z",
  S7TOES='<circle cx="-4.6" cy="-17.5" r="2.6"/><circle cx="-0.8" cy="-19.6" r="2.2"/><circle cx="2.6" cy="-19" r="2"/><circle cx="5.4" cy="-17" r="1.8"/><circle cx="7.2" cy="-14" r="1.5"/>';
-function s7stair(){const hw=[205,184,165,148,133,120],y=[322,291,270,243,225.5,201.5,187,165.5,153.5,134.5,123],c=230,f=n=>n.toFixed(1);
+/* at: on a step's own page, the feet have climbed as far as that step and its riser is red */
+function s7stair(at){const hw=[205,184,165,148,133,120],y=[322,291,270,243,225.5,201.5,187,165.5,153.5,134.5,123],c=230,f=n=>n.toFixed(1);
  const lit=(yy)=>{const t=(yy-123)/199;return [228-6*t,270+52*t]};
  let s='<svg class="s7stairs glyph" viewBox="0 0 460 366" aria-hidden="true" focusable="false"><g filter="url(#rough)">';
  s+='<path class="s" stroke-width="2.4" d="M28 40 H70 M28 40 V58 M96 118 H128 M128 118 V104 M20 150 H50 M50 150 V168 M392 128 H430 M430 128 V146 M410 26 H440 M410 26 V42 M372 166 H396 M56 196 H74 M410 208 H438 M410 208 V222"/>';
@@ -536,19 +537,19 @@ function s7stair(){const hw=[205,184,165,148,133,120],y=[322,291,270,243,225.5,2
  s+='<path d="M181 126 V62 Q181 28 206 20 L230 30 V120 Z"/><path class="sp" stroke-width="2" d="M194 34 V122 M206 27 V121 M218 30 V120"/><path class="sp" stroke-width="2.4" d="M183 58 H229 M183 98 H229"/><circle class="sp" stroke-width="2.6" cx="223" cy="80" r="4"/>';
  for(let k=0;k<5;k++){const yf=y[2*k+1],yb=y[2*k+2],a=hw[k],b=hw[k+1],yr=y[2*k],F=lit(yf),B=lit(yb),done=s7done(S7PAGES[k].id)===3;
   s+='<path class="ps" stroke-width="2.4" d="M'+(c-a)+' '+yf+' L'+(c-b)+' '+yb+' H'+(c+b)+' L'+(c+a)+' '+yf+'Z"/><path class="r" d="M'+f(F[0])+' '+(yf-1)+' L'+f(B[0])+' '+(yb+1)+' H'+f(B[1])+' L'+f(F[1])+' '+(yf-1)+'Z"/>';
-  s+='<path class="s7rise'+(done?" done":"")+'" d="M'+(c-a)+' '+yf+' H'+(c+a)+' V'+yr+' H'+(c-a)+'Z"/><path class="sp" stroke-width="1.8" d="M'+(c-a*.55)+' '+(yf+3)+' V'+(yr-3)+' M'+(c+a*.6)+' '+(yf+3)+' V'+(yr-3)+'"/>'}
+  s+='<path class="s7rise'+(at?k<at?" on":"":done?" done":"")+'" d="M'+(c-a)+' '+yf+' H'+(c+a)+' V'+yr+' H'+(c-a)+'Z"/><path class="sp" stroke-width="1.8" d="M'+(c-a*.55)+' '+(yf+3)+' V'+(yr-3)+' M'+(c+a*.6)+' '+(yf+3)+' V'+(yr-3)+'"/>'}
  s+='<path class="s" stroke-width="2.6" d="M4 322 H456"/>';
  s+='<path d="M352 58 H372 L366 72 H358Z M359 72 H365 L364 116 H360Z M356 88 H368 V93 H356Z"/><g class="flame"><path class="r" d="M362 58 Q344 46 356 28 Q358 38 364 34 Q364 24 372 18 Q370 32 376 40 Q380 52 362 58Z"/></g>';
  s+='<g class="s7fp" style="--i:9"><g transform="translate(92 88) rotate(-7)"><path class="sr" stroke-width="2.8" stroke-linejoin="round" d="M56 0 L10 -8 L10 8Z M10 -17 H4 V17 H10Z M4 -4 H-22 V4 H4Z"/><circle class="sr" stroke-width="2.8" cx="-28" cy="0" r="5"/></g></g></g>';
  const foot=(i,x,yy,k,L,p)=>'<g class="s7fp'+(p?' p':'')+'" style="--i:'+i+'"><g transform="translate('+x+' '+yy+') scale('+(L?-k:k)+' '+(k*(p?.42:.56)).toFixed(2)+') rotate(5)"><path d="'+S7SOLE+'"/>'+S7TOES+'</g></g>';
  s+='<g filter="url(#rough)">'+foot(0,228,352,1.15,1)+foot(1,268,337,1.08,0);
- [[238,281,.92,1],[270,235,.82,0],[241,194.8,.74,1],[262,160,.62,0],[244,129.2,.54,1]].forEach((q,i)=>{s+=foot(i+2,q[0],q[1],q[2],q[3],1)});
+ [[238,281,.92,1],[270,235,.82,0],[241,194.8,.74,1],[262,160,.62,0],[244,129.2,.54,1]].slice(0,at||5).forEach((q,i)=>{s+=foot(i+2,q[0],q[1],q[2],q[3],1)});
  s+='</g><g class="s7rn">'+[0,1,2,3,4].map(k=>'<text x="'+(c-hw[k]*.78).toFixed(0)+'" y="'+f((y[2*k]+y[2*k+1])/2+[8,7,6.2,5.6,5][k])+'" font-size="'+[25,22,19.5,17.5,15.5][k]+'" text-anchor="middle">'+(k+1)+'</text>').join("")+'</g>';
  return s+'</svg>'}
 GL.feet=()=>{const sole="M0 -13 C6 -13 8 -5 7 2 C6 8 5 10 5 13 C5 17 2.5 19 0 19 C-3 19 -5 17 -5 13 C-5 9 -7 5 -7 -1 C-7 -8 -5 -13 0 -13Z",toes='<circle cx="-4.6" cy="-17.5" r="2.6"/><circle cx="-0.8" cy="-19.6" r="2.2"/><circle cx="2.6" cy="-19" r="2"/><circle cx="5.4" cy="-17" r="1.8"/><circle cx="7.2" cy="-14" r="1.5"/>';return '<g transform="translate(34 60) rotate(-10) scale(-1.75 1.75)"><path d="'+sole+'"/>'+toes+'</g><g transform="translate(68 42) rotate(10) scale(1.75)"><g class="r"><path d="'+sole+'"/>'+toes+'</g></g>'};
 
 /* ---------- page frame ---------- */
-function s7head(P){return '<header class="s7head"><div class="s7num" aria-hidden="true">'+P.n+'</div><div class="s7ht"><p class="s7kick"><span class="mono">Step '+P.n+' of 5</span>'+s7ao(P.ao)+'</p><h1 id="s7h1" tabindex="-1">'+P.h+'</h1><p class="s7goal"><span class="mono">By the end</span>'+esc(P.goal)+'</p></div><div class="s7hg">'+G(P.g)+'</div></header>'+
+function s7head(P){return '<header class="s7head"><div class="s7num" aria-hidden="true">'+P.n+'</div><div class="s7ht"><p class="s7kick"><span class="mono">Step '+P.n+' of 5</span>'+s7ao(P.ao)+'</p><h1 id="s7h1" tabindex="-1">'+P.h+'</h1><p class="s7goal"><span class="mono">By the end</span>'+esc(P.goal)+'</p></div><div class="s7hg">'+(P.n>0&&P.n<6?s7stair(P.n):G(P.g))+'</div></header>'+
  '<div class="s7short"><p class="lab">In short</p><p class="s7sl">'+P.short.map(s=>'<span>'+esc(s)+'</span>').join("")+'</p>'+s7hear(P.short.join(" "))+'</div>'}
 function s7foot(P){const c=s7chk()[P.id]||[],all=P.chk.every((_,i)=>c[i]),i=S7PAGES.indexOf(P),prev=S7PAGES[i-1],next=S7PAGES[i+1];
  return '<div class="s7hidden" id="s7-hidden" role="status"></div>'+

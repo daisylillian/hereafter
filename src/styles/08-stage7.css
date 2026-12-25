@@ -727,3 +727,5 @@ ol.s7mini{padding:12px 16px 12px 36px}
 @media (max-width:700px){.s7aimg,.s7cmp5{grid-template-columns:1fr}.s7whyr{grid-template-columns:1fr}.s7wb{text-align:left}.s7whyr .s7rel{transform:rotate(90deg)}}
 .s7tl .s7link{font-family:var(--s7f);font-size:inherit;letter-spacing:0;text-transform:none;padding:0}
 
+/* the stair beside each step's heading */
+.s7rise.on{fill:var(--blood-fill)}.s7hg:has(.s7stairs){width:190px}.s7hg .s7stairs.glyph{width:190px;height:auto;animation:none}@media (min-width:701px){.s7head:has(.s7stairs){grid-template-columns:auto minmax(0,1fr) 190px}}

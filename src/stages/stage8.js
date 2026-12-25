@@ -213,7 +213,7 @@ const W8VOC=[
 /* ---------- state ---------- */
 const W8={tool:["build","models","fix","words"].includes(lsGet("lf8-tool"))?lsGet("lf8-tool"):"build",
  pb:null,md:{i:0,hl:true,off:{}},fx:null,vc:{tier:0,cover:false,rev:{}},fo:null,gw:null,drag:null,noClick:false};
-const W8TOOLS=[["build","Paragraph builder","Drag stems, quotations and analysis into order, then compare with the model","scale"],
+const W8TOOLS=[["build","Paragraph builder","Drag stems, quotations and analysis into order, then compare with the model","steps"],
  ["models","Grades 4, 6 and 8","One question, three answers side by side, with the differences marked","eye"],
  ["fix","Find and fix","Essays with deliberate mistakes to find and put right","sword"],
  ["words","Word explorer","Tier 2 and tier 3 words: roots, families and examples","letter"]];

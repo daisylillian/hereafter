@@ -34,13 +34,14 @@
 .w8why b{font-weight:500}
 
 /* builder */
-.w8pbgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.w8pbgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:stretch}
 @media (max-width:760px){.w8pbgrid{grid-template-columns:1fr}}
 .w8zone{border:1.5px dashed var(--ink-3);border-radius:2px;padding:10px;min-height:120px;background:var(--leaf);transition:background .15s,border-color .15s}
 .w8zone>.mono{color:var(--ink-3);display:flex;justify-content:space-between;margin-bottom:8px}
 .w8zone.over{border-color:var(--blood);background:var(--blood-wash)}
 .w8para{border-style:solid;border-color:var(--ink)}
-@media (min-width:761px){.w8para{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow-y:auto}}
+.w8para{border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;margin:4px;padding:12px 14px 12px 44px;background:linear-gradient(90deg,transparent 31px,var(--blood) 31px 32px,transparent 32px),repeating-linear-gradient(var(--leaf) 0 33px,var(--rule) 33px 34px)}
+.w8para .w8chip{background:var(--leaf)}.w8para .w8list{counter-reset:pb}
 .w8list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .w8tray .w8list{flex-direction:row;flex-wrap:wrap}
 .w8chip{--kc:var(--ink-3);position:relative;display:flex;flex-direction:column;gap:2px;padding:8px 30px 8px 12px;border:1.5px solid var(--ink);border-radius:2px;background:var(--paper);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;line-height:1.35;font-size:.98rem}

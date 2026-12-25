@@ -123,3 +123,5 @@
 @media (prefers-reduced-motion:reduce){.hit6{animation:none}}
 :root[data-calm="1"] .hit6{animation:none}
 
+
+.rs6-art{display:block;width:100%;max-width:460px;height:auto;justify-self:end;overflow:visible}@media (max-width:760px){.rs6-art{max-width:300px;justify-self:start}}
