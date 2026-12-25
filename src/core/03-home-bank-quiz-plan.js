@@ -98,7 +98,7 @@ const GEN={
   return {kind:"Who said it?",quote:'‘'+verse(it.q.t)+'’',ask:"Who says this?",opts:shuffle([ans,...d]),ans,fb:ans+" says this in "+e.sc+", ‘"+e.title+"’.",ev:e.id}},
  gap(){const es=EV.filter(e=>e.q.gap&&e.id<=LIM());const e=es[rnd(es.length)],ans=gapWord(e.q.gap);
   const uniq=l=>{const seen=new Set([ans.toLowerCase()]);return l.filter(x=>x!==e).map(x=>gapWord(x.q.gap)).filter(w=>{const k=w.toLowerCase();if(seen.has(k))return false;seen.add(k);return true})};let pool=uniq(es);if(pool.length<3)pool=uniq(EV.filter(x=>x.q.gap));
-  return {kind:"Finish the quotation",quote:blanked(e.q),ask:"Which word or words are missing?",opts:shuffle([ans,...sample(pool,3)]),ans,fb:"‘"+e.q.t.replace(/ \/ /g," / ")+"’ ("+e.q.s+", "+e.sc+")",ev:e.id}},
+  return {kind:"Finish the quotation",quote:blanked(e.q),ask:"Which word or words are missing?",opts:shuffle([ans,...(GAPALT[e.id]||sample(pool,3))]),ans,fb:"‘"+e.q.t.replace(/ \/ /g," / ")+"’ ("+e.q.s+", "+e.sc+")",ev:e.id}},
  first(){const fp=EV.filter(e=>e.id<=Math.max(2,LIM()));let a,b,n=0;do{[a,b]=sample(fp,2)}while(a.sc===b.sc&&++n<20);const ans=(a.id<b.id?a:b).title;const later=(a.id<b.id?b:a);
   return {kind:"Which comes first?",quote:"",ask:"Which of these happens first?",opts:shuffle([a.title,b.title]),ans,fb:"‘"+ans+"’ ("+(a.id<b.id?a:b).sc+") comes before ‘"+later.title+"’ ("+later.sc+").",ev:(a.id<b.id?a:b).id}},
  next(){const L=Math.max(3,LIM()),pool=EV.filter(e=>e.then.to&&e.then.to<=L),e=pool[rnd(pool.length)],tg=byId(e.then.to),ans=tg.title;

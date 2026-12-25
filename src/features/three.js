@@ -15,7 +15,7 @@ function thStart(extra){Object.assign(TH,{ids:thPick(),k:0,res:[],shown:false,op
 function thQ(){const x=QB.find(q=>q.key===TH.ids[TH.k]),D=thGet()[x.key],e=byId(x.e);let b=D?D[0]:0;if(b===0&&!x.q.gap)b=1;if(b===1&&!speakerName(x.q.s))b=2;return {x,e,b}}
 /* the first few words of a line, enough to start it off */
 function thCue(t){const w=t.replace(/ \/ /g," / ").split(" "),n=Math.max(2,Math.round(w.filter(y=>y!=="/").length*.4));let c=0,i=0;while(i<w.length&&c<n){if(w[i]!=="/")c++;i++}return w.slice(0,i).join(" ")}
-function thOpts(Q){const P=thPool();if(Q.b===0){const a=gapWord(Q.x.q.gap),o=[...new Set((P.length>8?P:QB).filter(y=>y.q.gap).map(y=>gapWord(y.q.gap)))].filter(w=>w.toLowerCase()!==a.toLowerCase());const n=a.split(" ").length,near=o.filter(w=>w.split(" ").length===n);return {ans:a,opts:shuffle([a,...sample(near.length>2?near:o,3)])}}
+function thOpts(Q){const P=thPool();if(Q.b===0){const a=gapWord(Q.x.q.gap),o=[...new Set((P.length>8?P:QB).filter(y=>y.q.gap).map(y=>gapWord(y.q.gap)))].filter(w=>w.toLowerCase()!==a.toLowerCase());const n=a.split(" ").length,near=o.filter(w=>w.split(" ").length===n);return {ans:a,opts:shuffle([a,...(GAPALT[Q.x.key]||sample(near.length>2?near:o,3))])}}
  const a=speakerName(Q.x.q.s);return {ans:a,opts:shuffle([a,...sample(QNAMES.slice(0,7).filter(n=>n!==a),3)])}}
 /* ---- the seed bed: one plant for each line met, as tall as it is well known ---- */
 function thPlant(s){return s===0?'<ellipse class="tg" cx="0" cy="-3" rx="4" ry="5.500"/><path class="tc" d="M0 -8Q2 -4 0 0"/>'

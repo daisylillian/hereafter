@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,PLATES,qPlate,RP,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
+html = html.replace(MARK, "window.__x={G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,CL_MODES,TM,NT,GAPALT,gapWord,PLATES,qPlate,RP,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
 const HAS3 = html.includes("function thOpen(");   // Three for today is on the test link only until it goes live (see "#test" in src/manifest.txt)
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
@@ -2132,6 +2132,26 @@ async function j32(page) {
 }
 await run("J32 Exam answers (1520px)", { hash: "#workshop-essay", viewport: { width: 1520, height: 700 } }, j32);
 await run("J32 Exam answers (390px)", { hash: "#workshop-essay", viewport: { width: 390, height: 844 } }, j32);
+
+// ---------- J33: classroom tools by purpose, starters, two teams; Order the night ----------
+async function j33(page) {
+  ok(await page.locator(".clg-g").count() === 5 && await page.locator(".clg-g [data-cl-mode]").count() === await page.evaluate(() => window.__x.CL_MODES.length), "every classroom tool stands in one of five groups");
+  await page.click('[data-cl-mode="starter"]'); ok(await page.locator("#st5-sc option").count() === 29, "a starter for every scene");
+  await page.selectOption("#st5-sc", "5.1"); await page.click('[data-st5="show"]'); ok(/The bell before Duncan/.test(await text(page, ".st5-a")), "the answer shows when asked for");
+  await page.click('[data-st5="t"]'); ok(await until(page, () => /^4:5/.test(document.getElementById("st5-t").textContent)), "the candle burns and the time runs"); await page.click('[data-st5="t"]');
+  await page.selectOption("#cl-lim", "5"); await page.waitForSelector("#st5-sc"); ok(await page.locator('#st5-sc option[value="5.1"]').count() === 0 && await page.locator("#st5-sc").inputValue() === "1.5", "a class part way through sees no later starter");
+  await page.click('[data-cl-mode="teams"]'); const pos = () => page.evaluate(() => window.__x.TM.pos);
+  await page.click('[data-tm="s:2"]'); ok(!await page.locator(".tm-q .hg-opts").count(), "two steps: no choices given"); await page.click('[data-tm="show"]'); await page.click('[data-tm="w:0"]'); ok(await pos() === -2, "the first team moves the crown two steps");
+  await page.click('[data-tm="s:1"]'); ok(await page.locator(".tm-q .hg-opts li").count() > 2, "one step: choices given"); await page.click('[data-tm="show"]'); await page.click('[data-tm="w:0"]'); ok(await pos() === -3, "a steal is worth one step");
+  await page.click('[data-tm="s:2"]'); await page.click('[data-tm="show"]'); await page.click('[data-tm="w:0"]'); ok(/Dunsinane takes the crown/.test(await text(page, "#tm-h")), "four steps win it");
+  ok(await page.evaluate(() => { const X = window.__x; return X.QB.filter(q => q.q.gap && !(X.GAPALT[q.key] && X.GAPALT[q.key].length === 3 && !X.GAPALT[q.key].some(w => w.toLowerCase() === X.gapWord(q.q.gap).toLowerCase()))).map(q => q.key).join(); }) === "", "every missing word has three wrong answers that would fit");
+  await page.evaluate(() => { location.hash = "#quiz"; }); if (await page.locator(".gg-fold:not([open]) > summary").count()) await page.click(".gg-fold > summary"); await page.click('[data-qz-mode="night"]');
+  const later = await page.evaluate(() => window.__x.NT.o.find(k => k !== 0)); await page.click(`[data-nt="p:${later}"]`); ok(await page.locator(".nt-o .no").count() === 1, "an event that comes later is refused, and says so");
+  for (let i = 0; i < 11; i++) await page.click(`[data-nt="p:${i}"]`);
+  ok(/one slip/.test(await text(page, "#nt-h")) && await page.locator(".nt-row .in").count() === 12, "the night ends with twelve pictures and one slip"); await page.click(".nt-list summary"); ok(await page.locator(".nt-list li.slip").count() === 1, "the slip is marked in the list");
+}
+await run("J33 Boards and the night (1520px)", { hash: "#classroom", viewport: { width: 1520, height: 700 } }, j33);
+await run("J33 Boards and the night (390px)", { hash: "#classroom", viewport: { width: 390, height: 844 } }, j33);
 
 // ---------- J29: Three for today ----------
 async function j29(page) {

@@ -87,6 +87,7 @@ src/styles/49-teach.css
 src/styles/51-gamestage.css
 src/styles/52-plates.css
 src/styles/53-essay.css
+src/styles/54-board.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -120,6 +121,7 @@ src/content/14-teach.js
 src/content/15-plates.js
 src/content/16-plates-quotes.js
 src/content/17-essay.js
+src/content/18-starters.js
 src/core/09-whole-play.js
 src/core/10-organiser.js
 src/core/11-arcs-mine-events.js
@@ -173,6 +175,8 @@ src/features/teach.js
 src/features/gamestage.js
 src/features/plates.js
 src/features/essay.js
+src/features/board.js
+src/features/night.js
 #test src/features/three.js
 src/features/savedwork.js
 src/init.js
