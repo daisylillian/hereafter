@@ -281,3 +281,9 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **The exam's half-title** (`ht23()` in the same file): at the top of the AO guide, GCSE only. The question set out like an old title page, beside four steps that open Extract, Plan, Workshop and Quotes. The minutes are labelled advice.
 - **Menu**: a woodcut beside each page (`MG23`), added in `menuCur9`.
 - **Stage it** (`src/features/stageit.js`): a game mode (`QZ.mode==="stage"`, Big picture group) and a door to it in the Play before Next step at 1.3, 2.1, 2.2, 3.4, 5.1 and 5.9. Data in `SG12`: six moments, three stagings each with what we see (`d`), what it could suggest (`r`, a reading), its line (`l`, exact, checked) and what it gives up (`c`); `f` moves the candlelight. The pictures are `SG12A`, built from `sg12Fig` (one cloaked figure with options) and the `GL` glyphs, in fixed print colours so that they look the same in the dark. Light: `SG12L`. Nothing is saved; `SG12S` lasts for the visit. Styles for all of this: `src/styles/39-folio.css`. Journey J24.
+
+## Christmas round (from 25 Dec 2026)
+The list, what is next and where the new pieces are: `docs/CHRISTMAS-LIST.md`.
+- **Shorter pages.** `beats.js`, `extractsteps.js`, `onejob.js` and `folds.js` each wrap a render function and rearrange what it drew; none saves anything. In Step by step, scroll to a section with `s7scrollTo` (it opens the job first), never `scrollIntoView`. A new tool added to the foot of the AO guide, Quotes, Organiser or Plan needs a line in `FD.L`.
+- **Labels.** Use `--f-lab` (small capitals, no `text-transform`) for labels and `--f-num` for numbers. `--f-mono` is only for keys and typed text. The toolbar keeps its spaced capitals.
+- **Checks.** `check.mjs` reads `BEATS`. In journeys, `openJob(page, sel)` opens the Step by step job holding `sel`. Journeys run as if it were daytime, because the after-dark secret would otherwise appear at night.

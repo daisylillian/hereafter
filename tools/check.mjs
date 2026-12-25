@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,SG12:SG12.map(m=>({sc:m.sc,t:m.t,o:m.o})),PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,SG12:SG12.map(m=>({sc:m.sc,t:m.t,o:m.o})),PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,BEATS,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -89,6 +89,12 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   for (const [k, d] of Object.entries(T.YR12 || {})) { items.push(["Through the year " + k, d.q, d.sc]); qw("Through the year " + k, null, d.n); }
   // Draft, revise, compare (src/features/revise.js): any ‘quoted’ words in the example moves
   (T.RV12T || []).forEach(x => { for (const m of String(x[3]).matchAll(/‘([^’]+)’/g)) items.push(["Revision task " + x[0] + " (example)", m[1], null]); });
+  // The scene in beats (src/content/09-beats.js): real scenes, rows in order and inside the scene, starting with the first; ‘quoted’ words exact
+  for (const [sc, L] of Object.entries(T.BEATS || {})) {
+    const s = T.PLAY.find(x => x.id === sc); if (!s) { fail("Beats: no scene " + sc); continue; }
+    if (L[0][0] !== 0 || L.some((b, i) => !(b[0] < s.r.length) || (i && b[0] <= L[i - 1][0]))) fail("Beats " + sc + ": the rows must start at 0, go up and stay inside the scene");
+    L.forEach((b, i) => { qw("Beat " + sc + " #" + (i + 1), sc, b[1]); qw("Beat " + sc + " #" + (i + 1), sc, b[2]); });
+  }
   let bad = 0, wrongScene = 0, noScene = 0;
   console.log("Quotations: checking " + items.length);
   for (const [where, q, sc] of items) {

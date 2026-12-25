@@ -17,7 +17,7 @@ function btMount(){
  const list=(id)=>'<ol class="bt-l">'+L.map((b,k)=>'<li><button type="button" data-bt="'+k+'"'+(k===BT.cur?' aria-current="step"':"")+'><span class="bt-n">'+(k+1)+'</span><span class="bt-t">'+esc(btName(k,L))+'</span></button></li>').join("")+'</ol>';
  const seg='<span class="seg" role="group" aria-label="How much of the scene to show"><button type="button" data-btone="0" aria-pressed="'+!BT.one+'">Whole scene</button><button type="button" data-btone="1" aria-pressed="'+BT.one+'">One beat at a time</button></span>';
  const bar=document.createElement("nav");bar.className="bt-bar";bar.setAttribute("aria-label","The scene in beats");
- bar.innerHTML='<p class="bt-lab">This scene in '+numWord(L.length)+' beats</p>'+seg+list();box.before(bar);
+ bar.innerHTML='<p class="bt-lab">This scene in '+numWord(L.length)+' beats</p>'+seg+list();const wh=box.previousElementSibling;(wh&&wh.classList.contains("rd-where")?wh:box).before(bar);
  const side=document.querySelector(".rd-side");if(side){const n=document.createElement("nav");n.className="bt-side";n.setAttribute("aria-label","The scene in beats");n.innerHTML='<p class="lab">The scene in beats</p>'+list();side.prepend(n)}
  if(BT.one){const f=document.createElement("nav");f.className="bt-turn";f.setAttribute("aria-label","Previous and next beat");
   f.innerHTML=(BT.cur?'<button type="button" class="btn" data-bt="'+(BT.cur-1)+'">← '+BT.cur+'</button>':'<span></span>')+'<span class="bt-c">Beat '+(BT.cur+1)+' of '+L.length+'</span>'+(BT.cur<L.length-1?'<button type="button" class="btn red" data-bt="'+(BT.cur+1)+'">Next: '+esc(btName(BT.cur+1,L))+' →</button>':'<span class="bt-end">End of the scene</span>');box.after(f)}

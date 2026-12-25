@@ -62,9 +62,9 @@ function xw12HTML(id){const X=XW12[id];if(!X)return"";const s=xw12S(id);
     '<div class="sk12-row"><button type="button" class="btn" data-xw12="copy">Copy mine</button><button type="button" class="btn" data-xw12="again">Start again</button><span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div>'}}
  return h+'</section>'}
 function xw12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;
- const pg=document.querySelector("#read-body .rd-page");if(!pg)return;pg.querySelectorAll(":scope > .xw12").forEach(e=>e.remove());
+ const pg=document.querySelector("#read-body .rd-page");if(!pg)return;pg.querySelectorAll(".xw12").forEach(e=>(e.closest(".tk12")||e).remove());
  if(!XW12[id]||YR.get()===9)return;const at=pg.querySelector(":scope > .ns12")||pg.querySelector(":scope > .rd-turn");
- if(at)at.insertAdjacentHTML("beforebegin",xw12HTML(id));else pg.insertAdjacentHTML("beforeend",xw12HTML(id))}
+ const h=xw12HTML(id);if(!h)return;const w=tk12Wrap("xw-"+id,"Extract and whole play","One detail from this scene, one moment from elsewhere.",h);if(at)at.insertAdjacentHTML("beforebegin",w);else pg.insertAdjacentHTML("beforeend",w)}
 {const _xw=renderRead;renderRead=function(){const v=_xw.apply(this,arguments);xw12Mount();return v}}
 function wp12Redo(box,html,cls,focusSel){box.outerHTML=html;const nb=document.querySelector("."+cls);if(!nb)return;
  const f=focusSel.split("|").map(q=>nb.querySelector(q)).find(Boolean)||nb.querySelector("h4");

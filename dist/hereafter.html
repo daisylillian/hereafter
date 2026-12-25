@@ -4989,7 +4989,9 @@ summary{min-height:24px}
 #home-body>.home-sec:has(>details.hs5){margin-top:26px}
 .hs5-sum h2,.hs5-sum h3{font-size:clamp(1.6rem,3vw,2.2rem)}
 .hs5-t{min-width:0}details.hs5>summary{flex-wrap:nowrap;align-items:center}
-@media (max-width:640px){#home-body>.home-sec:has(>details.hs5){margin-top:16px}.hs5-sum .hs5-hint,.hs5-sum .hs5-meter,.hs5-sum .hs5-t>.lab{display:none}.tp-stats{display:none}}
+@media (max-width:640px){#home-body>.home-sec:has(>details.hs5){margin-top:16px}.hs5-sum .hs5-hint,.hs5-sum .hs5-meter,.hs5-sum .hs5-t>.lab{display:none}.title-page.s9 .tp-stats{display:none!important}}
+/* a secret's note never covers the way back to Step by step */
+body:has(#s7pill:not([hidden])) .egg{margin-bottom:56px}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -13760,9 +13762,9 @@ function xw12HTML(id){const X=XW12[id];if(!X)return"";const s=xw12S(id);
     '<div class="sk12-row"><button type="button" class="btn" data-xw12="copy">Copy mine</button><button type="button" class="btn" data-xw12="again">Start again</button><span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div>'}}
  return h+'</section>'}
 function xw12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;
- const pg=document.querySelector("#read-body .rd-page");if(!pg)return;pg.querySelectorAll(":scope > .xw12").forEach(e=>e.remove());
+ const pg=document.querySelector("#read-body .rd-page");if(!pg)return;pg.querySelectorAll(".xw12").forEach(e=>(e.closest(".tk12")||e).remove());
  if(!XW12[id]||YR.get()===9)return;const at=pg.querySelector(":scope > .ns12")||pg.querySelector(":scope > .rd-turn");
- if(at)at.insertAdjacentHTML("beforebegin",xw12HTML(id));else pg.insertAdjacentHTML("beforeend",xw12HTML(id))}
+ const h=xw12HTML(id);if(!h)return;const w=tk12Wrap("xw-"+id,"Extract and whole play","One detail from this scene, one moment from elsewhere.",h);if(at)at.insertAdjacentHTML("beforebegin",w);else pg.insertAdjacentHTML("beforeend",w)}
 {const _xw=renderRead;renderRead=function(){const v=_xw.apply(this,arguments);xw12Mount();return v}}
 function wp12Redo(box,html,cls,focusSel){box.outerHTML=html;const nb=document.querySelector("."+cls);if(!nb)return;
  const f=focusSel.split("|").map(q=>nb.querySelector(q)).find(Boolean)||nb.querySelector("h4");
@@ -14726,7 +14728,7 @@ function btMount(){
  const list=(id)=>'<ol class="bt-l">'+L.map((b,k)=>'<li><button type="button" data-bt="'+k+'"'+(k===BT.cur?' aria-current="step"':"")+'><span class="bt-n">'+(k+1)+'</span><span class="bt-t">'+esc(btName(k,L))+'</span></button></li>').join("")+'</ol>';
  const seg='<span class="seg" role="group" aria-label="How much of the scene to show"><button type="button" data-btone="0" aria-pressed="'+!BT.one+'">Whole scene</button><button type="button" data-btone="1" aria-pressed="'+BT.one+'">One beat at a time</button></span>';
  const bar=document.createElement("nav");bar.className="bt-bar";bar.setAttribute("aria-label","The scene in beats");
- bar.innerHTML='<p class="bt-lab">This scene in '+numWord(L.length)+' beats</p>'+seg+list();box.before(bar);
+ bar.innerHTML='<p class="bt-lab">This scene in '+numWord(L.length)+' beats</p>'+seg+list();const wh=box.previousElementSibling;(wh&&wh.classList.contains("rd-where")?wh:box).before(bar);
  const side=document.querySelector(".rd-side");if(side){const n=document.createElement("nav");n.className="bt-side";n.setAttribute("aria-label","The scene in beats");n.innerHTML='<p class="lab">The scene in beats</p>'+list();side.prepend(n)}
  if(BT.one){const f=document.createElement("nav");f.className="bt-turn";f.setAttribute("aria-label","Previous and next beat");
   f.innerHTML=(BT.cur?'<button type="button" class="btn" data-bt="'+(BT.cur-1)+'">← '+BT.cur+'</button>':'<span></span>')+'<span class="bt-c">Beat '+(BT.cur+1)+' of '+L.length+'</span>'+(BT.cur<L.length-1?'<button type="button" class="btn red" data-bt="'+(BT.cur+1)+'">Next: '+esc(btName(BT.cur+1,L))+' →</button>':'<span class="bt-end">End of the scene</span>');box.after(f)}
@@ -14784,7 +14786,7 @@ const OJ={all:false,at:{}};
 const ojPage=()=>S7.page+(S7.sub?"-"+S7.sub:"");
 function ojJobs(){const p=document.querySelector("#s7-body .s7page");if(!p||["start","teachers"].includes(S7.page)||p.dataset.page==="quotes-one")return null;
  const need={m:1,u:2,x:3},L=[...p.querySelectorAll(".s7body>.s7sec[data-t]")].filter(s=>S7.tier>=need[s.dataset.t]),c=p.querySelector("#s7-check");if(c)L.push(c);return L.length>1?L:null}
-function ojMount(){const L=ojJobs(),p=document.querySelector("#s7-body .s7page");if(!p)return;p.classList.remove("oj-on");p.querySelectorAll(".oj-bar,.oj-foot").forEach(n=>n.remove());if(!L)return;
+function ojMount(){const L=ojJobs(),p=document.querySelector("#s7-body .s7page");if(!p)return;p.classList.remove("oj-on","oj-later","oj-last");p.querySelectorAll(".oj-bar,.oj-foot").forEach(n=>n.remove());p.querySelectorAll(".oj-off").forEach(n=>n.classList.remove("oj-off"));if(!L)return;
  const cur=Math.min(OJ.at[ojPage()]||0,L.length-1);OJ.at[ojPage()]=cur;
  const nm=n=>n.id==="s7-check"?"Check yourself":n.querySelector("h2").textContent.trim();
  const bar=document.createElement("nav");bar.className="oj-bar";bar.setAttribute("aria-label","Jobs in this step");

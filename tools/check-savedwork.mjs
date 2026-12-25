@@ -347,6 +347,7 @@ for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
 console.log("17. Review fixes: gaps in Step by step ticks, Undo under a tight quota, summary count");
 { const a = await fresh({ hash: "#steps" }); const page = a.page; await page.waitForTimeout(500);
   for (let n = 0; n < 6 && !(await page.$("[data-s7chk]")); n++) { let done = false; for (const b of await page.$$(".s7stone button, .s7go1 [data-s7go]")) { if (await b.isVisible()) { await b.click(); done = true; break; } } if (!done) break; await page.waitForTimeout(300); }
+  const jobs = await page.$$(".oj-bar [data-oj]"); if (jobs.length) await jobs[jobs.length - 1].click();   // "Check yourself" is the last job
   let clicked = null; for (const b of await page.$$("[data-s7chk]")) { const v = await b.getAttribute("data-s7chk"); if (/:1$/.test(v) && await b.isVisible()) { await b.click(); clicked = v; break; } }
   const raw = await page.evaluate(() => localStorage.getItem("lf7-chk")); ok(!!clicked && /^\{"[a-z]+":\[null,true\]\}$/.test(raw || ""), "the real second box leaves a gap: " + raw);
   const text = await page.evaluate(() => window.__sw.swExportText()); ok(JSON.parse(text).data["lf7-chk"] === raw, "the export keeps that tick");

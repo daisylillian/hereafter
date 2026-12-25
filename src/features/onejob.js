@@ -6,7 +6,7 @@ const OJ={all:false,at:{}};
 const ojPage=()=>S7.page+(S7.sub?"-"+S7.sub:"");
 function ojJobs(){const p=document.querySelector("#s7-body .s7page");if(!p||["start","teachers"].includes(S7.page)||p.dataset.page==="quotes-one")return null;
  const need={m:1,u:2,x:3},L=[...p.querySelectorAll(".s7body>.s7sec[data-t]")].filter(s=>S7.tier>=need[s.dataset.t]),c=p.querySelector("#s7-check");if(c)L.push(c);return L.length>1?L:null}
-function ojMount(){const L=ojJobs(),p=document.querySelector("#s7-body .s7page");if(!p)return;p.classList.remove("oj-on");p.querySelectorAll(".oj-bar,.oj-foot").forEach(n=>n.remove());if(!L)return;
+function ojMount(){const L=ojJobs(),p=document.querySelector("#s7-body .s7page");if(!p)return;p.classList.remove("oj-on","oj-later","oj-last");p.querySelectorAll(".oj-bar,.oj-foot").forEach(n=>n.remove());p.querySelectorAll(".oj-off").forEach(n=>n.classList.remove("oj-off"));if(!L)return;
  const cur=Math.min(OJ.at[ojPage()]||0,L.length-1);OJ.at[ojPage()]=cur;
  const nm=n=>n.id==="s7-check"?"Check yourself":n.querySelector("h2").textContent.trim();
  const bar=document.createElement("nav");bar.className="oj-bar";bar.setAttribute("aria-label","Jobs in this step");

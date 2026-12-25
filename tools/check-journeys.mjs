@@ -73,6 +73,8 @@ async function run(name, opts, fn) {
   console.log(`\n${name}`);
   const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1280, height: 900 }, reducedMotion: opts.rm || "no-preference", colorScheme: opts.colorScheme || "light", permissions: opts.permissions || [] });
   ctx.setDefaultTimeout(5000);   // fail quickly: a missing element should not hold the run for 30 s
+  // the after-dark secret stays away, so a run at midnight sees what a run at noon sees (not by writing to sessionStorage here: that can lose the tab's trail on a reload)
+  await ctx.addInitScript(() => { const h = Date.prototype.getHours; Date.prototype.getHours = function () { const n = h.call(this); return n >= 23 || n < 5 ? 12 : n; }; });
   if (opts.init) await ctx.addInitScript(opts.init);
   const page = await ctx.newPage(); const errors = [];
   page.on("pageerror", e => errors.push(e.message));
@@ -83,7 +85,7 @@ async function run(name, opts, fn) {
     if (opts.clock) await page.clock.install();   // the page's timers can then be moved by hand (page.clock.runFor, pauseAt)
     await page.goto(URL_ + (opts.hash || "")); await page.waitForSelector("#t-help", { state: "attached" });
     await fn(page, ctx);
-  } catch (e) { ok(false, "stopped early: " + String(e.message).split("\n")[0]); }
+  } catch (e) { ok(false, "stopped early: " + String(e.message).split("\n").filter((l, i) => !i || /waiting for locator|intercepts|not (visible|stable|enabled)/.test(l)).slice(0, 3).map(l => l.trim().slice(0, 220)).join(" | ")); }   // and what was in the way
   ok(!errors.length, "no page or console errors" + (errors.length ? ": " + [...new Set(errors)].join(" | ") : ""));
   await ctx.close();
   if (failures === before) passed++;
@@ -181,9 +183,18 @@ async function j2(page, pick) {
 }
 
 // ---------- J3: save and restore a paragraph ----------
+// Step by step shows one job at a time: press the real job buttons until the one holding `sel` is open
+async function openJob(page, sel) {
+  for (let i = 0, n = await page.locator(".oj-bar [data-oj]").count(); i < n; i++) {
+    if (await page.locator(sel).first().isVisible()) return true;
+    await page.click(`.oj-bar [data-oj="${i}"]`);
+  }
+  return page.locator(sel).first().isVisible();
+}
 async function j3(page) {
   const S = ["Shakespeare presents Macbeth as ambitious.", "He calls it his ‘vaulting ambition’.", "This shows desire outrunning judgement.", "It links to his fall."];
   const keys = ["a", "e", "x", "c"].map(s => "pb-ambition-" + s);
+  ok(await openJob(page, '#s7pb .s7rounds [data-s7round="4"]'), "the paragraph builder's job opens");
   await page.click('#s7pb .s7rounds [data-s7round="4"]');
   const vis = await page.$$eval("#s7pb textarea[data-s7n]", t => t.filter(x => x.offsetParent).map(x => x.dataset.s7n));
   ok(JSON.stringify(vis) === JSON.stringify(keys), "round 4 shows four boxes: " + vis.join(", "));
@@ -191,10 +202,11 @@ async function j3(page) {
   const got = await page.evaluate(k => k.map(x => localStorage.getItem("lf7-n-" + x)), keys);
   ok(JSON.stringify(got) === JSON.stringify(S), "each box is saved as lf7-n-…");
   ok(await store(page, "lf7-round") === "4", "lf7-round is 4");
-  await page.reload(); await page.waitForSelector("#s7pb textarea[data-s7n]");
+  await page.reload(); await page.waitForSelector(".oj-bar"); await openJob(page, "#s7pb");
   ok(await page.evaluate(() => location.hash) === "#steps-write", "reload keeps #steps-write");
   const back = []; for (const k of keys) back.push(await page.inputValue(`#s7pb textarea[data-s7n="${k}"]`));
   ok(JSON.stringify(back) === JSON.stringify(S), "every box restored after reload");
+  await openJob(page, "#s7pb");
   await page.locator(`#s7pb textarea[data-s7n="${keys[0]}"]`).press("End"); await page.keyboard.type(" More.");
   ok(await store(page, "lf7-n-" + keys[0]) === S[0] + " More.", "typing updates storage");
   await page.click('[data-s7copy="pb-ambition"]');
@@ -298,6 +310,7 @@ async function j5(page) {
   // card then back
   await page.evaluate(() => { location.hash = "#steps-quotes"; }); await until(page, () => document.querySelector("#s7-body .s7page")?.dataset.page === "quotes");
   const first = await page.getAttribute("[data-s7q]", "data-s7q");
+  await openJob(page, "[data-s7q]");
   await page.click("[data-s7q]");
   ok(await hashIs(page, "#steps-quotes-" + first), "first card (" + first + ") opens #steps-quotes-" + first);
   await page.goBack(); ok(await hashIs(page, "#steps-quotes"), "back returns to #steps-quotes");
@@ -305,6 +318,7 @@ async function j5(page) {
   await page.evaluate(() => { location.hash = "#steps-extract-sleep"; }); await until(page, () => document.querySelector("#s7-body .s7page")?.dataset.page === "extract");
   ok(await page.evaluate(() => document.getElementById("s7pill").hidden && !document.querySelector('#s7-body [data-view-go="extract"]').offsetParent), "at tier 1 the pill and the full-site link are hidden");
   await page.keyboard.press("3");
+  await openJob(page, '#s7-body [data-view-go="extract"]');
   const go = page.locator('#s7-body [data-view-go="extract"]'); await go.scrollIntoViewIfNeeded(); await go.click();
   ok(await hashIs(page, "#extract"), "“open in the full site” goes to #extract");
   ok(await until(page, () => !document.getElementById("s7pill").hidden), "pill shown at tier 3");
@@ -1850,6 +1864,56 @@ async function j20b(page, settingsToggle, goScene, note) {
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at the end");
 }
 
+// ---------- J25: a scene in beats, the extract beside its task, one job at a time, the People tabs, the word index, folded tools ----------
+async function j25(page) {
+  const go = async h => { await page.evaluate(h => { location.hash = h; }, h); };
+  // beats
+  await page.waitForSelector(".bt-bar");
+  const phone = await page.evaluate(() => innerWidth < 700);
+  const n = await page.locator("#rd-text .bt-h").count();
+  ok(n > 3, `3.4 has ${n} beats, each with its heading in the text`);
+  const total = await page.locator("#rd-text .rl").count();
+  await page.click('.bt-bar [data-btone="1"]');
+  const shown = await page.locator("#rd-text .rl:visible").count();
+  ok(shown > 5 && shown < total / 2, `one beat at a time shows ${shown} of ${total} lines`);
+  await page.click(".bt-turn .btn.red");
+  ok(/^Beat 2 of/.test(await text(page, ".bt-c")), "Next opens beat 2");
+  ok(await page.evaluate(() => document.activeElement.closest(".bt-h")?.dataset.bth === "1"), "and the focus goes to its heading");
+  await page.click('.bt-bar [data-btone="0"]');
+  ok(await page.locator("#rd-text .rl:visible").count() === total, "Whole scene brings every line back");
+  // extract
+  await go("#extract"); await page.waitForSelector(".xs-bar");
+  ok(await page.locator(".xstep:visible").count() === 1, "the extract page shows one step");
+  await page.click('.xs-bar [data-xgo="4"]');
+  ok(await page.locator(".xstep:visible").count() === 1 && await page.locator(".xsteps > .xstep").nth(3).isVisible(), "step 4 opens on its own");
+  if (!phone) ok(await page.evaluate(() => { const r = document.getElementById("x-paper").getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), "with the extract still in view");
+  else { await page.click(".xs-jump"); ok(await until(page, () => /Step 4/.test(document.querySelector(".xs-jump").textContent)), "on a phone the button goes to the extract and offers the way back"); }
+  await page.click('.xs-foot [data-xgo="0"]');
+  ok(await page.locator(".xstep:visible").count() === 4, "Show all four shows all four");
+  // Step by step
+  await go("#steps-write"); await page.waitForSelector(".oj-bar");
+  ok(await page.locator(".s7body > .s7sec[data-t]:visible").count() === 1, "Step by step shows one job");
+  await page.click(".oj-foot .btn.red");
+  ok(await page.locator('.oj-bar [data-oj="1"][aria-current="step"]').count() === 1, "Next job moves on by one");
+  await page.click("[data-ojall]");
+  ok(await page.locator("#s7-check").isVisible() && await page.locator(".s7body > .s7sec[data-t]").first().isVisible(), "Show the whole page shows the rest");
+  await page.evaluate(() => { location.hash = "#home"; });
+  // people
+  await page.evaluate(() => { document.documentElement.dataset.sbs = "0"; location.hash = "#people-macbeth"; }); await page.waitForSelector("[data-pptab]");
+  const tabs = await page.locator("[data-pptab]").count();
+  for (let i = 0; i < tabs; i++) { await page.locator("[data-pptab]").nth(i).click(); ok(await page.locator("[data-pppan]:visible").count() === 1, "People tab " + (i + 1) + " shows one part"); }
+  // word explorer
+  await go("#workshop-words"); await page.waitForSelector("[data-w8vgo]");
+  const w = page.locator("[data-w8vi]").nth(4); const word = (await w.textContent()).trim(); await w.click();
+  ok(await page.evaluate(w => [...document.querySelectorAll("#view-workshop h3,#view-workshop h2,#view-workshop h4")].some(h => h.offsetParent && h.textContent.toLowerCase().includes(w.toLowerCase())), word), "the word index opens " + word);
+  // folded tools
+  await go("#aos"); await page.waitForSelector(".fd-b");
+  const f = page.locator("#aos-body .fd-b").first();
+  ok(await f.getAttribute("aria-expanded") === "false", "the AO guide's tools start folded");
+  await f.click(); ok(await f.getAttribute("aria-expanded") === "true" && await page.locator("#aos-body .ao-model > *:not(.fd-b):visible").count() > 0, "and open");
+  ok(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), "no sideways scroll");
+}
+
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
@@ -1927,6 +1991,9 @@ await run("J23 Always in reach (390px)", { hash: "#quotes", viewport: { width: 3
 
 await run("J24 Stage it, the exam half-title and the Menu woodcuts (1280px)", { hash: "#read-2.1" }, j24);
 await run("J24 Stage it, the exam half-title and the Menu woodcuts (390px)", { hash: "#read-2.1", viewport: { width: 390, height: 844 } }, j24);
+
+await run("J25 Shorter pages (1280px)", { hash: "#read-3.4" }, j25);
+await run("J25 Shorter pages (390px)", { hash: "#read-3.4", viewport: { width: 390, height: 844 } }, j25);
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));
