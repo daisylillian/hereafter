@@ -62,7 +62,7 @@ function renderBank(){
  const sp=[["all","Everyone"],["macbeth","Macbeth"],["lady","Lady Macbeth"],["witches","Witches & apparitions"],["banquo","Banquo"],["macduff","Macduff"],["malcolm","Malcolm"],["others","Others"]];
  const pick=(k,v,l,on)=>'<button type="button" class="pick" data-qf="'+k+':'+v+'" aria-pressed="'+on+'">'+esc(l)+'</button>';
  $("#quotes-body").innerHTML=
- '<div class="arc-top"><div><h2>Quotations to learn.</h2><p>Every key quotation in the play, with who says it and where. Learn a few flexible ones well: the starred quotations work for many different questions.</p></div><label class="qb-searchlab" for="qb-search"><span class="mono">Search words, speakers, scenes</span><input id="qb-search" class="qb-search" type="search" placeholder="e.g. blood, hereafter, 3.4" value="'+esc(QF.s)+'"></label></div>'+
+ '<div class="arc-top"><div><h2>Quotations to learn.</h2><p>The key quotations, with who says each and where. Learn a few well: the starred ones suit many questions.</p></div><label class="qb-searchlab" for="qb-search"><span class="mono">Search words, speakers, scenes</span><input id="qb-search" class="qb-search" type="search" placeholder="e.g. blood, hereafter, 3.4" value="'+esc(QF.s)+'"></label></div>'+
  '<div class="picker qb-filters">'+
   '<div class="pick-row"><span class="mono">Who says it</span><div class="opts">'+sp.map(([v,l])=>pick("sp",v,l,QF.sp===v)).join("")+'</div></div>'+
   '<div class="pick-row"><span class="mono">Theme</span><div class="opts">'+pick("th","all","Any theme",QF.th==="all")+TR.theme.map(t=>pick("th",t.id,t.name,QF.th===t.id)).join("")+'</div></div>'+

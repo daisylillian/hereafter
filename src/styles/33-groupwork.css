@@ -1,5 +1,5 @@
 /* Group work: False friends, Set the question (Read view) and the Group card (Classroom) (src/features/groupwork.js); borrows the .sk12 look */
-.ff12-line{margin:0 0 8px;padding:0 0 0 10px;border-left:2px solid var(--rule);font-family:var(--f-display);font-style:italic;font-size:1.08rem;overflow-wrap:anywhere}
+.ff12-line{margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid var(--rule);font-family:var(--f-display);font-style:italic;font-size:1.08rem;overflow-wrap:anywhere}
 .ff12-res{margin-top:8px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper-2)}
 .ff12-res:focus{outline:none}
 .ff12-right{border-color:var(--blood);box-shadow:inset 0 0 0 1px var(--blood)}

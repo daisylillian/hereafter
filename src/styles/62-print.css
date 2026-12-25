@@ -1,0 +1,14 @@
+/* Printing any page with the browser's own Print: the words and pictures, without the controls. The sheets have their own rules. */
+@media print{
+ body{background:#fff}
+ .view .small-btn,.view .tog,.view .seg,.view .q-actions,.view .picker,.view .person-picks,.view .rd-index,.view .rd-pics,.view .rd-tools,.view .rt-fold,.view .rd-pn,.view .qb-searchlab,.view .cx4-nav,.view .cx4-prog,.view .cx4-find,.view .aostrip,.view .aochip,.view .chart-tabs,.view .vig-hint,.view input[type="search"],.trail,.rd-side,.hv-top,#top,.toast{display:none!important}
+ .rd-wrap{display:block!important}.rd-page{border:0;outline:0;padding:0;background:none}
+ .vig-svg,.qz-card,.paper,figure,table,.qb-item,.qcard{break-inside:avoid}h2,h3,h4{break-after:avoid}
+ .leaf,.paper,.view section,.view article{box-shadow:none}
+}
+/* Windows high contrast throws away the fills that show which button is pressed and which answer was right */
+@media (forced-colors:active){
+ :is([aria-pressed="true"],[aria-selected="true"],[aria-current="true"],[aria-current="page"],.on):is(button,a){outline:3px solid Highlight;outline-offset:-3px}
+ .right:is(button,li,span,p),.qz-opt.right{outline:3px double CanvasText;outline-offset:-3px}.qz-opt.wrong{text-decoration:line-through}
+ .glyph{forced-color-adjust:auto}button,.btn,.pick{border:1px solid ButtonText}
+}

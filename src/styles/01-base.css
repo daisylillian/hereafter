@@ -1503,3 +1503,4 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .ex-pin svg{flex:none;width:18px;height:18px}
 .ex-pin:focus-visible{outline-offset:-4px}
 @media print{.ex-pin{display:none}}
+.rd-acts{display:none}

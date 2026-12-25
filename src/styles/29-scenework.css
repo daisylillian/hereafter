@@ -17,7 +17,7 @@
 .sk12-lab{margin:8px 0 6px;font-family:var(--f-lab);font-size:.88rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2)}
 .sk12-lab-a{color:var(--blood)}
 .sk12-notes,.sk12-opts,.sk12-pool{list-style:none;margin:0;padding:0}
-.sk12-notes li{margin:0 0 10px;padding-left:10px;border-left:2px solid var(--rule)}
+.sk12-notes li{margin:0 0 10px;padding-top:8px;border-top:1px solid var(--rule)}
 .sk12-red li,.sk12-notes li.sk12-best{border-left-color:var(--ink-2)}
 .sk12-qt{display:block;font-family:var(--f-display);font-style:italic;font-size:1.02rem;overflow-wrap:anywhere}
 .sk12-qt::before{content:"‘"}.sk12-qt::after{content:"’"}

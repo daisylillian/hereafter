@@ -1,0 +1,12 @@
+/* Birnam Wood, a step nearer with every page (birnam.js) */
+.bw[hidden]{display:none}.bw{--p:0;margin-top:52px;margin-bottom:0}.bw:not([hidden])+.colophon.s9-col{margin-top:0;border-top:0;padding-top:18px}
+.bw-svg{display:block;width:100%;height:116px;overflow:hidden}
+.bw-w{transform:translateX(calc(var(--p) * 700px));transition:transform 2.6s cubic-bezier(.4,0,.3,1)}
+.bw-t>g{transform-origin:calc(24px + var(--k) * 26px) 0;transition:transform .7s ease-in}
+.bw-m{opacity:0;transition:opacity .5s}
+.bw.there .bw-t>g{transition-delay:calc(2.4s + var(--k) * .09s);transform:scaleY(.14)}.bw.there .bw-m{opacity:1;transition-delay:2.6s}
+.bw-q{min-height:1.5em;margin:7px 0 0;font-family:var(--f-display);font-style:italic;font-size:1.05rem;color:var(--ink-2);text-align:right}.bw-q q{quotes:"‘" "’"}.bw-q span{margin-left:.5em;font-family:var(--f-num);font-style:normal;font-size:.85em;color:var(--ink-3)}
+.bw.hush .bw-q{visibility:hidden}
+@media (max-width:760px){.bw-svg{height:84px;width:100%}.bw-w{transform:translateX(calc(560px + var(--p) * 140px))}}
+@media print{.bw{display:none!important}}
+:root[data-present] .bw,[data-clfs] .bw{display:none}

@@ -55,15 +55,15 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 **Look, art, motion** (Daisy, 25 Dec: keep pushing pictures, movement and layout in every batch)
 - ☐ A drop cap woodcut for each act
 - ☑ Motif pictures that change across the play: 62 woodcuts, one for each step of ten motifs; 45 more, so every bank quotation has one
-- ☐ Decorated end-pieces between sections, in place of plain rules
-- ☐ A look over every drawing at full size, mending the weakest
+- ☑ Decorated end-pieces between sections, in place of plain rules
+- ☑ A look over every drawing at full size, mending the weakest
 - ☐ Scene pictures that answer to one touch where the scene turns on a gesture
 
 **Finding your way, phones, reach**
 - ☑ On a phone, Menu beside the title so that the page starts sooner
-- ☐ One or two lines of introduction on a phone, not four
+- ☑ One or two lines of introduction on a phone, not four
 - ☑ A long phrase with a gloss wraps like ordinary text on a phone (3.4, ‘Tis better thee without’)
-- ☐ Arrow keys on every row of tabs
+- ☑ Arrow keys on every row of tabs
 - ☐ Hear a whole speech, with the line marked as it is read
 
 **Under the bonnet**
@@ -101,5 +101,8 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 | Margin notes in the Play; reading tools folded on a phone | `src/content/22-margin.js`, `src/features/margin.js`, `src/styles/58-margin.css` |
 | Five questions up the wall (the Play and the Classroom) | `src/content/23-ladder.js`, `src/features/ladder.js`, `src/styles/59-ladder.css` |
 | Cover lesson | `src/features/cover.js`, `src/styles/60-cover.css` |
+| Birnam Wood at the foot of a page | `src/features/birnam.js`, `src/styles/61-birnam.css` |
+| The keyboard’s place, arrow keys on tabs | `src/features/keepfocus.js`, `src/features/tabkeys.js` |
+| Printing any page; high contrast | `src/features/paper.js`, `src/styles/62-print.css` |
 | Days on the title page | `src/features/year.js` (`YR12`, `YR_ORDER`, `YR_WIN`, `YR_SOLO`), `src/styles/34-year.css` |
 | Pictures, movement and reviews in the games | `src/features/gamestage.js`, `src/styles/51-gamestage.css` |

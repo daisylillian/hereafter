@@ -21,7 +21,7 @@
 .ev12-qt::before{content:"‘"}.ev12-qt::after{content:"’"}
 .ev12-sc{display:block;font-family:var(--f-num);font-size:max(12.5px,.72rem);color:var(--ink-3);margin-top:2px}
 .ev12-lab{margin:10px 0 6px;font-family:var(--f-lab);font-size:.88rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2)}
-.ev12-notes li{margin:0 0 10px;padding-left:10px;border-left:2px solid var(--rule)}
+.ev12-notes li{margin:0 0 10px;padding-top:8px;border-top:1px solid var(--rule)}
 .ev12-notes li.ev12-against,.ev12-rank li:first-child{border-left-color:var(--blood)}
 .ev12-k{display:block;font-family:var(--f-num);font-size:max(12.5px,.72rem);color:var(--ink-2);margin-bottom:2px}
 .ev12-against .ev12-k,.ev12-rank li:first-child .ev12-k{color:var(--blood)}

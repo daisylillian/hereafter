@@ -2236,6 +2236,31 @@ async function j39(page) {
 await run("J39 Cover lesson (1520px)", { hash: "#classroom", viewport: { width: 1520, height: 700 } }, j39);
 await run("J39 Cover lesson (390px)", { hash: "#classroom", viewport: { width: 390, height: 844 } }, j39);
 
+// ---------- J40: arrow keys on tabs, and the act numerals on a phone ----------
+async function j40(page) {
+  await page.focus('.w8tool[aria-selected="true"]'); const n = await page.locator(".w8tool").count(), at = () => page.evaluate(() => [...document.querySelectorAll(".w8tool")].indexOf(document.activeElement));
+  const i = await at(); await page.keyboard.press("ArrowRight"); ok(await at() === (i + 1) % n && await page.evaluate(() => document.activeElement.getAttribute("aria-selected")) === "true", "the right arrow opens the next Workshop tool and keeps the focus");
+  await page.keyboard.press("End"); ok(await at() === n - 1, "End goes to the last tool");
+  await nav(page, "read"); ok(await page.locator(".rd-act:visible").count() === 1 && await page.locator("[data-ract]:visible").count() === 5, "on a phone the Play shows one act's scenes at a time");
+  await page.click('[data-ract="5"]'); ok(await page.locator(".rd-sc[data-rsc]:visible").count() === 9, "a numeral opens its act"); await page.locator(".rd-sc[data-rsc]:visible").nth(4).click(); await settle(page);
+  ok(/Birnam/.test(await text(page, "#rd-title")) && await page.getAttribute('[data-ract="5"]', "aria-pressed") === "true", "and a number opens the scene");
+}
+await run("J40 Tabs and acts (390px)", { hash: "#workshop", viewport: { width: 390, height: 844 } }, j40);
+
+// ---------- J41: the keyboard's place, printing any page, and Birnam Wood ----------
+async function j41(page) {
+  const at = () => page.evaluate(() => { const e = document.activeElement; return e === document.body ? "body" : [...e.attributes].filter(a => a.name.startsWith("data-")).map(a => a.name + "=" + a.value).join() || e.tagName; });
+  const press = async sel => { await page.locator(sel + ":visible").first().focus(); const a = await at(); await page.keyboard.press("Enter"); await page.waitForTimeout(120); return [a, await at()]; };
+  let [a, b] = await press('[data-qf^="th:"]'); ok(a === b, "a filter keeps the focus after the page is drawn again");
+  await nav(page, "workshop"); [a, b] = await press("[data-w8tool=models]"); ok(a === b, "a Workshop tool keeps it too");
+  await nav(page, "people"); [a, b] = await press("[data-openev]"); ok(b !== "body", "a button that opens another page leaves the focus there, not at the top");
+  await page.emulateMedia({ colorScheme: "dark" }); ok(await page.evaluate(() => { dispatchEvent(new Event("beforeprint")); const t = document.documentElement.getAttribute("data-theme"); dispatchEvent(new Event("afterprint")); return t; }) === "light" && await page.evaluate(() => document.documentElement.getAttribute("data-theme")) !== "light", "a page prints light, then goes back");
+  await nav(page, "quotes"); const far = () => page.evaluate(() => +getComputedStyle(document.querySelector(".bw")).getPropertyValue("--p"));
+  await page.locator(".bw").scrollIntoViewIfNeeded(); await page.waitForTimeout(700); const p1 = await far(); await nav(page, "trace"); await nav(page, "arcs"); await page.locator(".bw").scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
+  ok(await far() > p1 && await page.locator(".bw-q q").count() === 1, "each new page brings the wood nearer, with a line from the play"); await nav(page, "timeline"); ok(await page.locator(".bw").isHidden(), "the title page keeps its own wood");
+}
+await run("J41 Keyboard, print, wood (1280px)", { hash: "#quotes", viewport: { width: 1280, height: 800 } }, j41);
+
 // ---------- J29: Three for today ----------
 async function j29(page) {
   await page.waitForSelector("#hs-three"); await page.click('[data-th="open"]'); await page.waitForSelector(".th [data-tho]");

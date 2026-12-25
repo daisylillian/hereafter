@@ -139,7 +139,7 @@ function personPageHTML(){const id=S.person,P0=PEOPLE[id],T=TR.character.find(c=
  return '<article class="person-page" aria-labelledby="pp-name">'+(frMore()?frCover(inner,nm(id)+"’s page follows them through the whole play.","person:"+id):inner)+'</article>'}
 function renderPeople(){const id=S.person;
  $("#people-body").innerHTML=
- '<div class="arc-top"><div><p class="lab">Dramatis personae</p><h2>The characters, and how they are linked.</h2><p>Choose anyone on the map to see their relationships. The seven main characters each have a full page below.</p></div><div class="person-picks">'+Object.keys(PEOPLE).map(p=>'<button type="button" class="pick" data-mapsel="'+p+'" aria-pressed="'+(p===id)+'">'+esc(nm(p))+'</button>').join("")+'</div></div>'+
+ '<div class="arc-top"><div><p class="lab">Dramatis personae</p><h2>The characters, and how they are linked.</h2><p>Choose anyone on the map. The seven main characters have a page each, below.</p></div><div class="person-picks">'+Object.keys(PEOPLE).map(p=>'<button type="button" class="pick" data-mapsel="'+p+'" aria-pressed="'+(p===id)+'">'+esc(nm(p))+'</button>').join("")+'</div></div>'+
  '<div class="ppl-top"><div class="map-box">'+mapSVG()+'</div>'+relPanelHTML()+'</div>'+personPageHTML();
 }
 /* a tap on the map or a name: redraw the map and the panel, and the page only when the person changes */
