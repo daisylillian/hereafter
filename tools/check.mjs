@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,SG12:SG12.map(m=>({sc:m.sc,t:m.t,o:m.o})),PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,BEATS,CANDLES,KN12,BEASTS,TEACH,INSW,ESSAY,MARKME,STARTERS,NIGHT,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,SG12:SG12.map(m=>({sc:m.sc,t:m.t,o:m.o})),PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,BEATS,CANDLES,KN12,BEASTS,TEACH,INSW,ESSAY,MARKME,STARTERS,NIGHT,DEATHS,SAIDAGAIN,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -122,6 +122,9 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   // The starters and the night (src/content/18-starters.js)
   Object.entries(T.STARTERS || {}).forEach(([sc, s]) => [s.d, s.a, s.n, ...(s.L || [])].forEach(x => inQ("Starter " + sc, x)));
   (T.NIGHT || []).forEach(n => items.push(["The night, " + n[0], n[2].replace(/ \/ /g, " … "), n[0]]));
+  // Arcs: deaths, and words said again (src/content/19-echo.js)
+  (T.DEATHS || []).forEach(d => { items.push(["Death of " + d.n, d.q[1].replace(/ \/ /g, " … "), d.q[0]]); inQ("Death of " + d.n, d.t); });
+  (T.SAIDAGAIN || []).forEach(x => { x.L.forEach(l => { items.push(["Said again, " + x.k, l[2].replace(/ \/ /g, " … "), l[0]]); l[3].forEach(w => { if (!l[2].includes(w)) fail("Said again, " + x.k + ": ‘" + w + "’ is not in the line"); }); }); inQ("Said again, " + x.k, x.n.replace(/‘hereafter’/g, "")); });
   // The Bestiary (src/content/13-beasts.js): its lines in their scenes
   (T.INSW || []).flat().forEach(w => items.push(["Insult machine " + w[0], w[3] || w[0], w[1]]));
   (T.BEASTS || []).forEach(b => b.l.forEach((l, i) => items.push(["Bestiary " + b.id + " #" + (i + 1), l[0].replace(/ \/ /g, " … "), l[1]])));

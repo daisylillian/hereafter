@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,CL_MODES,TM,NT,GAPALT,gapWord,PLATES,qPlate,RP,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
+html = html.replace(MARK, "window.__x={G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,CL_MODES,TM,NT,SAIDAGAIN,GAPALT,gapWord,PLATES,qPlate,RP,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
 const HAS3 = html.includes("function thOpen(");   // Three for today is on the test link only until it goes live (see "#test" in src/manifest.txt)
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
@@ -2152,6 +2152,17 @@ async function j33(page) {
 }
 await run("J33 Boards and the night (1520px)", { hash: "#classroom", viewport: { width: 1520, height: 700 } }, j33);
 await run("J33 Boards and the night (390px)", { hash: "#classroom", viewport: { width: 390, height: 844 } }, j33);
+
+// ---------- J34: Arcs: how each death reaches us, and words said again ----------
+async function j34(page) {
+  await page.click('[data-chart="bodies"]'); ok((await page.locator(".dt-r .dt-c").evaluateAll(L => L.slice(0, 3).map(l => l.querySelectorAll("button").length))).join() === "4,3,3", "ten deaths: four seen, three heard, three told");
+  await page.click('[data-dt="7"]'); ok(/The Queen, my lord, is dead/.test(await text(page, "#dt-d")) && await page.evaluate(() => document.activeElement.dataset.dt === "7"), "choosing a figure tells its story and keeps the place");
+  await page.click('[data-chart="said"]'); const n = await page.locator('.sa-k [data-sa]').count(); ok(n === 10, "ten words to follow");
+  for (let i = 0; i < n; i++) { await page.click(`[data-sa="k:${i}"]`); const who = await page.evaluate(i => window.__x.SAIDAGAIN[i].L[1][1], i), names = await page.locator(".sa-o button span:last-child").allInnerTexts(); if (names.filter(x => x === who).length !== 1 || new Set(names).size !== 4) ok(false, "word " + i + " offers four people, one of them right: " + names); await page.locator(".sa-o button").nth(names.indexOf(who)).click(); if (!(await text(page, ".sa-n .lab")).startsWith("Yes") || !await page.locator(".sa-l.in mark").count()) ok(false, "word " + i + " is answered"); }
+  ok(true, "each word can be answered, and its later lines are marked");
+}
+await run("J34 Deaths and words said again (1520px)", { hash: "#arcs", viewport: { width: 1520, height: 700 } }, j34);
+await run("J34 Deaths and words said again (390px)", { hash: "#arcs", viewport: { width: 390, height: 844 } }, j34);
 
 // ---------- J29: Three for today ----------
 async function j29(page) {
