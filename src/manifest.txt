@@ -102,6 +102,7 @@ src/styles/65-playhouse.css
 src/styles/66-readers.css
 src/styles/67-earshot.css
 src/styles/68-wordhelp.css
+src/styles/69-drum.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -147,6 +148,7 @@ src/content/25-witness.js
 src/content/26-readers.js
 src/content/27-earshot.js
 src/content/28-plain.js
+src/content/29-drum.js
 src/core/09-whole-play.js
 src/core/10-organiser.js
 src/core/11-arcs-mine-events.js
@@ -215,6 +217,7 @@ src/features/eight.js
 src/features/witness.js
 src/features/readers.js
 src/features/earshot.js
+src/features/drum.js
 src/features/playhouse.js
 src/features/secretsmore.js
 src/features/wordhelp.js

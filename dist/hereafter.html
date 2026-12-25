@@ -5656,6 +5656,24 @@ html:not([data-calm]) .gi-w.go b{animation:giGo .5s var(--d) cubic-bezier(.2,.8,
 #whp::before{content:"";position:absolute;left:var(--at);top:-10px;width:11px;height:11px;background:var(--leaf);border:1px solid var(--ink);border-width:1px 0 0 1px;transform:translateX(-50%) rotate(45deg)}#whp.up::before{top:auto;bottom:-10px;transform:translateX(-50%) rotate(225deg)}
 #whp p{margin:0 0 6px}#whp b{font-family:var(--f-display);font-weight:400;font-size:1.25rem;color:var(--blood);margin-right:4px}#whp div{display:flex;gap:18px}
 @media print{.wh{border:0}#whp{display:none}}
+/* Games: The drum (25 Dec 2026) */
+.tb h3{font-family:var(--f-display);font-weight:400;font-size:1.7rem;line-height:1.2;margin:0 0 10px;outline-offset:6px}.tb h3 span{font-family:var(--f-lab);font-size:1.05rem;color:var(--ink-2)}
+.tb-in,.tb-use{max-width:76ch}.tb h4{font-family:var(--f-display);font-weight:400;font-size:1.35rem;margin:0 0 8px}
+.tb-g{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px 48px;align-items:start}.tb-d{display:grid;gap:12px;justify-items:center}
+.tb-art{display:block;width:100%;height:auto;overflow:visible}.tb-art .b{fill:var(--ink)}.tb-art .p{fill:var(--leaf);stroke:var(--ink);stroke-width:3}.tb-art .r{fill:var(--blood-fill);transform:none}.tb-art .w{fill:none;stroke:var(--leaf);stroke-width:3}.tb-art .c{fill:none;stroke:var(--ink-3);stroke-width:1.5}.tb-art .k{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.tb-l,.tb-r{transform-box:view-box}.tb-l{transform-origin:22px 22px}.tb-r{transform-origin:206px 18px}
+/* the wall: one block for each syllable, tall when it is strong, and the words cut along its foot */
+.tb-w{display:flex;align-items:flex-end;margin-bottom:14px;max-width:920px}
+.tb-w>*{flex:1 1 auto;display:grid;grid-template-rows:128px auto;align-items:end;font:inherit;color:var(--ink);background:none;border:0;padding:0;margin:0;min-width:24px;cursor:pointer;text-align:center}.tb-w>div{cursor:default}
+.tb-w i{display:block;height:34px;background:var(--ink);transition:height .22s cubic-bezier(.3,1.5,.5,1);background-image:linear-gradient(var(--leaf),var(--leaf));background-size:62% 2px;background-position:50% 17px;background-repeat:no-repeat;margin:0 -.5px}.tb-w i.up{height:112px;background-image:linear-gradient(var(--leaf),var(--leaf)),linear-gradient(var(--leaf),var(--leaf)),linear-gradient(var(--leaf),var(--leaf));background-size:62% 2px,40% 2px,62% 2px;background-position:50% 95px,20% 62px,60% 28px}
+.tb-w span{display:block;font-family:var(--f-display);font-size:1.75rem;line-height:1;padding:12px 5px 11px;margin:0 -.5px;border-bottom:6px solid var(--ink)}
+.tb-w>button:hover i{height:46px}.tb-w>button:hover i.up{height:104px}
+.tb-w .now i,.tb-w .now i.up{background-color:var(--blood-fill)}.tb-w .now span{color:var(--blood)}
+.tb-w [aria-pressed="true"] span{color:var(--blood)}.tb-w .bad span{text-decoration:underline wavy var(--blood) 2px;text-underline-offset:5px}
+.tb-w.sm>*{grid-template-rows:74px auto}.tb-w.sm i{height:20px;background-position:50% 10px}.tb-w.sm i.up{height:66px;background-position:50% 55px,20% 36px,60% 15px}.tb-w.sm span{font-size:1.25rem;padding:8px 3px}
+.tb-v{margin:0 0 12px;max-width:70ch}.tb-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 48px;margin:18px 0}.tb-two p{margin:0;color:var(--ink-2);font-family:var(--f-lab)}
+@media (max-width:900px){.tb-g{grid-template-columns:1fr}.tb-d{grid-template-columns:110px 1fr;align-items:center;justify-items:start}.tb-two{grid-template-columns:1fr}}
+@media (max-width:640px){.tb-w>*{grid-template-rows:96px auto}.tb-w i{height:26px}.tb-w i.up{height:86px;background-position:50% 72px,20% 46px,60% 20px}.tb-w{flex-wrap:wrap;row-gap:14px}.tb-w>*{flex:1 1 15%}.tb-w.sm>*{flex:1 1 auto}.tb-w span{font-size:1.35rem;padding:9px 1px;border-bottom-width:5px}.tb-w.sm{flex-wrap:nowrap}.tb-w.sm span{font-size:1rem;padding:7px 0}.tb-d{grid-template-columns:84px 1fr}}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -9229,6 +9247,18 @@ const PLAINW=[
 ["vengeance vengeful","harming someone because they harmed you"],
 ["volatile","likely to change suddenly and violently"],
 ["vulnerable vulnerability","easy to hurt"]];
+/* ================= THE DRUM (25 Dec 2026) =================
+   Lines cut into syllables for the game (src/features/drum.js), in the order of the play. s: [syllable, strong?]; a syllable that ends in - runs on into the next.
+   tools/check.mjs joins them up and compares the line with the play. k: the pattern (DRUMK); w: what the rhythm does; x: a question for Stretch.
+   The strong beats are the pattern the line is built on; an actor may lean on other words, and the page says so. */
+const DRUMK={tr:["Strong, weak","DUM-da, DUM-da, DUM-da, DUM. Four beats, and the first one is strong. The name for it is trochaic tetrameter."],ia:["Weak, strong","da-DUM, da-DUM, da-DUM, da-DUM, da-DUM. Five beats, and the first syllable is weak. The name for it is iambic pentameter."],no:["No steady pattern","The beats don’t settle into a pattern. This is prose, the ordinary speech that Shakespeare gives to people who aren’t speaking in verse."]};
+const DRUM=[
+{sc:"1.1",sp:"The witches",s:[["Fair",1],["is",0],["foul,",1],["and",0],["foul",1],["is",0],["fair",1]],k:"tr",w:"It starts on a strong beat and stops on one, like a chant or a skipping rhyme. Most people in the play don’t talk like this, so we can hear that the witches are different.",x:"The words turn round in the middle. What does the rhythm do at the same moment?"},
+{sc:"1.3",sp:"Macbeth",s:[["So",0],["foul",1],["and",0],["fair",1],["a",0],["day",1],["I",0],["have",1],["not",0],["seen.",1]],k:"ia",w:"These are his first words in the play, and they are nearly the witches’ words. The beat has changed, though: he speaks in the usual rhythm of a nobleman. One reading is that he already has their thoughts without knowing it.",x:"He hasn’t met the witches yet. Why might Shakespeare give him their words before he does?"},
+{sc:"2.1",sp:"Macbeth",s:[["Is",0],["this",1],["a",0],["dag-",1],["ger",0],["which",1],["I",0],["see",1],["be-",0],["fore",1],["me,",0]],k:"ia",w:"Five beats, and then one weak syllable too many. The line doesn’t land on anything firm, and he isn’t sure what he is looking at.",x:"How would the line feel if it stopped at ‘before’?"},
+{sc:"4.1",sp:"The witches",s:[["Dou-",1],["ble,",0],["dou-",1],["ble,",0],["toil",1],["and",0],["trou-",1],["ble;",0]],k:"tr",w:"Strong, weak, strong, weak, with no variation at all. It sounds like work done to a rhythm, or a spell that has to be said exactly right.",x:"‘Double’ is about numbers. Where else in the play does Shakespeare use ‘double’ to mean something dishonest?"},
+{sc:"5.1",sp:"Lady Macbeth",s:[["Out,",1],["damned",1],["spot:",1],["out,",1],["I",0],["say.",1]],k:"no",w:"In Act 1 she spoke in controlled verse. Here the beats fall on top of one another, and then she loses the thread. The Doctor hears the words, and we hear that the rhythm has gone.",x:"She orders the spot to go twice. What does the second ‘out’ tell us about the first?"},
+{sc:"5.5",sp:"Macbeth",s:[["To-",0],["mor-",1],["row,",0],["and",1],["to-",0],["mor-",1],["row,",0],["and",1],["to-",0],["mor-",1],["row,",0]],k:"ia",w:"The same three beats of one word, joined by ‘and’, with a weak syllable left over at the end. The rhythm keeps walking and doesn’t arrive anywhere, which is what he says about life.",x:"The pattern puts a beat on ‘and’, a word that hardly matters. Would you lean on it, if you were acting this?"}];
 const SCI={};PLAY.forEach((s,i)=>{SCI[s.id]=i});
 const SPK=[
  [/^(FIRST|SECOND|THIRD) WITCH|^HECATE/,"witches"],[/^LADY MACBETH/,"lady"],[/^LADY MACDUFF/,"ladymacduff"],[/^MACBETH, LENNOX/,"macbeth"],[/^MACBETH/,"macbeth"],
@@ -17536,6 +17566,46 @@ document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.
  else{ER.i++;erNext()}
  g3Re();const f=$(sel);if(f)f.focus({preventScroll:true});
  if(a==="say"&&!calm())document.querySelectorAll(".er-w i").forEach((n,k)=>{const far=!e.h.length?2.2:e.k==="pub"?13:e.k==="ovr"?9:6;if(n.animate)n.animate([{transform:"scale(.2)",opacity:1},{transform:"scale("+far+")",opacity:0}],{duration:e.h.length?1100:800,delay:k*230,easing:"ease-out",fill:"both"})})},true);
+/* ================= THE DRUM (25 Dec 2026) =================
+   A game about rhythm (DRUM, src/content/29-drum.js): raise the strong syllables and the line turns into a battlement; hear it on a drum; then name the pattern.
+   After the poetry guide's Tap the beat. The drum is made in the browser and only sounds when it is asked to. Nothing is saved. */
+const TB={i:0,up:new Set(),n:0,ok:false,kind:"",miss:[],pts:0,log:[],ctx:null,t:[]};
+const tbNext=()=>{TB.up.clear();TB.n=0;TB.ok=false;TB.kind="";TB.miss=[]};
+const tbSet=()=>DRUM.filter(d=>frSiOk(SCI[d.sc]));
+const tbLine=d=>d.s.map(([t])=>t).join(" ").replace(/- /g,"");
+const tbBad=d=>d.s.map((s,i)=>!!s[1]!==TB.up.has(i)?i:-1).filter(i=>i>-1);
+/* a field drum, roped, with two sticks */
+function tbArt(){let r="";for(let i=0;i<7;i++){const x=34+i*22;r+="M"+x+" 92L"+(x+11)+" 168L"+(x+22)+" 92"}
+ return '<svg class="tb-art" viewBox="0 0 224 214" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path class="b" d="M22 88V172Q112 212 202 172V88Z"/><path class="w" d="'+r+'"/><path class="r" d="M20 160Q112 198 204 160V178Q112 216 20 178ZM20 84Q112 122 204 84V98Q112 138 20 98Z"/><ellipse class="p" cx="112" cy="86" rx="92" ry="27"/><path class="c" d="M44 90Q112 108 180 90M62 78Q112 70 160 77"/></g><g class="tb-l"><path class="k" d="M96 88L22 22"/><circle class="b" cx="97" cy="87" r="8"/></g><g class="tb-r"><path class="k" d="M130 90L206 18"/><circle class="b" cx="129" cy="89" r="8"/></g></svg>'}
+function tbWall(d,own){return '<div class="tb-w'+(own?"":" sm")+'"'+(own?' role="group" aria-label="Raise the strong syllables"':"")+'>'+d.s.map(([t,s],i)=>{const on=own&&!TB.ok?TB.up.has(i):!!s,bad=own&&!TB.ok&&TB.n>1&&TB.bad&&TB.bad.includes(i),x='<i class="'+(on?"up":"")+'"></i><span>'+esc(t)+'</span>';return own&&!TB.ok?'<button type="button" data-tb="s:'+i+'" aria-pressed="'+on+'"'+(bad?' class="bad"':"")+'>'+x+'</button>':'<div>'+x+'</div>'}).join("")+'</div>'}
+function tbEnd(){const L=tbSet(),n=L.length*2;return '<h3 id="tb-h" tabindex="-1">'+(TB.pts===n?"Every beat, first time.":!TB.pts?"The drum has stopped.":numWord(TB.pts).replace(/^./,c=>c.toUpperCase())+" of "+numWord(n)+" first time.")+'</h3><p>One mark for the beats and one for the pattern. Now put two of the walls side by side.</p><div class="tb-two">'+L.slice(0,2).map(d=>'<section><h4>'+esc(d.sp)+', '+d.sc+'</h4>'+tbWall(d)+'<p>'+DRUMK[d.k][0]+'</p></section>').join("")+'</div><p class="tb-use"><b>Use it in an essay.</b> Only mention rhythm when you can say what it does: ‘The chant begins on a strong beat, which makes the witches sound …’ A name like trochaic tetrameter earns nothing until you add that.</p><div class="q-actions"><button type="button" class="btn red" data-tb="new">Play again</button><button type="button" class="btn" data-g3read="1.3|So foul and fair a day I have not seen.">Read 1.3</button></div>'}
+function renderDrum(){const m=$("#qz-main");if(!m)return;const L=tbSet();
+ let h='<div class="qz-card tb"><p class="qz-kind">The drum'+(TB.i<L.length?" · "+(TB.i+1)+" of "+L.length:"")+'</p>';if(TB.i>=L.length){m.innerHTML=h+tbEnd()+'</div>';return}
+ const d=L[TB.i],bad=TB.bad||[],st=d.s.filter(s=>s[1]).length;
+ h+=(TB.i||TB.n||TB.ok?"":'<p class="tb-in">‘A drum, a drum: / Macbeth doth come.’ '.replace(" / "," ")+'Every line in the play has a beat, and some people have a different one. Say this line aloud, and raise the syllables that you say more strongly.</p>')+
+ '<h3 id="tb-h" tabindex="-1"><span>'+esc(d.sp)+', '+d.sc+'</span></h3><div class="tb-g"><div class="tb-d">'+tbArt()+'<button type="button" class="btn" data-tb="play">'+(TB.ok?"Hear it on the drum":"Hear yours")+'</button></div><div class="tb-m">'+tbWall(d,true);
+ if(!TB.ok)h+=(TB.n?'<p class="tb-v" role="status"><b>'+(bad.length===1?"One syllable is":numWord(bad.length).replace(/^./,c=>c.toUpperCase())+" syllables are")+' out.</b> '+(TB.n>1?"They are marked in red. ":"")+'Say the longer words as you would in a shop, and listen for the part you lean on.</p>':"")+'<div class="q-actions"><button type="button" class="btn red" data-tb="go"'+(TB.up.size?"":" disabled")+'>'+(TB.n?"Check again":"Check the beats")+'</button>'+(TB.n>1?'<button type="button" class="btn" data-tb="show">Show me</button>':"")+'</div>';
+ else{const dn=TB.kind===d.k;h+='<p class="tb-v" role="status"><b>'+numWord(st).replace(/^./,c=>c.toUpperCase())+' strong beats.</b> This is the pattern the line is built on. An actor may lean on other words.</p><h4>What is the pattern?</h4><div class="er-k">'+Object.keys(DRUMK).map(k=>'<button type="button" data-tb="k:'+k+'"'+(dn?k===d.k?' class="ok" aria-disabled="true"':' disabled':TB.miss.includes(k)?' class="no" disabled':"")+'>'+DRUMK[k][0]+'</button>').join("")+'</div>'+
+  (dn?'<div class="er-why" id="tb-why" tabindex="-1"><p>'+DRUMK[d.k][1]+'</p><p>'+esc(d.w)+'</p><p data-d="3"><b>Go further:</b> '+esc(d.x)+'</p><div class="q-actions"><button type="button" class="btn red" data-tb="next">'+(TB.i<L.length-1?"Next line":"How did you do?")+'</button></div></div>':TB.miss.length?'<p class="er-h2" role="status">Look at the first two blocks of the wall. Which one is taller, and does it go on like that?</p>':"")}
+ m.innerHTML=h+'</div></div></div>'}
+/* the sound: a low boom for a strong beat, a light tap for a weak one */
+function tbKnock(s){try{const C=TB.ctx||(TB.ctx=new (window.AudioContext||window.webkitAudioContext)());if(C.state==="suspended")C.resume();const t=C.currentTime,o=C.createOscillator(),g=C.createGain();o.type="sine";o.frequency.setValueAtTime(s?128:215,t);o.frequency.exponentialRampToValueAtTime(s?46:150,t+(s?.22:.06));g.gain.setValueAtTime(s?.85:.2,t);g.gain.exponentialRampToValueAtTime(.001,t+(s?.38:.09));o.connect(g).connect(C.destination);o.start(t);o.stop(t+.4)}catch(e){}}
+function tbStop(){TB.t.forEach(clearTimeout);TB.t=[];document.querySelectorAll(".tb-w .now").forEach(n=>n.classList.remove("now"))}
+function tbPlay(){tbStop();const d=tbSet()[TB.i],B=[...document.querySelectorAll(".tb-w:not(.sm)>*")];if(!d)return;d.s.forEach((x,i)=>TB.t.push(setTimeout(()=>{const s=TB.ok?!!x[1]:TB.up.has(i);if(!B[i]||!B[i].isConnected){tbStop();return}tbKnock(s);B.forEach((b,k)=>b.classList.toggle("now",k===i));
+  const n=document.querySelector(i%2?".tb-r":".tb-l");if(n&&n.animate&&!calm())n.animate([{transform:"rotate("+(i%2?1:-1)*(s?26:11)+"deg)"},{transform:"rotate(0)"}],{duration:s?170:120,easing:"ease-in"});if(i===d.s.length-1)TB.t.push(setTimeout(tbStop,380))},i*330)))}
+{const _q=renderQZ;renderQZ=function(){if(QZ.mode!=="drum")tbStop();return QZ.mode==="drum"?renderDrum():_q.apply(this,arguments)}}
+GAME_MODES.push(["drum","The drum"]);GBLURB.drum="Find the beat in a line, and turn it into a castle wall";GGLYPH.drum="drum";
+GL.drum=()=>'<path d="M16 42V78Q50 98 84 78V42Z"/><path class="s" stroke-width="3" d="M20 46L31 82L42 50L52 86L62 50L72 82L81 46"/><path class="r" d="M14 38Q50 56 86 38V46Q50 64 14 46Z"/><ellipse cx="50" cy="38" rx="35" ry="10"/><path d="M44 36L14 10L17 7L47 33ZM56 36L86 8L89 11L59 39Z"/>';
+GGROUPS.find(g=>g[0]==="Language")[2].push("drum");
+document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-tb]");if(!t)return;ev.stopImmediatePropagation();const [a,v]=t.dataset.tb.split(":"),d=tbSet()[TB.i];let sel="#tb-h";
+ if(a==="play"){tbPlay();return}
+ if(a==="s"){const i=+v,on=!TB.up.has(i);on?TB.up.add(i):TB.up.delete(i);t.setAttribute("aria-pressed",on);t.classList.remove("bad");t.querySelector("i").classList.toggle("up",on);const g=$('[data-tb="go"]');if(g)g.disabled=!TB.up.size;return}
+ tbStop();if(a==="new"){TB.i=0;TB.pts=0;tbNext()}
+ else if(a==="go"){const b=tbBad(d);TB.n++;if(!b.length){TB.ok=true;if(TB.n===1)TB.pts++;sel=".er-k button"}else{TB.bad=b;sel='[data-tb="go"]'}}
+ else if(a==="show"){TB.ok=true;sel=".er-k button"}
+ else if(a==="k"){if(TB.kind)return;if(v===d.k){TB.kind=v;if(!TB.miss.length)TB.pts++;sel="#tb-why"}else{TB.miss.push(v);sel=".er-k button:not([disabled])"}}
+ else{TB.i++;tbNext()}
+ g3Re();const f=$(sel);if(f)f.focus({preventScroll:true})},true);
 /* ================= IN THE PLAYHOUSE (25 Dec 2026) =================
    Three small things on the Play page: a heading in the First Folio's manner where an act begins, night in the margins of a night scene,
    and eight scene pictures that do something when they are touched, each with the line that goes with it. */

@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={setDepth,ER,EARSHOT,G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,CL_MODES,TM,NT,SAIDAGAIN,GAPALT,gapWord,PLATES,qPlate,RP,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
+html = html.replace(MARK, "window.__x={setDepth,TB,DRUM,ER,EARSHOT,G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,CL_MODES,TM,NT,SAIDAGAIN,GAPALT,gapWord,PLATES,qPlate,RP,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
 const HAS3 = html.includes("function thOpen(");   // Three for today is on the test link only until it goes live (see "#test" in src/manifest.txt)
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
@@ -2361,6 +2361,20 @@ async function j48(page) {
 }
 await run("J48 Word help (1520px)", { hash: "#people", viewport: { width: 1520, height: 700 } }, j48);
 await run("J48 Word help (390px)", { hash: "#people", viewport: { width: 390, height: 844 } }, j48);
+
+// ---------- J49: the drum ----------
+async function j49(page) {
+  await page.waitForSelector(".gg-b"); await page.evaluate(() => { document.querySelectorAll(".gg-fold").forEach(d => { d.open = true; }); }); await page.click('[data-qz-mode="drum"]'); await page.waitForSelector(".tb-w"); ok(await page.locator('[data-tb="go"]').isDisabled(), "nothing to check yet");
+  for (let n = 0; n < 6; n++) { const d = await page.evaluate(() => window.__x.DRUM[window.__x.TB.i]);
+    if (n === 1) { await page.click('[data-tb="s:0"]'); await page.click('[data-tb="go"]'); ok(await page.locator(".tb-w .bad").count() === 0 && /syllable/.test(await text(page, ".tb-v")), "a first try gives only a count: " + (await text(page, ".tb-v")).slice(0, 24)); await page.click('[data-tb="go"]'); ok(await page.locator(".tb-w .bad").count() > 0, "a second marks them"); await page.click('[data-tb="s:0"]'); }
+    for (let i = 0; i < d.s.length; i++) if (d.s[i][1]) await page.click('[data-tb="s:' + i + '"]');
+    await page.click('[data-tb="go"]'); ok(await page.locator(".tb-w .up").count() === d.s.filter(s => s[1]).length && await page.locator(".tb .er-k button").count() === 3, "the wall is built for " + d.sc);
+    if (n === 0) { await page.click('[data-tb="play"]'); await page.waitForTimeout(500); ok(await page.locator(".tb-w .now").count() === 1, "the drum follows the line"); await page.click('[data-tb="k:ia"]'); ok(await page.locator("#tb-why").count() === 0, "a wrong pattern can be tried again"); }
+    await page.click('[data-tb="k:' + d.k + '"]'); await page.click('[data-tb="next"]'); }
+  ok(await page.locator(".tb-two .tb-w").count() === 2, "two walls side by side at the end: " + await text(page, "#tb-h"));
+}
+await run("J49 The drum (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j49);
+await run("J49 The drum (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j49);
 
 // ---------- J29: Three for today ----------
 async function j29(page) {
