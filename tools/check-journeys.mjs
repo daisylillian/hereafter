@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={setDepth,G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,CL_MODES,TM,NT,SAIDAGAIN,GAPALT,gapWord,PLATES,qPlate,RP,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
+html = html.replace(MARK, "window.__x={setDepth,ER,EARSHOT,G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,CL_MODES,TM,NT,SAIDAGAIN,GAPALT,gapWord,PLATES,qPlate,RP,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
 const HAS3 = html.includes("function thOpen(");   // Three for today is on the test link only until it goes live (see "#test" in src/manifest.txt)
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
@@ -2332,6 +2332,22 @@ async function j46(page) {
 }
 await run("J46 Two readers (1520px)", { hash: "#context-readers", viewport: { width: 1520, height: 700 } }, j46);
 await run("J46 Two readers (390px)", { hash: "#context-readers", viewport: { width: 390, height: 844 } }, j46);
+
+// ---------- J47: within earshot ----------
+async function j47(page) {
+  await page.waitForSelector(".gg-b"); await page.evaluate(() => { document.querySelectorAll(".gg-fold").forEach(d => { d.open = true; }); }); await page.click('[data-qz-mode="earshot"]'); await page.waitForSelector(".er-st"); ok(await page.locator('[data-er="say"]').isDisabled(), "nothing is said until somebody is chosen");
+  for (let n = 0; n < 6; n++) {
+    const e = await page.evaluate(() => { const x = window.__x, i = x.ER.set[x.ER.i]; return { ...x.EARSHOT[i] }; });
+    if (n === 1) { if (e.h.length) await page.click('[data-er="us"]'); else if (e.on.length) await page.click('[data-er="p:0"]'); else await page.click('[data-er="us"]'); }
+    else if (e.h.length) for (const h of e.h) await page.click('[data-er="p:' + h + '"]'); else await page.click('[data-er="us"]');
+    await page.click('[data-er="say"]'); const good = n !== 1 || (!e.h.length && !e.on.length); ok((good ? /^Yes/ : /^Not quite/).test(await text(page, ".er-v")), "the stage answers: " + (await text(page, ".er-v")).slice(0, 60));
+    ok(await page.locator(".er-row .hr").count() === e.h.length && await page.locator(".er-k button").count() === 3, "the hearers are lit, and there are three names to choose from");
+    if (n === 2) { const w = await page.evaluate(k => [...document.querySelectorAll(".er-k button")].map(b => b.dataset.er).find(d => d !== "k:" + k), e.k); await page.click('[data-er="' + w + '"]'); ok(await page.locator(".er-k .no").count() === 1 && await page.locator(".er-why").count() === 0, "a wrong name is explained, and can be tried again"); }
+    await page.click('[data-er="k:' + e.k + '"]'); ok(await page.locator(".er-why").count() === 1, "then why it matters"); await page.click('[data-er="next"]'); }
+  ok(await page.locator(".er-log li").count() === 6 && /Lewis chessmen/.test(await text(page, ".er")), "all six are listed at the end: " + await text(page, "#er-h"));
+}
+await run("J47 Within earshot (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j47);
+await run("J47 Within earshot (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j47);
 
 // ---------- J29: Three for today ----------
 async function j29(page) {

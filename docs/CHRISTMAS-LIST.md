@@ -107,3 +107,10 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 | Choose eight (Quotes) | `src/content/24-eight.js`, `src/features/eight.js`, `src/styles/63-eight.css` |
 | Days on the title page | `src/features/year.js` (`YR12`, `YR_ORDER`, `YR_WIN`, `YR_SOLO`), `src/styles/34-year.css` |
 | Pictures, movement and reviews in the games | `src/features/gamestage.js`, `src/styles/51-gamestage.css` |
+
+## Round three: a fresh look at every page
+- ☑ Resources as a bookshelf, Paragraph builder as a ruled page, a stair on each step, People's traits two to a row, phone starts for Trace and Arcs
+- ☑ **Readers** in Context: Johnson, Lamb, Hazlitt, De Quincey, Siddons, Coleridge and Bradley disagree, and the pupil finds the lines
+- ☑ **Within earshot**: asides, soliloquies and who hears them, with chessmen
+- ☐ A count of repeated sentence shapes in our own prose, and a rewrite of the worst
+- ☐ The test link: Three for today, with one list to try
