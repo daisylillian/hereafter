@@ -331,15 +331,21 @@ function w8vocInner(){const V=W8.vc;
   '<button type="button" class="tog" data-w8v="cover" aria-pressed="'+V.cover+'">Cover the words</button></div>';
  h+='<div class="w8two w8tiers"><p><b>Tier 2</b> words are for thinking and writing about any text: <em>ambiguous</em>, <em>juxtapose</em>, <em>culpable</em>. They make your explanations precise.</p><p><b>Tier 3</b> words belong to literature and to this play: <em>soliloquy</em>, <em>regicide</em>, <em>hamartia</em>. Use them to name what Shakespeare does.</p></div>';
  if(V.cover)h+='<p class="w8do">Read the meaning and the roots. Can you name the word? Tap <b>Show the word</b> to check.</p>';
- h+='<div class="w8vgrid">'+W8VOC.filter(v=>!V.tier||v.t===V.tier).map((v,i)=>{const k=W8VOC.indexOf(v),hid=V.cover&&!V.rev[k];
-  return '<article class="w8v t'+v.t+'" data-w8vk="'+k+'" data-hay="'+esc((v.w+" "+v.d+" "+v.f.join(" ")+" "+v.r.map(r=>r.join(" ")).join(" ")+" "+v.pos).toLowerCase())+'"><header><span class="w8tier">Tier '+v.t+'</span>'+(hid?'<button type="button" class="w8vrev" data-w8vrev="'+k+'">Show the word</button>':'<h3>'+esc(v.w)+'</h3>')+'<span class="w8pos">'+esc(v.pos)+'</span></header>'+
+ const VL=W8VOC.filter(v=>!V.tier||v.t===V.tier);if(!VL.some(v=>W8VOC.indexOf(v)===V.k))V.k=W8VOC.indexOf(VL[0]);
+ h+='<div class="w8vx'+(V.all?" all":"")+'"><div class="w8vix"><ol aria-label="The words">'+VL.map((v,i)=>{const k=W8VOC.indexOf(v);return '<li data-w8vi="'+k+'"><button type="button" class="t'+v.t+'" data-w8vgo="'+k+'"'+(k===V.k?' aria-current="true"':"")+'>'+(V.cover&&!V.rev[k]?"Word "+(i+1):esc(v.w))+'</button></li>'}).join("")+'</ol><button type="button" class="small-btn" data-w8vall aria-pressed="'+!!V.all+'">'+(V.all?"One word at a time":"Show all "+VL.length+" cards")+'</button></div>'+
+  '<div class="w8vgrid">'+VL.map((v,i)=>{const k=W8VOC.indexOf(v),hid=V.cover&&!V.rev[k];
+  return '<article class="w8v t'+v.t+(k===V.k?" cur":"")+'" data-w8vk="'+k+'" data-hay="'+esc((v.w+" "+v.d+" "+v.f.join(" ")+" "+v.r.map(r=>r.join(" ")).join(" ")+" "+v.pos).toLowerCase())+'"><header><span class="w8tier">Tier '+v.t+'</span>'+(hid?'<button type="button" class="w8vrev" data-w8vrev="'+k+'">Show the word</button>':'<h3>'+esc(v.w)+'</h3>')+'<span class="w8pos">'+esc(v.pos)+'</span></header>'+
    '<p class="w8def">'+esc(v.d)+'</p><div class="w8roots" aria-label="Roots">'+v.r.map(r=>'<span><b>'+esc(r[0])+'</b><i>'+esc(r[1])+'</i></span>').join('<span class="w8plus" aria-hidden="true">+</span>')+'</div>'+(v.o?'<p class="w8orig">'+esc(v.o)+'</p>':'')+
    (hid?'':'<p class="w8fam"><span class="mono">Word family</span>'+(v.f.length?v.f.map(f=>'<span>'+esc(f)+'</span>').join(""):'<em>No close relatives in English.</em>')+'</p>'+
    (v.p?'<blockquote class="w8ex play"><span class="mono">In the play · '+v.p[1]+'</span>‘'+esc(v.p[0].replace(/[,;:]$/,""))+'’</blockquote>':'')+
    (v.m?'<blockquote class="w8ex model"><span class="mono">In a model · '+esc(v.m[1])+'</span>…'+esc(v.m[0].replace(/\.$/,""))+'…</blockquote>':'')+
-   '<button type="button" class="w8say" data-w8say="'+esc(v.w)+'" aria-label="Hear ‘'+esc(v.w)+'’">▶ Say it</button>')+'</article>'}).join("")+'</div><p class="w8empty" data-w8none hidden>No words match that search.</p>';
+   '<button type="button" class="w8say" data-w8say="'+esc(v.w)+'" aria-label="Hear ‘'+esc(v.w)+'’">▶ Say it</button>')+'<div class="w8vnav">'+(i?'<button type="button" class="btn" data-w8vgo="'+W8VOC.indexOf(VL[i-1])+'">← Back</button>':"")+(i<VL.length-1?'<button type="button" class="btn red" data-w8vgo="'+W8VOC.indexOf(VL[i+1])+'">Next word →</button>':"")+'</div></article>'}).join("")+'</div></div><p class="w8empty" data-w8none hidden>No words match that search.</p>';
  return h}
-function w8vFilter(q){q=q.trim().toLowerCase();let n=0;document.querySelectorAll('.view:not([hidden]) [data-w8box="w8voc"] .w8v').forEach(a=>{const on=!q||a.dataset.hay.includes(q);a.hidden=!on;if(on)n++});const e=document.querySelector('.view:not([hidden]) [data-w8none]');if(e)e.hidden=n>0}
+function w8vGo(k,focus){W8.vc.k=k;const v=document.querySelector(".view:not([hidden]) .w8vx");if(!v)return;v.querySelectorAll(".w8v").forEach(a=>a.classList.toggle("cur",+a.dataset.w8vk===k));
+ v.querySelectorAll("[data-w8vi] button").forEach(b=>{if(+b.dataset.w8vgo===k)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+ if(focus){const c=v.querySelector(".w8v.cur");c.tabIndex=-1;c.focus({preventScroll:true});const y=c.getBoundingClientRect();if(y.top<70||y.top>innerHeight-160)c.scrollIntoView({block:"nearest",behavior:calm()?"auto":"smooth"})}}
+function w8vFilter(q){q=q.trim().toLowerCase();let n=0;document.querySelectorAll('.view:not([hidden]) [data-w8box="w8voc"] .w8v').forEach(a=>{const on=!q||a.dataset.hay.includes(q);a.hidden=!on;const li=document.querySelector('.view:not([hidden]) [data-w8vi="'+a.dataset.w8vk+'"]');if(li)li.hidden=!on;if(on)n++});
+ const c=document.querySelector(".view:not([hidden]) .w8v.cur");if(c&&c.hidden){const f=document.querySelector(".view:not([hidden]) .w8v:not([hidden])");if(f)w8vGo(+f.dataset.w8vk)}const e=document.querySelector('.view:not([hidden]) [data-w8none]');if(e)e.hidden=n>0}
 
 const W8R={w8pb:w8pbInner,w8mod:w8modInner,w8fix:w8fxInner,w8voc:w8vocInner};
 const W8BOX={build:"w8pb",models:"w8mod",fix:"w8fix",words:"w8voc"};
@@ -434,6 +440,8 @@ window.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;let 
   else if(a==="again")w8fxLoad(F.i);else if(a==="show"){w8fxSents(E).forEach(x=>{if(x.s[1]&&F.flag[x.id]==null)F.flag[x.id]=""});F.checked=true;F.shown=true;F.act=null}
   w8re("w8fix");return}
  /* words */
+ if((el=t.closest("[data-w8vgo]"))){stop();w8vGo(+el.dataset.w8vgo,true);return}
+ if(t.closest("[data-w8vall]")){stop();W8.vc.all=!W8.vc.all;w8re("w8voc");return}
  if((el=t.closest("[data-w8vt]"))){stop();W8.vc.tier=+el.dataset.w8vt;w8re("w8voc");return}
  if((el=t.closest("[data-w8v]"))){stop();W8.vc.cover=!W8.vc.cover;W8.vc.rev={};w8re("w8voc");return}
  if((el=t.closest("[data-w8vrev]"))){stop();W8.vc.rev[+el.dataset.w8vrev]=true;const k=+el.dataset.w8vrev;w8re("w8voc");const a=document.querySelector('.view:not([hidden]) [data-w8vk="'+k+'"]');if(a)a.classList.add("lit");return}

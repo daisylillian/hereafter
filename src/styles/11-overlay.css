@@ -6,7 +6,7 @@
 .ov-sw button{width:25px;height:25px;border-radius:50%;border:1.5px solid var(--ink-3);background:var(--sw)}
 .ov-sw button[data-ov="off"]{background:linear-gradient(135deg,transparent 45%,var(--blood) 45%,var(--blood) 55%,transparent 55%),var(--leaf)}
 .ov-sw button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--leaf),0 0 0 4px var(--ink)}
-.ov-str{display:grid;grid-template-columns:auto 1fr 3.5ch;gap:8px;align-items:center;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.ov-str{display:grid;grid-template-columns:auto 1fr 3.5ch;gap:8px;align-items:center;font-family:var(--f-lab);font-size:.83rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2)}
 .ov-str input{accent-color:var(--blood);width:100%}
 .ov-str input:disabled{opacity:.4}
 .ov-str output{text-align:right}

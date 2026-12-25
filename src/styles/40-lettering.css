@@ -1,0 +1,14 @@
+/* Lettering (25 Dec 2026): labels are set in small capitals and numbers in the text face, as a printed book would.
+   The header toolbar keeps its spaced capitals. Clear reading swaps both for Atkinson Hyperlegible (01-base.css). */
+.bar .tools>:is(.depthbox,.yearbox,.s7tools) :is(.seg button,.seg-lab),.bar .tools>.tog,.bar .disp-wrap>.tog,.s9-mbt{text-transform:uppercase;font-size:.72rem;letter-spacing:.1em;font-weight:500}
+/* small capitals have a low body, so nothing set in them goes under these sizes */
+.tp-stats dd,.tp5-secrets dd,.pmom p.mono,p.mono.rs6-src,.rs6-meta.mono,.rs6-b,.rs6-kind.mono,.rs6-src.mono,.rs6-pl.mono,.rs6-acc .mono,.rs6 button .mono,.rs6 li .mono,.w8fam .mono,.xlink .mono,.hs5-tw.mono,.hs5-tw .o,.cx4-tabs button .mono,.s7wrap .mono,.s7wrap p.lab,.s7pbq .lab,.rd-turn .btn,button>span.mono,li>span.mono{font-size:.8rem}
+.s9-school .mono,.cx4-prog p.mono{font-size:.76rem}
+.node span,.pt .pt-sc,.sc-no small,.pres-act .cell{font-size:.74rem}
+.aochip,.cx4-prog .aochip,.s7ao,.lab .ao,.ao{font-size:.74rem}
+.rd-where p{font-size:.86rem}
+.w8ex .mono{font-size:.76rem}
+#s7-body .mono,#s7-body .lab{font-size:.84rem}
+#view-home .tp-stats dd,#view-home dl dd{font-size:.78rem}
+#view-context button span.mono,#view-resources button>span.mono,#view-resources li>span.mono{font-size:.78rem}
+.sc-no small{font-size:.74rem}

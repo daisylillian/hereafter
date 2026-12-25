@@ -7,14 +7,14 @@
 .sk12-opt[disabled].ff12-right{color:var(--ink);font-weight:600}
 .sq12-x{padding:8px 10px;border:1px dashed var(--ink-3);background:var(--paper-2)}
 .sq12-l{margin:0 0 3px;font-family:var(--f-display);font-size:1.02rem;overflow-wrap:anywhere}
-.sq12-l b{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-right:6px}
+.sq12-l b{font-family:var(--f-lab);font-size:.88rem;letter-spacing:.03em;text-transform:none;color:var(--ink-3);margin-right:6px}
 .sq12-chk[aria-pressed="true"]{border-color:var(--blood);background:var(--paper-2)}
 .sq12-pk[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .sq12-sug{border-top-color:var(--blood)}
 #sq12-hints:focus,#sq12-sug:focus{outline:none}
 .gr12-pass{margin:10px 0;padding:10px 14px;border:1px solid var(--ink);background:var(--leaf)}
 .gr12-l{margin:0 0 3px;font-family:var(--f-display);font-size:1.15rem;line-height:1.5;overflow-wrap:anywhere}
-.gr12-l b{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-right:6px}
+.gr12-l b{font-family:var(--f-lab);font-size:.9rem;letter-spacing:.03em;text-transform:none;color:var(--ink-3);margin-right:6px}
 .gr12-qq{margin:12px 0 6px;font-family:var(--f-display);font-size:1.3rem;font-weight:600}
 .gr12-r{margin:0 0 8px;font-family:var(--f-display);font-size:1.1rem;line-height:1.5}
 .gr12-rd,.gr12-cx{margin:10px 0;padding:8px 12px;border:1px solid var(--rule);background:var(--paper-2)}
@@ -37,6 +37,6 @@ html[data-present] .gr12-role p{font-size:1.2rem}
 /* Hinge question board (Set D) */
 .hinge .hg-opts{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .hinge .hg-opts li{border:1px solid var(--rule);padding:12px 14px;font-size:1.25rem;line-height:1.35}
-.hinge .hg-opts li b{font-family:var(--f-mono);margin-right:8px;color:var(--blood)}
+.hinge .hg-opts li b{font-family:var(--f-num);margin-right:8px;color:var(--blood)}
 .hinge .hg-opts li.right{border-color:var(--blood);border-width:2px}
 @media (max-width:640px){.hinge .hg-opts{grid-template-columns:minmax(0,1fr)}}

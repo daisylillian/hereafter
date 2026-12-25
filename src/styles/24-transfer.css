@@ -1,6 +1,6 @@
 /* Now use it: the transfer task at the end of every game (src/features/transfer.js) */
 .tr12{margin:18px 0 0;padding:14px 16px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
-.tr12 h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.tr12 h4{margin:0 0 6px;font-family:var(--f-lab);font-size:.93rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2)}
 .tr12-pil{color:var(--blood);margin-right:6px;font-family:var(--f-display);font-size:1.1rem;letter-spacing:0}
 .tr12-lead{margin:0 0 2px;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
 .tr12-p{margin:0 0 10px;overflow-wrap:anywhere}

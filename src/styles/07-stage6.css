@@ -20,7 +20,7 @@
 .rs6-lv{display:inline-flex;align-items:center;gap:8px}
 .rs6-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:.88rem;color:var(--ink-2)}
 .rs6-key>span{display:inline-flex;align-items:center;gap:7px}
-.rs6-b{display:inline-block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border:1.2px solid currentColor;border-radius:2px;line-height:1.3;white-space:nowrap}
+.rs6-b{display:inline-block;font-family:var(--f-lab);font-size:.75rem;letter-spacing:.03em;text-transform:none;padding:2px 6px;border:1.2px solid currentColor;border-radius:2px;line-height:1.3;white-space:nowrap}
 .rs6-s{color:var(--woad)}
 .rs6-x{color:var(--murrey)}
 .rs6-g{color:var(--ink-2)}
@@ -36,7 +36,7 @@
 .rs6-d{font-size:.95rem;line-height:1.42;color:var(--ink-2)}
 .rs6-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:auto;padding-top:10px}
 .rs6-kind{margin-left:auto;color:var(--ink-3);font-size:.58rem}
-.rs6-yt{margin-left:auto;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blood);border-bottom:1px solid currentColor;text-decoration:none;white-space:nowrap}
+.rs6-yt{margin-left:auto;font-family:var(--f-lab);font-size:.83rem;letter-spacing:.03em;text-transform:none;color:var(--blood);border-bottom:1px solid currentColor;text-decoration:none;white-space:nowrap}
 .rs6-yt:hover{color:var(--ink)}
 /* watch: a wall of screens */
 .rs6-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px 24px;margin-top:16px}
@@ -68,7 +68,7 @@
 .rs6-row:not(:has(.rs6-n)){grid-template-columns:minmax(0,1fr) auto}
 .rs6-rt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .rs6-rt b{font-family:var(--f-display);font-weight:400;font-size:1.2rem;line-height:1.15}
-.rs6-go{font-family:var(--f-mono);color:var(--ink-3);transition:transform .2s,color .2s}
+.rs6-go{font-family:var(--f-num);color:var(--ink-3);transition:transform .2s,color .2s}
 .rs6-row:hover b{color:var(--blood)}
 .rs6-row:hover .rs6-go{color:var(--blood);transform:translate(2px,-2px)}
 .rs6-tg{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 12px}

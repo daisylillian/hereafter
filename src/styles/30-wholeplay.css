@@ -16,5 +16,5 @@
 .ut12-t.ut12-v,.ut12-key .ut12-v,.ut12-plain .ut12-v{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .ut12-t.ut12-o,.ut12-key .ut12-o,.ut12-plain .ut12-o{font-style:italic;text-decoration:underline dashed;text-underline-offset:3px}
 button.ut12-t.ut12-w,button.ut12-t.ut12-v,button.ut12-t.ut12-o{border-color:var(--ink-3);border-style:solid}
-.ut12-key{margin:4px 0 8px;font-family:var(--f-mono);font-size:.72rem;display:flex;flex-wrap:wrap;gap:12px;color:var(--ink-2)}
+.ut12-key{margin:4px 0 8px;font-family:var(--f-num);font-size:.72rem;display:flex;flex-wrap:wrap;gap:12px;color:var(--ink-2)}
 @media print{.cb12,.xw12,.wi12,.ut12{display:none!important}}
