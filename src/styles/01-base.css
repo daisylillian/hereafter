@@ -679,7 +679,7 @@ select{font-family:var(--f-body);font-size:1rem;letter-spacing:0;text-transform:
 .cell{width:30px;height:30px;border:1px solid var(--rule);font-family:var(--f-num);font-size:max(12.5px,.62rem);color:var(--ink-3);border-radius:1px}
 .cell.on{background:var(--blood-fill);border-color:var(--blood-fill);color:var(--on-blood)}
 .cell:hover{border-color:var(--ink)}
-.pp-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px}
+
 .purpose{padding:16px 18px;border:1px solid var(--ink);outline:1px solid var(--rule);outline-offset:-5px;background:var(--paper-2);font-family:var(--f-display);font-size:1.25rem;line-height:1.38}
 .traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 22px}
 .trait{border-top:3px double var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:6px}
@@ -722,7 +722,7 @@ select{font-family:var(--f-body);font-size:1rem;letter-spacing:0;text-transform:
 .ppq blockquote{margin:0;font-family:var(--f-display);font-size:1.25rem;line-height:1.25}
 .ppq .acts{display:flex;gap:6px}
 .clues{margin:0;padding-left:1.1em;font-size:1.3rem;display:grid;gap:4px}
-@media (max-width:980px){.ppl-top,.pp-grid{grid-template-columns:minmax(0,1fr)}.person-picks{justify-content:flex-start}}
+@media (max-width:980px){.ppl-top{grid-template-columns:minmax(0,1fr)}.person-picks{justify-content:flex-start}}
 @media (max-width:640px){.pp-head{grid-template-columns:80px minmax(0,1fr);gap:16px}.pp-head .glyph{width:80px;height:80px}.ladder .lv5{margin-left:8px}.ladder .lv6{margin-left:16px}}
 
 
@@ -780,7 +780,7 @@ select{font-family:var(--f-body);font-size:1rem;letter-spacing:0;text-transform:
 .wc{color:var(--ink-3);margin:6px 0 12px}
 
 /* ---------- prophecy predict mode ---------- */
-.predict-tog{margin-left:auto}
+
 .cellhide{display:block;width:100%;height:100%;min-height:54px;text-align:left;border:1.5px dashed var(--ink-3);border-radius:2px;padding:8px 10px;font-family:var(--f-display);font-style:italic;color:var(--ink-3)}
 .cellhide:hover{border-color:var(--blood);color:var(--blood)}
 
@@ -1162,7 +1162,7 @@ mark{background:var(--blood-wash);color:var(--blood);padding:0 2px;border-bottom
 .rd-top h3{font-family:var(--f-display);font-size:clamp(2rem,4.2vw,3rem);line-height:1;margin-top:4px}
 .rd-top h3:focus{outline:none}
 .rd-sum{margin-top:8px;color:var(--ink-2);font-size:1.05rem;max-width:60ch}
-.rd-glyph{width:96px;height:96px}
+
 .rd-page{position:relative}.rd-top>.leafglyph{width:96px}.rd-page .spot{top:12px;right:20px}.rs[data-remember],.rs[data-seyton]{cursor:pointer}
 .rd-tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:20px 0 6px;padding:12px 0;border-block:1px solid var(--rule)}
 .rd-where{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--barh,0px));z-index:30;height:0;visibility:hidden;opacity:0;transition:opacity .15s}
@@ -1484,7 +1484,7 @@ button.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 .ruler{position:fixed;left:0;right:0;top:0;height:44px;z-index:85;pointer-events:none;background:color-mix(in srgb,var(--gilt) 14%,transparent);border-block:1.5px solid color-mix(in srgb,var(--gilt) 55%,transparent);box-shadow:0 -100vh 0 100vh color-mix(in srgb,var(--ink) 10%,transparent)}
 .yearbox{display:inline-flex;align-items:center;gap:8px}
 @media (max-width:1080px){.rd-wrap{grid-template-columns:minmax(0,1fr)}.rd-side{position:static;max-height:none;overflow:visible}}
-@media (max-width:640px){.rd-top{grid-template-columns:minmax(0,1fr) 64px}.rd-glyph{width:64px;height:64px}.rd-top>.leafglyph{width:64px}.rd-text{font-size:1.06rem}.rl.cont .rt{padding-left:3ch}.rs,.rd-d{margin-left:3.6ch}.rd-where .t{display:none}.wh-grid{grid-template-columns:1fr}.cold-body{grid-template-columns:1fr}.ko-lang div{grid-template-columns:1fr}.rb-hint{display:block;margin-left:0}}
+@media (max-width:640px){.rd-top{grid-template-columns:minmax(0,1fr) 64px}.rd-top>.leafglyph{width:64px}.rd-text{font-size:1.06rem}.rl.cont .rt{padding-left:3ch}.rs,.rd-d{margin-left:3.6ch}.rd-where .t{display:none}.wh-grid{grid-template-columns:1fr}.cold-body{grid-template-columns:1fr}.ko-lang div{grid-template-columns:1fr}.rb-hint{display:block;margin-left:0}}
 @media (prefers-reduced-motion:reduce){.rl.flash,.rl.cue-now,.kq.hit,.rd-gl div.hit{animation:none}.rd-where,.rd-where p{transition:none}}
 @media print{.rd-where{display:none!important}}
 :root[data-calm="1"] .rl.flash,:root[data-calm="1"] .rl.cue-now{animation:none}

@@ -305,8 +305,6 @@
 .s9-fn{font:inherit;color:var(--blood);font-style:normal;vertical-align:super;font-size:.75em;line-height:0;padding:0 2px;border-bottom:1px dotted currentColor}
 .s9-note{margin-top:8px;width:min(100%,460px);text-align:left;font-family:var(--f-body);font-style:normal;font-size:.92rem;line-height:1.45;color:var(--ink-2);border-top:1px solid var(--rule);padding:7px 0 0}
 .s9-note b{font-family:var(--f-num);font-weight:500;font-size:max(12.5px,.83rem);color:var(--blood);margin-right:6px}
-.s9-depth{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
-.s9-depth .seg-lab{color:var(--ink-3)}
 .s9-dhint{font-size:.88rem;line-height:1.35;color:var(--ink-2);font-style:italic;max-width:30ch}
 .s9-mark{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
 .s9-mark .mono{color:var(--ink-3)}

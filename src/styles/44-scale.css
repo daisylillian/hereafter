@@ -28,7 +28,7 @@
  #rd-text,#x-paper .xtext,.paper .xtext{font-size:1.08em}
 }
 :root[data-present]{--fs:22px}
-@media (min-width:1101px) and (max-width:1239px){.bar .tools{column-gap:5px}.bar .tools button{padding-inline:8px}.bar .tools .seg-hint,.bar .tools .rd-hint{display:none}}
+@media (min-width:1101px) and (max-width:1239px){.bar .tools{column-gap:5px}.bar .tools button{padding-inline:8px}}
 /* Context: what to do with a fact sits beside the fact */
 @media (min-width:1300px){
  .cx4card.solo{max-width:none;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:36px;align-items:start}
