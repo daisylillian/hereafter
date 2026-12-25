@@ -3455,7 +3455,7 @@ ol.s7mini{padding:12px 16px 12px 36px}
 .w8ex.play{font-family:var(--f-display);font-size:1rem}
 .w8ex.model{border-color:var(--gilt);color:var(--ink-2)}
 .w8ex .mono{display:block;font-family:var(--f-num);font-size:max(12.5px,.68rem);color:var(--ink-3);margin-bottom:2px}
-.w8say{align-self:flex-start;font-family:var(--f-lab);font-size:max(12.5px,.8rem);letter-spacing:.03em;text-transform:none;color:var(--ink-3)}
+.w8say{align-self:flex-start;font-family:var(--f-lab);font-size:max(12.5px,.8rem);letter-spacing:.03em;text-transform:none;color:var(--ink-3);min-height:28px}
 .w8say:hover{color:var(--blood)}
 
 /* hidden fours */
@@ -5586,6 +5586,41 @@ html:not([data-calm]) .gi-w.go b{animation:giGo .5s var(--d) cubic-bezier(.2,.8,
 .sea65{left:0;right:0;bottom:0;height:46vh;animation:sea65 6.4s ease-in-out forwards}.sea65 svg{display:block;width:118%;margin-left:-9%;height:100%}.sea65 path{fill:var(--blood-fill)}.sea65 g path{fill:none;stroke:#f3ead9;stroke-width:3;opacity:.55}
 @keyframes sea65{0%,100%{transform:translate(0,101%)}40%,62%{transform:translate(-5%,0)}}
 .bw-svg{cursor:default}
+/* Context: Readers (25 Dec 2026) */
+@media (min-width:981px){.cx4-nav:has(>:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}}
+.vr-pick{margin-bottom:16px}
+.vr-q{font-family:var(--f-display);font-weight:400;font-size:2.1rem;line-height:1.12;margin:0 0 14px;text-align:center;outline-offset:4px}
+.vr-stage{--vrm:0px;--vr0:-46px;--vr1:46px;display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:0 18px;align-items:start}
+.vr-who{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 26px;align-items:start}
+.vr-who:last-child{grid-template-columns:minmax(0,1fr) 200px}.vr-who:last-child .vr-pic{order:2}
+.vr-shade,.vr-table{display:block;width:100%;height:auto}
+.vr-shade .b,.vr-table .b{fill:var(--ink)}.vr-shade .c,.vr-table .c{fill:var(--leaf);stroke:var(--ink);stroke-width:2}.vr-shade .r,.vr-table .r{fill:var(--blood-fill);transform:none}
+.vr-shade .w,.vr-table .w{fill:none;stroke:var(--leaf);stroke-width:2.2;stroke-linecap:round}.vr-table .w2{fill:none;stroke:var(--ink);stroke-width:1.6}
+.vr-shade .fr{fill:var(--ink)}.vr-shade .pp,.vr-table .pp{fill:var(--leaf);transition:fill .5s}.vr-shade .fl{fill:none;stroke:var(--leaf);stroke-width:1.6}
+.vr-table .gl{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.vr-who.on .fr{fill:var(--blood-fill)}.vr-who.off .vr-shade .pp{fill:var(--ink-3)}.vr-who.off .vr-t{color:var(--ink-2)}
+.vr-cd{transition:none}.vr-stage.s0 .vr-cd{transform:translateX(var(--vr0))}.vr-stage.s1 .vr-cd{transform:translateX(var(--vr1))}
+.vr-t h4{font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1.15;margin:2px 0 4px}.vr-t h4 span{font-family:var(--f-num);color:var(--blood);font-size:1.15rem;margin-left:4px}
+.vr-w{margin:0;color:var(--ink-2);font-size:.98rem;line-height:1.4}
+.vr-t blockquote{margin:12px 0 10px;font-family:var(--f-display);font-style:italic;font-size:1.3rem;line-height:1.3;text-wrap:balance}
+.vr-p{margin:0 0 14px;line-height:1.5}
+.vr-ev,.vr-use{margin-top:22px;border-top:3px double var(--ink);padding-top:16px}
+.vr-ev h4,.vr-use h4{font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0 0 12px;outline-offset:4px}
+.vr-ev ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+.vr-ev li{display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:10px}
+.vr-ev li>button{font:inherit;font-family:var(--f-display);font-size:1.22rem;line-height:1.35;text-align:left;color:var(--ink);background:var(--leaf);border:1px solid var(--ink);padding:14px 16px;min-height:84px;cursor:pointer}
+.vr-ev li>button q{quotes:none}.vr-ev li>button:not([aria-disabled]):hover{outline:2px solid var(--ink);outline-offset:-1px}
+.vr-ev li.yes>button{border:2px solid var(--ink);padding:13px 15px;background:var(--paper);cursor:default}.vr-ev li.yes>button q{color:var(--blood)}
+.vr-ev li.no>button{border-style:dashed;color:var(--ink-2);background:none;cursor:default}
+.vr-ev li p{margin:0;line-height:1.5}
+.vr-u2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 44px;margin-bottom:14px}.vr-u2 p{margin:0 0 10px;max-width:64ch;line-height:1.5}
+.vr-f{font-family:var(--f-display);font-size:1.2rem;border-bottom:1px dashed var(--ink);padding-bottom:6px}.vr-f i{color:var(--blood)}.vr-n{color:var(--ink-2)}
+@media (max-width:1240px){.vr-who,.vr-who:last-child{grid-template-columns:1fr}.vr-who:last-child .vr-pic{order:0}.vr-pic{width:170px;margin:0 auto 10px}.vr-t{text-align:center}.vr-stage{grid-template-columns:minmax(0,1fr) 180px minmax(0,1fr)}}
+@media (max-width:760px){.vr-q{font-size:1.6rem}.vr-stage{grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);gap:0}.vr-table{height:150px;align-self:start}.vr-pic{width:118px}.vr-stage>.vr-who{display:contents}
+ .vr-stage .vr-pic{grid-row:1;margin:0 auto 12px}.vr-stage>.vr-who:first-child .vr-pic{grid-column:1}.vr-table{grid-row:1;grid-column:2;width:84px}.vr-stage>.vr-who:last-child .vr-pic{grid-column:3}
+ .vr-stage .vr-t{grid-column:1/-1;text-align:left;border-top:1px solid var(--rule);padding:12px 0 16px}.vr-ev ul,.vr-u2{grid-template-columns:1fr}.vr-ev li>button{min-height:0}.vr-ev ul{gap:14px}.vr-ev li{grid-row:auto;grid-template-rows:auto auto}
+ .vr-pick{display:grid;grid-template-columns:repeat(2,1fr)}.vr-pick button:nth-child(n+3){border-top:1px solid var(--ink)}}
+@media (max-width:980px){.cx4-tab:nth-child(even){border-right:0}.cx4-tab:nth-child(-n+4){border-bottom:1px solid var(--rule)}}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -8979,6 +9014,39 @@ const WITNESS=[
   ["He gave up waiting for a siege and called everyone out to fight.","Arm, arm, and out","","MACBETH"]],
  q:"The audience knows how the wood is moving, and Macbeth doesn’t. What does that do to the way we watch him here?",
  s:"Because we already know about the branches, we watch Macbeth …"}];
+/* ================= TWO READERS (25 Dec 2026) =================
+   Four arguments about the play between people who really had them, for the Workshop tool (src/features/readers.js).
+   n: name; q: the question they disagree about; sc: the scene to read; r: two readers, each
+   {id: the portrait; n; y: when it was printed; w: who they were; q: their own words; p: in plain words;
+    l: three lines from the play as [scene, words, does it help this reader?, why]};
+   mid: one way of keeping something from both; s: how to use the argument without naming anybody.
+   The readers' words were checked against printed editions on 25 Dec 2026 (Johnson 1765, Lamb 1808, Hazlitt 1817, De Quincey 1823, Siddons in Campbell 1834,
+   Coleridge 1836, Bradley 1904); tools/check.mjs checks the lines from the play. */
+const READERS=[
+{n:"The witches",q:"Did the witches make Macbeth do it?",sc:"1.3",
+ r:[{id:"lamb",n:"Charles Lamb",y:"1808",w:"An essayist who, with his sister Mary, retold Shakespeare’s plays for children.",q:"That meeting sways his destiny. He can never break the fascination.",p:"One meeting on the heath and Macbeth is under a spell. After that he can’t get free.",
+   l:[["1.3","Look how our partner’s rapt.",1,"Banquo has heard the same witches and can still make conversation. Macbeth has gone somewhere else."],["1.3","My thought, whose murder yet is but fantastical",0,"This one helps Bradley. The witches said ‘king’. ‘Murder’ is Macbeth’s own word."],["3.4","More shall they speak: for now I am bent to know",1,"He goes looking for them the second time. That sounds like somebody who can’t stay away."]]},
+  {id:"bradley",n:"A. C. Bradley",y:"1904",w:"A professor whose lectures on the tragedies are still read more than a hundred years later.",q:"he was tempted only by himself",p:"The witches tell Macbeth what will happen. They never tell him to kill anybody. That idea is his.",
+   l:[["1.7","I have no spur / To prick the sides of my intent, but only / Vaulting ambition",1,"He lists what is driving him, and the witches aren’t on the list."],["5.8","And be these juggling fiends no more believed",0,"This one helps Lamb. Macbeth has believed them right up to the last fight of his life."],["1.3","why do you start, and seem to fear / Things that do sound so fair?",1,"Good news shouldn’t make anybody jump. Perhaps he had already thought of it."]]}],
+ mid:"The witches choose the moment, and Macbeth chooses the murder.",s:["It could be argued that Macbeth never escapes the witches, because","However, the word ‘murder’ is his, which suggests"]},
+{n:"Lady Macbeth",q:"Should we feel anything for Lady Macbeth except hatred?",sc:"5.1",
+ r:[{id:"johnson",n:"Samuel Johnson",y:"1765",w:"He wrote a famous dictionary of English, and then edited all of Shakespeare’s plays.",q:"Lady Macbeth is merely detested",p:"‘Merely’ means ‘only’ here. We hate her, and we feel nothing else.",
+   l:[["2.2","A little water clears us of this deed.",1,"A king is dead, and she talks as if something had been spilt."],["1.7","And dashed the brains out, had I so sworn",1,"The picture is hard to forgive, and she uses it to win an argument."],["2.2","Had he not resembled / My father as he slept, I had done’t.",0,"This one helps Siddons. For a second she saw her father in the bed, and she couldn’t do it."]]},
+  {id:"siddons",n:"Sarah Siddons",y:"1834",w:"The most famous Lady Macbeth of her age. Her notes on the part were printed after her death.",q:"Her frailer frame, and keener feelings, have now sunk under the struggle",p:"She was never as hard as she sounded. She feels more than Macbeth does, and in the end it breaks her.",
+   l:[["5.1","Here’s the smell of the blood still.",1,"She said a little water would be enough. Now nothing will wash it off."],["2.2","My hands are of your colour, but I shame / To wear a heart so white.",0,"This one helps Johnson. She has just come back from Duncan’s body, and she is mocking her husband for being afraid."],["5.1","The Thane of Fife had a wife. Where is she now?",1,"Nobody makes her think about Lady Macduff. She does it in her sleep."]]}],
+ mid:"We can hate what she does in 2.2 and still pity what it does to her by 5.1.",s:["At first Shakespeare makes Lady Macbeth easy to hate:","By Act 5, however, an audience may feel"]},
+{n:"The Porter",q:"Does the Porter belong in this play?",sc:"2.3",
+ r:[{id:"coleridge",n:"Samuel Taylor Coleridge",y:"1836",w:"The poet of ‘The Ancient Mariner’, who also gave lectures on Shakespeare. This comes from notes printed after his death.",q:"I believe to have been written for the mob by some other hand",p:"The jokes are too low for Shakespeare. Somebody else must have added them to please the crowd. He did let Shakespeare keep one line, the one about ‘the primrose way’.",
+   l:[["2.3","I pray you, remember the porter.",1,"He wants a tip. A king is lying dead upstairs and the scene has stopped for a man with his hand out."],["2.3","What three things does drink especially provoke?",1,"Macduff feeds him the next joke, like one half of a double act."],["2.3","here’s an equivocator that could swear in both the scales against either scale",0,"This one helps De Quincey. The whole play is full of people who say two things at once."]]},
+  {id:"quincey",n:"Thomas De Quincey",y:"1823",w:"An essayist who had wondered since he was a boy why the knocking at the gate had such a strong effect on him.",q:"the pulses of life are beginning to beat again",p:"During the murder the ordinary world stops. Then somebody knocks, a man grumbles on his way to the door, and we feel how terrible the silence was.",
+   l:[["2.2","Wake Duncan with thy knocking. I would thou couldst.",1,"The knocking belongs to the living, and Duncan will never hear it."],["2.3","if a man were porter of Hell Gate, he should have old turning the key",1,"He is only joking, and he is nearer the truth than he knows."],["2.3","drink, sir, is a great provoker of three things",0,"This one helps Coleridge. It gets a laugh, and the story waits until it is over."]]}],
+ mid:"The jokes may be there to please a crowd, and still do something to the scene on either side of them.",s:["The Porter could seem out of place, because","Yet his joke about Hell Gate reminds the audience that"]},
+{n:"The ending",q:"Are we glad when Macbeth is killed?",sc:"5.3",
+ r:[{id:"johnson",n:"Samuel Johnson",y:"1765",w:"He wrote a famous dictionary of English, and then edited all of Shakespeare’s plays.",q:"though the courage of Macbeth preserves some esteem, yet every reader rejoices at his fall",p:"He is brave, and we respect that a little. We are still glad to see him go.",
+   l:[["4.2","He has killed me, mother.",1,"After Macduff’s son, it is hard to wish Macbeth well."],["5.3","And that which should accompany old age, / As honour, love, obedience, troops of friends, / I must not look to have",0,"This one helps Hazlitt. He knows exactly what he has lost, and he says so quietly."],["5.9","the time is free",1,"Macduff says it with Macbeth’s head in his hand, and the whole stage cheers."]]},
+  {id:"hazlitt",n:"William Hazlitt",y:"1817",w:"An essayist and theatre critic who wrote a book about Shakespeare’s characters.",q:"calls back all our sympathy by that fine close of thoughtful melancholy",p:"Just when we have given up on Macbeth, he says something so sad and so clear that we feel for him again. Hazlitt means the speech about ‘the yellow leaf’.",
+   l:[["5.3","my way of life / Is fallen into the sere, the yellow leaf",1,"He sounds old and tired and honest, in the middle of all that shouting."],["5.8","my soul is too much charged / With blood of thine already",1,"He has the chance to kill Macduff, and he tries to send him away instead."],["5.2","Those he commands move only in command, / Nothing in love.",0,"This one helps Johnson. Nobody left on his side cares what happens to him."]]}],
+ mid:"We can be relieved that he is dead and sorry about the man he could have been.",s:["The audience has good reason to be glad when Macbeth falls:","Even so, his words about ‘the yellow leaf’ suggest"]}];
 const SCI={};PLAY.forEach((s,i)=>{SCI[s.id]=i});
 const SPK=[
  [/^(FIRST|SECOND|THIRD) WITCH|^HECATE/,"witches"],[/^LADY MACBETH/,"lady"],[/^LADY MACDUFF/,"ladymacduff"],[/^MACBETH, LENNOX/,"macbeth"],[/^MACBETH/,"macbeth"],
@@ -11876,7 +11944,7 @@ const CX4MYTH=[
  ["James I became King of England when he was already King of Scotland.",1,"He had been James VI of Scotland since 1567, and united the two crowns in 1603.","james",1]
 ];
 const CX4PAIR=["witch","plot","james","gender","stage","tragedy"];
-const CX4={sub:["explore","timeline","creatures","method","practise"].includes(lsGet("lf4-cxsub"))?lsGet("lf4-cxsub"):"explore",mode:lsGet("lf4-cxmode")==="all"?"all":"one",cur:lsGet("lf4-cxcur")||"james",q:"",th:"all",shown:new Set(),game:["weave","match","myth"].includes(lsGet("lf4-cxgame"))?lsGet("lf4-cxgame"):"weave",match:null,myth:null,speaking:null};
+const CX4={sub:["explore","timeline","creatures","readers","method","practise"].includes(lsGet("lf4-cxsub"))?lsGet("lf4-cxsub"):"explore",mode:lsGet("lf4-cxmode")==="all"?"all":"one",cur:lsGet("lf4-cxcur")||"james",q:"",th:"all",shown:new Set(),game:["weave","match","myth"].includes(lsGet("lf4-cxgame"))?lsGet("lf4-cxgame"):"weave",match:null,myth:null,speaking:null};
 function cx4J(k,d){try{return JSON.parse(lsGet(k)||"")||d}catch(e){return d}}
 const cx4Conf=()=>cx4J("lf4-cxconf",{});
 const cx4Seen=()=>new Set(cx4J("lf4-cxseen",[]));
@@ -11998,10 +12066,10 @@ function cx4PractiseHTML(){const b=cx4Best(),G3=[["weave","Bolted or woven?","Pi
 /* ---------- the view ---------- */
 function cx4ProgHTML(){const all=cx4All(),conf=cx4Conf(),seen=cx4Seen(),got=all.filter(c=>conf[c.id]===3).length,sn=all.filter(c=>seen.has(c.id)).length;
  return '<div class="cx4-meter" role="group" aria-label="Your cards: '+sn+' of '+all.length+' explored, '+got+' marked got it">'+all.map(c=>{const v=conf[c.id]||0;return '<button type="button" class="cx4-dot k'+v+(seen.has(c.id)?" seen":"")+'" data-cx4go="'+c.id+'" title="'+esc(c.t)+(v?" · "+CX4K[v-1][1]:"")+'"><span class="sr-only">'+esc(c.t)+(v?", "+CX4K[v-1][1]:"")+'</span></button>'}).join("")+'</div><p class="mono">'+sn+' of '+all.length+' explored · '+got+' got it</p>'}
-const CX4SUBS=[["explore","Cards","letter"],["timeline","Timeline","sunrise"],["creatures","Creatures","owl"],["method","How to use it","quill"],["practise","Practise","swords"]];
+const CX4SUBS=[["explore","Cards","letter"],["timeline","Timeline","sunrise"],["creatures","Creatures","owl"],["readers","Readers","scale"],["method","How to use it","quill"],["practise","Practise","swords"]];
 function renderContext(){const y9=isY9();cx4Hush();
- const sub=CX4.sub,n=cx4All().length,meta={explore:n+" cards",timeline:"1040 to now",method:"Three steps",practise:"Three games",creatures:"Sixteen woodcuts"};
- const panel=sub==="creatures"?bsHTML():sub==="timeline"?cx4TimelineHTML():sub==="method"?cx4Fr9(cx4MethodHTML(),"The examples here are drawn from the whole play.","ctxm"):sub==="practise"?cx4Fr9(cx4PractiseHTML(),"These games use moments from the whole play.","ctxp"):cx4ExploreHTML();
+ const sub=CX4.sub,n=cx4All().length,meta={explore:n+" cards",timeline:"1040 to now",method:"Three steps",practise:"Three games",creatures:"Sixteen woodcuts",readers:"Four arguments"};
+ const panel=sub==="creatures"?bsHTML():sub==="readers"?cx4Fr9(vrHTML(),"These arguments go right to the last scene.","ctxr"):sub==="timeline"?cx4TimelineHTML():sub==="method"?cx4Fr9(cx4MethodHTML(),"The examples here are drawn from the whole play.","ctxm"):sub==="practise"?cx4Fr9(cx4PractiseHTML(),"These games use moments from the whole play.","ctxp"):cx4ExploreHTML();
  $("#context-body").innerHTML='<div class="arc-top cx4-top"><div><p class="lab">AO3 · '+(y9?"Year 9":"15% of GCSE Literature · 6 marks on Macbeth")+'</p><h2>The world of 1606.</h2><p>'+(y9?"Life in 1606: kings, God, witches, men and women. Use it to explain the play, and to answer our enquiry question.":"Each card has a fact, what it changes in the play, and a sentence that uses it.")+'</p></div>'+
  '<div class="cx4-prog"><div id="cx4-prog">'+cx4ProgHTML()+'</div>'+aoChip("AO3","AO3 in the AO guide →")+'</div></div>'+
  '<div class="cx4-nav" role="tablist" aria-label="Context sections">'+CX4SUBS.map(s=>'<button type="button" role="tab" class="cx4-tab" id="cx4t-'+s[0]+'" aria-controls="cx4p" aria-selected="'+(sub===s[0])+'" tabindex="'+(sub===s[0]?0:-1)+'" data-cx4sub="'+s[0]+'">'+G(s[2])+'<span><b>'+s[1]+'</b><span class="mono">'+meta[s[0]]+'</span></span></button>').join("")+'</div>'+
@@ -17201,6 +17269,41 @@ document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.
  else if(a==="go"){const L=WITNESS[FW.w].l;FW.go++;if(FW.go===1&&L.every((l,i)=>fwBad(l)===FW.no.has(i))){FW.go=2;FW.oath.add(FW.w);if(FW.oath.size===WITNESS.length)oathEgg()}if(FW.go>1)FW.seen.add(WITNESS[FW.w].id)}
  g3Re();const f=$(a==="go"&&FW.go===1?'[data-fw="go"]':"#fw-h");if(f)f.focus({preventScroll:a==="go"&&FW.go===1});
  if(FW.go>1&&a==="go"){const e=document.querySelector(".fw-art .hd");if(e&&e.animate&&!calm())e.animate([{transform:"rotate(0)"},{transform:"rotate(-9deg)"},{transform:"rotate(6deg)"},{transform:"none"}],{duration:620})}},true);
+/* ================= TWO READERS (25 Dec 2026) =================
+   Context, Readers (#context-readers): four arguments about the play between people who really had them (READERS, src/content/26-readers.js).
+   Choose a side and the candle moves to it; find the two lines that back that reader; then use the argument. Nothing is saved. */
+const VR={q:0,on:-1,hit:new Set()};
+/* portraits as shades: one cut profile, with the hair and collar of each reader's time */
+const VRBASE="M120 58Q125 68 124 78Q127 84 139 99Q138 105 129 106L133 112L128 117L132 122Q128 126 128 130Q132 138 125 144Q116 150 107 149Q104 158 108 172Q138 182 152 206Q132 226 100 230Q66 230 44 208Q50 184 70 176Q78 160 72 142Q56 124 56 92Q60 46 92 42Q112 42 120 58Z";
+const VRP={
+johnson:['<path class="b" d="M124 60Q120 30 88 28Q50 28 42 66Q34 92 38 118Q30 138 46 152Q64 160 82 150Q92 128 92 104Q96 82 106 74Z"/><path class="w" d="M46 74q12 -8 22 0M42 92q14 -8 26 0M40 110q14 -8 28 0M42 128q14 -8 28 0M50 143q12 -6 20 0M66 48q12 -8 24 -2M62 60q14 -8 28 0"/>','<path class="c" d="M107 154Q122 156 128 176L120 198L106 180Z"/><path class="w" d="M112 164l8 6M112 172l8 6"/><path class="w" d="M66 184Q92 204 96 228"/>'],
+siddons:['<path class="b" d="M118 52Q104 18 66 30Q40 40 46 74Q42 102 58 122Q50 142 58 168Q74 176 84 160Q76 140 86 116Q84 86 104 74Z"/><path class="w" d="M56 62q18 -20 40 -18M54 78q14 -14 34 -14M58 96q8 -8 20 -10M62 116q-6 18 2 40M72 116q-4 20 4 38"/><path class="r" d="M44 58Q78 34 118 48L119 56Q82 44 48 70Z"/><path class="b" d="M60 42Q36 40 34 22Q58 18 78 36Z"/><path class="w" d="M42 28Q54 32 68 38"/>','<path class="c" d="M88 176Q110 190 140 192Q132 206 112 206Q88 200 76 184Z"/><path class="r" d="M76 182Q92 200 114 206L112 214Q84 206 68 190Z"/>'],
+lamb:['<path class="b" d="M122 62Q122 36 90 34Q54 36 52 76Q52 110 66 126L78 118Q74 96 90 84Q104 84 122 62Z"/><path class="w" d="M66 60q14 -14 32 -12M60 78q12 -12 28 -12M62 96q8 -8 16 -10"/>','<path class="c" d="M70 144Q92 152 108 151L114 170Q94 180 68 168Z"/><path class="w" d=""/><path class="b" d="M98 158l26 -4l2 16l-26 -4zM96 158l-14 2l2 12l12 -6z"/><path class="w" d="M70 178L96 226M128 184L108 226"/>'],
+bradley:['<path class="b" d="M118 56Q108 36 84 40Q58 46 56 82L70 100Q74 84 88 74Q104 74 118 56Z"/><path class="w" d="M70 60q14 -10 28 -8"/><path class="b" d="M122 104Q134 102 141 113Q132 118 122 114ZM76 104Q82 134 104 148Q136 164 135 126Q126 130 118 126Q98 122 88 98Z"/><path class="w" d="M96 126q8 12 24 18M90 118q10 18 26 26"/><path class="w" d="M122 82L88 86"/>','<path class="c" d="M80 156Q98 164 112 158L112 172Q94 178 76 170Z"/><path class="w" d="M72 180L102 226M124 182L106 226"/>'],
+coleridge:['<path class="b" d="M122 62Q116 34 88 34Q52 34 48 78Q44 116 48 148Q62 160 80 152Q74 130 86 104Q92 82 122 62Z"/><path class="w" d="M96 42Q62 52 58 100Q54 124 58 148M104 50Q72 62 68 104Q64 128 70 150M88 42Q56 54 52 96"/>','<path class="c" d="M80 150Q96 158 110 152L116 174Q96 182 76 172Z"/><path class="b" d="M98 162l26 -6l3 15l-26 -2zM94 162l-14 4l4 11l12 -8z"/><path class="w" d="M70 180L100 226M130 184L110 226"/>'],
+quincey:['<path class="b" d="M122 60Q124 40 104 34Q96 28 82 36Q56 38 54 74Q54 100 66 116L76 112Q74 92 84 86L92 104L100 82Q112 78 122 60Z"/><path class="w" d="M72 52q10 -10 24 -8M64 68q12 -10 24 -10M62 86q8 -6 14 -6M100 42q10 4 14 12"/>','<path class="b" d="M52 186L62 140L88 152L112 148L122 178Z"/><path class="c" d="M94 150L110 144L112 172L100 176Z"/><path class="w" d="M62 146L70 184L96 226M118 182L104 226"/>'],
+hazlitt:['<path class="b" d="M120 64Q132 44 112 38Q110 24 94 34Q78 22 70 38Q50 40 54 60Q42 74 52 88Q48 104 62 118L76 112Q74 92 88 82Q106 80 120 64Z"/><path class="w" d="M72 50q10 -8 18 -2M62 66q10 -8 20 -4M60 84q8 -6 16 -4M96 46q8 -4 14 4M64 100q4 -4 10 -4"/>','<path class="c" d="M78 148L112 148L122 180L104 196L76 172Z"/><path class="w" d="M84 156L110 184M106 154L92 178"/><path class="w" d="M62 186L92 228M130 184L110 228"/>']};
+function vrShade(id,flip){const p=VRP[id];return '<svg class="vr-shade" viewBox="0 0 200 246" aria-hidden="true" focusable="false"><g'+(flip?' transform="translate(200 0) scale(-1 1)"':"")+'><ellipse class="fr" cx="100" cy="123" rx="92" ry="118"/><ellipse class="pp" cx="100" cy="123" rx="82" ry="108"/><ellipse class="fl" cx="100" cy="123" rx="86.500" ry="112.500"/><path class="b" d="'+VRBASE+'"/>'+p[0]+p[1]+'</g></svg>'}
+/* the table between them, and one candle */
+function vrTable(){return '<svg class="vr-table" viewBox="0 0 220 246" aria-hidden="true" focusable="false"><g class="vr-cd"><path class="gl" d="M87.2 92.2L80.4 97.0M84.1 83.4L70.6 87.8M83.0 73.9L75.0 73.8M84.1 64.3L70.7 59.7M87.3 55.5L80.6 50.7M92.4 48.3L83.2 36.2M98.8 43.1L95.5 34.9M106.2 40.3L104.2 24.5M113.8 40.3L115.0 31.4M121.2 43.1L127.0 28.5M127.6 48.3L132.9 41.4M132.7 55.5L144.4 46.9M135.9 64.3L143.5 61.7M137.0 73.9L151.0 73.8M135.9 83.4L143.6 85.9M132.8 92.2L144.6 100.8"/><path class="r" d="M110 50Q124 72 119 84Q116 94 110 94Q104 94 101 84Q97 70 110 50Z"/><path class="pp" d="M110 70Q115 80 113 86Q110 90 107 86Q105 80 110 70Z"/><path class="b" d="M108.500 88h3v12h-3z"/><path class="c" d="M99 100Q110 96 121 100V164H99Z"/><path class="w2" d="M104 104v22M115 106v12"/><path class="b" d="M78 164H142L134 176H86Z"/></g><path class="b" d="M4 176H216V190H4ZM26 190H40L36 246H28ZM180 190H194L192 246H184Z"/><path class="w" d="M12 183H92M104 183H206"/></svg>'}
+function vrSay(r,k){const on=VR.on===k;return '<div class="vr-who'+(on?" on":VR.on>-1?" off":"")+'"><div class="vr-pic">'+vrShade(r.id,k)+'</div><div class="vr-t"><h4>'+esc(r.n)+' <span>'+r.y+'</span></h4><p class="vr-w">'+esc(r.w)+'</p><blockquote>‘'+esc(r.q)+'’</blockquote><p class="vr-p">'+esc(r.p)+'</p><button type="button" class="btn'+(on?" red":"")+'" data-vr="s:'+k+'" aria-pressed="'+on+'">'+(on?"You’re with ":"I’m with ")+esc(vrN(r))+'</button></div></div>'}
+const vrN=r=>r.id==="quincey"?"De Quincey":r.n.split(" ").pop();
+function vrHTML(){const A=READERS[VR.q],r=A.r[VR.on],o=A.r[1-VR.on];
+ let h='<p class="bs-in">People have been arguing about this play for hundreds of years. Here are four of those arguments. Take a side, and find the lines that would win it.</p><div class="seg vr-pick" role="group" aria-label="The argument is about">'+READERS.map((x,i)=>'<button type="button" data-vr="q:'+i+'" aria-pressed="'+(i===VR.q)+'">'+esc(x.n)+'</button>').join("")+'</div><h3 class="vr-q" id="vr-q" tabindex="-1">'+esc(A.q)+'</h3><div class="vr-stage s'+VR.on+'">'+vrSay(A.r[0],0)+vrTable()+vrSay(A.r[1],1)+'</div>';
+ if(!r)return '<div class="vr">'+h+'</div>';
+ const good=r.l.map((l,i)=>l[2]?i:-1).filter(i=>i>-1),left=good.filter(i=>!VR.hit.has(i)).length;
+ h+='<section class="vr-ev" aria-labelledby="vr-h"><h4 id="vr-h" tabindex="-1">Which two lines would help '+esc(vrN(r))+'?</h4><ul>'+r.l.map((l,i)=>{const s=VR.hit.has(i);return '<li class="'+(s?l[2]?"yes":"no":"")+'"><button type="button" data-vr="l:'+i+'"'+(s?' aria-disabled="true"':"")+'><q>‘'+verse(l[1])+'’</q></button>'+(s?'<p>'+(l[2]?'<b>Yes.</b> ':"")+esc(l[3])+' <button type="button" class="linkish" data-g3read="'+esc(l[0]+"|"+l[1].split(" / ")[0])+'">Read it in '+l[0]+'</button></p>':"")+'</li>'}).join("")+'</ul><p class="sr-only" role="status">'+(left?"":"Both lines found.")+'</p></section>';
+ if(!left)h+='<section class="vr-use" aria-labelledby="vr-u"><h4 id="vr-u" tabindex="-1">Use the argument in an essay</h4><div class="vr-u2"><div><p>'+(S.depth>2?"Write two sentences. In the first, make the best case you can for "+esc(vrN(o))+". In the second, answer it.":"Write two sentences, one for each side. You could start them like this.")+'</p>'+(S.depth>2?"":'<p class="vr-f">'+esc(A.s[0])+' <i>…</i></p><p class="vr-f">'+esc(A.s[1])+' <i>…</i></p>')+'</div><div><p class="vr-m"><b>One way to keep something from both:</b> '+esc(A.mid)+'</p><p class="vr-n">'+(isY9()?"You don’t need to name any of these people when you write.":"The exam doesn’t ask you to name a critic. It does ask for your own response.")+' An answer that has listened to the other side is a stronger one.</p></div></div><div class="q-actions"><button type="button" class="btn red" data-vr="s:'+(1-VR.on)+'">Now argue for '+esc(vrN(o))+'</button><button type="button" class="btn" data-vr="q:'+((VR.q+1)%READERS.length)+'">Next argument</button></div></section>';
+ return '<div class="vr">'+h+'</div>'}
+document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-vr]");if(!t)return;ev.stopImmediatePropagation();const [a,x]=t.dataset.vr.split(":"),v=+x,was=VR.on;
+ if(a==="l"){if(VR.hit.has(v))return;VR.hit.add(v)}else if(a==="q"){VR.q=v;VR.on=-1;VR.hit.clear()}else{if(VR.on===v)return;VR.on=v;VR.hit.clear()}
+ const p=$("#cx4p"),y=scrollY,pick=t.closest(".vr-pick");if(!p)return;p.innerHTML=vrHTML();scrollTo(0,y);
+ const f=p.querySelector(a==="s"?'[data-vr="s:'+v+'"]':a==="l"?'[data-vr="l:'+v+'"]':pick?'.vr-pick [data-vr="q:'+v+'"]':"#vr-q");if(f)f.focus({preventScroll:true});
+ if(a==="s"){const c=p.querySelector(".vr-cd"),st=p.querySelector(".vr-stage");if(c&&c.animate&&!calm()){const at=k=>getComputedStyle(st).getPropertyValue("--vr"+(k<0?"m":k)).trim()||"0px";c.animate([{transform:"translateX("+at(was)+")"},{transform:"translateX("+at(v)+")"}],{duration:620,easing:"cubic-bezier(.3,1.2,.5,1)"})}
+  announce("The candle moves to "+READERS[VR.q].r[v].n);const e=p.querySelector(".vr-ev"),g=p.querySelector(".vr-pick").getBoundingClientRect();if(!t.closest(".vr-stage"))scrollTo({top:y+g.top-(cx4BarH()||46)-12,behavior:calm()?"auto":"smooth"});else if(e&&e.getBoundingClientRect().top>innerHeight-90)scrollTo({top:y+Math.min(e.getBoundingClientRect().top-innerHeight*.55,p.querySelector(".vr-stage").getBoundingClientRect().top-(cx4BarH()||46)-8),behavior:calm()?"auto":"smooth"})}
+ else if(a==="q"&&!pick){const g=p.querySelector(".vr-pick").getBoundingClientRect();scrollTo({top:y+g.top-(cx4BarH()||46)-12,behavior:calm()?"auto":"smooth"})}},true);
+{const _i=buildIndex;buildIndex=function(){const I=_i.apply(this,arguments),h="readers critics criticism views opinions johnson siddons coleridge de quincey hazlitt lamb bradley argue disagree interpretation";I.push({k:"Page",t:"Readers who disagreed",s:"Four old arguments about the play: take a side and find the lines",h,a:"vr:0",n:snorm(h)});return I};
+ const _s=sGo;sGo=function(a){if(/^vr:/.test(a)){closeAllDlg();cx4SetSub("readers");return}return _s.apply(this,arguments)}}
 /* ================= IN THE PLAYHOUSE (25 Dec 2026) =================
    Three small things on the Play page: a heading in the First Folio's manner where an act begins, night in the margins of a night scene,
    and eight scene pictures that do something when they are touched, each with the line that goes with it. */

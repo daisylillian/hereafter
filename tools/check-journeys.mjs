@@ -2320,6 +2320,19 @@ async function j45(page) {
 await run("J45 Five more secrets (1520px)", { hash: "#people", viewport: { width: 1520, height: 700 } }, j45);
 await run("J45 Five more secrets (390px)", { hash: "#people", viewport: { width: 390, height: 844 } }, j45);
 
+// ---------- J46: two readers ----------
+async function j46(page) {
+  const c = s => page.click('[data-vr="' + s + '"]'), GOOD = [[[0, 2], [0, 2]], [[0, 1], [0, 2]], [[0, 1], [0, 1]], [[0, 2], [0, 1]]];
+  await page.waitForSelector(".vr-stage"); ok(await page.locator(".vr-pick button").count() === 4 && await page.locator(".vr-ev").count() === 0, "four arguments, and nobody’s side taken yet");
+  for (let q = 0; q < 4; q++) { if (q) await c("q:" + q);
+    for (let s = 0; s < 2; s++) { await c("s:" + s); ok(await page.locator(".vr-stage.s" + s + " .vr-who.on").count() === 1, "the candle moves to a side");
+      const g = GOOD[q][s], no = [0, 1, 2].find(i => !g.includes(i)); await c("l:" + no); ok(await page.locator(".vr-ev li.no").count() === 1 && /helps/.test(await text(page, ".vr-ev li.no")) && await page.locator(".vr-use").count() === 0, "a line for the other side says so");
+      await c("l:" + g[0]); await c("l:" + g[1]); ok(await page.locator(".vr-ev li.yes").count() === 2 && await page.locator(".vr-use").count() === 1, "two good lines, and the argument is ready to use"); } }
+  await page.locator('.vr-use [data-vr="q:0"]').click(); ok(/witches/.test(await text(page, "#vr-q")) && await page.evaluate(() => document.activeElement && document.activeElement.id === "vr-q"), "the next argument starts at its question");
+}
+await run("J46 Two readers (1520px)", { hash: "#context-readers", viewport: { width: 1520, height: 700 } }, j46);
+await run("J46 Two readers (390px)", { hash: "#context-readers", viewport: { width: 390, height: 844 } }, j46);
+
 // ---------- J29: Three for today ----------
 async function j29(page) {
   await page.waitForSelector("#hs-three"); await page.click('[data-th="open"]'); await page.waitForSelector(".th [data-tho]");

@@ -49,7 +49,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☑ The Porter opens more doors: who else would he let in, and why
 - ☑ A candle that burns down beside a timed answer
 - ☑ Weather that follows the play: the page's edge darkens a little at night scenes
-- ☐ More secrets, each with a line to learn inside it
+- ☑ More secrets, each with a line to learn inside it
 - ☑ Insults and compliments: build one only from words in the play
 
 **Look, art, motion** (Daisy, 25 Dec: keep pushing pictures, movement and layout in every batch)
@@ -68,7 +68,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 
 **Under the bonnet**
 - ☐ Fold stage patches into the functions they patch, one stage at a time
-- ☐ Drop styles that nothing uses
+- ☑ Drop styles that nothing uses
 - ☑ Read every line of pupil copy again for clichés, slogans, repetition and anything vague; clear at Story, Study and Stretch alike (Daisy, 25 Dec)
 
 ## Where things are (25 Dec)

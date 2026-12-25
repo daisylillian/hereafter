@@ -1145,7 +1145,7 @@ mark{background:var(--blood-wash);color:var(--blood);padding:0 2px;border-bottom
 
 /* ================= hereafter · full-text additions ================= */
 /* reading the whole play: a folio index strip over a printed page, with the margin as a working column */
-.linkish{font:inherit;color:var(--blood);border-bottom:1px solid currentColor;padding:0;line-height:1.2}
+.linkish{min-width:24px;font:inherit;color:var(--blood);border-bottom:1px solid currentColor;padding:0;line-height:1.2}
 .linkish:hover{color:var(--ink)}
 .rd-index{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;padding:12px 0;border-block:3px double var(--ink)}
 .rd-act{display:flex;align-items:center;gap:8px;min-width:0}
