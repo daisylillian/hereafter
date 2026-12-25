@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,SG12:SG12.map(m=>({sc:m.sc,t:m.t,o:m.o})),PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,BEATS,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,SG12:SG12.map(m=>({sc:m.sc,t:m.t,o:m.o})),PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,BEATS,CANDLES,KN12,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -94,6 +94,24 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
     const s = T.PLAY.find(x => x.id === sc); if (!s) { fail("Beats: no scene " + sc); continue; }
     if (L[0][0] !== 0 || L.some((b, i) => !(b[0] < s.r.length) || (i && b[0] <= L[i - 1][0]))) fail("Beats " + sc + ": the rows must start at 0, go up and stay inside the scene");
     L.forEach((b, i) => { qw("Beat " + sc + " #" + (i + 1), sc, b[1]); qw("Beat " + sc + " #" + (i + 1), sc, b[2]); });
+  }
+  // Brief candles (src/content/10-candles.js): every scene once; its word in that scene and no other; its line and its stage direction word for word
+  {
+    const ids = T.PLAY.map(s => s.id), C = T.CANDLES || {}, low = x => x.toLowerCase();
+    if (ids.some(id => !C[id]) || Object.keys(C).length !== ids.length) fail("Brief candles: one entry a scene is needed");
+    const rows = (s, d) => s.r.filter(r => d ? r[0] === "d" : r[0] === "v" || r[0] === "p").map(r => r[1]).join(" / ");
+    for (const [sc, c] of Object.entries(C)) {
+      const has = T.PLAY.filter(s => new RegExp("(^|[^a-zïè])" + low(c.w) + "([^a-zïè]|$)").test(low(rows(s, 0)))).map(s => s.id);
+      if (has.join() !== sc) fail("Brief candles " + sc + ": ‘" + c.w + "’ is in " + (has.join(", ") || "no scene"));
+      const s = T.PLAY.find(x => x.id === sc);
+      if (!s.r.some(r => r[0] === "d" && r[1].includes(c.d))) fail("Brief candles " + sc + ": no stage direction with ‘" + c.d + "’");
+      if (!rows(s, 0).includes(c.l)) fail("Brief candles " + sc + ": the line is not word for word — “" + c.l + "”");
+    }
+  }
+  // Who knows what? (src/content/11-knows.js)
+  for (const [sc, d] of Object.entries(T.KN12 || {})) {
+    d.f.forEach((f, i) => { items.push(["Who knows what " + sc + " #" + (i + 1), f[3], f[4]]); qw("Who knows what " + sc + " #" + (i + 1), null, f[2]); if (f[1].length !== d.p.length + 1 || /[^yng]/.test(f[1])) fail("Who knows what " + sc + " #" + (i + 1) + ": one letter a person, then us"); });
+    items.push(["Who knows what " + sc + " line", d.s[0], sc]);
   }
   let bad = 0, wrongScene = 0, noScene = 0;
   console.log("Quotations: checking " + items.length);

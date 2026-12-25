@@ -4992,6 +4992,56 @@ summary{min-height:24px}
 @media (max-width:640px){#home-body>.home-sec:has(>details.hs5){margin-top:16px}.hs5-sum .hs5-hint,.hs5-sum .hs5-meter,.hs5-sum .hs5-t>.lab{display:none}.title-page.s9 .tp-stats{display:none!important}}
 /* a secret's note never covers the way back to Step by step */
 body:has(#s7pill:not([hidden])) .egg{margin-bottom:56px}
+/* Brief candles */
+.bc-night{background:#1C1713;color:#EDE6D6;border:1px solid var(--ink);padding:14px 18px 10px;position:relative}
+.bc-svg{display:block;width:100%;max-width:640px;margin:0 auto;overflow:visible}
+.bc-svg .wx{fill:#EDE6D6}.bc-svg .wk{stroke:#1C1713;stroke-width:1.6;fill:none}.bc-c.out .wx{fill:#5A4D42}.bc-c.out .wk{stroke:#8d7f6e}
+.bc-svg .bs{fill:#8a7a62}.bc-c.out .bs{fill:#4a4037}.bc-svg .fg{fill:#E2B65A}.bc-svg .fr{fill:#B8322A}
+.bc-ray path{stroke:#E2B65A;stroke-width:1.5;stroke-linecap:round;opacity:.75}
+.bc-sm{stroke:#A79A88;stroke-width:1.4;fill:none;opacity:0}
+.bc-f{animation:bcF 2.6s ease-in-out infinite}
+@keyframes bcF{0%,100%{transform:scale(1)}35%{transform:scale(.94,1.05) skewX(1.5deg)}70%{transform:scale(1.04,.95) skewX(-2deg)}}
+.bc-sm.just{animation:bcS 1.8s ease-out both}
+@keyframes bcS{0%{stroke-dasharray:0 1;opacity:.9}60%{stroke-dasharray:1 0;opacity:.8}100%{stroke-dasharray:1 0;opacity:0;transform:translateY(-8px)}}
+.bc-when{margin:6px 0 0;text-align:center;font-family:var(--f-display);font-style:italic;font-size:1.06rem;color:#D8CBB0}
+.bc-say{font-family:var(--f-display);font-size:clamp(1.3rem,2.4vw,1.6rem);line-height:1.2;margin:18px 0 0;outline:0}
+.bc-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;margin-top:14px;align-items:start}
+.bc-cl{list-style:none;margin:0;padding:0}
+.bc-cl li{display:grid;grid-template-columns:9.2em minmax(0,1fr);gap:4px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--rule)}
+.bc-k{font-family:var(--f-lab);color:var(--ink-2);font-size:.96rem}
+.bc-v{font-size:1.12rem;line-height:1.35}
+.bc-cl li:nth-child(-n+2) .bc-v{font-family:var(--f-display);font-size:1.4rem}
+.bc-cl .new{animation:bcN .7s ease-out}@keyframes bcN{from{opacity:0;transform:translateY(-6px)}}
+.bc-eye{display:block;width:124px;height:124px;border-radius:50%;overflow:hidden;border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;margin:4px;background:var(--paper)}
+.bc-eye svg{width:100%;height:100%;display:block}.bc-eye .vg-prop,.bc-eye .hit,.bc-eye text{display:none}
+.bc-ch{grid-row:1/3;grid-column:2}
+.bc-more{margin:0;padding-top:12px;border-top:1px solid var(--rule)}
+.bc-acts{display:flex;margin:6px 0 10px}.bc-acts button{flex:1}.bc-acts button:disabled{color:var(--ink-3);text-decoration:line-through;cursor:default}
+.bc-sc{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+.bc-sc button{display:grid;grid-template-columns:2.3em 1fr;width:100%;text-align:left;padding:9px 4px;border-top:1px solid var(--rule);font-size:1.06rem;line-height:1.25;min-height:44px;align-items:center}
+.bc-sc button:hover:not(:disabled){background:var(--blood-wash)}.bc-sc button:disabled{color:var(--ink-3);text-decoration:line-through;cursor:default}
+.bc-no{font-family:var(--f-num);color:var(--blood);font-variant-numeric:lining-nums}.bc-sc button:disabled .bc-no{color:inherit}
+.bc-end h4{font-family:var(--f-display);font-size:1.5rem;line-height:1.15;margin-top:12px}.bc-end p{margin:8px 0 12px}.bc-by{font-family:var(--f-lab);color:var(--ink-2)}
+.bc-pic{margin:0}.bc-pic .vig-svg{display:block;width:100%;height:auto;aspect-ratio:16/5}
+.bc-end .q-actions+.q-actions{margin-top:8px}
+.bc-door{display:flex;align-items:center;gap:18px;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;padding:14px 18px;margin:22px 3px 24px}
+.bc-door .glyph{width:52px;height:52px;flex:none}.bc-door p{margin:0;flex:1;font-size:1.06rem}.bc-door b{font-family:var(--f-display);font-weight:400;font-size:1.5rem;display:block;line-height:1.1}
+@media (max-width:860px){.bc-two{grid-template-columns:minmax(0,1fr)}.bc-ch{grid-row:auto;grid-column:auto;margin-top:10px}.bc-more{grid-row:2;border-top:0;padding-top:4px}.bc-two.done .bc-end{grid-row:1}}
+@media (max-width:640px){.bc-cl li{grid-template-columns:minmax(0,1fr);gap:0}.bc-door{flex-wrap:wrap;gap:10px 14px}.bc-door p{flex:1 1 60%}.bc-door .btn{width:100%}.bc-acts button{padding-inline:4px}}
+/* Who knows what? */
+.kn-l{list-style:none;margin:0;padding:0}
+.kn-f{padding:12px 0;border-top:1px solid var(--rule)}
+.kn-t{margin:0 0 8px;font-family:var(--f-display);font-size:1.26rem;line-height:1.2}
+.kn-p{display:flex;flex-wrap:wrap;gap:8px}
+.kn-b{display:inline-flex;align-items:center;gap:.35em;min-height:40px;padding:6px 14px;border:1px solid var(--ink);background:var(--leaf);font-size:1rem}
+button.kn-b:hover{border-color:var(--blood)}button.kn-b[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+span.kn-b{border-color:var(--rule);background:none;min-height:34px;padding:4px 10px;color:var(--ink-2)}span.kn-b b{font-weight:500}
+span.kn-b.y{background:var(--ink);border-color:var(--ink);color:var(--paper)}span.kn-b.g{border:1px solid var(--ink);color:var(--ink);font-style:italic}
+span.kn-b.miss{outline:2px dotted var(--blood);outline-offset:2px}
+.kn-n{margin:10px 0 0;max-width:68ch}.kn-n q,.kn-s q{font-family:var(--f-display);font-style:italic;color:var(--blood)}.kn-sc{font-family:var(--f-num);color:var(--ink-3);font-size:.9rem}
+.kn-sum{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--ink)}.kn-s{font-size:1.1rem}.kn-by{font-family:var(--f-lab);color:var(--ink-2)}
+.kn-w{margin:0 0 8px;font-style:italic;color:var(--ink-2)}
+@media print{.kn12{display:none!important}}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -7538,6 +7588,72 @@ const BEATS={
 "5.3":[[0,"Trust in the prophecy","Macbeth says he fears nothing until Birnam Wood moves."],[12,"The frightened servant","He rages at a boy who brings news of ten thousand soldiers."],[31,"The yellow leaf","For a moment he sees that he will grow old without love or friends."],[55,"A mind diseased","He asks the doctor to cure the Queen, and Scotland, and calls for his armour."]],
 "5.5":[[0,"Let them come","Macbeth boasts that his castle can laugh at a siege."],[9,"A cry of women","The Queen is dead."],[23,"Tomorrow","Macbeth says that life is a short candle, and a tale that means nothing."],[36,"The wood moves","A messenger has seen Birnam Wood walking. Macbeth begins to doubt the witches."]],
 "5.9":[[0,"Counting the dead","Siward learns that his son died facing his enemy."],[37,"The head","Macduff brings in Macbeth’s head and hails Malcolm as king."],[48,"Malcolm speaks","Malcolm rewards his followers and calls home the exiles."]]};
+/* ================= BRIEF CANDLES (25 Dec 2026) =================
+   One entry a scene: w a word found in this scene and no other, l a line (not its most famous), c the part of the scene's picture to show
+   [x, y, radius] in the picture's 480 by 150 frame, d words from a stage direction, who is on the stage. The sixth clue is the scene's summary (PLAY.sum).
+   Words, lines and stage directions are checked against PLAY by npm run check. */
+const CANDLES={
+"1.1":{w:"Paddock",l:"That will be ere the set of sun.",c:[92,18,34],d:"Thunder and lightning.",who:"Three speakers. Nobody else."},
+"1.2":{w:"Golgotha",l:"So well thy words become thee as thy wounds,",c:[72,92,34],d:"Alarum within.",who:"A king, his two sons, his lords and a wounded soldier."},
+"1.3":{w:"ronyon",l:"The earth hath bubbles, as the water has",c:[338,92,32],d:"Drum within.",who:"Three who vanish, two friends coming home, and then two messengers."},
+"1.4":{w:"recompense",l:"To find the mind’s construction in the face",c:[242,92,34],d:"Flourish.",who:"A king and his sons, and the men who won his battle."},
+"1.5":{w:"metaphysical",l:"Thy letters have transported me beyond",c:[312,54,24],d:"alone with a letter.",who:"A wife, a servant with news, and then her husband."},
+"1.6":{w:"jutty",l:"The air is delicate.",c:[162,38,34],d:"Hautboys and Torches.",who:"A king and all his company, and the lady of the house."},
+"1.7":{w:"trammel",l:"Letting ‘I dare not’, wait upon ‘I would’,",c:[60,92,28],d:"with dishes and service, over the stage.",who:"Servants pass. Then a husband and a wife."},
+"2.1":{w:"Tarquin’s",l:"There’s husbandry in heaven,",c:[78,52,28],d:"A bell rings.",who:"A father and his son, and then one man alone."},
+"2.2":{w:"multitudinous",l:"I heard the owl scream and the crickets cry.",c:[100,25,26],d:"Knock within.",who:"A husband and a wife, trying not to be heard."},
+"2.3":{w:"equivocator",l:"But this place is too cold for hell.",c:[270,98,30],d:"Lady Macbeth is helped out.",who:"First one servant, and in the end the whole house."},
+"2.4":{w:"Colmekill",l:"Thou seest the heavens, as troubled with man’s act,",c:[434,45,38],d:"with an Old Man.",who:"A lord, somebody of seventy, and one more lord on his way home."},
+"3.1":{w:"shoughs",l:"Ride you this afternoon?",c:[82,102,28],d:"Sennet sounded.",who:"A new king and queen, a guest who suspects them, and two men for hire."},
+"3.2":{w:"seeling",l:"Should be without regard: what’s done, is done.",c:[96,64,38],d:"Enter Lady Macbeth and a Servant.",who:"A king and a queen, who hardly sit down together now."},
+"3.3":{w:"lated",l:"It will be rain tonight.",c:[360,110,26],d:"strikes out the light.",who:"Three men waiting. A father and a son arrive."},
+"3.4":{w:"trenched",l:"Which of you have done this?",c:[164,105,32],d:"Banquet prepared.",who:"Hosts and guests, and one more guest whom only one of them can see."},
+"3.5":{w:"chiefest",l:"Loves for his own ends, not for you.",c:[178,82,42],d:"Sing within.",who:"Three who have been careless, and the one they answer to."},
+"3.6":{w:"thralls",l:"men must not walk too late.",c:[92,98,30],d:"and another Lord.",who:"Two lords, talking very carefully."},
+"4.1":{w:"chawdron",l:"Of Nature’s germen tumble altogether",c:[464,78,26],d:"He descends.",who:"Women at work, a king who wants answers, and a line of kings who say nothing."},
+"4.2":{w:"wren",l:"Our fears do make us traitors.",c:[150,108,32],d:"crying ‘Murder’.",who:"A mother and her child, a cousin who cannot stay, and strangers at the door."},
+"4.3":{w:"avaricious",l:"Dispute it like a man.",c:[242,34,36],d:"Enter a Doctor.",who:"A prince and a lord, a long way from home, and then a messenger."},
+"5.1":{w:"perturbation",l:"The Thane of Fife had a wife. Where is she now?",c:[252,64,24],d:"with a taper.",who:"Two who watch, and one who does not see them."},
+"5.2":{w:"distempered",l:"His secret murders sticking on his hands;",c:[371,112,26],d:"Drum and Colours.",who:"Four Scottish lords and their soldiers."},
+"5.3":{w:"rhubarb",l:"Bring me no more reports, let them fly all;",c:[346,42,34],d:"Enter Seyton.",who:"A king, a frightened servant, a doctor and an officer."},
+"5.4":{w:"arbitrate",l:"What wood is this before us?",c:[222,120,28],d:"and Soldiers marching.",who:"Two armies’ leaders, side by side, with their soldiers."},
+"5.5":{w:"dareful",l:"I have supped full with horrors",c:[88,112,28],d:"A cry within of women.",who:"A king, his last officer, and a messenger who is afraid to speak."},
+"5.6":{w:"leafy",l:"And show like those you are.",c:[78,110,32],d:"with boughs.",who:"A prince, an old soldier and a great many branches."},
+"5.7":{w:"bear-like",l:"The devil himself could not pronounce a title",c:[372,112,34],d:"Fight,",who:"A hunted king, and a very young man who will not run away."},
+"5.8":{w:"intrenchant",l:"Of all men else I have avoided thee.",c:[240,55,28],d:"Exeunt fighting.",who:"Two men, face to face at last."},
+"5.9":{w:"unshrinking",l:"He only lived but till he was a man",c:[224,78,44],d:"Retreat and Flourish.",who:"The winners, one father who has lost his son, and a new king."}};
+/* ================= WHO KNOWS WHAT? (25 Dec 2026) =================
+   KN12[scene]: q the moment, p the people on the stage ("Us" is always added), f the facts:
+   [the fact, y knows / n does not / g may guess (one letter a person, then us), a note, a line, the line's scene];
+   s a line that sounds different to us, and its speaker; w a sentence to finish. What nobody says aloud is put as "as far as we are shown". */
+const KN12={
+"1.6":{q:"Duncan is at the castle gate, about to be led in. Who knows what?",p:["Duncan","Banquo","Lady Macbeth"],f:[
+ ["The witches have promised Macbeth the crown.","nyyy","Banquo heard it said, and Lady Macbeth has it in a letter. Duncan does not know that the man he keeps rewarding hopes for the largest reward of all.","All hail Macbeth, that shalt be king hereafter.","1.3"],
+ ["They promised Banquo a line of kings.","nyny","Macbeth’s letter leaves this out. As far as we are shown, his wife has not been told.","Thou shalt get kings, though thou be none","1.3"],
+ ["Lady Macbeth means Duncan to die tonight.","nnyy","She has said so twice in the last scene: once alone, and once to her husband.","That croaks the fatal entrance of Duncan","1.5"]],
+ s:["This castle hath a pleasant seat","Duncan"],w:"Duncan praises the castle, but the audience already knows… This makes his trust seem…"},
+"2.3":{q:"Macbeth has just said that he killed the grooms. Who knows what?",p:["Macbeth","Lady Macbeth","Banquo","Macduff"],f:[
+ ["Duncan has been murdered.","yyyyy","Everybody shares this news now. Two of them have to act as if they are hearing it for the first time.","Our royal master’s murdered.","2.3"],
+ ["Macbeth did it.","yygny","Nobody accuses him. Banquo has more reason than the others to wonder.","Against the undivulged pretence I fight","2.3"],
+ ["The witches promised Macbeth the crown.","yyyny","Banquo knows, and does not mention it to the others.","I dreamt last night of the three weïrd sisters:","2.1"],
+ ["The grooms are dead too.","yyyyy","Macbeth has just told them all. As far as we are shown, it is news to his wife as well.","That I did kill them.","2.3"]],
+ s:["What, in our house?","Lady Macbeth"],w:"Lady Macbeth sounds like a shocked host, but the audience knows… so the line…"},
+"3.4":{q:"The Ghost has just sat down. Who knows what?",p:["Macbeth","Lady Macbeth","The lords"],f:[
+ ["Banquo is dead.","ynny","In 3.2 Macbeth kept it from his wife, and nothing we are shown says that she has found out.","Be innocent of the knowledge, dearest chuck,","3.2"],
+ ["Fleance got away.","ynny","The murderer tells Macbeth at the door, while the guests are eating.","Most royal sir, Fleance is scaped.","3.4"],
+ ["Banquo’s Ghost is in the King’s place.","ynny","We know because the stage direction brings him on. If a production leaves the seat empty, we see only what the lords see.","You look but on a stool.","3.4"],
+ ["Macbeth has something to hide.","yygy","His wife shares one secret with him. The lords hear him talk to an empty seat about blood and denial.","Thou canst not say I did it","3.4"]],
+ s:["my lord is often thus","Lady Macbeth"],w:"Lady Macbeth tells the guests that… but the audience knows… so she seems…"},
+"4.3":{q:"Ross has just arrived from Scotland. Who knows what?",p:["Ross","Macduff","Malcolm"],f:[
+ ["Macduff’s wife and children have been killed.","ynny","We watched it in the scene before. Ross answers Macduff’s questions with ‘well’, and waits before he says it.","How does my wife?","4.3"],
+ ["Malcolm was only pretending to be wicked.","nyyy","It was a test of Macduff. This time we were kept in the dark as well, until Malcolm explained.","My first false speaking","4.3"],
+ ["An English army is ready to march.","nyyy","Ross is told a little later, when he says how badly Scotland needs help.","Old Siward with ten thousand warlike men","4.3"]],
+ s:["And all my children?","Macduff"],w:"Macduff asks an ordinary question, but the audience knows… Shakespeare makes us wait because…"},
+"5.1":{q:"Lady Macbeth is rubbing her hands. Who knows what?",p:["The Doctor","The Gentlewoman","Lady Macbeth"],f:[
+ ["She is asleep.","yyny","The two who are watching can see it. She cannot tell them so.","Ay, but their sense are shut.","5.1"],
+ ["Two people are listening.","yyny","The secret that she once kept so carefully is now spoken in front of a witness who writes it down.","I will set down what comes from her","5.1"],
+ ["Whose blood she thinks is on her hands.","ggyy","She never says the name. The watchers hear ‘the old man’, and may understand more than they want to.","Yet who would have thought the old man to have had so much blood in him?","5.1"]],
+ s:["I think, but dare not speak.","The Doctor"],w:"Lady Macbeth does not know that… The audience, who heard her in 1.5 and 2.2, …"}};
 const SCI={};PLAY.forEach((s,i)=>{SCI[s.id]=i});
 const SPK=[
  [/^(FIRST|SECOND|THIRD) WITCH|^HECATE/,"witches"],[/^LADY MACBETH/,"lady"],[/^LADY MACDUFF/,"ladymacduff"],[/^MACBETH, LENNOX/,"macbeth"],[/^MACBETH/,"macbeth"],
@@ -14830,6 +14946,84 @@ function plTabs(){const g=document.querySelector("#plan-out>.plan-grid");if(!g)r
  n.innerHTML=PLT.n.map((t,i)=>'<button type="button" data-pltab="'+i+'" aria-pressed="'+(i===PLT.i)+'">'+t+'</button>').join("");g.before(n)}
 {const _pt=renderPlanOut;renderPlanOut=function(){const v=_pt.apply(this,arguments);plTabs();return v}}
 document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.target.closest("[data-pltab]");if(!b)return;PLT.i=+b.dataset.pltab;document.querySelector("#plan-out>.plan-grid").dataset.pl=PLT.i;document.querySelectorAll("[data-pltab]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+/* ================= BRIEF CANDLES (25 Dec 2026) =================
+   Name the scene from six clues. Six candles burn; each new clue, and each wrong guess, puts one out. The day's scene is chosen by the date, so it is
+   the same for everybody; yesterday's stays open, and there is always another. A wrong guess says whether to look earlier or later.
+   Data: CANDLES (src/content/10-candles.js). Nothing is saved. First reading: only scenes already reached are used or named. */
+const BC={kind:"day",id:null,lit:6,lo:0,hi:28,wrong:[],done:null,act:0};
+const bcDay=(d=new Date())=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);
+/* each run of 29 days uses every scene once, in an order fixed by the number of the run */
+function bcFor(n){const L=PLAY.map(s=>s.id),run=Math.floor(n/L.length);let x=(run*2654435761+977)>>>0;const rnd=()=>{x=(Math.imul(x^(x>>>15),2246822519)+0x9E3779B9)>>>0;return x/4294967296};
+ for(let i=L.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[L[i],L[j]]=[L[j],L[i]]}return L[((n%L.length)+L.length)%L.length]}
+function bcStart(kind){const ok=PLAY.filter((s,i)=>frSiOk(i)).map(s=>s.id);let id=kind==="day"?bcFor(bcDay()):kind==="yest"?bcFor(bcDay()-1):null;
+ if(!id||!ok.includes(id)){const pool=ok.filter(k=>k!==BC.id);const L=pool.length?pool:ok;id=kind==="free"?L[Math.floor(Math.random()*L.length)]:L[bcDay()%L.length]}
+ Object.assign(BC,{kind,id,lit:6,lo:0,hi:ok.length-1,wrong:[],done:null,act:0,on:null})}
+const BCN=["A word from the scene","A line","Part of its picture","A stage direction","Who is there","What happens"];
+function bcPic(id){const c=CANDLES[id].c,[x,y,r]=c;return '<span class="bc-eye" aria-hidden="true"><svg class="glyph" viewBox="'+(x-r)+" "+(y-r)+" "+2*r+" "+2*r+'" focusable="false"><g filter="url(#rough)">'+VIG[id].d()+'</g></svg></span><span class="sr-only">'+esc(VIG[id].a)+'</span>'}
+function bcClue(i){const C=CANDLES[BC.id];return i===0?"‘"+esc(C.w)+"’":i===1?"‘"+verse(C.l.replace(/[,;:]$/,""))+"’":i===2?bcPic(BC.id):i===3?"<i>["+esc(C.d)+"]</i>":i===4?esc(C.who):esc(PLAY[SCI[BC.id]].sum)}
+/* the candles: cream wax on black, one motif, put out from the right */
+function bcSVG(){const H=[52,70,60,78,56,66];let h='';H.forEach((t,i)=>{const x=52+i*75,y=118-t,on=i<BC.lit,just=i===BC.lit&&BC.just;
+ h+='<g class="bc-c'+(on?"":" out")+'">'+(on?'<g class="bc-ray"><path d="'+[0,1,2,3,4,5,6,7,8,9,10,11].map(k=>{const a=k*Math.PI/6,p=(q)=>(x+Math.cos(a)*q).toFixed(1)+' '+(y-16+Math.sin(a)*q).toFixed(1);return k===3?"":'M'+p(17)+'L'+p(k%2?23:28)}).join("")+'"/></g>':"")+
+  '<path class="wx" d="M'+(x-9)+' 118V'+(y+5)+'q1 -5 5 -4q3 3 6 0q6 -2 7 3v10q-1 6 -3 0v-5V118Z"/><path class="wk" d="M'+x+' '+(y+1)+'v-7"/>'+
+  (on?'<g class="bc-f" style="transform-origin:'+x+'px '+(y-5)+'px;animation-delay:-'+(i*.7).toFixed(1)+'s"><path class="fg" d="M'+x+' '+(y-32)+'q9 14 0 27q-9 -13 0 -27Z"/><path class="fr" d="M'+x+' '+(y-19)+'q4 7 0 13q-4 -6 0 -13Z"/></g>':
+   '<path class="bc-sm'+(just?" just":"")+'" pathLength="1" d="M'+x+' '+(y-8)+'q-7 -9 0 -17q7 -8 0 -16q-5 -7 1 -13"/>')+'<path class="bs" d="M'+(x-20)+' 118h40l-6 9h-28Z"/></g>'});
+ return '<svg class="bc-svg" viewBox="0 0 480 138" role="img" aria-label="'+(BC.lit?numWord(BC.lit)+" of six candles burning":"All six candles are out")+'"><g filter="url(#rough)">'+h+'</g></svg>'}
+function bcChooser(){const cur=BC.act||(PLAY[Math.round((BC.lo+BC.hi)/2)]||PLAY[0]).a;const open=a=>PLAY.some((s,i)=>s.a===a&&frSiOk(i)&&i>=BC.lo&&i<=BC.hi);
+ return '<div class="bc-ch"><p class="lab" id="bc-ask">Which scene is it?</p><div class="seg bc-acts" role="group" aria-label="Act">'+[1,2,3,4,5].map(a=>'<button type="button" data-bc="act:'+a+'" aria-pressed="'+(a===cur)+'"'+(open(a)?"":" disabled")+'>Act '+a+'</button>').join("")+'</div><ul class="bc-sc">'+
+  PLAY.map((s,i)=>s.a!==cur?"":'<li><button type="button" data-bc="say:'+s.id+'"'+(i<BC.lo||i>BC.hi||BC.wrong.includes(s.id)||!frSiOk(i)?" disabled":"")+'><span class="bc-no">'+s.id+'</span>'+(frSiOk(i)?esc(s.t):"Not read yet")+'</button></li>').join("")+'</ul></div>'}
+const bcDate=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getDate()+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]};
+function renderCandles(){const m=$("#qz-main");if(!m)return;if(!BC.id||!CANDLES[BC.id])bcStart("day");
+ const s=PLAY[SCI[BC.id]],n=BC.done?6:Math.min(6,7-BC.lit),won=BC.done==="won",R12=NS12[BC.id].r;
+ const when=BC.kind==="day"?"The scene for "+bcDate(0):BC.kind==="yest"?"The scene for "+bcDate(1):"Another scene";
+ const clues='<ol class="bc-cl">'+BCN.slice(0,n).map((t,i)=>'<li class="'+(i===n-1&&!BC.done?"new":"")+'"><span class="bc-k">'+t+'</span><span class="bc-v">'+bcClue(i)+'</span></li>').join("")+'</ol>';
+ m.innerHTML='<div class="qz-card bc"><div class="bc-night">'+bcSVG()+'<p class="bc-when">'+when+'</p></div><p class="bc-say" id="bc-say" role="status" tabindex="-1">'+
+  (won?"Yes. It is "+s.id+", with "+(BC.lit===6?"every candle":numWord(BC.lit)+(BC.lit===1?" candle":" candles"))+" still burning.":BC.done?"Out, out. It was "+s.id+".":BC.msg||"Six candles. Each new clue puts one out, and so does a wrong guess.")+'</p>'+
+  '<div class="bc-two'+(BC.done?" done":"")+'">'+clues+(BC.done?
+   '<div class="bc-end"><div class="vig bc-pic" inert>'+vigSVG(BC.id)+'</div><h4>'+s.id+' '+esc(s.t)+'</h4><p>One line to keep: <q>'+verse(R12[0])+'</q> <span class="bc-by">'+esc(R12[1])+'</span></p><div class="q-actions"><button type="button" class="btn red" data-g3read="'+BC.id+'|'+esc(CANDLES[BC.id].l.split(" / ")[0])+'">Read it in the play</button><button type="button" class="btn" data-bc="free">Another scene</button></div><div class="q-actions">'+
+    (BC.kind==="day"?'<button type="button" class="small-btn" data-bc="yest">Yesterday’s scene</button>':'<button type="button" class="small-btn" data-bc="day">Today’s scene</button>')+(BC.kind!=="free"?'<button type="button" class="small-btn" data-bc="copy">Copy my result</button>':"")+'</div></div>':
+   bcChooser()+'<div class="q-actions bc-more"><button type="button" class="btn" data-bc="more">'+(BC.lit>1?"Another clue, one candle fewer":"Put out the last candle and see")+'</button></div>')+'</div></div>';BC.just=false}
+function bcSnuff(){BC.lit--;BC.just=true;if(!BC.lit)BC.done="out"}
+{const _rq=renderQZ;renderQZ=function(){return QZ.mode==="candles"?renderCandles():_rq.apply(this,arguments)}}
+GAME_MODES.push(["candles","Brief candles"]);GBLURB.candles="Name the scene from six clues; a new one each day";GGLYPH.candles="candle";
+GGROUPS.find(g=>g[0]==="Recall")[2].unshift("candles");
+/* the way in, above the groups: today's scene */
+{const _gh=gameHead;gameHead=function(){const h=_gh.apply(this,arguments);if(QZ.mode==="candles")return h;
+ return h.replace('<details class="gg-fold"','<div class="bc-door">'+G("candle")+'<p><b>Brief candles.</b> Today’s scene, in six clues. The same scene for everybody.</p><button type="button" class="btn red" data-bc="open">Light the candles →</button></div>$&')}}
+function bcOpen(k){QZ.mode="candles";if(k!=="day"||!BC.id||BC.kind!=="day")bcStart(k);setView("quiz");const n=$("#qz-main");if(n)window.scrollTo({top:Math.max(0,n.getBoundingClientRect().top+scrollY-150)})}
+document.addEventListener("click",ev=>{const el=ev.target.closest&&ev.target.closest("[data-bc]");if(!el)return;ev.stopImmediatePropagation();const [a,v]=el.dataset.bc.split(":");
+ if(a==="open"){ggPicked=true;bcOpen("day");return}
+ if(a==="copy"){copyText("Brief candles, "+bcDate(BC.kind==="yest"?1:0)+": "+(BC.lit?BC.lit+" of 6 still burning "+"🕯".repeat(BC.lit):"all six out, and I know the scene now"),el);return}
+ BC.msg="";
+ if(a==="act"){BC.act=+v;g3Re();const b=document.querySelector('[data-bc="act:'+v+'"]');if(b)b.focus({preventScroll:true});return}
+ if(["day","yest","free"].includes(a)){bcStart(a);g3Re();const s=$("#bc-say");if(s)s.focus({preventScroll:true});const n=$("#qz-main");window.scrollTo({top:Math.max(0,n.getBoundingClientRect().top+scrollY-150)});return}
+ if(a==="more")bcSnuff();
+ else if(a==="say"){if(v===BC.id)BC.done="won";else{const i=SCI[v],t=SCI[BC.id];BC.wrong.push(v);if(t>i)BC.lo=Math.max(BC.lo,i+1);else BC.hi=Math.min(BC.hi,i-1);BC.act=0;BC.msg="Not "+v+". Look "+(t>i?"later":"earlier")+" in the play.";bcSnuff()}}
+ if(BC.lit&&!BC.done&&!BC.msg)BC.msg="Clue "+(7-BC.lit)+": "+BCN[6-BC.lit].toLowerCase()+".";
+ g3Re();const f=$("#bc-say");if(f)f.focus({preventScroll:true})},true);
+/* ================= WHO KNOWS WHAT? (25 Dec 2026) =================
+   Dramatic irony as a thing to work out: mark who knows each fact, then check. Under the text at 1.6, 2.3, 3.4, 4.3 and 5.1.
+   Folded like its neighbours (tk12Wrap). Nothing is saved. Left out in First reading, because the notes look back and forward. Data: KN12. */
+const KNS={};
+const knSt=id=>KNS[id]||(KNS[id]={on:{},done:false,txt:""});
+const KNW={y:"knows",n:"does not",g:"may guess"};
+function knHTML(id){const D=KN12[id],s=knSt(id),P=D.p.concat("Us");let right=0,all=0;
+ const rows=D.f.map((f,i)=>'<li class="kn-f"><p class="kn-t">'+esc(f[0])+'</p><div class="kn-p" role="group" aria-label="'+esc(f[0])+' Who knows?">'+P.map((p,j)=>{const k=i+"-"+j,on=!!s.on[k],a=f[1][j],ok=a==="g"||on===(a==="y");all++;if(ok)right++;
+   return s.done?'<span class="kn-b '+a+(ok?"":" miss")+'"><b>'+esc(p)+'</b> '+(p==="Us"&&a==="y"?"know":KNW[a])+'</span>':'<button type="button" class="kn-b" data-kn="t:'+k+'" aria-pressed="'+on+'">'+esc(p)+'</button>'}).join("")+'</div>'+
+   (s.done?'<p class="kn-n">'+esc(f[2])+' <q>'+esc(f[3])+'</q> <span class="kn-sc">'+f[4]+'</span></p>':"")+'</li>').join("");
+ return '<section class="sk12 kn12" data-kn12-id="'+id+'" aria-labelledby="kn12-h">'+sk12Head("kn12","◉","Who knows what?",esc(D.q)+(s.done?"":" Mark everybody who knows each thing."))+'<ol class="kn-l">'+rows+'</ol>'+
+  (s.done?'<p class="kn-sum" role="status">You placed '+right+' of '+all+' as we did. The marks with a dotted edge are worth another look.</p><p class="kn-s">Now read this again, knowing what we know. <q>'+esc(D.s[0])+'</q> <span class="kn-by">'+esc(D.s[1])+'</span></p><label class="sk12-try" for="kn12-in">Finish the thought. When we know more than a character does, it is called dramatic irony.</label><p class="kn-w">'+esc(D.w)+'</p><textarea id="kn12-in" data-kn-in rows="3">'+esc(s.txt)+'</textarea><div class="sk12-row"><button type="button" class="btn" data-kn="copy">Copy</button><button type="button" class="btn" data-kn="again">Start again</button><span class="sk12-note">Nothing is saved or marked.</span></div>':
+   '<div class="sk12-row"><button type="button" class="btn red" data-kn="check">Check</button></div>')+'</section>'}
+function knMount(){if(S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id,pg=document.querySelector("#read-body .rd-page");if(!pg)return;
+ pg.querySelectorAll(".kn12").forEach(e=>(e.closest(".tk12")||e).remove());if(!KN12[id]||frOn())return;
+ const at=pg.querySelector(":scope > .tk12")||pg.querySelector(":scope > .ns12")||pg.querySelector(":scope > .rd-turn"),h=tk12Wrap("kn-"+id,"Who knows what?",esc(KN12[id].q),knHTML(id));
+ if(at)at.insertAdjacentHTML("beforebegin",h);else pg.insertAdjacentHTML("beforeend",h)}
+{const _rr=renderRead;renderRead=function(){const v=_rr.apply(this,arguments);knMount();return v}}
+document.addEventListener("input",ev=>{const t=ev.target;if(t instanceof Element&&t.hasAttribute("data-kn-in"))knSt(t.closest(".kn12").dataset.kn12Id).txt=t.value});
+document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.target.closest("[data-kn]");if(!b)return;const box=b.closest(".kn12"),id=box.dataset.kn12Id,s=knSt(id),[a,k]=b.dataset.kn.split(":");
+ if(a==="t"){s.on[k]=!s.on[k];b.setAttribute("aria-pressed",s.on[k]);return}
+ if(a==="copy"){copyText(box.querySelector("textarea").value,b);return}
+ if(a==="check")s.done=true;else KNS[id]=null;
+ box.outerHTML=knHTML(id);const n=document.querySelector("#kn12-h");if(n){n.tabIndex=-1;n.focus({preventScroll:true});n.scrollIntoView({block:"nearest"})}});
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.

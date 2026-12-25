@@ -74,6 +74,8 @@ src/styles/38-reach.css
 src/styles/39-folio.css
 src/styles/40-lettering.css
 src/styles/41-steps.css
+src/styles/42-candles.css
+src/styles/43-knows.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -99,6 +101,8 @@ src/content/06-scene-steps.js
 src/content/07-content-notes.js
 src/content/08-light.js
 src/content/09-beats.js
+src/content/10-candles.js
+src/content/11-knows.js
 src/core/09-whole-play.js
 src/core/10-organiser.js
 src/core/11-arcs-mine-events.js
@@ -142,6 +146,8 @@ src/features/beats.js
 src/features/extractsteps.js
 src/features/onejob.js
 src/features/folds.js
+src/features/candles.js
+src/features/knows.js
 src/features/savedwork.js
 src/init.js
 > </script>
