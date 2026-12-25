@@ -8,9 +8,9 @@
 .sheet{display:none}
 @media print{
 .print-sh body>*{display:none!important}.print-sh body::after,.print-sh body::before{display:none!important}.print-sh body{background:#fff;padding:0;margin:0}
-.print-sh body>.sheet{display:block!important;--ink:#1C1713;--ink-2:#443a31;--ink-3:#5d5145;--paper:#fff;--leaf:#fff;--rule:#b9ad99;--blood:#9E1B1F;--gilt:#735410;color:var(--ink);font:11.5pt/1.42 var(--f-body)}
+.print-sh body>.sheet{display:block!important;--ink:#1C1713;--ink-2:#443a31;--ink-3:#5d5145;--paper:#fff;--leaf:#fff;--rule:#b9ad99;--blood:#9E1B1F;--gilt:#735410;color:var(--ink);font:11.2pt/1.36 var(--f-body)}
 .sheet header{border-bottom:3pt double var(--ink);padding-bottom:5pt;margin-bottom:8pt}.sheet header p{font:italic 10.5pt var(--f-display)}.sheet h1{font:22pt/1.1 var(--f-display);margin:2pt 0}.sheet h2{font:14pt/1.2 var(--f-display);color:var(--blood);margin:10pt 0 2pt;break-after:avoid}
 .sheet q{font:italic 12.5pt/1.3 var(--f-display)}.sheet .sh-aim{font-size:12.5pt}.sheet .sh-pic svg{display:block;width:100%;height:auto;max-height:42mm}
-.sh-ln{display:block;height:8.5mm;border-bottom:.6pt solid var(--rule)}.sh-b{margin:4pt 0;padding-left:16pt}.sh-b li{break-inside:avoid;margin-bottom:3pt}.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:10mm}.sheet .sh-two>div{break-inside:avoid}
-.sh-sc{display:grid;grid-template-columns:62% 1fr;gap:6mm}.sh-tx p{margin:0;font-size:12pt;line-height:1.5}.sh-tx .s{font:11pt var(--f-lab);margin-top:7pt;break-after:avoid}.sh-tx .d{font-style:italic;margin:4pt 0}.sh-mg{border-left:.8pt solid var(--ink);padding-left:4mm;font:italic 10pt var(--f-display)}
+.sh-ln{display:block;height:8.5mm;border-bottom:.6pt solid var(--rule)}.sheet .sh-ov{break-before:page}.sh-ov~.sh-ln{height:9mm}.sheet .sh-pic{margin-bottom:5pt}.sh-b{margin:4pt 0;padding-left:16pt}.sh-b li{break-inside:avoid;margin-bottom:3pt}.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:10mm}.sheet .sh-two>div{break-inside:avoid}
+.sh-sc{display:grid;grid-template-columns:62% 1fr;gap:6mm}.sh-tx p{margin:0;font-size:11.5pt;line-height:1.42}.sh-tx .s{font:11pt var(--f-lab);margin-top:7pt;break-after:avoid}.sh-tx .d{font-style:italic;margin:4pt 0}.sh-mg{border-left:.8pt solid var(--ink);padding-left:4mm;font:italic 10pt var(--f-display)}
 }

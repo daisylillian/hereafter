@@ -5162,11 +5162,11 @@ span.kn-b.miss{outline:2px dotted var(--blood);outline-offset:2px}
 .sheet{display:none}
 @media print{
 .print-sh body>*{display:none!important}.print-sh body::after,.print-sh body::before{display:none!important}.print-sh body{background:#fff;padding:0;margin:0}
-.print-sh body>.sheet{display:block!important;--ink:#1C1713;--ink-2:#443a31;--ink-3:#5d5145;--paper:#fff;--leaf:#fff;--rule:#b9ad99;--blood:#9E1B1F;--gilt:#735410;color:var(--ink);font:11.5pt/1.42 var(--f-body)}
+.print-sh body>.sheet{display:block!important;--ink:#1C1713;--ink-2:#443a31;--ink-3:#5d5145;--paper:#fff;--leaf:#fff;--rule:#b9ad99;--blood:#9E1B1F;--gilt:#735410;color:var(--ink);font:11.2pt/1.36 var(--f-body)}
 .sheet header{border-bottom:3pt double var(--ink);padding-bottom:5pt;margin-bottom:8pt}.sheet header p{font:italic 10.5pt var(--f-display)}.sheet h1{font:22pt/1.1 var(--f-display);margin:2pt 0}.sheet h2{font:14pt/1.2 var(--f-display);color:var(--blood);margin:10pt 0 2pt;break-after:avoid}
 .sheet q{font:italic 12.5pt/1.3 var(--f-display)}.sheet .sh-aim{font-size:12.5pt}.sheet .sh-pic svg{display:block;width:100%;height:auto;max-height:42mm}
-.sh-ln{display:block;height:8.5mm;border-bottom:.6pt solid var(--rule)}.sh-b{margin:4pt 0;padding-left:16pt}.sh-b li{break-inside:avoid;margin-bottom:3pt}.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:10mm}.sheet .sh-two>div{break-inside:avoid}
-.sh-sc{display:grid;grid-template-columns:62% 1fr;gap:6mm}.sh-tx p{margin:0;font-size:12pt;line-height:1.5}.sh-tx .s{font:11pt var(--f-lab);margin-top:7pt;break-after:avoid}.sh-tx .d{font-style:italic;margin:4pt 0}.sh-mg{border-left:.8pt solid var(--ink);padding-left:4mm;font:italic 10pt var(--f-display)}
+.sh-ln{display:block;height:8.5mm;border-bottom:.6pt solid var(--rule)}.sheet .sh-ov{break-before:page}.sh-ov~.sh-ln{height:9mm}.sheet .sh-pic{margin-bottom:5pt}.sh-b{margin:4pt 0;padding-left:16pt}.sh-b li{break-inside:avoid;margin-bottom:3pt}.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:10mm}.sheet .sh-two>div{break-inside:avoid}
+.sh-sc{display:grid;grid-template-columns:62% 1fr;gap:6mm}.sh-tx p{margin:0;font-size:11.5pt;line-height:1.42}.sh-tx .s{font:11pt var(--f-lab);margin-top:7pt;break-after:avoid}.sh-tx .d{font-style:italic;margin:4pt 0}.sh-mg{border-left:.8pt solid var(--ink);padding-left:4mm;font:italic 10pt var(--f-display)}
 }
 /* The games, staged: src/features/gamestage.js */
 .gs-duel,.gs-bal,.gs-can,.gi-g,.bq-seats svg{display:block;fill:var(--ink);overflow:visible}
@@ -5481,9 +5481,14 @@ html:not([data-calm]) .gi-w.go b{animation:giGo .5s var(--d) cubic-bezier(.2,.8,
 /* Printing any page with the browser's own Print: the words and pictures, without the controls. The sheets have their own rules. */
 @media print{
  body{background:#fff}
+ .view *,.view *::before,.view *::after{animation:none!important;transition:none!important}
  .view .small-btn,.view .tog,.view .seg,.view .q-actions,.view .picker,.view .person-picks,.view .rd-index,.view .rd-pics,.view .rd-tools,.view .rt-fold,.view .rd-turn,.view .qb-searchlab,.view .cx4-nav,.view .cx4-prog,.view .cx4-tools,.view .tc button,.view .aostrip,.view .aochip,.view .vig-hint,.view input[type="search"],.trail,.rd-side,.bw,#top,.toast{display:none!important}
  .rd-wrap{display:block!important}.rd-page{border:0;outline:0;padding:0;background:none}
  .vig-svg,.qz-card,.paper,figure,table,.qcard{break-inside:avoid}h2,h3,h4{break-after:avoid}
+ /* Step by step: a long section runs on to the next page, and the words worth owning go two abreast */
+ #view-steps .s7sec{break-inside:auto!important}.s7sec>p,.s7job,.s7jobs4>li,.s7ctx>li,.s7bcol,.w8list>li,.w8v{break-inside:avoid}
+ #view-steps .btn,.w8say,.s7small,.s7hear,.s7demo button,.w8ex{display:none!important}
+ .w8vgrid{display:block!important;columns:2;column-gap:7mm}.w8vgrid .w8v{display:block!important;min-height:0!important;padding:8px 0!important;margin:0!important;border:0!important;border-top:1px solid var(--rule)!important;outline:0!important}.w8v h3{font-size:1.25rem!important}.w8v p,.w8v .w8roots{margin:3px 0!important}
  .leaf,.paper,.view section,.view article{box-shadow:none}
 }
 /* Windows high contrast throws away the fills that show which button is pressed and which answer was right */
@@ -16885,7 +16890,7 @@ function teachHTML(){const ids=tsIds();if(!ids.length)return '<div class="qz-car
  '<h4>What often goes wrong</h4><p class="ts-trip"><s>'+esc(T.trip[0])+'</s> '+esc(T.trip[1])+'</p><h4>Ten minutes on their feet, or in pairs</h4><p>'+esc(T.act)+'</p></div><div>'+
  '<h4>Worth disagreeing about</h4><p class="ts-talk">'+esc(T.talk)+'</p><h4>To make it easier to reach</h4><p>'+esc(T.help)+'</p><h4>To take it further</h4><p>'+esc(T.more)+'</p><h4>Then write</h4><p>'+esc(T.write)+'</p></div></div>'+
  '<div class="ts-go"><div class="q-actions">'+L.join("")+'</div></div>'+
- '<div class="ts-pr"><h4>Sheets to print</h4><div class="q-actions">'+go("page","This page")+go("glance","Scene at a glance, for pupils")+go("script","Rehearsal script")+'<label class="sr-only" for="ts-bt">How much of the scene</label><select id="ts-bt"><option value="all">The whole scene</option>'+B.map((b,k)=>'<option value="'+k+'"'+(TS.bt===String(k)?" selected":"")+'>Beat '+(k+1)+': '+esc(b[1])+'</option>').join("")+'</select></div></div></div>'}
+ '<div class="ts-pr"><h4>Sheets to print</h4><div class="q-actions">'+go("page","This page")+go("glance","Scene at a glance, for pupils (two sides)")+go("script","Rehearsal script")+'<label class="sr-only" for="ts-bt">How much of the scene</label><select id="ts-bt"><option value="all">The whole scene</option>'+B.map((b,k)=>'<option value="'+k+'"'+(TS.bt===String(k)?" selected":"")+'>Beat '+(k+1)+': '+esc(b[1])+'</option>').join("")+'</select></div></div></div>'}
 {const _rc=renderCL;renderCL=function(){if(CL.mode==="teach"){const m=$("#cl-main");if(m){m.innerHTML=teachHTML();return}}return _rc.apply(this,arguments)}}
 /* ---- sheets: one block at the end of the page, seen only by the printer ---- */
 function shPrint(html){const old=document.querySelector(".sheet");if(old)old.remove();const d=document.createElement("div"),r=document.documentElement;d.className="sheet";d.innerHTML=html;document.body.append(d);r.classList.add("print-sh");
@@ -16896,7 +16901,7 @@ function shPage(id){const T=TEACH[id];return shHead(id,"Teacher’s page")+'<p c
  [["What often goes wrong","‘"+T.trip[0].replace(/\.$/,"")+".’ "+T.trip[1]],["Ten minutes on their feet, or in pairs",T.act],["Worth disagreeing about",T.talk],["To make it easier to reach",T.help],["To take it further",T.more],["Then write",T.write]].map(([h,t])=>'<h2>'+h+'</h2><p>'+esc(t)+'</p>').join("")}
 function shGlance(id){const T=TEACH[id],B=BEATS[id]||[];return shHead(id,"Scene at a glance. Name: ______________________")+'<div class="sh-pic">'+vigSVG(id)+'</div><p class="sh-aim">'+esc(PLAY[SCI[id]].sum)+'</p>'+
  (B.length?'<h2>What happens</h2><p>Add what somebody <i>feels</i> at each step, and the word that tells you.</p><ol class="sh-b">'+B.map(b=>'<li><b>'+esc(b[1])+'.</b> '+esc(b[2])+shRule(1)+'</li>').join("")+'</ol>':"")+
- '<h2>Two lines to know</h2><div class="sh-two">'+T.d.map(d=>'<div><q>'+verse(d[0])+'</q><p>'+esc(d[1])+'</p>'+shRule(3)+'</div>').join("")+'</div><h2>Talk, then write</h2><p>'+esc(T.talk)+' I think … because …</p>'+shRule(2)+'<p>'+esc(T.write)+'</p>'+shRule(6)}
+ '<h2>Two lines to know</h2><div class="sh-two">'+T.d.map(d=>'<div><q>'+verse(d[0])+'</q><p>'+esc(d[1])+'</p>'+shRule(3)+'</div>').join("")+'</div><h2 class="sh-ov">Talk, then write</h2><p>'+esc(T.talk)+' I think … because …</p>'+shRule(5)+'<p>'+esc(T.write)+'</p>'+shRule(20)}
 function shScript(id,k){const s=PLAY[SCI[id]],B=BEATS[id]||[],i=k==="all"?-1:+k,from=i<0?0:B[i][0],to=i<0||!B[i+1]?s.r.length:B[i+1][0];let h="",last="";
  if(i>0&&s.r[from][0]!=="s")for(let j=from;j>=0;j--)if(s.r[j][0]==="s"){h='<p class="s">'+esc(s.r[j][1])+'</p>';break}
  s.r.slice(from,to).forEach(r=>{h+=r[0]==="s"?'<p class="s">'+esc(r[1])+'</p>':r[0]==="d"?'<p class="d">['+esc(r[1])+']</p>':'<p class="'+r[0]+'">'+esc(r[1])+'</p>'});
