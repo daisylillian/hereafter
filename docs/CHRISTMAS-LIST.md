@@ -115,4 +115,4 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☑ A count of repeated sentence shapes in our own prose, and a rewrite of the worst
 - ☑ A second reader for this round’s new notes: 15 corrections
 - ☑ **Word help**: plain meanings for hard words in our own sentences
-- ☐ The test link: Three for today, with one list to try
+- ◐ The test link: Three for today (test version 1798215909-c9dd, 25 Dec) waits for Daisy’s yes. Saved-work checks run against a build with it in: all passed
