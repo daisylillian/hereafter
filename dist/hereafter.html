@@ -5054,6 +5054,7 @@ span.kn-b.miss{outline:2px dotted var(--blood);outline-offset:2px}
  .bar .tools{padding-block:18px 7px;gap:6px 11px}
  /* a page's heading and its introduction share a line */
  .view .arc-top>div:first-child:has(>h2){flex:1 1 34rem;display:flex;flex-wrap:wrap;align-items:end;align-items:last baseline;gap:0 30px}
+ #arcs-body .arc-top>div:first-child:has(>h2){flex:0 0 auto;width:100%}
  .view .arc-top>div:first-child>.lab{flex:1 0 100%}
  .view .arc-top>div:first-child>h2{flex:0 1 auto;font-size:2.9rem}
  .view .arc-top>div:first-child>h2+p{flex:1 1 24rem;margin:0;font-size:1.14rem;line-height:1.35}
@@ -5116,6 +5117,8 @@ span.kn-b.miss{outline:2px dotted var(--blood);outline-offset:2px}
 @media (max-width:860px){.ps{grid-template-columns:minmax(0,1fr);gap:20px}.ps-r{position:static}.ps-r canvas{width:100%}.ps-cuts{grid-template-columns:repeat(8,minmax(0,1fr))}.ps-g{grid-template-columns:minmax(0,1fr)}}
 @media print{.print-ps body{padding:0;margin:0;background:#fff}.print-ps body>*{display:none!important}.print-ps body::after,.print-ps body::before{display:none!important}.print-ps body>.ps-print{display:block!important;width:100%;max-height:100vh;object-fit:contain}}
 .ps-fin{margin-top:18px;border-top:1px solid var(--rule);padding-top:10px}.ps-fin summary{font-family:var(--f-display);font-size:1.2rem;cursor:pointer;min-height:32px}
+/* five small buttons to a quotation, in one row */
+@media (min-width:1101px){.qcard .acts{gap:5px}.qcard .acts .small-btn{padding-inline:6px;letter-spacing:.02em}}
 /* Birnam Wood on the title page */
 .s9-plate .progress.wd-p,.progress.wd-p{display:block;max-width:340px;margin:4px auto 0}
 .wd{display:block;width:100%;height:auto;fill:var(--ink);overflow:visible}

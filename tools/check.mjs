@@ -116,7 +116,7 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   // Teach a scene (src/content/14-teach.js): the lines to dwell on, in their scenes
   Object.entries(T.TEACH || {}).forEach(([sc, t]) => t.d.forEach((d, i) => items.push(["Teach " + sc + " #" + (i + 1), d[0].replace(/ \/ /g, " … "), sc])));
   // The Bestiary (src/content/13-beasts.js): its lines in their scenes
-  (T.INSW || []).flat().forEach(w => items.push(["Insult machine " + w[0], w[1], w[3] || w[0]]));
+  (T.INSW || []).flat().forEach(w => items.push(["Insult machine " + w[0], w[3] || w[0], w[1]]));
   (T.BEASTS || []).forEach(b => b.l.forEach((l, i) => items.push(["Bestiary " + b.id + " #" + (i + 1), l[0].replace(/ \/ /g, " … "), l[1]])));
   let bad = 0, wrongScene = 0, noScene = 0;
   console.log("Quotations: checking " + items.length);

@@ -10,6 +10,7 @@
  .bar .tools{padding-block:18px 7px;gap:6px 11px}
  /* a page's heading and its introduction share a line */
  .view .arc-top>div:first-child:has(>h2){flex:1 1 34rem;display:flex;flex-wrap:wrap;align-items:end;align-items:last baseline;gap:0 30px}
+ #arcs-body .arc-top>div:first-child:has(>h2){flex:0 0 auto;width:100%}
  .view .arc-top>div:first-child>.lab{flex:1 0 100%}
  .view .arc-top>div:first-child>h2{flex:0 1 auto;font-size:2.9rem}
  .view .arc-top>div:first-child>h2+p{flex:1 1 24rem;margin:0;font-size:1.14rem;line-height:1.35}

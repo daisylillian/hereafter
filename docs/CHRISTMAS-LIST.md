@@ -32,7 +32,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☐ The question under the question: turn any exam wording into a claim you can argue
 
 **Games**
-- ☐ Improve the games already there (Daisy, 25 Dec): feedback that teaches, woodcuts, clearer starts and ends
+- ☑ Improve the games already there (Daisy, 25 Dec): feedback that teaches, woodcuts, clearer starts and ends
 - ☐ A two-team game for the board
 - ☐ Order the night: put 2.1 to 2.3 back in order, with the bell, the knocking and the owl
 - ☐ Finish the line, spoken: say it, then see it
@@ -50,7 +50,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☐ A candle that burns down beside a timed answer
 - ☐ Weather that follows the play: the page's edge darkens a little at night scenes
 - ☐ More secrets, each with a line to learn inside it
-- ☐ Insults and compliments: build one only from words in the play
+- ☑ Insults and compliments: build one only from words in the play
 
 **Look, art, motion** (Daisy, 25 Dec: keep pushing pictures, movement and layout in every batch)
 - ☐ A drop cap woodcut for each act
@@ -69,7 +69,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 **Under the bonnet**
 - ☐ Fold stage patches into the functions they patch, one stage at a time
 - ☐ Drop styles that nothing uses
-- ☐ Read every line of pupil copy again for clichés, slogans, repetition and anything vague; clear at Story, Study and Stretch alike (Daisy, 25 Dec)
+- ☑ Read every line of pupil copy again for clichés, slogans, repetition and anything vague; clear at Story, Study and Stretch alike (Daisy, 25 Dec)
 
 ## Where things are (25 Dec)
 | What | File |
@@ -91,3 +91,4 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 | Class quiz | `src/features/classquiz.js`, `src/styles/48-classquiz.css` |
 | Teach a scene and its sheets | `src/content/14-teach.js`, `src/features/teach.js`, `src/styles/49-teach.css` |
 | Three for today (test link) | `src/features/three.js`, `src/styles/50-three.css`, rules in `src/features/savedwork.js` |
+| Pictures, movement and reviews in the games | `src/features/gamestage.js`, `src/styles/51-gamestage.css` |
