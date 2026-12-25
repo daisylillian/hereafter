@@ -26,7 +26,7 @@ main:focus{outline:none}
 .cx4-dot:hover{transform:scale(1.25)}
 
 /* the four sections */
-.cx4-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border-top:3px double var(--ink);border-bottom:1px solid var(--rule)}
+.cx4-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:22px;border-top:3px double var(--ink);border-bottom:1px solid var(--rule)}
 .cx4-tab{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 12px 11px;border-right:1px solid var(--rule);position:relative;min-width:0}
 .cx4-tab:last-child{border-right:0}
 .cx4-tab .glyph{width:34px;height:34px;flex:none;transition:transform .25s}

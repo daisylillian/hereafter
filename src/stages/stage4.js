@@ -81,7 +81,7 @@ const CX4MYTH=[
  ["James I became King of England when he was already King of Scotland.",1,"He had been James VI of Scotland since 1567, and united the two crowns in 1603.","james",1]
 ];
 const CX4PAIR=["witch","plot","james","gender","stage","tragedy"];
-const CX4={sub:["explore","timeline","method","practise"].includes(lsGet("lf4-cxsub"))?lsGet("lf4-cxsub"):"explore",mode:lsGet("lf4-cxmode")==="all"?"all":"one",cur:lsGet("lf4-cxcur")||"james",q:"",th:"all",shown:new Set(),game:["weave","match","myth"].includes(lsGet("lf4-cxgame"))?lsGet("lf4-cxgame"):"weave",match:null,myth:null,speaking:null};
+const CX4={sub:["explore","timeline","creatures","method","practise"].includes(lsGet("lf4-cxsub"))?lsGet("lf4-cxsub"):"explore",mode:lsGet("lf4-cxmode")==="all"?"all":"one",cur:lsGet("lf4-cxcur")||"james",q:"",th:"all",shown:new Set(),game:["weave","match","myth"].includes(lsGet("lf4-cxgame"))?lsGet("lf4-cxgame"):"weave",match:null,myth:null,speaking:null};
 function cx4J(k,d){try{return JSON.parse(lsGet(k)||"")||d}catch(e){return d}}
 const cx4Conf=()=>cx4J("lf4-cxconf",{});
 const cx4Seen=()=>new Set(cx4J("lf4-cxseen",[]));
@@ -203,10 +203,10 @@ function cx4PractiseHTML(){const b=cx4Best(),G3=[["weave","Bolted or woven?","Pi
 /* ---------- the view ---------- */
 function cx4ProgHTML(){const all=cx4All(),conf=cx4Conf(),seen=cx4Seen(),got=all.filter(c=>conf[c.id]===3).length,sn=all.filter(c=>seen.has(c.id)).length;
  return '<div class="cx4-meter" role="group" aria-label="Your cards: '+sn+' of '+all.length+' explored, '+got+' marked got it">'+all.map(c=>{const v=conf[c.id]||0;return '<button type="button" class="cx4-dot k'+v+(seen.has(c.id)?" seen":"")+'" data-cx4go="'+c.id+'" title="'+esc(c.t)+(v?" · "+CX4K[v-1][1]:"")+'"><span class="sr-only">'+esc(c.t)+(v?", "+CX4K[v-1][1]:"")+'</span></button>'}).join("")+'</div><p class="mono">'+sn+' of '+all.length+' explored · '+got+' got it</p>'}
-const CX4SUBS=[["explore","Cards","letter"],["timeline","Timeline","sunrise"],["method","How to use it","quill"],["practise","Practise","swords"]];
+const CX4SUBS=[["explore","Cards","letter"],["timeline","Timeline","sunrise"],["creatures","Creatures","owl"],["method","How to use it","quill"],["practise","Practise","swords"]];
 function renderContext(){const y9=isY9();cx4Hush();
- const sub=CX4.sub,n=cx4All().length,meta={explore:n+" cards",timeline:"1040 to now",method:"Three steps",practise:"Three games"};
- const panel=sub==="timeline"?cx4TimelineHTML():sub==="method"?cx4Fr9(cx4MethodHTML(),"The examples here are drawn from the whole play.","ctxm"):sub==="practise"?cx4Fr9(cx4PractiseHTML(),"These games use moments from the whole play.","ctxp"):cx4ExploreHTML();
+ const sub=CX4.sub,n=cx4All().length,meta={explore:n+" cards",timeline:"1040 to now",method:"Three steps",practise:"Three games",creatures:"Sixteen woodcuts"};
+ const panel=sub==="creatures"?bsHTML():sub==="timeline"?cx4TimelineHTML():sub==="method"?cx4Fr9(cx4MethodHTML(),"The examples here are drawn from the whole play.","ctxm"):sub==="practise"?cx4Fr9(cx4PractiseHTML(),"These games use moments from the whole play.","ctxp"):cx4ExploreHTML();
  $("#context-body").innerHTML='<div class="arc-top cx4-top"><div><p class="lab">AO3 · '+(y9?"Year 9":"15% of GCSE Literature · 6 marks on Macbeth")+'</p><h2>The world of 1606.</h2><p>'+(y9?"Life in 1606: kings, God, witches, men and women. Use it to explain the play, and to answer our enquiry question.":"Context should change the reading, not decorate it. Every card shows a fact, what it changes, and how to weave it into a sentence.")+'</p></div>'+
  '<div class="cx4-prog"><div id="cx4-prog">'+cx4ProgHTML()+'</div>'+aoChip("AO3","AO3 in the AO guide →")+'</div></div>'+
  '<div class="cx4-nav" role="tablist" aria-label="Context sections">'+CX4SUBS.map(s=>'<button type="button" role="tab" class="cx4-tab" id="cx4t-'+s[0]+'" aria-controls="cx4p" aria-selected="'+(sub===s[0])+'" tabindex="'+(sub===s[0]?0:-1)+'" data-cx4sub="'+s[0]+'">'+G(s[2])+'<span><b>'+s[1]+'</b><span class="mono">'+meta[s[0]]+'</span></span></button>').join("")+'</div>'+

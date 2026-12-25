@@ -24,7 +24,7 @@ function renderHome(){
   ["door","Practise an extract","A key extract, an exam question, a clock","view:extract"],
   ["cauldron","Surprise me","Open a random moment","rand"],
   ["book","Resources","Videos, podcasts, guides and whole productions","view:resources"],
-  ["pencil","Workshop","Build a paragraph, compare grades 4, 6 and 8, find and fix mistakes, own the words","view:workshop"],
+  ["pencil","Workshop","Build a paragraph, compare grades 4, 6 and 8, find and fix mistakes, own the words, print a poster","view:workshop"],
   ["steps","Step by step","A calmer route for grades 4 and 5: five steps, more help","s7:start"]
  ].filter(w=>!(YR.get()===9&&(w[3]==="view:plan"||w[3]==="view:extract")));
  const rank=a=>{const i=WAYORDER.indexOf(a!=="go:0"&&/^go:/.test(a)?"go:*":a);return i<0?99:i};
