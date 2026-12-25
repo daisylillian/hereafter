@@ -2349,6 +2349,19 @@ async function j47(page) {
 await run("J47 Within earshot (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j47);
 await run("J47 Within earshot (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j47);
 
+// ---------- J48: word help ----------
+async function j48(page) {
+  await page.waitForSelector(".wh:visible"); const n = await page.locator(".wh:visible").count(), all = await page.evaluate(() => document.querySelector("#view-people").textContent.length);
+  ok(n > 0 && n <= 12, n + " hard words marked"); ok(await page.evaluate(() => ![...document.querySelectorAll(".wh")].some(s => s.parentElement.closest("q,blockquote,button,h1,h2,h3,h4"))), "none of them in a quotation, a button or a heading");
+  const w = page.locator(".wh:visible").first(); await w.click(); ok(await page.locator("#whp").count() === 1 && await page.evaluate(() => { const r = document.querySelector("#whp").getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }), "a plain meaning, inside the window: " + await text(page, "#whp p"));
+  await page.keyboard.press("Escape"); ok(await page.locator("#whp").count() === 0 && await page.evaluate(() => document.activeElement.classList.contains("wh")), "Escape closes it and goes back to the word");
+  await page.keyboard.press("Enter"); ok(await page.locator("#whp").count() === 1, "Enter opens it"); await page.click("[data-whx]");
+  await page.evaluate(() => window.__x.setDepth(3)); await page.waitForTimeout(500); ok(await page.locator(".wh").count() === 0, "none at Stretch");
+  await page.evaluate(() => window.__x.setDepth(1)); await page.waitForTimeout(500); ok(await page.evaluate(() => document.querySelector("#view-people").textContent.length) === all && await page.locator(".wh:visible").count() === n, "the page’s words are the same as before");
+}
+await run("J48 Word help (1520px)", { hash: "#people", viewport: { width: 1520, height: 700 } }, j48);
+await run("J48 Word help (390px)", { hash: "#people", viewport: { width: 390, height: 844 } }, j48);
+
 // ---------- J29: Three for today ----------
 async function j29(page) {
   await page.waitForSelector("#hs-three"); await page.click('[data-th="open"]'); await page.waitForSelector(".th [data-tho]");

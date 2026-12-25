@@ -112,5 +112,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☑ Resources as a bookshelf, Paragraph builder as a ruled page, a stair on each step, People's traits two to a row, phone starts for Trace and Arcs
 - ☑ **Readers** in Context: Johnson, Lamb, Hazlitt, De Quincey, Siddons, Coleridge and Bradley disagree, and the pupil finds the lines
 - ☑ **Within earshot**: asides, soliloquies and who hears them, with chessmen
-- ☐ A count of repeated sentence shapes in our own prose, and a rewrite of the worst
+- ☑ A count of repeated sentence shapes in our own prose, and a rewrite of the worst
+- ☑ A second reader for this round’s new notes: 15 corrections
+- ☑ **Word help**: plain meanings for hard words in our own sentences
 - ☐ The test link: Three for today, with one list to try

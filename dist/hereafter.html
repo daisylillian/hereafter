@@ -5649,6 +5649,13 @@ html:not([data-calm]) .gi-w.go b{animation:giGo .5s var(--d) cubic-bezier(.2,.8,
 .er-h2{margin:12px 0 0}.er-why{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;outline-offset:6px}.er-why p{max-width:78ch;margin:0 0 9px}
 .er-log{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px}.er-log li{display:grid;grid-template-columns:58px 1fr;gap:16px;align-items:center;border-top:1px solid var(--rule);padding-top:12px}.er-log q{font-family:var(--f-display);font-size:1.12rem;line-height:1.3}.er-log p{margin:5px 0 0}
 @media (max-width:760px){.er h3{font-size:1.35rem}.er-row{flex-wrap:wrap;padding:12px 6px 8px;gap:8px 4px}.er-sp,.er-row button{width:96px}.er-m{max-width:78px}.er-row b{font-size:.98rem}.er-sp{flex:0 0 100%}.er-sp .er-m{max-width:88px}.er-log{grid-template-columns:1fr}.er-k{display:grid}.er-us{height:60px}.er-house{height:60px}}
+/* Word help (25 Dec 2026) */
+.wh{border-bottom:2px dotted var(--blood);cursor:help;text-decoration:none}
+.wh:hover,.wh[aria-expanded="true"]{background:var(--blood-wash)}
+#whp{position:absolute;z-index:60;width:max-content;max-width:min(320px,calc(100vw - 20px));background:var(--leaf);color:var(--ink);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;padding:12px 16px 10px;line-height:1.45}
+#whp::before{content:"";position:absolute;left:var(--at);top:-10px;width:11px;height:11px;background:var(--leaf);border:1px solid var(--ink);border-width:1px 0 0 1px;transform:translateX(-50%) rotate(45deg)}#whp.up::before{top:auto;bottom:-10px;transform:translateX(-50%) rotate(225deg)}
+#whp p{margin:0 0 6px}#whp b{font-family:var(--f-display);font-weight:400;font-size:1.25rem;color:var(--blood);margin-right:4px}#whp div{display:flex;gap:18px}
+@media print{.wh{border:0}#whp{display:none}}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -9099,6 +9106,129 @@ const EARSHOT=[
  w:"She has told the guests to eat and take no notice. Then she turns to Macbeth and says what she really thinks. An actor has to do both in a few seconds.",x:"How could a director show us that the guests are pretending not to notice?"},
 {sc:"5.1",sp:["gentle","Lady Macbeth"],l:"What, will these hands ne’er be clean?",on:[["doctor","The Doctor"],["maid","The Gentlewoman"]],h:[0,1],k:"ovr",
  w:"She is asleep, so she can’t choose who hears. The Doctor writes it down. A woman who controlled every word in Act 1 can’t keep a secret now.",x:"In 1.5 she spoke alone and in control. How does Shakespeare use an audience on the stage to show what has changed?"}];
+/* ================= WORD HELP (25 Dec 2026) =================
+   Hard words in this guide's own sentences, in plain words, for src/features/wordhelp.js. Not for words in the play: those have their glosses.
+   [forms, meaning]. Marked at Story and Study, not at Stretch. Keep a meaning under fifteen words. */
+const PLAINW=[
+["ambiguous ambiguity","able to mean more than one thing"],
+["ambivalent ambivalence","having two opposite feelings at the same time"],
+["analogy","a comparison that helps to explain something"],
+["anointed","blessed with holy oil, as a king is when he is crowned"],
+["apparition apparitions","a ghostly figure that appears suddenly"],
+["authority","the power to give orders and be obeyed"],
+["autonomy","being free to make your own decisions"],
+["barren barrenness","unable to have children, or to grow anything"],
+["blasphemy blasphemous","an insult to God or to something holy"],
+["bravado","acting braver than you feel"],
+["callous callousness","not caring that somebody else is hurt"],
+["catharsis","the release an audience feels after strong pity and fear"],
+["catalyst","something that makes a change happen"],
+["chaos chaotic","complete disorder"],
+["chronicle chronicles chronicler","a history written year by year"],
+["complicit complicity","partly guilty, because you knew or helped"],
+["compulsion","a feeling that you must do something and can’t stop"],
+["concealment","hiding something"],
+["condemned","judged to be guilty and sentenced to punishment"],
+["connotations connotation","the ideas and feelings that a word brings with it"],
+["conscience","your own sense of right and wrong"],
+["contradiction contradictory contradicts","two things that can’t both be true"],
+["coronation","the ceremony where a king or queen is crowned"],
+["corrupt corrupts corruption","made rotten or dishonest"],
+["damnation damned","being sent to hell for ever"],
+["deceptive deception","making people believe what isn’t true"],
+["defiance defiant","openly refusing to obey or give in"],
+["dehumanised dehumanises dehumanising","treated as less than a person"],
+["descendants","children, grandchildren and everyone after them"],
+["desecration desecrate","damage to something holy"],
+["despair despairing","having no hope left"],
+["detached detachment","showing no feeling about something"],
+["disillusioned disillusionment","no longer believing in something that once mattered"],
+["divine divinely","from God"],
+["domestic","to do with home and family life"],
+["duplicity duplicitous","saying one thing and doing another"],
+["dynasty","a family that rules for generation after generation"],
+["emasculate emasculates emasculating emasculated","to make a man feel less of a man"],
+["equivocate equivocates equivocator equivocators equivocal","to mislead people with words that are true in one sense"],
+["exploits exploit","uses somebody for your own good"],
+["facade façade","a false front that hides the truth"],
+["fatalism fatalistic","the belief that nothing you do can change what happens"],
+["foreboding","a feeling that something bad is coming"],
+["foreshadows foreshadow foreshadowing","gives a hint of what will happen later"],
+["fragmented fragments","broken into pieces"],
+["futile futility","pointless, because it can’t work"],
+["heir heirs","the person who will inherit the crown, title or property"],
+["heresy heretic","a belief that goes against the Church"],
+["hesitant hesitation hesitates","stopping before acting, because you aren’t sure"],
+["hierarchy","an order of people from the most to the least powerful"],
+["hospitality","looking after guests properly"],
+["hubris","pride so great that it leads to a fall"],
+["hypocrisy hypocrite hypocritical","pretending to be better than you are"],
+["illegitimate illegitimacy","not allowed by law, or without a right to the throne"],
+["impulse impulsive","a sudden wish to act without thinking"],
+["incantation incantations","words said aloud as a magic spell"],
+["inevitable inevitably","certain to happen"],
+["infected infection","made ill by something that spreads"],
+["insecurity","fear that you aren’t safe or good enough"],
+["internal","happening inside"],
+["invulnerable","impossible to hurt"],
+["irony ironic ironically","when what happens, or is meant, is the opposite of what you would expect"],
+["isolated isolation isolates","cut off from other people"],
+["legitimate legitimacy","having a proper right to something, here the crown"],
+["lineage","a family line, from ancestors to descendants"],
+["malevolent malevolence","wishing harm to others"],
+["manipulates manipulate manipulation manipulative","controls someone cleverly, without their noticing"],
+["martyr","someone who dies for what they believe"],
+["masculinity masculine","what people expect a man to be like"],
+["melancholy","a deep sadness that lasts"],
+["merciless","showing no pity"],
+["moral morally morality","to do with right and wrong"],
+["mundane","ordinary and dull"],
+["nihilism nihilistic","the belief that nothing has any meaning"],
+["noblemen nobleman nobility","people of high rank, just below the king"],
+["oppression oppressive","being held down by cruel, unfair power"],
+["ominous","suggesting that something bad is about to happen"],
+["palpable","so strong that you can almost touch it"],
+["paranoia paranoid","believing, without good reason, that everyone is against you"],
+["patriarchy patriarchal","a society run by men"],
+["perverted perverts perversion","turned from good to bad"],
+["physician","a doctor"],
+["pragmatic","practical, caring only about what works"],
+["premonition","a feeling that you know something bad will happen"],
+["prophetic","telling the future"],
+["propaganda","one-sided information meant to change what people think"],
+["psychological psychologically psyche","to do with the mind"],
+["rebellion rebels rebel","an attempt to overthrow the ruler by force"],
+["redemption","being saved or forgiven after doing wrong"],
+["remorse remorseful remorseless","deep regret for something you have done wrong"],
+["repentance repent repents","being truly sorry and turning away from wrong"],
+["reputation","what other people think of you"],
+["resolve resolution","firm determination"],
+["restless","unable to be still or at peace"],
+["retribution","punishment that someone deserves"],
+["ruthless ruthlessness","ready to hurt anyone who is in the way"],
+["sacrilege sacrilegious","treating something holy without respect"],
+["scrofula","a disease that swells the neck, once called the King’s Evil"],
+["sinister","seeming evil or threatening"],
+["sovereign sovereignty","a king or queen with full power"],
+["stagnation stagnant","being stuck, with nothing moving or changing"],
+["subverts subvert subversion subversive","turns what people expect upside down"],
+["supernatural","beyond the laws of nature, like ghosts and witches"],
+["suppressed suppresses suppress suppressing","held down and hidden"],
+["symbolic symbolises symbolise symbol","standing for a bigger idea"],
+["temptation tempted tempts tempter","the pull towards something you know is wrong"],
+["terminology","special words for a subject"],
+["torment tormented torments","terrible suffering of the mind or body"],
+["traitor traitors treachery treacherous","someone who betrays their king, country or friends"],
+["transgression transgress transgressive","breaking a law or going past a limit"],
+["treason","the crime of betraying your king or country"],
+["tyrant tyrants tyrannical","a cruel ruler with too much power"],
+["unchecked","with nothing to stop it"],
+["unnatural","against the way nature should be"],
+["usurper usurps usurped usurping","someone who takes the throne without a right to it"],
+["valiant valour","very brave in battle"],
+["vengeance vengeful","harming someone because they harmed you"],
+["volatile","likely to change suddenly and violently"],
+["vulnerable vulnerability","easy to hurt"]];
 const SCI={};PLAY.forEach((s,i)=>{SCI[s.id]=i});
 const SPK=[
  [/^(FIRST|SECOND|THIRD) WITCH|^HECATE/,"witches"],[/^LADY MACBETH/,"lady"],[/^LADY MACDUFF/,"ladymacduff"],[/^MACBETH, LENNOX/,"macbeth"],[/^MACBETH/,"macbeth"],
@@ -17463,6 +17593,39 @@ document.addEventListener("input",ev=>{const i=ev.target;if(!i||i.id!=="srch")re
  let n=0;while(n<o.length&&o[n]===v[n])n++;for(const c of v.slice(n))i.dispatchEvent(new KeyboardEvent("keydown",{key:c,bubbles:true}))},true);
 /* a secret found while Search is open has to show in front of it */
 {const _e=egg;egg=function(){const r=_e.apply(this,arguments),d=$("#dlg-search"),b=$("#egg");if(d&&b){if(d.open&&b.parentNode!==d){const home=b.parentNode;d.append(b);d.addEventListener("close",()=>{home.append(b);b.hidden=true},{once:true})}}return r}}
+/* ================= WORD HELP (25 Dec 2026) =================
+   The first time a hard word (PLAINW, src/content/28-plain.js) comes up in this guide's own writing, it has a dotted line under it; press it for a plain meaning.
+   After An Inspector Calls and the poetry guide. It only wraps text already on the page: never the play, a quotation, a button, a heading, a field, a game or a covered answer.
+   Story marks up to twelve on a page, Study up to eight, Stretch none. Nothing is saved. */
+const WHD=new Map();PLAINW.forEach(([f,m])=>f.split(" ").forEach(w=>WHD.set(w,{m,k:f})));
+const WHRE=new RegExp("(?<![\\p{L}’'-])("+[...WHD.keys()].sort((a,b)=>b.length-a.length).join("|")+")(?![\\p{L}’'-])","iu");
+const WHNOT="button,a,summary,label,h1,h2,h3,h4,h5,svg,textarea,select,input,q,blockquote,dialog,#egg,.wh,.gap,.cover,.verse,.play,.lab,.seg,.sr-only,.qz-card,.w8pb,.next-step,[contenteditable],[data-wh-no],[role=button],[role=tab],[aria-hidden=true]";
+const WHVIEWS=["timeline","know","people","trace","arcs","prophecies","quotes","read","context","extract","plan","aos","steps","classroom"];
+const whIn=(t,i)=>{const a=t.lastIndexOf("‘",i);if(a<0)return false;const b=t.slice(a,i);return !/’(?!\p{L})/u.test(b)};
+let whAt=null;
+function whClose(back){const p=$("#whp");if(p)p.remove();if(whAt){whAt.setAttribute("aria-expanded","false");if(back)whAt.focus({preventScroll:true});whAt=null}}
+function whMark(){const v=document.querySelector(".view:not([hidden])");if(!v)return;const id=v.id.replace("view-","");
+ v.querySelectorAll(".wh").forEach(s=>{if(S.depth>=3){const p=s.parentNode;s.replaceWith(...s.childNodes);p.normalize()}});
+ if(S.depth>=3||!WHVIEWS.includes(id)||document.documentElement.dataset.present)return;
+ const old=[...v.querySelectorAll(".wh")].filter(s=>s.offsetParent),seen=new Set(old.map(s=>WHD.get(s.dataset.wh).k)),L=[];const MAX=S.depth>1?8:12;let n=old.length;if(n>=MAX)return;
+ const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT,{acceptNode:x=>x.data.length>8&&WHRE.test(x.data)?1:2});while(w.nextNode())L.push(w.currentNode);
+ for(const x of L){if(n>=MAX)break;const e=x.parentElement;if(!e||!e.closest("p,li,dd,td,figcaption")||e.closest(WHNOT)||!e.offsetParent)continue;let at=x;
+  for(let k=0;k<4&&n<MAX;k++){const m=at.data.match(WHRE);if(!m)break;const w=m[1].toLowerCase(),d=WHD.get(w),all=e.closest("p,li,dd,td,figcaption").textContent,pos=all.indexOf(at.data);
+   const hit=at.splitText(m.index),rest=hit.splitText(m[1].length);
+   if(!seen.has(d.k)&&!whIn(all,(pos<0?0:pos)+m.index)){seen.add(d.k);n++;const s=document.createElement("span");s.className="wh";s.tabIndex=0;s.setAttribute("role","button");s.setAttribute("aria-expanded","false");s.dataset.wh=w;hit.replaceWith(s);s.append(hit)}
+   at=rest}}
+ }
+function whOpen(b){const was=whAt===b;whClose();if(was)return;const d=WHD.get(b.dataset.wh);if(!d)return;whAt=b;b.setAttribute("aria-expanded","true");
+ const p=document.createElement("div");p.id="whp";p.setAttribute("role","dialog");p.setAttribute("aria-label","What ‘"+b.textContent+"’ means");p.innerHTML='<p><b>'+esc(b.textContent.toLowerCase())+'</b> '+esc(d.m)+'</p><div><button type="button" class="linkish" data-whsay="'+esc(b.dataset.wh)+'">Hear it</button><button type="button" class="linkish" data-whx>Close</button></div>';
+ document.body.append(p);const r=b.getClientRects()[0],w=p.offsetWidth,h=p.offsetHeight,up=r.bottom+h+14>innerHeight&&r.top>h+70;p.style.left=Math.max(10,Math.min(document.documentElement.clientWidth-w-10,r.left+r.width/2-w/2))+scrollX+"px";p.style.top=(up?r.top-h-9:r.bottom+9)+scrollY+"px";
+ p.style.setProperty("--at",Math.max(14,Math.min(w-14,r.left+r.width/2+scrollX-parseFloat(p.style.left)))+"px");p.classList.toggle("up",up);p.querySelector("button").focus({preventScroll:true})}
+document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target;if(!t)return;const b=t.closest(".wh");if(b){ev.preventDefault();ev.stopImmediatePropagation();whOpen(b);return}
+ if(t.closest("[data-whx]")){ev.stopImmediatePropagation();whClose(true);return}
+ const s=t.closest("[data-whsay]");if(s){ev.stopImmediatePropagation();w8say(s.dataset.whsay);return}
+ if($("#whp")&&!t.closest("#whp"))whClose()},true);
+document.addEventListener("keydown",ev=>{const t=ev.target;if(ev.key==="Escape"&&$("#whp")){ev.preventDefault();ev.stopImmediatePropagation();whClose(true)}else if((ev.key==="Enter"||ev.key===" ")&&t instanceof Element&&t.classList.contains("wh")){ev.preventDefault();ev.stopImmediatePropagation();whOpen(t)}},true);
+{let h=0;const go=()=>{h=0;O.disconnect();if(whAt&&!whAt.isConnected)whClose();try{whMark()}finally{on()}},O=new MutationObserver(()=>{if(!h)h=setTimeout(go,160)}),on=()=>{const m=document.querySelector("main");if(m)O.observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open","aria-pressed"]})};
+ const _d=setDepth;setDepth=function(){const v=_d.apply(this,arguments);whClose();if(!h)h=setTimeout(go,160);return v};on();h=setTimeout(go,300)}
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
