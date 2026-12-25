@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
+html = html.replace(MARK, "window.__x={G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
 const HAS3 = html.includes("function thOpen(");   // Three for today is on the test link only until it goes live (see "#test" in src/manifest.txt)
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
@@ -2070,6 +2070,33 @@ async function j28(page) {
 }
 await run("J28 Class quiz and Teach a scene (1520px)", { hash: "#classroom", viewport: { width: 1520, height: 700 } }, j28);
 await run("J28 Class quiz and Teach a scene (390px)", { hash: "#classroom", viewport: { width: 390, height: 844 } }, j28);
+
+// ---------- J30: the games, staged ----------
+async function j30(page) {
+  const game = async m => { if (await page.locator(".gg-fold:not([open]) > summary").count()) await page.click(".gg-fold > summary"); await page.click(`[data-qz-mode="${m}"]`); };
+  // ten questions, two of them wrong: they come back first in the next round
+  await game("round");
+  for (let i = 0; i < 10; i++) { const k = await page.evaluate(w => { const Q = window.__x.QZ, q = Q.qs[Q.k]; return q.opts.findIndex(o => (o === q.ans) !== w); }, i === 2 || i === 5); await page.click(`[data-qz-opt="${k}"]`); await page.click("[data-qz-next]"); }
+  ok(await page.locator(".gs-miss li").count() === 2, "the end of a round lists the two that went wrong");
+  const miss = await page.evaluate(() => window.__x.QZ.qs.filter((q, i) => window.__x.QZ.res[i] === false).map(q => q.ask + q.quote));
+  await page.click('[data-gs="again"]');
+  ok(await page.evaluate(m => { const Q = window.__x.QZ; return Q.qs.length === 10 && Q.k === 0 && m.every((x, i) => Q.qs[i].ask + Q.qs[i].quote === x); }, miss), "and a new round of ten begins with them");
+  // the duel
+  await game("layon"); await page.click('[data-g3="lo-tier:3"]'); const a = await page.evaluate(() => window.__x.G3.lo.q.a);
+  await page.click(`[data-g3="lo-ans:${a}"]`); ok(await page.locator(".gs-duel.hit").count() === 1 && await page.locator(".gs-duel .dt").count() > 0, "a right answer lands a blow and moves the wood");
+  // the balance
+  await game("moreless"); await page.click('[data-g3="ml-pick:0"]'); const t = await page.evaluate(() => [window.__x.G3.ml.q.x > window.__x.G3.ml.q.y, +document.querySelector(".gs-bal").style.getPropertyValue("--t")]);
+  ok(t[0] ? t[1] < 0 : t[1] > 0, "the balance tips to the side with more: " + t.join());
+  // the insult machine
+  await game("insult"); const words = () => page.$$eval(".gi-w b", L => L.map(b => b.textContent)); const w0 = await words();
+  await page.click('[data-gs="hold:1"]'); await page.click('[data-gs="crank"]'); const w1 = await words(); ok(w0[1] === w1[1] && w0[0] !== w1[0] && w0[2] !== w1[2], "the handle turns two reels and keeps the one that is held: " + w0.join(" ") + " / " + w1.join(" "));
+  // be Macbeth
+  await game("be"); ok(await page.locator(".gs-pic svg").count() === 1, "Be Macbeth shows the scene"); await page.click('[data-be="0"]'); await page.click("[data-be-next]"); ok(/1\.3, as Shakespeare/.test(await page.getAttribute(".gs-trail", "aria-label")), "and the trail says what was chosen");
+  // where the line falls
+  await game("where"); await page.click('[data-wg="0"]'); ok(/^The line is in \d\.\d/.test(await page.getAttribute(".gs-map", "aria-label")), "the four line games show where the line falls");
+}
+await run("J30 The games, staged (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j30);
+await run("J30 The games, staged (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j30);
 
 // ---------- J29: Three for today ----------
 async function j29(page) {

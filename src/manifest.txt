@@ -84,6 +84,7 @@ src/styles/47-wood.css
 src/styles/48-classquiz.css
 src/styles/49-teach.css
 #test src/styles/50-three.css
+src/styles/51-gamestage.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -164,6 +165,7 @@ src/features/printshop.js
 src/features/wood.js
 src/features/classquiz.js
 src/features/teach.js
+src/features/gamestage.js
 #test src/features/three.js
 src/features/savedwork.js
 src/init.js
