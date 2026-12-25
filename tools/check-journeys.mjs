@@ -2048,6 +2048,28 @@ async function j27(page) {
 await run("J27 Creatures, Print shop, Birnam Wood (1520px)", { hash: "#context-creatures", viewport: { width: 1520, height: 700 } }, j27);
 await run("J27 Creatures, Print shop, Birnam Wood (390px)", { hash: "#context-creatures", viewport: { width: 390, height: 844 } }, j27);
 
+// ---------- J28: Class quiz, Teach a scene and its sheets ----------
+async function j28(page) {
+  await page.waitForSelector('[data-cl-mode="class"]'); await page.click('[data-cl-mode="class"]');
+  const w = await page.evaluate(() => [...document.querySelectorAll(".clq-big b")].map(b => b.textContent)); ok(w.length === 3, "the board shows three pictures: " + w.join(", "));
+  await page.click('[data-kq="bshow"]'); const key = await page.evaluate(() => [...document.querySelectorAll(".clq-key li > b")].map(b => b.textContent)); ok(key.length === 10, "ten answers for the teacher");
+  await page.evaluate(() => { location.hash = "#class"; }); await page.waitForSelector(".clq-grid"); ok(await page.isDisabled('[data-kq="start"]'), "Start waits for three");
+  for (const x of w) await page.click(`.clq-grid button:has(b:text-is("${x}"))`);
+  await page.click('[data-kq="start"]'); const got = [];
+  for (let i = 0; i < 10; i++) {   // answer the first one wrongly, the rest from the teacher's key
+    const o = await page.evaluate(() => [...document.querySelectorAll("[data-kqo]")].map(b => b.lastChild.nodeType === 3 ? b.lastChild.textContent : b.childNodes[1].textContent)); const r = o.indexOf(key[i]); got.push(r);
+    await page.click(`[data-kqo="${i ? r : (r + 1) % o.length}"]`); await page.click('[data-kq="next"]');
+  }
+  ok(got.every(r => r >= 0), "the pupil's ten questions are the teacher's ten"); ok(/^9/.test(await text(page, "#clq-end")) && await page.locator(".clq-bad li").count() === 1, "nine out of ten, and the one missed is shown");
+  await page.evaluate(() => { location.hash = "#classroom"; window.print = () => { window.__printed = (window.__printed || 0) + 1; }; }); await page.waitForSelector('[data-cl-mode="teach"]'); await page.click('[data-cl-mode="teach"]');
+  ok(await page.locator("#ts-sc option").count() === 16, "sixteen scenes to teach"); await page.selectOption("#ts-sc", "3.4"); ok(/^3\.4\./.test(await text(page, ".ts .cl-title")), "choose one: " + await text(page, ".ts .cl-title"));
+  for (const [k, sel] of [["page", ".sheet .sh-aim"], ["glance", ".sheet .sh-b li"], ["script", ".sheet .sh-tx .s"]]) { await page.click(`[data-ts="${k}"]`); ok(await page.locator(sel).count() > 0, "sheet to print: " + k); await page.waitForFunction(() => window.__printed); await page.evaluate(() => { window.__printed = 0; window.dispatchEvent(new Event("afterprint")); }); }
+  ok(await page.locator(".sheet").count() === 0, "the sheet goes when the printing is done");
+  await page.click('[data-ts="stage"]'); await page.waitForSelector(".sg12"); ok(await page.locator('.sg12 [aria-pressed="true"]').first().isVisible(), "Stage it opens at the scene's moment");
+}
+await run("J28 Class quiz and Teach a scene (1520px)", { hash: "#classroom", viewport: { width: 1520, height: 700 } }, j28);
+await run("J28 Class quiz and Teach a scene (390px)", { hash: "#classroom", viewport: { width: 390, height: 844 } }, j28);
+
 await run("J26 Brief candles and Who knows what? (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j26);
 await run("J26 Brief candles and Who knows what? (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j26);
 

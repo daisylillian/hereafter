@@ -114,7 +114,7 @@ function verdict(n){if(n===10)return["‘Thou hast it now, King, Cawdor, Glamis,
 function renderQuiz(){
  const qm='<div id="qz-main" class="qz-main"></div>';
  /* First reading: the games draw on the whole play, so the game area sits under a cover until the play is read */
- $("#quiz-body").innerHTML=gameHead()+(frMore()?frCover(qm,"The games draw on the whole play, to the last scene.","games",frReadOn()):qm);
+ $("#quiz-body").innerHTML=gameHead()+(frMore()&&QZ.mode!=="class"?frCover(qm,"The games draw on the whole play, to the last scene.","games",frReadOn()):qm);
  if(QZ.mode==="round"&&!QZ.qs.length)newRound();
  if(QZ.mode==="order"&&!QZ.ord)newOrder();
  if(QZ.mode==="donow"&&!QZ.dn)newDoNow();

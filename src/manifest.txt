@@ -80,6 +80,8 @@ src/styles/44-scale.css
 src/styles/45-beasts.css
 src/styles/46-printshop.css
 src/styles/47-wood.css
+src/styles/48-classquiz.css
+src/styles/49-teach.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -109,6 +111,7 @@ src/content/10-candles.js
 src/content/11-knows.js
 src/content/12-beasts-art.js
 src/content/13-beasts.js
+src/content/14-teach.js
 src/core/09-whole-play.js
 src/core/10-organiser.js
 src/core/11-arcs-mine-events.js
@@ -157,6 +160,8 @@ src/features/knows.js
 src/features/beasts.js
 src/features/printshop.js
 src/features/wood.js
+src/features/classquiz.js
+src/features/teach.js
 src/features/savedwork.js
 src/init.js
 > </script>

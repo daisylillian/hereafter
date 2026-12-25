@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,SG12:SG12.map(m=>({sc:m.sc,t:m.t,o:m.o})),PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,BEATS,CANDLES,KN12,BEASTS,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,SG12:SG12.map(m=>({sc:m.sc,t:m.t,o:m.o})),PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,BEATS,CANDLES,KN12,BEASTS,TEACH,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -113,6 +113,8 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
     d.f.forEach((f, i) => { items.push(["Who knows what " + sc + " #" + (i + 1), f[3], f[4]]); qw("Who knows what " + sc + " #" + (i + 1), null, f[2]); if (f[1].length !== d.p.length + 1 || /[^yng]/.test(f[1])) fail("Who knows what " + sc + " #" + (i + 1) + ": one letter a person, then us"); });
     items.push(["Who knows what " + sc + " line", d.s[0], sc]);
   }
+  // Teach a scene (src/content/14-teach.js): the lines to dwell on, in their scenes
+  Object.entries(T.TEACH || {}).forEach(([sc, t]) => t.d.forEach((d, i) => items.push(["Teach " + sc + " #" + (i + 1), d[0].replace(/ \/ /g, " … "), sc])));
   // The Bestiary (src/content/13-beasts.js): its lines in their scenes
   (T.BEASTS || []).forEach(b => b.l.forEach((l, i) => items.push(["Bestiary " + b.id + " #" + (i + 1), l[0].replace(/ \/ /g, " … "), l[1]])));
   let bad = 0, wrongScene = 0, noScene = 0;

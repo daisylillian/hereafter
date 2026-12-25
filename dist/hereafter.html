@@ -5125,6 +5125,34 @@ span.kn-b.miss{outline:2px dotted var(--blood);outline-offset:2px}
 .wd-c{font-style:italic;font-size:.95rem;line-height:1.35;color:var(--ink-2);margin-top:4px;text-align:center}
 @media (prefers-reduced-motion:no-preference){html:not([data-calm]) .wd .wm{animation:wdm 2.4s steps(6) .3s both}}
 @keyframes wdm{from{transform:translateX(-24px)}}
+/* Class quiz: the pictures that carry the quiz */
+.clq-card{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:2px;width:100%;border:1px solid var(--rule);background:var(--paper);padding:4px;aspect-ratio:1}
+.clq-card .glyph{height:100%;width:100%;max-height:100%;min-height:0;overflow:hidden}.clq-card b{font-family:var(--f-display);font-weight:400;font-size:1.05rem;line-height:1.1}
+.clq-card .r{mix-blend-mode:normal}.clq-grid .clq-card{aspect-ratio:6/5}
+.clq-card.none{border-style:dashed;align-content:center;color:var(--ink-3)}
+.clq-slots{list-style:none;margin:14px 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,120px));gap:10px}.clq-msg{min-height:1.5em;color:var(--ink-2)}
+.clq-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:18px}.clq-grid button{display:block}.clq-grid button:hover:not(:disabled) .clq-card{border-color:var(--blood)}.clq-grid button:disabled{opacity:.45;cursor:default}
+.clq-big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:22px auto 6px;max-width:min(100%,calc((100vh - 330px)*2.6),1100px)}.clq-card.big{padding:16px 16px 10px;border:3px double var(--ink)}.clq-card.big b{font-size:clamp(1.4rem,3.4vw,3rem)}
+.clq-key{columns:2;column-gap:40px;margin:18px 0 10px;padding-left:1.6em}.clq-key li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--rule)}.clq-key .clq-q{font-family:var(--f-display);font-size:1.12rem;display:block}.clq-key b{color:var(--blood);font-weight:600}
+.clq-bad{text-align:left;max-width:68ch;margin:10px auto 0;padding-left:1.8em}.clq-bad li{padding:7px 0;border-bottom:1px solid var(--rule)}
+@media (max-width:640px){.clq-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.clq-card b{font-size:.95rem}.clq-key{columns:1}.clq-big{gap:8px}.clq-card.big{padding:6px}}
+.clq .btn:disabled{opacity:.45;cursor:default}
+/* Teach a scene */
+.ts-aim{font-family:var(--f-display);font-size:1.35rem;line-height:1.35;max-width:62ch;margin:14px 0 6px;text-wrap:pretty}
+.ts-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}.ts h4{font-family:var(--f-lab);font-size:1rem;color:var(--ink-2);margin:18px 0 4px}.ts-two p{max-width:62ch;line-height:1.5}
+.ts-d{list-style:none;margin:0;padding:0}.ts-d li{padding:8px 0;border-top:1px solid var(--rule)}.ts-d q{display:block;font-family:var(--f-display);font-size:1.22rem;line-height:1.3;color:var(--blood)}
+.ts-trip s{text-decoration-color:var(--blood);text-decoration-thickness:2px}.ts-talk{font-family:var(--f-display);font-size:1.22rem;line-height:1.35}
+.ts-go{margin-top:22px}.ts-pr{border-top:1px solid var(--rule);margin-top:18px}.ts select{font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--ink-3);min-height:38px;padding:5px 8px;max-width:100%}
+@media (max-width:860px){.ts-two{grid-template-columns:minmax(0,1fr)}}
+.sheet{display:none}
+@media print{
+.print-sh body>*{display:none!important}.print-sh body::after,.print-sh body::before{display:none!important}.print-sh body{background:#fff;padding:0;margin:0}
+.print-sh body>.sheet{display:block!important;--ink:#1C1713;--ink-2:#443a31;--ink-3:#5d5145;--paper:#fff;--leaf:#fff;--rule:#b9ad99;--blood:#9E1B1F;--gilt:#735410;color:var(--ink);font:11.5pt/1.42 var(--f-body)}
+.sheet header{border-bottom:3pt double var(--ink);padding-bottom:5pt;margin-bottom:8pt}.sheet header p{font:italic 10.5pt var(--f-display)}.sheet h1{font:22pt/1.1 var(--f-display);margin:2pt 0}.sheet h2{font:14pt/1.2 var(--f-display);color:var(--blood);margin:10pt 0 2pt;break-after:avoid}
+.sheet q{font:italic 12.5pt/1.3 var(--f-display)}.sheet .sh-aim{font-size:12.5pt}.sheet .sh-pic svg{display:block;width:100%;height:auto;max-height:42mm}
+.sh-ln{display:block;height:8.5mm;border-bottom:.6pt solid var(--rule)}.sh-b{margin:4pt 0;padding-left:16pt}.sh-b li{break-inside:avoid;margin-bottom:3pt}.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:10mm}.sheet .sh-two>div{break-inside:avoid}
+.sh-sc{display:grid;grid-template-columns:62% 1fr;gap:6mm}.sh-tx p{margin:0;font-size:12pt;line-height:1.5}.sh-tx .s{font:11pt var(--f-lab);margin-top:7pt;break-after:avoid}.sh-tx .d{font-style:italic;margin:4pt 0}.sh-mg{border-left:.8pt solid var(--ink);padding-left:4mm;font:italic 10pt var(--f-display)}
+}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -6483,7 +6511,7 @@ function verdict(n){if(n===10)return["‘Thou hast it now, King, Cawdor, Glamis,
 function renderQuiz(){
  const qm='<div id="qz-main" class="qz-main"></div>';
  /* First reading: the games draw on the whole play, so the game area sits under a cover until the play is read */
- $("#quiz-body").innerHTML=gameHead()+(frMore()?frCover(qm,"The games draw on the whole play, to the last scene.","games",frReadOn()):qm);
+ $("#quiz-body").innerHTML=gameHead()+(frMore()&&QZ.mode!=="class"?frCover(qm,"The games draw on the whole play, to the last scene.","games",frReadOn()):qm);
  if(QZ.mode==="round"&&!QZ.qs.length)newRound();
  if(QZ.mode==="order"&&!QZ.ord)newOrder();
  if(QZ.mode==="donow"&&!QZ.dn)newDoNow();
@@ -7782,6 +7810,107 @@ const BEASTS=[
 {id:"wren",n:"Wren",o:"Of the Wren.",l:[["For the poor wren, / The most diminutive of birds, will fight, / Her young ones in her nest, against the owl.","4.2"]],b:"The wren was a proverb for smallness. It is a little heavier than a pound coin.",w:"Lady Macduff measures her husband against the smallest bird she can think of, and he loses. Then she stays, and she is the wren.",q:"Is she being fair to Macduff?"},
 {id:"hen",n:"Hen and kite",o:"Of the Hen, and of the Kite.",l:[["O hell-kite. All? / What, all my pretty chickens, and their dam / At one fell swoop?","4.3"]],b:"Red kites were common in towns, and snatched chicks from yards. ‘Fell’ means cruel. People still say ‘at one fell swoop’, mostly without thinking of a bird.",w:"A soldier who has heard the worst news of his life talks about a farmyard. The homely words make the grief larger, not smaller.",q:"Malcolm tells him to ‘Dispute it like a man’. What does Macduff’s answer say about what a man is?"},
 {id:"bear",n:"Bear",o:"Of the Beare.",l:[["They have tied me to a stake; I cannot fly, / But bear-like I must fight the course.","5.7"]],b:"Bear-baiting was a popular show, and the Bear Garden was a short walk from the Globe. A bear was chained to a post while dogs were set on it. A ‘course’ was one round.",w:"Macbeth has been hunting people for three acts. Now he is the animal, and the audience are the crowd round the pit.",q:"Does the image make you pity him? Should it?"}];
+/* ================= TEACH A SCENE: NOTES (25 Dec 2026) =================
+   One page for each of sixteen scenes, for the teacher. aim: what pupils should leave with. d: lines to dwell on [line, what to ask].
+   trip: a common mistake and what puts it right. act: ten minutes on their feet or in pairs. talk: a question worth disagreeing about.
+   help / more: one practical adaptation each way. write: a short task. Advice throughout, not AQA rules. */
+const TEACH={
+"1.1":{aim:"The play begins with a rule that nothing in it will stay put: fair and foul change places. The scene also plants Macbeth’s name before he appears.",
+ d:[["When the battle’s lost, and won.","How can one battle be both? Whose view is each word?"],["Fair is foul, and foul is fair,","Swap the two halves. Does the meaning change? Why say it both ways round?"]],
+ trip:["The witches make Macbeth do it.","All they do here is arrange to meet him. Keep a class tally of what they actually say, and add to it in 1.3."],
+ act:"Read it in a whisper, then as a playground game, then as three tired people ending a shift. Vote on which is most frightening, and say which words did it.",
+ talk:"Would the play be better if we met Macbeth first?",help:"Give the eleven lines on one sheet with the opposites already in bold; pupils join each pair with a line.",more:"The rhythm is short and falls hard at the start of the line. Ask what blank verse, when it arrives in 1.2, seems to belong to.",
+ write:"In three sentences, explain how Shakespeare makes the audience uneasy before the story has begun."},
+"1.3":{aim:"Two men hear the same promise and react differently. Macbeth’s own mind supplies the murder; no witch mentions one.",
+ d:[["So foul and fair a day I have not seen.","He wasn’t there in 1.1. What does the echo make us feel about him?"],["My thought, whose murder yet is but fantastical,","Who has said the word ‘murder’ before this?"]],
+ trip:["The witches tell Macbeth to kill Duncan.","Send pupils to find the line. They can’t, and looking for it teaches the point better than being told."],
+ act:"Three chairs: Macbeth, Banquo, Macbeth’s thoughts. As the scene is read, the third person speaks only the asides, facing away from the others.",
+ talk:"Is Banquo wise, or simply less tempted because he was offered less?",help:"A two-column table, ‘What is promised’ and ‘What he does next’, with the first row filled in.",more:"Track the word ‘if’ in Macbeth’s aside. What is he doing by arguing both sides?",
+ write:"How does Shakespeare show that Macbeth is already thinking of murder? Use one short quotation."},
+"1.5":{aim:"Lady Macbeth sees an obstacle that the audience might admire: he is too kind. She then asks to have her own kindness removed, which suggests that she has some.",
+ d:[["It is too full o’th’ milk of human kindness","Is this praise? What does milk suggest that ‘kindness’ alone does not?"],["unsex me here,","She asks for this. What does that tell us about her as she is now?"]],
+ trip:["Lady Macbeth is pure evil.","Ask what someone without a conscience would need to ask the spirits for. Then keep the answer for 5.1."],
+ act:"In pairs, one reads the ‘Come, you spirits’ speech while the other gently holds out a hand to stop them at every request. Count the requests.",
+ talk:"Does she want the crown for him, or for herself?",help:"Read the speech aloud first, twice, with no task. Then give four pictures (raven, milk, knife, blanket) to put in order.",more:"She uses imperatives to spirits and to a husband. Compare the two sets.",
+ write:"‘Lady Macbeth is frightening because she is honest with herself.’ Write a paragraph for or against."},
+"1.7":{aim:"Macbeth talks himself out of the murder with good reasons and is talked back into it in under fifty lines. The argument is about manhood, not about Duncan.",
+ d:[["I have no spur / To prick the sides of my intent, but only / Vaulting ambition,","A rider vaults at a horse and goes too far. Who falls?"],["I dare do all that may become a man,","What does he mean by ‘man’? What does she mean by it four lines later?"]],
+ trip:["He decides to kill Duncan because of the witches.","They are not mentioned in the scene. Ask pupils to list what is."],
+ act:"Persuasion line. One pupil walks slowly between two rows; one row gives his reasons for stopping, the other gives hers for going on. The walker says which reason was hardest to answer.",
+ talk:"At what exact word does he give in?",help:"Colour-code four of her tactics: insult, promise, shock, plan. Pupils match, before they are asked to find.",more:"His soliloquy opens with ‘If it were done’ and never says ‘murder’. What does the vague ‘it’ do for him?",
+ write:"How does Lady Macbeth change his mind? Name two methods, and say which matters more."},
+"2.1":{aim:"The dagger is where the audience has to decide what is real. Shakespeare gives no stage direction for one, so every production must choose.",
+ d:[["Is this a dagger which I see before me,","A question, asked of nobody. What answer does he want?"],["A dagger of the mind, a false creation,","He knows it isn’t there. Why does he go on?"]],
+ trip:["The dagger proves that the witches control him.","He offers his own explanation in the speech. Find it, then decide whether to believe him."],
+ act:"Read the speech three ways: the dagger is on a string where all can see it, it is only in his eyes, or an unseen hand is offering it. Which words need the actor to change?",
+ talk:"Should the audience see it?",help:"Cut the speech into five short pieces, each with a caption to match (sees it, tries to touch it, blames his mind, sees blood, hears the bell).",more:"The speech turns from ‘I’ to murder as a person. Mark the line where he disappears from his own sentences.",
+ write:"Explain how Shakespeare shows Macbeth’s mind in this speech. Choose one image and stay with it."},
+"2.2":{aim:"The murder happens offstage. What we are given is the next five minutes: two people who planned it together and cannot now hear each other.",
+ d:[["But wherefore could not I pronounce ‘Amen’?","He has just killed a king. Why is this his question?"],["A little water clears us of this deed.","Is she comforting him, herself, or neither? Save this line for 5.1."]],
+ trip:["Lady Macbeth isn’t affected at all.","Point to ‘Had he not resembled / My father as he slept’. Someone unaffected would not need the sentence."],
+ act:"Read only the short lines, as fast as possible, with a knock on the table whenever a noise is mentioned. Then talk about why the lines are broken up.",
+ talk:"Why leave the murder out?",help:"Two lists to sort, ‘What he worries about’ and ‘What she worries about’, using lines from the scene on slips.",more:"Compare the ocean and the ‘little water’. How does scale show the distance between them?",
+ write:"How does Shakespeare present the Macbeths’ relationship just after the murder?"},
+"2.3":{aim:"A joke, then a discovery. The Porter’s hell-gate is funny, and it is also accurate: something damnable has happened in this castle.",
+ d:[["Knock, knock, knock. Who’s there, i’th’ name of Belzebub?","He’s only pretending. What does he not know?"],["The wine of life is drawn, and the mere lees / Is left this vault to brag of.","Macbeth is acting here. Could he also mean it?"]],
+ trip:["The Porter is only there to let the actors wash.","It may do that as well. Ask which jokes would lose their point in a different castle."],
+ act:"Freeze the scene at the moment the news is out. Each pupil is one person in the room, and says aloud one thing that they noticed about Macbeth.",
+ talk:"Does Lady Macbeth faint, or pretend to?",help:"Tell the Porter’s three imaginary visitors as a picture strip, then add one word from the text to each.",more:"‘Equivocator’ had a particular ring after the Gunpowder trials of 1606. How far should we lean on that, and what does the word do without it?",
+ write:"How does Shakespeare use the Porter to change the mood? Mention the word ‘knock’."},
+"3.1":{aim:"Macbeth has the crown and is less safe than before. He now does alone, and to a friend, what he needed his wife to talk him into in Act 1.",
+ d:[["To be thus is nothing, but to be safely thus:","What is ‘thus’? Why doesn’t he say ‘king’?"],["Upon my head they placed a fruitless crown","What two things can ‘fruitless’ mean?"]],
+ trip:["He kills Banquo because Banquo knows too much.","He does, but Macbeth’s speech is about children. Ask pupils to count the words to do with family."],
+ act:"Read his speech to the murderers beside hers to him in 1.7. Pairs find the borrowed argument (what kind of man are you?) and read the two aloud, one after the other.",
+ talk:"Is he more, or less, of a coward than he was in 1.7?",help:"A ‘then and now’ grid for Macbeth, with 1.7 completed and 3.1 blank.",more:"Banquo suspects him and says nothing to anyone. How guilty is he?",
+ write:"How has Macbeth changed since the murder of Duncan? Use one detail from Act 1 and one from here."},
+"3.2":{aim:"The marriage has turned round. She asks him to rest; he keeps a murder from her and seems to think that this is kind.",
+ d:[["Naught’s had, all’s spent, / Where our desire is got without content.","Why does she say this only when she is alone?"],["Be innocent of the knowledge, dearest chuck,","A pet name and a murder in one sentence. What is the effect?"]],
+ trip:["They still tell each other everything.","Make a list of who knows what at the end of the scene."],
+ act:"Two chairs. Move them nearer or further apart after each speech, and explain each move from the words.",
+ talk:"Who has more power in this marriage by the end of the scene?",help:"Give sentence halves that compare 1.7 and 3.2 (‘In 1.7 she …, but in 3.2 she …’).",more:"His last speech calls on night much as hers does in 1.5. Put them side by side. Who has learnt from whom?",
+ write:"How does Shakespeare show the couple growing apart?"},
+"3.4":{aim:"The public collapse. The feast starts with everybody in their proper place and ends with nobody in it, and the guests have seen enough.",
+ d:[["Which of you have done this?","He speaks to the lords. What do they think that he means?"],["I am in blood / Stepped in so far, that should I wade no more, / Returning were as tedious as go o’er.","‘Tedious’. What sort of word is that for murder?"]],
+ trip:["Everybody sees the ghost.","Read only the lords’ lines. What do they think is happening?"],
+ act:"Set out a table with one chair too few. Read from the ghost’s entrance with the guests allowed to speak only the lines given. Ask the guests what they would say on the way home.",
+ talk:"Should Banquo’s Ghost be visible to us?",help:"A seating plan to label as the scene goes on: who moves, who stands, which chair is empty.",more:"The scene begins with ‘You know your own degrees’ and ends with ‘Stand not upon the order of your going’. What has happened to order?",
+ write:"How does Shakespeare show that Macbeth is losing control? Look at what he says and at how others respond."},
+"4.1":{aim:"He goes looking for the witches this time. They tell him nothing false, and he hears what he wants to hear.",
+ d:[["By the pricking of my thumbs, / Something wicked this way comes.","Who is wicked, and who is saying so?"],["laugh to scorn / The power of man, for none of woman born / Shall harm Macbeth.","Read it as a lawyer would. Where is the gap?"]],
+ trip:["The witches lie to him.","Test each prophecy as true, false or incomplete. Return to the list in 5.8."],
+ act:"Each pupil writes one ‘equivocal’ promise that sounds safe and isn’t. Swap, and find the catch.",
+ talk:"If you had one of these prophecies, which would worry you most?",help:"The four apparitions as a chart: what he sees, what it says, what he believes. The last column is the thinking.",more:"He decides on the Macduffs in this scene without being told to, by anybody. Compare this with 1.7.",
+ write:"How does Shakespeare use the witches to show that Macbeth is overconfident?"},
+"4.2":{aim:"We are made to care about two people for a few minutes, and then they are killed. There is no reason for it, and that is what it shows us about the king.",
+ d:[["When our actions do not, / Our fears do make us traitors.","She means her husband. Who else could it describe?"],["I have done no harm.","Why does she then say that this is a ‘womanly defence’?"]],
+ trip:["This scene can be skipped.","Ask what we would feel in 4.3 if we had not met them."],
+ act:"Read the mother and son as a game they have played before, warm and quick. Then read it again, knowing that the door is about to open.",
+ talk:"Was Macduff right to leave?",help:"Pre-teach four words: traitor, wren, prattler, fled. Then read it as a story, with no annotation.",more:"Set Lady Macduff beside Lady Macbeth. What does each of them say about children?",
+ write:"Why does Shakespeare show us this murder, when he kept Duncan’s offstage?"},
+"4.3":{aim:"A long test, then a short grief. Malcolm shows how a careful king behaves, and Macduff shows what being a man can include.",
+ d:[["But I must also feel it as a man:","What has Malcolm just told him to do? How does this answer him?"],["He has no children.","Who is ‘he’? Try it with each answer."]],
+ trip:["Malcolm really is greedy and cruel.","Give the class the end of the test first. Then read it as an exam he has set, and mark Macduff’s answers."],
+ act:"Read from Ross’s entrance only. Before each of his lines, someone says what he is trying to avoid saying.",
+ talk:"Is Malcolm kind to Macduff in this scene?",help:"Cut the test to about thirty lines and spend the time saved on the grief.",more:"Collect every use of ‘man’ from 1.7, 3.1, 3.4 and here. Write a dictionary entry with four meanings.",
+ write:"How does Macduff’s reaction to the news challenge the idea of manhood that we have heard so far?"},
+"5.1":{aim:"Everything that she put away in Acts 1 and 2 has come back. She speaks in prose, in pieces, and she has told us it all before.",
+ d:[["Out, damned spot: out, I say.","Two orders. Who or what is she talking to?"],["What’s done, cannot be undone.","Find what she said in 3.2. Which word has changed?"]],
+ trip:["She feels guilty because she killed Duncan.","She didn’t strike the blow. Have pupils list the deaths that she mentions, and ask why Lady Macduff is among them."],
+ act:"Evidence hunt. Give pairs one line from the scene each; they find the earlier line that it answers, and read the two together.",
+ talk:"Do you feel sorry for her?",help:"A jigsaw: six sleepwalking lines, six earlier lines, already printed. Match first, write second.",more:"She has moved from verse to prose. What has she lost with it?",
+ write:"Compare Lady Macbeth here with Lady Macbeth in 1.5. What is still the same?"},
+"5.5":{aim:"He has nearly forgotten the taste of fear, and then the news comes. His response is about time, and about acting, and he hardly mentions her.",
+ d:[["She should have died hereafter;","Two readings: she would have died some day anyway, or this is the wrong time. Which do you hear?"],["It is a tale / Told by an idiot, full of sound and fury / Signifying nothing.","Who tells tales in a theatre? What is Shakespeare risking?"]],
+ trip:["He doesn’t care that she is dead.","Ask what someone who did not care would have said. Then count the slow words."],
+ act:"Walk the speech, one step for each beat and stopping dead at each full stop. Where does it make you slow down?",
+ talk:"Is this grief, or is he past grief?",help:"Give the speech with its four pictures drawn in the margin (candle, shadow, actor, story). Pupils explain one each.",more:"Compare with ‘If it were done’ in 1.7. What has happened to his sentences, and to the future?",
+ write:"How does Shakespeare make the audience feel about Macbeth in this speech?"},
+"5.8":{aim:"The last promise breaks. He could give in, and doesn’t. Whether that is courage is worth an argument, and the argument is worth marks.",
+ d:[["And be these juggling fiends no more believed / That palter with us in a double sense,","‘Palter’ means to play tricks with words. When did the class first suspect it?"],["Yet I will try the last.","Six small words. What tone?"]],
+ trip:["Macbeth is a villain, and that is all.","Put the captain’s Macbeth from 1.2 beside this one. What is the same?"],
+ act:"Two readings of the final lines: a soldier who has found himself again, and an animal with nowhere to go. The class chooses, with a quotation.",
+ talk:"Is there anything left to admire?",help:"A line from 1.2 to 5.8 with six moments on it. Pupils mark ‘respect’ and ‘pity’ from 0 to 5 at each.",more:"How does Shakespeare’s ending compare with Malcolm’s summary of it in 5.9, ‘this dead butcher’?",
+ write:"‘At the end Macbeth is brave again.’ How far do you agree?"}};
 const SCI={};PLAY.forEach((s,i)=>{SCI[s.id]=i});
 const SPK=[
  [/^(FIRST|SECOND|THIRD) WITCH|^HECATE/,"witches"],[/^LADY MACBETH/,"lady"],[/^LADY MACDUFF/,"ladymacduff"],[/^MACBETH, LENNOX/,"macbeth"],[/^MACBETH/,"macbeth"],
@@ -15279,6 +15408,95 @@ function wdSVG(mark){const on=mark.filter(m=>m),n=on.length,off=24-n;let a='',b=
 {const _h=renderHome;renderHome=function(){const v=_h.apply(this,arguments),P=document.querySelector("#home-body .progress");if(!P)return v;
  const M=[...P.children].map(i=>i.className),n=M.filter(x=>x).length;P.classList.add("wd-p");P.setAttribute("role","img");
  P.innerHTML=wdSVG(M)+(frMore()?"":'<p class="wd-c">'+(n===24?'‘Now near enough. Your leafy screens throw down.’ (5.6)':n?'Birnam Wood has moved '+numWord(n)+(n===1?" pace":" paces")+' towards Dunsinane.':'Birnam Wood is standing still. Open a moment and it will move.')+'</p>');return v}}
+/* ================= CLASS QUIZ (25 Dec 2026) =================
+   Three pictures on the board give every pupil the same ten questions, on any device, with nothing sent anywhere. The three words are a number:
+   which moment the class has read up to (1 to 24) and one of 1,365 sets. Classroom shows them; Games, Class quiz takes them (#class-raven-owl-bat).
+   Nothing is saved. A word list of 32 in this order is part of the code: never reorder it. */
+const KQW=[["raven","raven"],["owl","owl"],["serpent","serpent"],["cat","cat"],["toad","toad"],["martlet","martlet"],["horse","horse"],["falcon","falcon"],["bat","bat"],["beetle","beetle"],["scorpion","scorpion"],["wolf","wolf"],["rhino","rhino"],["hen","hen"],["wren","wren"],["bear","bear"],["dagger","dagger"],["crown","crown"],["candle","candle"],["hands","hands"],["letter","letter"],["flower","flower"],["cauldron","cauldron"],["scales","scale"],["hourglass","hourglass"],["robe","robe"],["helmet","helmet"],["chair","chair"],["door","door"],["torch","torch"],["wood","trees"],["leaf","yellowleaf"]];
+const KQ={w:[],qs:null,lim:0,k:0,res:[],p:null,msg:"",bw:null,bq:null,bl:0,show:false};
+/* multiplying by an odd number and back mixes the words up, so that two quizzes for the same scene do not look alike */
+const KQM=20011,KQN=32768;let KQI=1;while(KQM*KQI%KQN!==1)KQI+=2;
+function kqWords(lim,set){const n=((lim-1+24*set)*KQM+777)%KQN;return [n>>10,(n>>5)&31,n&31]}
+function kqRead(w){const n=(w[0]<<10|w[1]<<5|w[2]),v=((n-777+KQN)%KQN)*KQI%KQN;return v>=24*1365?null:{lim:v%24+1,set:Math.floor(v/24)}}
+/* the same questions everywhere: the question makers run once with a counted sequence in place of chance */
+function kqMake(lim,set){const was=Math.random,g=GLIM;let x=(set*7919+lim*104729+12345)>>>0;Math.random=()=>{x=(x+0x6D2B79F5)>>>0;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296};
+ try{GLIM=lim;const kinds=shuffle(lim<4?["who","who","who","gap","gap","act","first","first","next","next"]:lim<24?["who","who","who","gap","gap","first","next","next","act","act"]:["who","who","gap","gap","first","next","next","act","whoami","whoami"]),seen=new Set();
+  return kinds.map(k=>{let q,t=0;do{q=GEN[k]()}while(seen.has(q.quote+q.ask+q.ans)&&++t<30);seen.add(q.quote+q.ask+q.ans);return q})}finally{Math.random=was;GLIM=g}}
+const kqPic=i=>BSTA[KQW[i][1]]?bsCut(KQW[i][1]):G(KQW[i][1]);
+const kqCard=(i,big)=>'<span class="clq-card'+(big?" big":"")+'">'+kqPic(i)+'<b>'+KQW[i][0]+'</b></span>';
+/* ---- the pupil's side ---- */
+function kqStart(){const r=kqRead(KQ.w);if(!r){KQ.msg="Those three do not make a quiz. Check the board: the order matters.";return}KQ.lim=r.lim;KQ.qs=kqMake(r.lim,r.set);KQ.k=0;KQ.res=[];KQ.p=null;KQ.msg=""}
+function kqPick(){return '<p class="qz-ask">Choose the three pictures on the board, in the same order.</p><ol class="clq-slots" aria-label="Your three">'+[0,1,2].map(i=>'<li>'+(KQ.w[i]!=null?kqCard(KQ.w[i]):'<span class="clq-card none"><b>'+(i+1)+'</b></span>')+'</li>').join("")+'</ol><p class="clq-msg" id="clq-msg" role="status" tabindex="-1">'+esc(KQ.msg)+'</p><div class="q-actions"><button type="button" class="btn red" data-kq="start"'+(KQ.w.length===3?"":" disabled")+'>Start</button><button type="button" class="btn" data-kq="back"'+(KQ.w.length?"":" disabled")+'>Take one back</button><button type="button" class="btn" data-kq="own">No class? Make my own</button></div>'+
+ '<div class="clq-grid" role="group" aria-label="Pictures">'+KQW.map((w,i)=>'<button type="button" data-kq="w:'+i+'"'+(KQ.w.length===3?" disabled":"")+'>'+kqCard(i)+'</button>').join("")+'</div>'}
+function renderKQ(){const m=$("#qz-main");if(!m)return;if(!KQ.qs){m.innerHTML='<div class="qz-card clq"><p class="qz-kind">Class quiz</p>'+kqPick()+'</div>';return}
+ const dots='<div class="score" role="img" aria-label="'+KQ.res.filter(Boolean).length+' right so far">'+Array.from({length:10},(_,k)=>'<i class="'+(KQ.res[k]===true?"ok":KQ.res[k]===false?"no":"")+(k===KQ.k?" cur":"")+'"></i>').join("")+'</div>',name=KQ.w.map(i=>KQW[i][0]).join(", ");
+ if(KQ.k>9){const n=KQ.res.filter(Boolean).length,bad=KQ.qs.map((q,i)=>[q,i]).filter(x=>!KQ.res[x[1]]);
+  m.innerHTML='<div class="qz-card clq qz-end">'+dots+'<p class="qz-kind">'+esc(name)+'</p><p class="qz-big" tabindex="-1" id="clq-end">'+n+'<small>/10</small></p>'+(bad.length?'<p class="qz-ask">Look at '+(bad.length===1?"this one":"these")+' again.</p><ol class="clq-bad">'+bad.map(([q,i])=>'<li value="'+(i+1)+'"><b>'+esc(q.ans)+'</b> <span>'+esc(q.fb)+'</span> <button type="button" class="small-btn" data-openev="'+q.ev+'">Open the moment</button></li>').join("")+'</ol>':'<p class="qz-ask">All ten. Now make up an eleventh for the class.</p>')+
+   '<div class="q-actions"><button type="button" class="btn" data-kq="again">The same ten again</button><button type="button" class="btn" data-kq="new">Different pictures</button></div></div>';return}
+ const q=KQ.qs[KQ.k],p=KQ.p;m.innerHTML='<div class="qz-card clq">'+dots+'<p class="qz-kind">'+esc(name)+' · '+(KQ.k+1)+' of 10</p>'+(q.quote?'<blockquote class="qz-quote">'+q.quote+'</blockquote>':"")+'<p class="qz-ask" id="clq-ask" tabindex="-1">'+esc(q.ask)+'</p>'+optsHTML(q,p,"kqo")+
+  (p!=null?'<div class="qz-fb '+(q.opts[p]===q.ans?"good":"bad")+'"><p class="mono">'+(q.opts[p]===q.ans?"Correct":"Not quite. The answer is "+esc(q.ans))+'</p><p>'+esc(q.fb)+'</p><div class="q-actions"><button type="button" class="btn red" data-kq="next">'+(KQ.k===9?"See your score":"Next question")+' →</button></div></div>':"")+'</div>'}
+{const _rq=renderQZ;renderQZ=function(){return QZ.mode==="class"?renderKQ():_rq.apply(this,arguments)}}
+GAME_MODES.push(["class","Class quiz"]);GBLURB.class="Three pictures give everybody the same ten questions";GGLYPH.class="fourgrid";GGROUPS.find(g=>g[0]==="Recall")[2].push("class");
+/* the class may be further on than a first reader's own place, but the teacher chose the limit, so the quiz is not covered */
+function kqOpen(w){KQ.w=w||[];KQ.qs=null;KQ.msg="";if(w&&w.length===3)kqStart();ggPicked=true;QZ.mode="class";setView("quiz");const n=$("#qz-main");if(n)window.scrollTo({top:Math.max(0,n.getBoundingClientRect().top+scrollY-110)})}
+function kqHash(h){const m=/^class(?:-([a-z]+)-([a-z]+)-([a-z]+))?$/.exec(h);if(!m)return false;const w=m[1]?m.slice(1).map(x=>KQW.findIndex(y=>y[0]===x)):[];kqOpen(w.some(i=>i<0)?[]:w);return true}
+/* ---- the board ---- */
+CL_MODES.splice(1,0,["class","Class quiz"]);
+function kqNew(){KQ.bl=Math.max(3,CL.limit);KQ.bw=kqWords(KQ.bl,Math.floor(Math.random()*1365));const r=kqRead(KQ.bw);KQ.bq=kqMake(r.lim,r.set);KQ.show=false}
+function kqBoard(){if(!KQ.bw||KQ.bl!==Math.max(3,CL.limit))kqNew();const e=EV[KQ.bl-1];
+ return '<div class="qz-card board clq"><div class="dn-head"><div><p class="qz-kind">Class quiz · up to '+e.sc+'</p><p class="dn-sub">Everyone opens Games, then Class quiz, and chooses these three in order. The ten questions will be the same on every screen.</p></div><div class="q-actions"><button type="button" class="btn" data-kq="bnew">Another quiz</button><button type="button" class="btn red" data-kq="bshow" aria-expanded="'+KQ.show+'">'+(KQ.show?"Hide the answers":"Go through the answers")+'</button></div></div>'+
+ '<div class="clq-big">'+KQ.bw.map(i=>kqCard(i,1)).join("")+'</div>'+(KQ.show?'<ol class="clq-key">'+KQ.bq.map(q=>'<li>'+(q.quote&&!/<ul/.test(q.quote)?'<span class="clq-q">'+q.quote+'</span> ':"")+'<span>'+esc(q.ask)+'</span> <b>'+esc(q.ans)+'</b></li>').join("")+'</ol><p class="dn-sub">Hands up for each question missed. The one with most hands is the one to teach again.</p>':"")+'</div>'}
+{const _rc=renderCL;renderCL=function(){if(CL.mode==="class"){const m=$("#cl-main");if(m){m.innerHTML=kqBoard();return}}return _rc.apply(this,arguments)}}
+document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-kq],[data-kqo]");if(!t)return;ev.stopImmediatePropagation();
+ if(t.dataset.kqo!=null){KQ.p=+t.dataset.kqo;const q=KQ.qs[KQ.k];KQ.res[KQ.k]=q.opts[KQ.p]===q.ans;g3Re();announce(KQ.res[KQ.k]?"Correct":"Not quite. The answer is "+q.ans);const b=document.querySelector('[data-kq="next"]');if(b)b.focus({preventScroll:true});return}
+ const [a,v]=t.dataset.kq.split(":");if(a==="bnew"||a==="bshow"){if(a==="bnew")kqNew();else KQ.show=!KQ.show;const y=scrollY;renderCL();window.scrollTo({top:y});const b=document.querySelector('[data-kq="'+a+'"]');if(b)b.focus({preventScroll:true});return}
+ let f=null;
+ if(a==="w"){if(KQ.w.length<3)KQ.w.push(+v);KQ.msg=KQ.w.length===3?"Ready.":"";f=KQ.w.length===3?'[data-kq="start"]':'[data-kq="w:'+v+'"]'}
+ else if(a==="back"){KQ.w.pop();KQ.msg="";f='[data-kq="back"]:not([disabled]),[data-kq="w:0"]'}
+ else if(a==="start"){kqStart();f=KQ.qs?"#clq-ask":"#clq-msg"}
+ else if(a==="own"){KQ.w=kqWords(frOn()?Math.max(3,LIM()):24,Math.floor(Math.random()*1365));KQ.msg="Here are three. Give them to a friend and you will both get the same ten questions.";f="#clq-msg"}
+ else if(a==="next"){KQ.k++;KQ.p=null;f=KQ.k>9?"#clq-end":"#clq-ask"}
+ else if(a==="again"){kqStart();f="#clq-ask"}
+ else if(a==="new"){KQ.w=[];KQ.qs=null;f='[data-kq="w:0"]'}
+ g3Re();const el=f&&document.querySelector(f);if(el){el.focus({preventScroll:true});const r=$("#qz-main").getBoundingClientRect();if(a!=="w"&&(r.top<0||r.top>innerHeight*.5))window.scrollTo({top:Math.max(0,r.top+scrollY-110)})}},true);
+/* ================= TEACH A SCENE, AND SHEETS TO PRINT (25 Dec 2026) =================
+   Classroom, Teach a scene: one page of advice for each of sixteen scenes (TEACH), with three sheets made from what the guide already holds:
+   the page itself, a scene at a glance for pupils (BEATS and the two lines), and a rehearsal script (PLAY, a beat at a time or whole). Nothing is saved. */
+CL_MODES.unshift(["teach","Teach a scene"]);
+const TS={sc:null,bt:"all"};
+const tsIds=()=>Object.keys(TEACH).filter(scIn);
+function teachHTML(){const ids=tsIds();if(!ids.length)return '<div class="qz-card board"><p class="disc-q">Nothing yet. Read a little further first.</p></div>';
+ if(!ids.includes(TS.sc))TS.sc=ids.includes(CL.f.sc)?CL.f.sc:ids[ids.length-1];const id=TS.sc,T=TEACH[id],s=PLAY[SCI[id]],B=BEATS[id]||[],i=ids.indexOf(id);
+ const go=(a,t)=>'<button type="button" class="btn" data-ts="'+a+'">'+t+'</button>',L=[];
+ L.push('<button type="button" class="btn red" data-g3read="'+id+'|">Open '+id+' in the Play tab</button>');if(KN12[id])L.push(go("kn","Who knows what?"));if(SG12.some(x=>x.sc===id))L.push(go("stage","Stage it"));L.push('<button type="button" class="btn" data-ts="lesson">Run it as a lesson</button>');
+ return '<div class="qz-card board ts"><div class="dn-head"><div><p class="qz-kind">Teach a scene · for you, not for the board</p><h3 class="cl-title">'+id+'. '+esc(s.t)+'</h3></div><div class="q-actions"><label class="sr-only" for="ts-sc">Scene</label><select id="ts-sc">'+ids.map(k=>'<option value="'+k+'"'+(k===id?" selected":"")+'>'+k+' · '+esc(PLAY[SCI[k]].t)+'</option>').join("")+'</select></div></div>'+
+ '<p class="ts-aim">'+esc(T.aim)+'</p><div class="ts-two"><div>'+
+ '<h4>Lines to dwell on</h4><ul class="ts-d">'+T.d.map(d=>'<li><q>'+verse(d[0])+'</q><span>'+esc(d[1])+'</span></li>').join("")+'</ul>'+
+ '<h4>What often goes wrong</h4><p class="ts-trip"><s>'+esc(T.trip[0])+'</s> '+esc(T.trip[1])+'</p><h4>Ten minutes on their feet, or in pairs</h4><p>'+esc(T.act)+'</p></div><div>'+
+ '<h4>Worth disagreeing about</h4><p class="ts-talk">'+esc(T.talk)+'</p><h4>To make it easier to reach</h4><p>'+esc(T.help)+'</p><h4>To take it further</h4><p>'+esc(T.more)+'</p><h4>Then write</h4><p>'+esc(T.write)+'</p></div></div>'+
+ '<div class="ts-go"><div class="q-actions">'+L.join("")+'</div></div>'+
+ '<div class="ts-pr"><h4>Sheets to print</h4><div class="q-actions">'+go("page","This page")+go("glance","Scene at a glance, for pupils")+go("script","Rehearsal script")+'<label class="sr-only" for="ts-bt">How much of the scene</label><select id="ts-bt"><option value="all">The whole scene</option>'+B.map((b,k)=>'<option value="'+k+'"'+(TS.bt===String(k)?" selected":"")+'>Beat '+(k+1)+': '+esc(b[1])+'</option>').join("")+'</select></div></div></div>'}
+{const _rc=renderCL;renderCL=function(){if(CL.mode==="teach"){const m=$("#cl-main");if(m){m.innerHTML=teachHTML();return}}return _rc.apply(this,arguments)}}
+/* ---- sheets: one block at the end of the page, seen only by the printer ---- */
+function shPrint(html){const old=document.querySelector(".sheet");if(old)old.remove();const d=document.createElement("div"),r=document.documentElement;d.className="sheet";d.innerHTML=html;document.body.append(d);r.classList.add("print-sh");
+ const done=()=>{r.classList.remove("print-sh");d.remove();window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);setTimeout(()=>window.print(),80)}
+const shHead=(id,k)=>'<header><p>The Tragedie of Macbeth</p><h1>'+id+'. '+esc(PLAY[SCI[id]].t)+'</h1><p>'+k+'</p></header>';
+const shRule=n=>'<span class="sh-ln"></span>'.repeat(n);
+function shPage(id){const T=TEACH[id];return shHead(id,"Teacher’s page")+'<p class="sh-aim">'+esc(T.aim)+'</p><h2>Lines to dwell on</h2>'+T.d.map(d=>'<p><q>'+verse(d[0])+'</q><br>'+esc(d[1])+'</p>').join("")+
+ [["What often goes wrong","‘"+T.trip[0].replace(/\.$/,"")+".’ "+T.trip[1]],["Ten minutes on their feet, or in pairs",T.act],["Worth disagreeing about",T.talk],["To make it easier to reach",T.help],["To take it further",T.more],["Then write",T.write]].map(([h,t])=>'<h2>'+h+'</h2><p>'+esc(t)+'</p>').join("")}
+function shGlance(id){const T=TEACH[id],B=BEATS[id]||[];return shHead(id,"Scene at a glance. Name: ______________________")+'<div class="sh-pic">'+vigSVG(id)+'</div><p class="sh-aim">'+esc(PLAY[SCI[id]].sum)+'</p>'+
+ (B.length?'<h2>What happens</h2><p>Add what somebody <i>feels</i> at each step, and the word that tells you.</p><ol class="sh-b">'+B.map(b=>'<li><b>'+esc(b[1])+'.</b> '+esc(b[2])+shRule(1)+'</li>').join("")+'</ol>':"")+
+ '<h2>Two lines to know</h2><div class="sh-two">'+T.d.map(d=>'<div><q>'+verse(d[0])+'</q><p>'+esc(d[1])+'</p>'+shRule(3)+'</div>').join("")+'</div><h2>Talk, then write</h2><p>'+esc(T.talk)+' I think … because …</p>'+shRule(2)+'<p>'+esc(T.write)+'</p>'+shRule(6)}
+function shScript(id,k){const s=PLAY[SCI[id]],B=BEATS[id]||[],i=k==="all"?-1:+k,from=i<0?0:B[i][0],to=i<0||!B[i+1]?s.r.length:B[i+1][0];let h="",last="";
+ if(i>0&&s.r[from][0]!=="s")for(let j=from;j>=0;j--)if(s.r[j][0]==="s"){h='<p class="s">'+esc(s.r[j][1])+'</p>';break}
+ s.r.slice(from,to).forEach(r=>{h+=r[0]==="s"?'<p class="s">'+esc(r[1])+'</p>':r[0]==="d"?'<p class="d">['+esc(r[1])+']</p>':'<p class="'+r[0]+'">'+esc(r[1])+'</p>'});
+ return shHead(id,"Rehearsal script"+(i<0?"":". Beat "+(i+1)+": "+esc(B[i][1])))+'<div class="sh-sc"><div class="sh-tx">'+h+'</div><div class="sh-mg"><p>Moves, pauses, looks: what the words ask for</p></div></div>'}
+document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-ts]");if(!t)return;ev.stopImmediatePropagation();const a=t.dataset.ts,id=TS.sc;
+ if(a==="page")shPrint(shPage(id));else if(a==="glance")shPrint(shGlance(id));else if(a==="script")shPrint(shScript(id,TS.bt));
+ else if(a==="lesson"){CL.ls={sc:null,k:0};lessonBuild(id);CL.mode="lesson";renderClassroom()}
+ else if(a==="stage"){SG12S.k=SG12.findIndex(x=>x.sc===id);SG12S.pick=null;ggPicked=true;QZ.mode="stage";setView("quiz")}
+ else if(a==="kn"){readTo(id,0,null);setTimeout(()=>{const d=document.querySelector('details[data-tk12="kn-'+id+'"]');if(d){d.open=true;d.scrollIntoView({block:"start"})}},400)}},true);
+document.addEventListener("change",ev=>{const t=ev.target;if(t.id==="ts-sc"){TS.sc=t.value;TS.bt="all";renderCL();const s=$("#ts-sc");if(s)s.focus({preventScroll:true})}else if(t.id==="ts-bt")TS.bt=t.value});
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
@@ -15592,6 +15810,7 @@ applyYear(YR.get(),false);
 applyRuler(lsGet("lf-ruler")==="1");
 function routeHash(){
  let h=(location.hash||"").slice(1);let m;
+ if(kqHash(h))return;
  if((m=h.match(/^workshop(?:-(build|models|fix|words|poster))?$/))){if(m[1]){W8.tool=(w8y9()&&W8Y9.includes(m[1]))?"fix":m[1];lsSet("lf8-tool",W8.tool)}setView("workshop",true);return}
  if((m=h.match(/^steps(?:-(story|quotes|extract|write|exam|teachers))?(?:-([a-z]+))?$/))){S7.page=m[1]||"start";S7.sub=m[2]||null;if(S7.page==="quotes"&&S7.sub&&!s7qById(S7.sub))S7.sub=null;if(S7.page==="extract"&&S7.sub){if(S7X.some(x=>x.id===S7.sub)){S7.x=S7.sub;S7.pass=1;S7.xp={picked:[],checked:false}}else S7.sub=null}if(S7.page!=="quotes"&&S7.page!=="extract")S7.sub=null;
   lsSet("lf7-on","1");lsSet("lf7-last",S7.page+(S7.sub?"-"+S7.sub:""));setView("steps",true);setHash(false);window.scrollTo({top:0});return}

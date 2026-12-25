@@ -20,6 +20,7 @@ applyYear(YR.get(),false);
 applyRuler(lsGet("lf-ruler")==="1");
 function routeHash(){
  let h=(location.hash||"").slice(1);let m;
+ if(kqHash(h))return;
  if((m=h.match(/^workshop(?:-(build|models|fix|words|poster))?$/))){if(m[1]){W8.tool=(w8y9()&&W8Y9.includes(m[1]))?"fix":m[1];lsSet("lf8-tool",W8.tool)}setView("workshop",true);return}
  if((m=h.match(/^steps(?:-(story|quotes|extract|write|exam|teachers))?(?:-([a-z]+))?$/))){S7.page=m[1]||"start";S7.sub=m[2]||null;if(S7.page==="quotes"&&S7.sub&&!s7qById(S7.sub))S7.sub=null;if(S7.page==="extract"&&S7.sub){if(S7X.some(x=>x.id===S7.sub)){S7.x=S7.sub;S7.pass=1;S7.xp={picked:[],checked:false}}else S7.sub=null}if(S7.page!=="quotes"&&S7.page!=="extract")S7.sub=null;
   lsSet("lf7-on","1");lsSet("lf7-last",S7.page+(S7.sub?"-"+S7.sub:""));setView("steps",true);setHash(false);window.scrollTo({top:0});return}
