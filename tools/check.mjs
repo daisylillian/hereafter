@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,SG12:SG12.map(m=>({sc:m.sc,t:m.t,o:m.o})),PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,BEATS,CANDLES,KN12,BEASTS,TEACH,INSW,ESSAY,MARKME,STARTERS,NIGHT,DEATHS,SAIDAGAIN,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,SG12:SG12.map(m=>({sc:m.sc,t:m.t,o:m.o})),PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,BEATS,CANDLES,KN12,BEASTS,TEACH,INSW,ESSAY,MARKME,STARTERS,NIGHT,DEATHS,SAIDAGAIN,CLAIMS,GATE,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -118,6 +118,8 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   // The whole essay and the answers to mark (src/content/17-essay.js): every quotation inside them, wherever it comes in the play
   const inQ = (nm, t) => { for (const m of String(t).replace(/\[\[(.+?)\|\d\|.+?\]\]/g, "$1").matchAll(/‘((?:[^‘’]|’(?=\p{L}))+)’/gu)) items.push([nm, m[1].replace(/ \/ /g, " … "), null]); };
   if (T.ESSAY) { T.ESSAY.p.forEach((p, i) => inQ("Essay paragraph " + (i + 1), p.t)); T.ESSAY.plan.forEach(x => inQ("Essay plan", x)); T.ESSAY.sw.forEach(s => s[1].forEach(r => inQ("Essay, " + s[0], r[2]))); }
+  (T.GATE || []).forEach(c => [["line", c.q], ["let in", c.in], ["sent away", c.out]].forEach(([k, q]) => { items.push(["At Hell Gate, " + c.n + ", " + k, q[1], q[0]]); inQ("At Hell Gate, " + c.n, q[2]); }));
+  (T.CLAIMS || []).forEach(c => { c.d.forEach((d, i) => { items.push(["Make a claim, " + c.n + " " + (i + 1), d[2][1], d[2][0]]); inQ("Make a claim, " + c.n, d[3]); }); if (c.d.length !== 4 || c.ask.length !== 3 || !(c.b >= 0 && c.b < 3)) fail("Make a claim, " + c.n + ": a part is missing"); });
   (T.MARKME || []).forEach((q, i) => q.a.forEach((a, k) => { inQ("Answer to mark " + (i + 1) + "ABC"[k], a.t); if (a.b >= a.nx.length || a.d.length !== 5) fail("Answer to mark " + (i + 1) + "ABC"[k] + ": its marking is incomplete"); }));
   // The starters and the night (src/content/18-starters.js)
   Object.entries(T.STARTERS || {}).forEach(([sc, s]) => [s.d, s.a, s.n, ...(s.L || [])].forEach(x => inQ("Starter " + sc, x)));

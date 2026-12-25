@@ -29,7 +29,6 @@ function mkInner(){const Q=MARKME[MK.q],A=Q.a[MK.a],B=MARKLV.find(l=>+l[0]===A.l
 W8TOOLS.splice(2,0,["mark","Mark an answer","Be the examiner: what does it manage, which level, and what next?","tally"],["essay","A whole essay","One full answer, opened a paragraph at a time, with every move explained","quill"]);
 W8Y9.push("mark","essay");W8R.w8mk=mkInner;W8R.w8es=esInner;W8BOX.mark="w8mk";W8BOX.essay="w8es";
 {const t=lsGet("lf8-tool");if((t==="mark"||t==="essay")&&!w8y9())W8.tool=t}
-{const _r=renderW8;renderW8=function(){const v=_r.apply(this,arguments),p=document.querySelector("#w8-body .arc-top p");if(p&&!w8y9())p.textContent="Seven tools for the step from knowing the play to writing about it.";return v}}
 function w8Re(sel){const y=scrollY;renderW8();scrollTo(0,y);const f=sel&&document.querySelector(sel);if(f)f.focus({preventScroll:true});return f}
 document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-es],[data-mk]");if(!t)return;ev.stopImmediatePropagation();
  if(t.dataset.es){const [a,v]=t.dataset.es.split(":");if(a==="open"){const i=ES.open++;const f=w8Re("#es-"+i+" h4");if(f){const r=f.getBoundingClientRect();if(r.top>innerHeight*.5)window.scrollTo({top:scrollY+r.top-140,behavior:calm()?"auto":"smooth"})}}else if(a==="all"){ES.all=true;w8Re("#es-"+ES.open+" h4")}else{ES.sw=+v;w8Re('[data-es="sw:'+v+'"]')}return}

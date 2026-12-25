@@ -25,28 +25,28 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☑ By heart: Memorise, on the Organiser, already takes a word away at a time
 - ☑ Mark an answer: three short answers to each of two questions, checked, matched to AQA's level words, and given a next step
 - ☑ A whole essay, planned and annotated, that opens a paragraph at a time
-- ☐ Same words, different mouth: echoes between characters (‘fair is foul’ and ‘so foul and fair’)
-- ☐ Shown, heard or reported: which violence we see, and why the rest is told
+- ☑ Same words, different mouth: echoes between characters (‘fair is foul’ and ‘so foul and fair’)
+- ☑ Shown, heard or reported: which violence we see, and why the rest is told
 - ☐ Methods by scene: what Shakespeare is doing here, and three to name with confidence
-- ☐ Interpretation dial: soften or strengthen a claim (might, suggests, insists) and see what it now has to prove
-- ☐ The question under the question: turn any exam wording into a claim you can argue
+- ☑ Interpretation dial: soften or strengthen a claim (might, suggests, insists) and see what it now has to prove
+- ☑ The question under the question: turn any exam wording into a claim you can argue
 
 **Games**
 - ☑ Improve the games already there (Daisy, 25 Dec): feedback that teaches, woodcuts, clearer starts and ends
-- ☐ A two-team game for the board
-- ☐ Order the night: put 2.1 to 2.3 back in order, with the bell, the knocking and the owl
+- ☑ A two-team game for the board
+- ☑ Order the night: put 2.1 to 2.3 back in order, with the bell, the knocking and the owl
 - ☐ Finish the line, spoken: say it, then see it
 - ☑ Read the picture: a woodcut, and which line or moment it shows
 
 **Teachers**
-- ☐ Five-minute starters, one for each scene
+- ☑ Five-minute starters, one for each scene
 - ☐ Lesson links: a scene, a board and a task in one address
 - ☐ Cover lesson: a self-running 50 minutes on one scene
 - ☐ Questions that go up in difficulty for each major scene
 
 **Fun, seasons, repeat visits**
-- ☐ Twelfth Night, Candlemas, Beltane, St Bartholomew's Fair and All Hallows on the title page, in the same small way as Advent
-- ☐ The Porter opens more doors: who else would he let in, and why
+- ☑ Twelfth Night, Candlemas, Beltane, St Bartholomew's Fair and All Hallows on the title page, in the same small way as Advent
+- ☑ The Porter opens more doors: who else would he let in, and why
 - ☐ A candle that burns down beside a timed answer
 - ☐ Weather that follows the play: the page's edge darkens a little at night scenes
 - ☐ More secrets, each with a line to learn inside it
@@ -93,4 +93,10 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 | Three for today (test link) | `src/features/three.js`, `src/styles/50-three.css`, rules in `src/features/savedwork.js` |
 | Woodcuts for motifs and quotations, Read the picture, the crown on the Organiser | `src/content/15-plates.js`, `src/content/16-plates-quotes.js`, `src/features/plates.js`, `src/styles/52-plates.css` |
 | Mark an answer, A whole essay | `src/content/17-essay.js`, `src/features/essay.js`, `src/styles/53-essay.css` |
+| Classroom groups, starters, two teams | `src/content/18-starters.js`, `src/features/board.js`, `src/styles/54-board.css` |
+| Order the night; better wrong answers (`GAPALT`) | `src/content/18-starters.js`, `src/features/night.js`, `src/styles/54-board.css` |
+| Deaths seen, heard or told; Said again | `src/content/19-echo.js`, `src/features/arcsmore.js`, `src/styles/55-arcsmore.css` |
+| Make a claim | `src/content/20-claims.js`, `src/features/claims.js`, `src/styles/56-claims.css` |
+| At Hell Gate | `src/content/21-gate.js`, `src/features/gate.js`, `src/styles/57-gate.css` |
+| Days on the title page | `src/features/year.js` (`YR12`, `YR_ORDER`, `YR_WIN`, `YR_SOLO`), `src/styles/34-year.css` |
 | Pictures, movement and reviews in the games | `src/features/gamestage.js`, `src/styles/51-gamestage.css` |

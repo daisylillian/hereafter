@@ -2164,6 +2164,36 @@ async function j34(page) {
 await run("J34 Deaths and words said again (1520px)", { hash: "#arcs", viewport: { width: 1520, height: 700 } }, j34);
 await run("J34 Deaths and words said again (390px)", { hash: "#arcs", viewport: { width: 390, height: 844 } }, j34);
 
+// ---------- J35: Workshop: from an exam question to a claim ----------
+async function j35(page) {
+  ok(await page.locator('.w8tool[aria-selected="true"]').getAttribute("data-w8tool") === "claim" && await page.locator(".w8tool").count() === 8 && !await page.locator(".cm-dial").count(), "the address opens the tool, and the dial waits for the question");
+  await page.click('[data-cm="a:1"]'); ok(/^Not this one/.test(await text(page, ".cm .qz-fb")) && !await page.locator(".cm-dial").count(), "a question of fact is explained, and the pupil can choose again");
+  await page.click('[data-cm="a:0"]'); ok(await page.evaluate(() => document.activeElement.id) === "cm-h" && /might/.test(await text(page, ".cm-claim em")), "the question to argue opens the dial at might");
+  await page.click('.cm-stops [data-cm="d:1"]'); await page.click('.cm-stops [data-cm="d:2"]'); ok(/shows/.test(await text(page, ".cm-claim em")) && /One more to try/.test(await text(page, ".cm-left")) && !await page.locator(".cm-3").count(), "each stop changes the claim, and the page counts what is left");
+  await page.locator(".cm-seg.s3 path").first().click(); ok(await page.locator(".cm-claim.far").count() === 1 && /breaks it/.test(await text(page, ".cm-r")) && /We would go for ‘shows’/.test(await text(page, ".cm-best")), "the dial itself turns: proves goes too far, and the best stop is named");
+  ok(await page.locator(".cm-frame").count() === 1, "then the pupil writes their own");
+  await page.click('[data-cm="next"]'); ok(/Lady Macbeth/.test(await text(page, "#cm-q")) && !await page.locator(".cm-dial").count(), "the next question starts clean");
+}
+await run("J35 Make a claim (1520px)", { hash: "#workshop-claim", viewport: { width: 1520, height: 700 } }, j35);
+await run("J35 Make a claim (390px)", { hash: "#workshop-claim", viewport: { width: 390, height: 844 } }, j35);
+
+// ---------- J36: At Hell Gate ----------
+async function j36(page) {
+  await page.locator("button", { hasText: "At Hell Gate" }).first().click(); await page.waitForSelector(".gt");
+  ok(await page.locator(".gt-names button").count() === 10 && await page.locator(".gt-cl li").count() === 1, "one riddle, ten names");
+  await page.click('[data-gt="k"]'); await page.click('[data-gt="k"]'); ok(await page.locator(".gt-cl li").count() === 3 && !await page.locator('[data-gt="k"]').count(), "each knock brings another clue, three at most");
+  let open = 0, evid = 0;
+  for (let i = 0; i < 5; i++) {
+    for (let n = 0; n < 10 && await page.locator(".gt-names").count(); n++) await page.locator(".gt-names button:not([disabled])").first().click();
+    open += await page.locator(".gt-art.open").count(); await page.click(`[data-gt="v:${i % 2 ? "out" : "in"}"]`); evid += await page.locator(".gt-ev section").count();
+    await page.click('[data-gt="next"]');
+  }
+  ok(open === 5 && evid === 10, "naming the caller opens the gate, and either choice shows a line on both sides");
+  ok(await page.locator(".gt-list section:first-child li").count() === 3 && await page.locator(".gt-list section:last-child li").count() === 2, "the list at the end keeps who was let in and who was sent away");
+}
+await run("J36 At Hell Gate (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j36);
+await run("J36 At Hell Gate (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j36);
+
 // ---------- J29: Three for today ----------
 async function j29(page) {
   await page.waitForSelector("#hs-three"); await page.click('[data-th="open"]'); await page.waitForSelector(".th [data-tho]");

@@ -1,0 +1,40 @@
+/* ================= AT HELL GATE (25 Dec 2026) =================
+   A game: five callers knock at the Porter's gate (GATE, src/content/21-gate.js). Three clues for each, then a judgement with a line on either side.
+   There is no right answer to the judgement, only a line to answer. Nothing is saved. */
+const GT={i:0,k:1,no:[],named:false,v:"",log:[],set:[]};
+const gtNext=()=>{GT.k=1;GT.no=[];GT.named=false;GT.v=""};
+const gtNew=()=>{GT.set=sample(GATE.map((_,i)=>i),5);GT.i=0;GT.log=[];gtNext()};
+/* the gate: a stone arch, fire and the caller behind it, and a studded door that swings back on its hinge */
+function gtDoor(g,open){let st="",pl="";for(let k=0;k<7;k++){const a=(200+k*23.3)*Math.PI/180;st+='<path class="p" d="M'+(120+104*Math.cos(a)).toFixed(1)+' '+(112+104*Math.sin(a)).toFixed(1)+'L'+(120+80*Math.cos(a)).toFixed(1)+' '+(112+80*Math.sin(a)).toFixed(1)+'" stroke-width="3"/>'}
+ for(const y of [130,166,202])st+='<path class="p" stroke-width="3" d="M16 '+y+'H40M200 '+(y+12)+'H224"/>';
+ for(const x of [66,93,120,147,174])pl+='<path class="ln" d="M'+x+' 36V240"/>';let nl="";for(const y of [84,206])for(let x=52;x<=188;x+=17)nl+='<circle class="st" cx="'+x+'" cy="'+y+'" r="2.600"/>';
+ return '<svg class="gt-art'+(open?" open":"")+'" viewBox="0 0 240 252" '+(open?'role="img" aria-label="The gate stands open, with firelight behind"':'role="img" aria-label="A heavy castle door, shut"')+' focusable="false"><defs><clipPath id="gt-arch"><path d="M42 244V112A78 78 0 0 1 198 112V244Z"/></clipPath></defs><g filter="url(#rough)"><path class="wall" d="M14 244V112A106 106 0 0 1 226 112V244Z"/>'+st+
+  '<g clip-path="url(#gt-arch)"><rect class="in" x="40" y="30" width="160" height="216"/><g class="who">'+(open?mpP(g,120,138,1.12):"")+'</g><g class="fire"><path d="M40 246V214Q48 220 52 200Q62 214 64 226Q72 210 70 192Q86 208 86 228Q96 218 98 204Q110 214 108 230Q120 216 118 196Q134 210 132 230Q142 220 146 202Q156 214 154 228Q168 214 168 194Q180 208 180 226Q190 216 200 204V246Z"/></g>'+
+  '<g class="leaf"><path class="wd" d="M42 244V112A78 78 0 0 1 198 112V244Z"/>'+pl+'<path class="bd" d="M42 78H198V90H42ZM42 200H198V212H42Z"/>'+nl+'<g class="kn"><path class="ring" d="M120 128a17 17 0 1 0 .1 0M120 135a10 10 0 1 1-.1 0"/><circle class="hd" cx="120" cy="126" r="8"/><circle class="ey" cx="117" cy="125" r="1.500"/><circle class="ey" cx="123" cy="125" r="1.500"/></g></g></g><path class="wall" d="M4 243H236V250H4Z"/></g></svg>'}
+function gtEnd(){const L=GT.log,one=L.filter(x=>x.k===1&&!x.no).length,row=v=>L.filter(x=>x.v===v).map(x=>{const C=GATE[x.c];return '<li>'+G(C.g)+'<div><b>'+esc(C.n)+'</b><span>‘'+verse(C[v][1])+'’ <i>'+C[v][0]+'</i></span></div></li>'}).join("")||'<li class="none">Nobody tonight.</li>';
+ return '<h3 id="gt-h" tabindex="-1">The gate is shut for the night</h3><blockquote class="gt-say">‘But this place is too cold for hell. I’ll devil-porter it no further.’ <span>2.3</span></blockquote><p>'+(one?"You knew "+(one===5?"all five":numWord(one)+" of the five")+" from the riddle alone.":"Every caller needed a second knock. The riddles get easier once you have met the people behind them.")+'</p><div class="gt-list"><section><h4>Let in</h4><ul>'+row("in")+'</ul></section><section><h4>Sent away</h4><ul>'+row("out")+'</ul></section></div>'+
+  '<p class="gt-ask"><b>Pick the one you found hardest.</b> Say it aloud in one sentence: ‘Although … , … , because …’</p><p data-d="3">The Porter’s real callers are a farmer, an equivocator and a tailor. What might Shakespeare want us to notice by letting in small sinners while a murderer is upstairs washing his hands?</p><div class="q-actions"><button type="button" class="btn red" data-gt="new">Open the gate again</button></div>'}
+function renderGate(){const m=$("#qz-main");if(!m)return;if(!GT.set.length)gtNew();
+ let h='<div class="qz-card gt"><p class="qz-kind">At Hell Gate'+(GT.i<5?" · caller "+(GT.i+1)+" of 5":"")+'</p>';
+ if(GT.i>=5){m.innerHTML=h+gtEnd()+'</div>';return}
+ const C=GATE[GT.set[GT.i]],done=GT.log.map(x=>x.c),nm=GT.named;
+ h+='<div class="gt-two"><div class="gt-pic">'+gtDoor(C.g,nm)+'<p class="gt-kn" aria-hidden="true">'+(nm?"":["Knock.","Knock, knock.","Knock, knock, knock."][GT.k-1])+'</p></div><div>';
+ if(!nm){h+=(GT.i||GT.k>1||GT.no.length?"":'<p class="gt-in">In 2.3 the Porter pretends to be the doorman of hell and jokes about who is knocking. Here are five callers he didn’t get to. The riddles are ours, in his manner.</p>')+
+   '<h3 id="gt-h" tabindex="-1">Who’s there?</h3><ol class="gt-cl"><li><q>'+esc(C.r)+'</q></li>'+(GT.k>1?'<li>'+esc(C.c)+'</li>':"")+(GT.k>2?'<li><q class="cm-line">‘'+verse(C.q[1])+'’</q> <span>'+esc(C.q[2])+' in '+C.q[0]+'.</span></li>':"")+'</ol>'+
+   '<div class="gt-names" role="group" aria-label="Who is knocking?">'+GATE.map((x,i)=>done.includes(i)?"":'<button type="button" data-gt="n:'+i+'"'+(GT.no.includes(i)?' disabled':"")+'>'+G(x.g)+'<span>'+esc(x.n)+'</span></button>').join("")+'</div><p class="sr-only" role="status">'+(GT.no.length?"Not "+esc(GATE[GT.no[GT.no.length-1]].n)+".":"")+'</p>'+(GT.k<3?'<div class="q-actions"><button type="button" class="btn" data-gt="k">Let them knock again</button></div>':"")}
+ else{h+='<h3 id="gt-h" tabindex="-1">'+esc(C.n)+'</h3><p class="gt-got">'+(GT.k===1&&!GT.no.length?"From the riddle alone.":"")+' <q>'+esc(C.r)+'</q></p>'+
+   (!GT.v?'<p class="gt-do"><b>Should the Porter let them in?</b> You decide, and there is a line for either answer.</p><div class="gt-ch"><button type="button" class="btn red" data-gt="v:in">Let them in</button><button type="button" class="btn" data-gt="v:out">Send them away</button></div>':
+    '<div class="gt-ev">'+[[GT.v,"A line on your side"],[GT.v==="in"?"out":"in","A line you would have to answer"]].map(([v,t])=>'<section><h4>'+t+'</h4><p><q class="cm-line">‘'+verse(C[v][1])+'’</q> <button type="button" class="linkish" data-g3read="'+esc(C[v][0]+"|"+C[v][1].split(" / ")[0])+'" title="Read it in the play">'+C[v][0]+'</button></p><p>'+esc(C[v][2])+'</p></section>').join("")+'</div><p class="gt-do" data-d="2">Has the second line changed your mind?</p><div class="q-actions"><button type="button" class="btn red" data-gt="next">'+(GT.i<4?"Next caller →":"Shut the gate →")+'</button><button type="button" class="btn" data-gt="v:'+(GT.v==="in"?"out":"in")+'">Change my mind</button></div>')}
+ m.innerHTML=h+'</div></div></div>'}
+{const _q=renderQZ;renderQZ=function(){return QZ.mode==="gate"?renderGate():_q.apply(this,arguments)}}
+GAME_MODES.push(["gate","At Hell Gate"]);GBLURB.gate="Name the Porter’s callers, then decide who gets in";GGLYPH.gate="door";
+GGROUPS.find(g=>g[0]==="Big picture")[2].unshift("gate");
+function gtMove(sel,kf,o){const n=document.querySelector(sel);if(n&&n.animate&&!calm())n.animate(kf,o)}
+document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-gt]");if(!t)return;ev.stopImmediatePropagation();const [a,v]=t.dataset.gt.split(":");let knock=false,sel="#gt-h";
+ if(a==="new")gtNew();else if(a==="k"){GT.k++;knock=true;sel=GT.k<3?'[data-gt="k"]':".gt-names button:not([disabled])"}
+ else if(a==="n"){if(+v===GT.set[GT.i])GT.named=true;else{GT.no.push(+v);if(GT.k<3)GT.k++;knock=true;sel=".gt-names button:not([disabled])"}}
+ else if(a==="v"){GT.v=v;sel='[data-gt="next"]'}
+ else{GT.log.push({c:GT.set[GT.i],v:GT.v,k:GT.k,no:GT.no.length});GT.i++;gtNext()}
+ g3Re();const f=$(sel);if(f)f.focus({preventScroll:true});
+ if(knock)for(let k=0;k<GT.k;k++){gtMove(".gt-art .kn",[{transform:"rotateX(0)"},{transform:"translateY(-7px)"},{transform:"none"}],{duration:170,delay:k*230});gtMove(".gt-art .leaf",[{transform:"none"},{transform:"translateX(2.500px)"},{transform:"none"}],{duration:120,delay:k*230+130})}
+ if(a==="n"&&GT.named){gtMove(".gt-art .leaf",[{transform:"scaleX(1)"},{transform:"scaleX(.2)"}],{duration:900,easing:"cubic-bezier(.5,0,.3,1)"});gtMove(".gt-art .who",[{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:700,delay:350,fill:"backwards"})}},true);

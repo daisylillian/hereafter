@@ -4607,6 +4607,8 @@ html[data-present] .gr12-role p{font-size:1.2rem}
 .yr-b.today::after{left:6px}
 /* on 24 December today's light is the last on the string and hung over the trail's Clear button: the trail starts below the lights */
 @media (min-width:641px){:root:has(.yr .yr-b.today) #main .tr11{margin-top:44px}}
+.yr-solo .yr-str{height:4px}.yr-solo svg{width:27px}.yr-solo{animation:yr-sway 7s ease-in-out infinite}.yr-lit svg{width:20px}
+[data-calm="1"] .yr-solo{animation:none}@media (prefers-reduced-motion:reduce){.yr-solo{animation:none}}
 /* One row on a laptop (cross-site alignment, Dec 2026): from the Menu breakpoint up to 1399px the tabs and the tools
    strip each fit on one line, as on the sister sites. Smaller tab type and gaps, and Search drops its hint words. */
 @media (min-width:1101px) and (max-width:1399px){
@@ -5347,6 +5349,66 @@ html:not([data-calm]) .gi-w.go b{animation:giGo .5s var(--d) cubic-bezier(.2,.8,
 @keyframes saTv{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media (min-width:1300px){#arcs-body .people{grid-template-columns:repeat(7,minmax(0,1fr))}#arcs-body .people .role{min-height:2.6em}#arcs-body .people .th{min-height:4.1em}}
 @media (max-width:640px){#arcs-body .arc-top>.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule)}#arcs-body .arc-top>.seg button{border:0;background-color:var(--paper);padding-left:10px;text-align:left}#arcs-body .arc-top>.seg button[aria-pressed="true"]{background:var(--blood-fill)}#arcs-body .arc-top>.seg button:last-child:nth-child(odd){grid-column:1/-1}}
+/* Workshop: Make a claim (25 Dec 2026) */
+.cm h4{font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0 0 8px;outline-offset:4px}
+.cm-pick{margin:14px 0 18px}
+.cm-1{display:grid;gap:18px 44px}.cm-1 .es-qt{outline-offset:4px;font-size:1.6rem}
+.cm-1 h4{font-size:1.35rem}.cm-1 .qz-opts{grid-template-columns:1fr}
+@media (min-width:900px){.cm-1{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.cm-two{grid-template-columns:minmax(0,400px) minmax(0,1fr)}}
+.cm-2,.cm-3{margin-top:26px;border-top:3px double var(--ink);padding-top:16px}.cm-lead,.cm-3>p{max-width:74ch;margin:0 0 14px}
+.cm-two{display:grid;gap:18px 52px;align-items:start}
+.cm-l{max-width:420px;width:100%;margin-inline:auto}
+.cm-dial{display:block;width:100%;height:auto}
+.cm-seg{cursor:pointer}.cm-seg>path:first-child{fill:var(--leaf);stroke:var(--ink);stroke-width:2.4}
+.cm-cut{stroke:var(--ink);stroke-width:2.6;fill:none}
+.cm-seg text{font-family:var(--f-display);font-size:21px;fill:var(--ink);pointer-events:none}
+.cm-seg.s3>path:first-child{fill:var(--blood-fill)}.cm-seg.s3 text{fill:var(--on-blood)}
+.cm-seg.on>path:first-child{fill:var(--ink)}.cm-seg.on text{fill:var(--paper)}.cm-seg.on .cm-cut{stroke:var(--paper)}
+.cm-seg.s3.on>path:first-child{fill:var(--blood-fill)}.cm-seg.s3.on text{fill:var(--on-blood)}
+.cm-seg:hover>path:first-child{stroke-width:4}
+.cm-hand{transform-origin:170px 168px}.cm-hand path{fill:var(--ink);stroke:var(--paper);stroke-width:1.5}.cm-hand .cm-gd{fill:var(--blood)}
+.cm-hub{fill:var(--ink);stroke:var(--paper);stroke-width:2}.cm-base{fill:var(--ink)}
+.cm-stops{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);margin-top:12px}
+.cm-stops button{font:inherit;font-family:var(--f-lab);color:var(--ink);background:none;border:0;border-left:1px solid var(--rule);min-height:44px;padding:4px 2px;cursor:pointer}.cm-stops button:first-child{border-left:0}
+.cm-stops [aria-pressed="true"]{background:var(--ink);color:var(--paper)}.cm-stops i{font-style:normal;color:var(--blood);margin-left:4px;font-weight:700}
+.cm-when{margin:10px 0 0;color:var(--ink-2);min-height:2.9em}
+.cm-claim{font-family:var(--f-display);font-size:1.75rem;line-height:1.25;margin:0 0 14px;max-width:30em}.cm-claim em{font-style:italic;color:var(--blood)}
+.cm-claim.far{text-decoration:line-through;text-decoration-color:var(--blood);text-decoration-thickness:2px}
+.cm-r dl{margin:0;display:grid}.cm-r dl>div{border-top:1px solid var(--rule);padding:10px 0;display:grid;gap:4px 22px}
+.cm-r dt{font-family:var(--f-lab);color:var(--ink-2)}.cm-r dd{margin:0;line-height:1.5;max-width:62ch}
+.cm-line{quotes:none;font-family:var(--f-display);font-style:italic;font-size:1.2rem;color:var(--blood)}
+@media (min-width:1100px){.cm-r dl>div{grid-template-columns:172px minmax(0,1fr)}}
+.cm-best,.cm-left{border-top:1px solid var(--ink);padding-top:12px;margin:4px 0 0;max-width:74ch}.cm-left{color:var(--ink-2);font-style:italic}
+.cm-frame{font-family:var(--f-display);font-size:1.4rem;line-height:1.4;border:1px dashed var(--ink);padding:14px 18px}.cm-frame i{color:var(--blood)}
+@media (max-width:640px){.cm-claim{font-size:1.45rem}.cm-1 .es-qt{font-size:1.35rem}.cm-when{min-height:0}.cm-l{max-width:330px}.cm-pick{display:grid;grid-template-columns:repeat(3,1fr)}.cm-pick button:nth-child(n+4){border-top:1px solid var(--ink)}}
+/* eight tools now: eight across on a wide screen, four and four on a laptop */
+@media (min-width:1300px){.w8tools:has(>:nth-child(8)){grid-template-columns:repeat(8,minmax(0,1fr))}.w8tools:has(>:nth-child(8)) .w8tool{padding-inline:11px}}
+/* At Hell Gate (25 Dec 2026) */
+.gt-two{display:grid;gap:18px 44px;align-items:start}@media (min-width:860px){.gt-two{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
+.gt-pic{text-align:center;max-width:320px;width:100%;margin-inline:auto}
+.gt-art{display:block;width:100%;height:auto;--gw:var(--ink);--gp:var(--paper)}
+.gt-art .wall{fill:var(--gw)}.gt-art .p{fill:none;stroke:var(--gp)}.gt-art .in{fill:#14110e}
+.gt-art .who{color:#f3ead9;fill:#f3ead9}.gt-art .who .p{fill:#14110e;stroke:none}.gt-art .who .r{fill:#cf3a33;transform:none}.gt-art .who .s{fill:none;stroke:#f3ead9}.gt-art .who .g{fill:var(--mp-g,#c79a3c)}
+.gt-art .fire{fill:var(--blood-fill);transform-origin:120px 246px;animation:gtF 1.7s ease-in-out infinite alternate}
+@keyframes gtF{from{transform:scaleY(.86) skewX(-2deg)}to{transform:scaleY(1.08) skewX(2deg)}}
+.gt-art .leaf{transform-origin:42px 140px}.gt-art.open .leaf{transform:scaleX(.2)}
+.gt-art .wd{fill:var(--leaf);stroke:var(--gw);stroke-width:4}.gt-art .ln{stroke:var(--gw);stroke-width:2.2;fill:none}.gt-art .bd{fill:var(--gw)}.gt-art .st{fill:var(--gp)}
+.gt-art .ring{fill:var(--blood-fill)}.gt-art .hd{fill:var(--gw)}.gt-art .ey{fill:var(--gp)}
+[data-calm="1"] .gt-art .fire{animation:none}@media (prefers-reduced-motion:reduce){.gt-art .fire{animation:none}}
+.gt-kn{font-family:var(--f-display);font-style:italic;font-size:1.5rem;line-height:1.2;min-height:1.2em;margin:8px 0 0;color:var(--blood)}
+.gt h3{font-family:var(--f-display);font-weight:400;font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1.1;margin:0 0 10px;outline-offset:4px}.gt-in{color:var(--ink-2);max-width:62ch;margin:0 0 14px}
+.gt-cl{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:10px;max-width:60ch}.gt-cl li{line-height:1.45}.gt-cl li+li{border-top:1px solid var(--rule);padding-top:10px}
+.gt q{quotes:none}.gt-cl li:first-child q{font-family:var(--f-display);font-size:1.5rem;line-height:1.3}
+.gt-names{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
+.gt-names button{font:inherit;font-family:var(--f-display);font-size:1.12rem;line-height:1.1;text-align:left;color:var(--ink);background:var(--leaf);border:1px solid var(--ink);display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;padding:6px 10px;min-height:52px;cursor:pointer}
+.gt-names .glyph{width:36px;height:36px}.gt-names button:hover{background:var(--ink);color:var(--paper)}.gt-names button:disabled{opacity:.45;text-decoration:line-through;cursor:default;background:none;color:var(--ink)}
+.gt-got{max-width:60ch;color:var(--ink-2)}.gt-got q{font-family:var(--f-display);font-style:italic}.gt-do{max-width:60ch;margin:14px 0}.gt-ch{display:flex;flex-wrap:wrap;gap:10px}
+.gt-ev{display:grid;gap:0 32px;margin-top:14px}@media (min-width:1100px){.gt-ev{grid-template-columns:1fr 1fr}}.gt-ev section{border-top:3px double var(--ink);padding:10px 0 12px}.gt-ev h4,.gt-list h4{font-family:var(--f-lab);font-weight:500;color:var(--ink-2);margin:0 0 6px;font-size:max(12.5px,.95rem)}.gt-ev p{margin:0 0 6px;line-height:1.45}
+.gt-say{margin:0 0 12px;font-family:var(--f-display);font-style:italic;font-size:1.35rem;color:var(--blood)}.gt-say span{font-size:.8em;font-style:normal;color:var(--ink-2)}
+.gt-list{display:grid;gap:18px 44px;margin:18px 0}@media (min-width:760px){.gt-list{grid-template-columns:1fr 1fr}}.gt-list section{border-top:3px double var(--ink);padding-top:10px}.gt-list ul{list-style:none;margin:0;padding:0}.gt-list li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}.gt-list li.none{display:block;font-style:italic;color:var(--ink-2)}.gt-list .glyph{width:44px;height:44px}.gt-list b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.2rem}.gt-list span{color:var(--ink-2)}.gt-list i{font-style:normal}
+.gt-ask{max-width:62ch}
+@media (max-width:640px){.gt-pic{max-width:190px}.gt-names{grid-template-columns:1fr 1fr}.gt-names button{padding:5px 7px;font-size:1.04rem;grid-template-columns:30px minmax(0,1fr)}.gt-names .glyph{width:30px;height:30px}.gt-kn{font-size:1.25rem}.gt-cl li:first-child q{font-size:1.3rem}}
+.gt .qz-kind{margin-bottom:14px}.gt-art.open .ln,.gt-art.open .kn{display:none}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -8392,6 +8454,84 @@ const SAIDAGAIN=[
  {k:"Sleep",L:[["2.2","Macbeth","Shall sleep no more. Macbeth shall sleep no more.",["sleep no more"]],["3.6","A Lord","Give to our tables meat, sleep to our nights,",["sleep"]],["5.1","The Doctor","A great perturbation in nature, to receive at once the benefit of sleep and do the effects of watching.",["sleep"]]],n:"He takes sleep from himself, then from the whole country, then from her. A man with no name in 3.6 speaks for everyone who lies awake.",w:"Shakespeare spreads sleeplessness from one man to a country in order to…"},
  {k:"Equivocation",L:[["2.3","The Porter","Faith, here’s an equivocator",["equivocator"]],["5.5","Macbeth","To doubt th’equivocation of the fiend, / That lies like truth:",["equivocation"]]],n:"An equivocator tells you something true in a way that misleads you. The Porter jokes about letting one into Hell. Three acts later Macbeth finds out that he has trusted several.",w:"The Porter’s joke becomes serious when…"},
  {k:"Birds",L:[["4.2","Macduff’s son","Poor birds they are not set for.",["birds"]],["4.3","Macduff","What, all my pretty chickens, and their dam / At one fell swoop?",["chickens","dam","swoop"]]],n:"The boy says that nobody would bother to trap a small bird. His father, who never heard him say it, calls his family small birds taken by a hawk.",w:"The image of birds joins the father and the son, although…"}];
+/* ================= CONTENT: MAKE A CLAIM (25 Dec 2026) =================
+   Six exam questions for the Workshop tool (src/features/claims.js).
+   n: name; q: the question, in the exam's way of asking; ask: three questions it might come down to, as [words, why], the first is the one to argue;
+   d: the four stops of the dial (might, suggests, shows, proves), each [claim, what it now has to prove, [scene, words], what the line does for it];
+   the last stop always goes too far, and its line is the one that breaks it. b: the stop that fits best (0 to 3); bw: why.
+   Quotations are checked against PLAY by tools/check.mjs. The claims are readings, and the page says so. */
+const CLAIMS=[
+ {n:"The witches",q:"Starting with this conversation, explore how far Shakespeare presents the witches as controlling what happens.",
+  ask:[["Do they cause what happens, or only say it?","Two careful readers could disagree about this, and both could find lines."],["How many prophecies do they make?","This has one right answer. Once you’ve given it, there is nothing left to argue."],["Did people in 1606 believe in witches?","That is about history, not about the play. It could help a point later on, but it can’t be the point."]],
+  d:[["The witches might have some control over Macbeth.","Almost nothing, so there isn’t much to write.",["1.3","Good sir, why do you start, and seem to fear / Things that do sound so fair?"],"He jumps when he hears them. Something has been touched, but this line doesn’t say what."],
+   ["Shakespeare suggests that the witches wake a thought Macbeth already had.","That the thought is his: one moment where he goes further than they do.",["1.3","My thought, whose murder yet is but fantastical"],"The witches have said ‘king’. The word ‘murder’ is his own."],
+   ["Shakespeare shows that the witches tell Macbeth where he will end up, and he chooses how to get there.","That he keeps choosing: a moment early, a moment in the middle and one near the end.",["4.1","The very firstlings of my heart shall be / The firstlings of my hand."],"Nobody tells him to attack Macduff’s family. He decides it on his own, in one line."],
+   ["The play proves that the witches have no real power.","That everything would have happened without them.",["1.3","I’ll give thee a wind."],"They raise storms, they vanish, and what they promise comes true. One line like this is enough to sink the claim."]],
+  b:2,bw:"His choices are there on the stage in every act, so ‘shows’ is fair, and the claim still leaves the witches something to do."},
+ {n:"Lady Macbeth",q:"Starting with this speech, explore how far Shakespeare presents Lady Macbeth as a powerful woman.",
+  ask:[["Is she strong, or making herself seem strong?","This can be argued both ways, from the first time we meet her to the last."],["Which scenes is she in?","Useful for planning, but it has one right answer."],["Should a woman have to be ruthless to succeed?","A good question about the world. The marks are for what Shakespeare does with it."]],
+  d:[["Lady Macbeth might be less cruel than she sounds.","Very little. A reader could answer ‘or she might not be’.",["1.5","unsex me here"],"You don’t ask for something you already have."],
+   ["Shakespeare suggests that Lady Macbeth has to make herself cruel.","That the cruelty is an effort: words where she is working at it.",["1.5","Make thick my blood"],"She gives orders to her own body, as if it might not obey."],
+   ["Shakespeare shows a woman whose cruelty takes effort, and who can’t keep it up.","The beginning, the middle and the end: 1.5, 2.2 and 5.1.",["2.2","Had he not resembled / My father as he slept, I had done’t."],"On the night itself something stops her. Put this between the spirits and the sleepwalking, and the three make a line downwards."],
+   ["The play proves that Lady Macbeth is kind underneath.","That nothing she says or does is truly cruel.",["1.7","And dashed the brains out"],"She says this awake, by choice, to win an argument."]],
+  b:2,bw:"Three scenes in three different acts all point the same way. That is enough for ‘shows’."},
+ {n:"Guilt",q:"Starting with this moment, explore how Shakespeare presents Macbeth’s feelings of guilt.",
+  ask:[["Is he sorry, or afraid of being caught?","His words could mean either, and that is exactly what gives you something to argue."],["What does he say after the murder?","You will need this, but it is a list. It can’t be right or wrong."],["Can a murderer ever be forgiven?","A big question, but the play doesn’t set out to answer it."]],
+  d:[["Macbeth might be more frightened than sorry.","Not much yet. It is a good thing to wonder while you plan.",["3.4","Thou canst not say I did it"],"He doesn’t say that he is sorry. He says that nobody can prove it."],
+   ["Shakespeare suggests that Macbeth’s guilt slowly turns into fear.","A change: one line where guilt is louder, and a later one where fear is.",["3.1","To be thus is nothing, but to be safely thus"],"He has the crown, and he is thinking about keeping it. Duncan isn’t mentioned."],
+   ["Shakespeare shows that Macbeth has stopped feeling guilty by Act 5.","That there is no guilt anywhere in the last act.",["5.8","my soul is too much charged / With blood of thine already"],"Then he meets Macduff and says this. It is hard to call that a man who feels nothing."],
+   ["The play proves that Macbeth never feels guilty.","That every sign of guilt is really something else.",["2.2","Wake Duncan with thy knocking. I would thou couldst."],"He has not been accused, and nobody but his wife can hear. He simply wishes it hadn’t happened."]],
+  b:1,bw:"Nobody on stage can see inside his head, and neither can we. For a feeling that changes, ‘suggests’ is the honest word."},
+ {n:"Kingship",q:"Starting with this conversation, explore how Shakespeare presents ideas about what makes a good king.",
+  ask:[["What should a king do with his power?","Duncan, Macbeth, Edward and Malcolm would each give a different answer, so there is plenty to weigh."],["Who is king at the end of the play?","One right answer, and one line would cover it."],["Is it a good idea for a country to have a king?","That is a debate about countries. Keep to the kings that Shakespeare gives you."]],
+  d:[["Duncan might be too trusting to be a good king.","Very little, though it is a promising thing to notice.",["1.4","He was a gentleman on whom I built / An absolute trust."],"He says this about one traitor, just before the next one walks in."],
+   ["Shakespeare suggests that a good king has to be careful as well as kind.","That kindness alone goes wrong, and that somebody learns from it.",["4.3","modest wisdom plucks me / From over-credulous haste"],"Malcolm tests Macduff before he trusts him. His father never tested anybody."],
+   ["Shakespeare shows that a good king serves his country, and a tyrant makes it suffer for him.","Both halves: a good king at work, and what Scotland is like under Macbeth.",["4.3","Bleed, bleed, poor country."],"Macduff talks to Scotland as if it were a wounded person. The damage goes far beyond the people Macbeth has killed."],
+   ["The play proves that Duncan is a perfect king.","That he makes no mistakes.",["1.4","There’s no art / To find the mind’s construction in the face"],"He knows that faces can’t be trusted, and trusts Macbeth’s all the same."]],
+  b:2,bw:"The play sets the two kinds of king side by side and lets us see what each does to Scotland. You can point to it."},
+ {n:"Violence",q:"Starting with this extract, explore how Shakespeare presents violence.",
+  ask:[["When does the play admire violence, and when doesn’t it?","The same act is cheered in one scene and cursed in another, so you have to explain the difference."],["How many people die?","You can count them. That makes it a fact, not an argument."],["Why do people enjoy violent stories?","Interesting, but you would soon be writing about films."]],
+  d:[["The play might admire some kinds of violence.","Hardly anything: ‘some kinds’ could mean almost any kind.",["1.2","O valiant cousin, worthy gentleman."],"This is Duncan’s reply on hearing that a man has been cut open."],
+   ["Shakespeare suggests that even praised violence has something wrong with it.","That the praise itself sounds uneasy: look closely at the captain’s words.",["1.2","Or memorize another Golgotha"],"Golgotha is where Christ was killed. It is a strange thing to compare a victory to."],
+   ["Shakespeare shows that the same skill is called bravery or butchery, depending on who it serves.","Both names, for the same man: one from the first act and one from the last.",["5.9","this dead butcher"],"In 1.2 he was ‘brave Macbeth’, for the same kind of work."],
+   ["The play proves that violence is always wrong.","That nobody good uses it, and that it never puts anything right.",["5.9","Behold where stands / Th’usurper’s cursèd head: the time is free."],"The happy ending is a man holding up a head."]],
+  b:2,bw:"You can lay two scenes side by side and read out both names. That is as close to proof as an essay gets."},
+ {n:"Manhood",q:"Starting with this conversation, explore how Shakespeare presents ideas about what it means to be a man.",
+  ask:[["Does being a man mean fighting, or feeling too?","Characters in the play disagree about this out loud, so you have both sides ready."],["Which men die in battle?","A list, with one right answer."],["Are men braver than women?","That asks what you think about people. The question asks what Shakespeare does with the idea."]],
+  d:[["Macbeth might share his wife’s idea of what a man is.","Little: he hardly answers her, so either side could claim him.",["1.7","When you durst do it, then you were a man"],"Her idea is simple: a man is somebody who dares."],
+   ["Shakespeare suggests that Macbeth knows a better idea of manhood, and gives it up.","That he states the better idea himself, and then acts against it.",["1.7","I dare do all that may become a man, / Who dares do more, is none."],"For a moment he says that some acts would make him less than a man. By the end of the scene he has agreed to one."],
+   ["Shakespeare shows Macduff refusing to accept that a man mustn’t grieve.","One conversation, read closely: what Malcolm tells him, and what he answers.",["4.3","But I must also feel it as a man"],"Malcolm has just said ‘Dispute it like a man’. Macduff takes the same words and gives them another meaning."],
+   ["The play proves that real men show their feelings.","That everyone the play respects would agree.",["5.9","Why then, God’s soldier be he."],"Siward’s son has died, and he asks only whether the wounds were on the front. Malcolm, though, thinks the boy is ‘worth more sorrow’."]],
+  b:2,bw:"This is a small claim, about one man in one conversation. The smaller the claim, the more firmly you can make it."}
+];
+/* when to use each word */
+const CLWORDS=[["might","For an idea you are still trying out. Use it while you plan."],["suggests","For feelings, reasons and hints: things that nobody says outright."],["shows","For what is said or done on the stage, best of all more than once."],["proves","For maths. A play can nearly always answer back."]];
+/* ================= CONTENT: AT HELL GATE (25 Dec 2026) =================
+   Ten more callers for the Porter of 2.3 (src/features/gate.js). The riddles and clues are this guide's, in the Porter's manner; the page says so.
+   n: name; g: woodcut; r: his riddle; c: a plainer clue; q: [scene, words, speaker, about?] a line by them (or about them); in: [scene, words, why they belong there]; out: [scene, words, why not].
+   Quotations are checked against PLAY by tools/check.mjs. */
+const GATE=[
+ {n:"The first Thane of Cawdor",g:"robe",r:"Here’s a thane that sold his king, and left his title to a friend, hardly worn. Come in, traitor; you’ll want no robe here, it’s warm.",c:"He never comes on stage. We hear about the battle, and then about how he died.",q:["1.4","Nothing in his life / Became him like the leaving it.","Malcolm says it about them"],
+  in:["1.2","that most disloyal traitor","He helped Norway to attack his own country while his king trusted him."],out:["1.4","Implored your highness’ pardon, and set forth / A deep repentance.","He confessed and said sorry, which is more than the next Thane of Cawdor manages."]},
+ {n:"Macbeth",g:"swords",r:"Here’s a host that had an old man to stay, and sent him further than he’d meant to go. Come in, sir; you’re expected. You were told so.",c:"He had fought bravely for the same old man only days before.",q:["2.2","I have done the deed. Didst thou not hear a noise?","They say it"],
+  in:["1.7","He’s here in double trust","He knows every reason not to do it. He lists them, and then he does it."],out:["5.8","my soul is too much charged / With blood of thine already","At the very end he tries not to fight Macduff, because of what he has already done to him."]},
+ {n:"Lady Macbeth",g:"hands",r:"Here’s a lady that washed her hands and washed her hands. Come in, madam; we’ve plenty of hot, but no water.",c:"Once she said that a little water would be enough.",q:["5.1","Here’s the smell of the blood still.","They say it"],
+  in:["2.2","Give me the daggers.","When Macbeth can’t go back into the room, she does it for him."],out:["5.1","More needs she the divine than the physician.","The Doctor thinks she needs a priest. A priest would mean that she could still be forgiven."]},
+ {n:"Banquo",g:"chair",r:"Here’s a soldier that smelt a rat and kept it to himself, in case it was a lucky one. Come in; is this seat taken?",c:"He was promised something too, though not for himself.",q:["3.1","I must become a borrower of the night","They say it"],
+  in:["3.1","Thou played’st most foully for’t.","He guesses that Macbeth is a murderer, and tells nobody but us."],out:["2.1","Restrain in me the cursèd thoughts that nature / Gives way to in repose.","He is tempted as well, and he prays not to give in."]},
+ {n:"Macduff",g:"nest",r:"Here’s a husband that rode off to save his country and left his own front door open. Come in, come in; you’ve been knocking long enough.",c:"The Porter really does open the gate to him, a moment later.",q:["2.3","Was it so late, friend, ere you went to bed, / That you do lie so late?","They say it"],
+  in:["4.2","He loves us not; / He wants the natural touch.","His wife says this of him, with good reason, just before she and the children are killed."],out:["4.3","Sinful Macduff, / They were all struck for thee.","He takes the blame before anyone can give it to him."]},
+ {n:"The Witches",g:"witches",r:"Here be three sisters that never told a lie, and never meant well by it. Come in, ladies; wipe your feet, we’ve heard about the toad.",c:"They are the first people we see, and they always know who is coming.",q:["4.1","Something wicked this way comes.","They say it"],
+  in:["1.3","Win us with honest trifles, to betray’s / In deepest consequence.","Banquo explains the trick: a small truth now, so that you’ll believe them later."],out:["1.3","Though his bark cannot be lost, / Yet it shall be tempest-tossed.","They say themselves that there are limits. They can make the storm, but they can’t sink the ship."]},
+ {n:"The Murderers",g:"dagger",r:"Here’s a pair that work by night and are paid by the body. Come in, masters; the order was for two, and I count one.",c:"There were three of them on the night, and nobody had told the first two why.",q:["3.3","We have lost / Best half of our affair.","They say it"],
+  in:["3.1","We shall, my lord, / Perform what you command us.","They agree to kill a man and a boy because somebody else wants it done."],out:["3.1","Whom the vile blows and buffets of the world / Hath so incensed","Life has treated them badly, and Macbeth has told them that Banquo is to blame."]},
+ {n:"Duncan",g:"crown",r:"Here’s a guest that praised the house, the air and the lady, and slept like the dead. Up the stairs, sir; you’ve come to the wrong gate.",c:"He is good at saying thank you, and bad at guessing who means him harm.",q:["1.6","This castle hath a pleasant seat","They say it"],
+  in:["1.4","He was a gentleman on whom I built / An absolute trust.","Not wicked, but careless. His country pays for how easily he trusts people."],out:["1.7","Hath borne his faculties so meek, hath been / So clear in his great office","Even the man who is about to kill him can’t find anything to hold against him."]},
+ {n:"The Doctor",g:"candle",r:"Here’s a physician that wrote it all down and showed it to nobody. Come in, doctor; there’s no profit here either.",c:"He watched for two nights before he saw anything.",q:["5.1","Foul whisperings are abroad.","They say it"],
+  in:["5.1","I think, but dare not speak.","He has heard a confession of murder, and he keeps quiet."],out:["5.1","God, God forgive us all.","He is frightened, not cruel. He wants somebody to look after her, and he counts himself among those who need forgiving."]},
+ {n:"Ross",g:"letter",r:"Here’s a messenger that says ‘well’ when he means ‘dead’. Come in, sir; you’ll find that everyone’s very well here.",c:"He turns up in all five acts, and nearly always with news.",q:["4.3","No, they were well at peace, when I did leave ’em.","They say it"],
+  in:["4.2","I take my leave at once.","He knows that Lady Macduff is in danger, and he leaves her there."],out:["4.3","Let not your ears despise my tongue for ever","He can hardly bear to tell Macduff the news. It is an awful job, and he does it."]}
+];
 const SCI={};PLAY.forEach((s,i)=>{SCI[s.id]=i});
 const SPK=[
  [/^(FIRST|SECOND|THIRD) WITCH|^HECATE/,"witches"],[/^LADY MACBETH/,"lady"],[/^LADY MACDUFF/,"ladymacduff"],[/^MACBETH, LENNOX/,"macbeth"],[/^MACBETH/,"macbeth"],
@@ -15255,6 +15395,20 @@ const YR12={
   n:"The Gunpowder Plot was found out on 5 November 1605, and the play was probably written in 1606, while the plotters’ trials were news. At his trial the Jesuit Henry Garnet defended ‘equivocation’: answering with a double meaning to avoid telling a lie. Many critics hear him in the Porter’s joke, and the same speech ends at ‘the everlasting bonfire’."},
  christmas:{name:"Christmas to Twelfth Night",when:"after Christmas Eve",glyph:"candle",title:"The season of all natures",q:"You lack the season of all natures, sleep.",s:"Lady Macbeth",sc:"3.4",
   n:"Here ‘season’ probably means what keeps every living thing fresh, as salt seasons meat. Macbeth has murdered sleep, and the play never gives it back to him. Over the holiday, take yours."},
+ twelfth:{name:"Twelfth Night",when:"on 5 and 6 January",glyph:"crown",title:"King for a night",q:"Upon my head they placed a fruitless crown",s:"Macbeth",sc:"3.1",
+  n:"At Twelfth Night feasts a bean was baked into the cake. Whoever found it in their slice was king until the party ended. Macbeth’s crown is real, but he comes to think of it in the same way: he may wear it for a time, and then it goes to somebody else’s children."},
+ candlemas:{name:"Candlemas",when:"at the start of February",glyph:"candle",title:"Out, out",q:"Out, out, brief candle",s:"Macbeth",sc:"5.5",
+  n:"On 2 February people used to carry blessed candles to church and take the ends home, to keep evil away. England banned the custom in 1548, but grandparents would have remembered it. By 5.5 Lady Macbeth’s candle hasn’t protected her, and Macbeth talks of blowing out his own."},
+ globe:{name:"A day at the Globe",when:"in late April",glyph:"globe",title:"One man saw it",q:"The table’s full.",s:"Macbeth",sc:"3.4",
+  n:"On 20 April 1611 a doctor and astrologer called Simon Forman went to the Globe and wrote down what he saw. His notes are the earliest account of the play that we have. He remembered Banquo’s ghost coming in and sitting down in Macbeth’s chair behind him. What would you still remember the next day?"},
+ exams:{name:"Exam season",when:"in early May",glyph:"quill",title:"The sticking place",q:"But screw your courage to the sticking place",s:"Lady Macbeth",sc:"1.7",
+  n:"It may be the best pep talk ever given for the worst possible reason. Keep the courage and leave out the murder. Tonight: learn four short quotations, plan one answer, and then sleep, since Macbeth can’t."},
+ columba:{name:"St Columba’s Day",when:"in early June",glyph:"land",title:"Where the kings are buried",q:"Carried to Colmekill, / The sacred storehouse of his predecessors",s:"Macduff",sc:"2.4",
+  n:"Colmekill is Iona, a small island where St Columba, whose day is 9 June, built a monastery. By tradition the kings of Scotland were buried there. The real Macbeth is said to have been buried there too, because history remembers him as a lawful king who ruled for seventeen years. The play gives him no grave."},
+ james:{name:"King James’s birthday",when:"in the middle of June",glyph:"kings",title:"Two balls, three sceptres",q:"That twofold balls and treble sceptres carry.",s:"Macbeth",sc:"4.1",
+  n:"James was born in Edinburgh Castle on 19 June 1566. He was King of Scotland first, and in 1603 became King of England as well. Many readers think the last kings in the witches’ show carry extra orbs and sceptres for his joined kingdoms. James believed that Banquo was his ancestor, so this is his family being shown to Macbeth."},
+ fair:{name:"Bartholomew Fair",when:"in late August",glyph:"bear",title:"Painted upon a pole",q:"We’ll have thee, as our rarer monsters are, / Painted upon a pole",s:"Macduff",sc:"5.8",
+  n:"Every August London had a huge fair at Smithfield, with puppets, wrestlers and ‘monsters’ to stare at for a penny, advertised on painted boards. Macduff tells Macbeth that if he gives in, that is what he will become. This is the threat that makes him fight on."},
  hogmanay:{name:"Hogmanay",when:"on New Year’s Eve",glyph:"crown",title:"Hail, King of Scotland",q:"Hail, King of Scotland.",s:"Macduff, then all",sc:"5.9",
   n:"Scotland sees in the new year at Hogmanay, and the first visitor through the door after midnight, the first-footer, brings coal for a warm year. The play ends with a new start of its own: Macduff hails Malcolm, everyone repeats it, and Malcolm promises to put things right ‘in measure, time and place’. One reading: the order Macbeth broke is restored. Another notices that the word that crowns Malcolm, ‘hail’, is the witches’ word."},
  valentine:{name:"Valentine’s Day",when:"in early February",glyph:"dagger",title:"Dearest partner",q:"my dearest partner of greatness",s:"Macbeth’s letter, read by Lady Macbeth",sc:"1.5",
@@ -15262,12 +15416,13 @@ const YR12={
  shakespeare:{name:"Shakespeare’s birthday",when:"in late April",glyph:"quill",title:"A poor player",q:"Life’s but a walking shadow, a poor player, / That struts and frets his hour upon the stage,",s:"Macbeth",sc:"5.5",
   n:"Shakespeare is traditionally said to have been born on 23 April 1564. He was baptised on 26 April, and he died on 23 April 1616. He was an actor as well as a writer, so a ‘poor player’ who ‘struts and frets’ is someone he knew well. One reading: at his lowest, Macbeth sees his whole life as a bad performance."}
 };
-const YR_ORDER=["halloween","bonfire","advent","christmas","hogmanay","valentine","shakespeare"];
+const YR_ORDER=["halloween","bonfire","advent","christmas","hogmanay","twelfth","candlemas","valentine","globe","shakespeare","exams","columba","james","fair"];
 /* which day is it? [month, day] windows, inclusive; advent and the days after Christmas are worked out below */
-const YR_WIN={halloween:[[10,24],[10,31]],bonfire:[[11,2],[11,6]],valentine:[[2,7],[2,14]],shakespeare:[[4,23],[4,26]]};
+const YR_WIN={halloween:[[10,24],[10,31]],bonfire:[[11,2],[11,6]],valentine:[[2,7],[2,14]],shakespeare:[[4,23],[4,26]],candlemas:[[2,1],[2,3]],globe:[[4,19],[4,22]],exams:[[5,1],[5,14]],columba:[[6,7],[6,10]],james:[[6,17],[6,20]],fair:[[8,22],[8,25]]};
 function yrToday(){const t=new Date(),m=t.getMonth()+1,d=t.getDate();
  if(m===12&&d<=24)return {k:"advent",door:d};
  if((m===12&&d===31)||(m===1&&d===1))return {k:"hogmanay"};
+ if(m===1&&(d===5||d===6))return {k:"twelfth"};
  if((m===12&&d>=25)||(m===1&&d<=6))return {k:"christmas"};
  for(const [k,[a,b]] of Object.entries(YR_WIN)){const n=m*100+d;if(n>=a[0]*100+a[1]&&n<=b[0]*100+b[1])return {k}}
  return null}
@@ -15285,23 +15440,33 @@ const YR_BAT='<svg viewBox="0 0 40 22" aria-hidden="true" focusable="false"><pat
 const YR_LANTERN='<svg viewBox="0 0 30 44" aria-hidden="true" focusable="false"><path class="yr-ink" d="M15 0V5M9 5H21L23 9H7Z"/><path class="yr-glow" d="M10 11H20V33H10Z"/><path class="yr-ink yr-frame" d="M8 10H22V34H8ZM15 10V34M8 22H22" fill="none" stroke-width="1.6"/><path class="yr-ink" d="M6 34H24L22 38H8Z"/><path class="yr-ink" d="M11 38H19L17 43H13Z"/></svg>';
 const YR_HEART='<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="yr-red" d="M20 36C9 27 3 21 3 13C3 7 7 3 12 3C16 3 19 6 20 9C21 6 24 3 28 3C33 3 37 7 37 13C37 21 31 27 20 36Z"/><g transform="rotate(-38 20 20)"><path class="yr-ink" d="M18.6 -4H21.4V8H18.6ZM14 8H26V10.5H14Z"/><path class="yr-ink" d="M19 10.5H21L20.6 36L20 40L19.4 36Z"/></g></svg>';
 const YR_QUILL='<svg viewBox="0 0 30 48" aria-hidden="true" focusable="false"><path class="yr-ink" d="M22 1C12 6 7 16 8 30C9 26 11 24 13 23C11 27 11 30 12 33C16 25 22 13 22 1Z"/><path class="yr-ink" d="M8 30L7 40L9 36" fill="none" stroke-width="1.4"/><circle class="yr-red" cx="7.6" cy="45" r="2.2"/></svg>';
+const YR_CAKE='<svg viewBox="0 0 40 34" aria-hidden="true" focusable="false"><path class="yr-ink" d="M4 18L34 13L37 17V29L5 32Z"/><path d="M5 23L37 20V22L5 25Z" fill="var(--paper)"/><circle class="yr-red" cx="14" cy="28.500" r="1.800"/><circle class="yr-red" cx="27" cy="25.800" r="1.800"/><path class="yr-red" d="M11 15L9 4L15 9L19 2L23 8L29 3L28 12Z"/></svg>';
+/* the other days hang one small thing each: [drawing, label] */
+const YR_SOLO={
+ candlemas:['<svg viewBox="0 0 30 48" aria-hidden="true" focusable="false"><path class="yr-ink" d="M11 20Q15 17 19 20V40H11ZM5 40H25L22 45H8Z"/><path class="yr-red fl" d="M15 17Q9 11 15 2Q21 11 15 17Z"/></svg>',"A lit candle"],
+ globe:['<svg viewBox="0 0 44 36" aria-hidden="true" focusable="false"><path class="yr-ink" d="M3 12L22 6L41 12V15H3ZM6 15H38V34H6Z"/><path d="M10 18H14V22H10ZM20 18H24V22H20ZM30 18H34V22H30ZM18 26H26V34H18Z" fill="var(--paper)"/><path class="yr-ink" d="M21 0H23V7H21Z"/><path class="yr-red" d="M23 0L33 2L23 5Z"/></svg>',"The Globe playhouse with its flag up"],
+ exams:['<svg viewBox="0 0 30 48" aria-hidden="true" focusable="false"><path class="yr-ink" d="M11 3H19V34L15 45L11 34Z"/><path class="yr-red" d="M11 3H19V9H11Z"/><path d="M11 11H19V13H11ZM14.300 14H15.700V33H14.300Z" fill="var(--paper)"/></svg>',"A pencil, ready"],
+ columba:['<svg viewBox="0 0 44 40" aria-hidden="true" focusable="false"><path class="yr-ink" d="M20 1H24V12H33V16H24V34H20V16H11V12H20Z"/><path d="M22 7a7 7 0 1 0 .1 0ZM22 10a4 4 0 1 1 -.1 0Z" class="yr-ink"/><path class="yr-red" d="M2 36Q7 31 12 36T22 36T32 36T42 36V40H2Z"/></svg>',"A stone cross on an island"],
+ james:['<svg viewBox="0 0 36 44" aria-hidden="true" focusable="false"><circle class="yr-ink" cx="18" cy="28" r="14"/><path d="M4.500 26H31.500V30H4.500ZM16 14.500H20V27H16Z" fill="var(--paper)"/><path class="yr-red" d="M16.500 1H19.500V5H24V8H19.500V14H16.500V8H12V5H16.500Z"/></svg>',"An orb with a cross on it"],
+ fair:['<svg viewBox="0 0 40 46" aria-hidden="true" focusable="false"><path class="yr-ink" d="M18.500 0H21.500V46H18.500ZM4 5H36V33H4Z"/><path d="M7 8H33V30H7Z" fill="var(--paper)"/><path class="yr-red" d="M12 14L10 8L16 12L20 8L24 12L30 8L28 14Q30 26 20 27Q10 26 12 14Z"/><path d="M14.500 16.500H18V19H14.500ZM22 16.500H25.500V19H22ZM15 22H25L23 24.500L21 22.500L19 24.500L17 22.500Z" fill="var(--paper)"/></svg>',"A fairground board with a monster painted on it"]};
 function yrHang(k,svg,label,left,cls){return '<button type="button" class="yr-hang '+(cls||"")+'" data-yrt="'+k+'" style="left:'+left+'%" aria-label="'+esc(label)+'"><i class="yr-str" aria-hidden="true"></i>'+svg+'</button>'}
 /* each bulb's place in the twinkle: scattered so neighbours never glow in step */
 const YR_J=[3,19,7,17,11,20,9,2,21,14,1,12,6,16,10,5,23,15,4,22,13,0,8,18];
-function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();document.documentElement.classList.toggle("yr-xmas",!!T&&["advent","christmas","hogmanay","newyear"].includes(T.k));if(!T)return;const bar=document.querySelector(".bar");if(!bar)return;
+function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();document.documentElement.classList.toggle("yr-xmas",!!T&&["advent","christmas","hogmanay","newyear","twelfth"].includes(T.k));if(!T)return;const bar=document.querySelector(".bar");if(!bar)return;
  const f=yrFound();let h="";
- if(T.k==="advent"||T.k==="christmas"||T.k==="hogmanay"){const lit=T.k==="advent"?T.door:24;let w="M0 2";for(let i=0;i<24;i++)w+="Q"+(i*100+50)+" 22 "+(i*100+100)+" 2";
+ if(T.k==="advent"||T.k==="christmas"||T.k==="hogmanay"||T.k==="twelfth"){const lit=T.k==="advent"?T.door:24;let w="M0 2";for(let i=0;i<24;i++)w+="Q"+(i*100+50)+" 22 "+(i*100+100)+" 2";
   h='<svg class="yr-wire" viewBox="0 0 2400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+w+'" vector-effect="non-scaling-stroke"/></svg>';
   for(let i=1;i<=24;i++){const x=(3+(i-.5)*(94/24)).toFixed(2),on=i<=lit,cls="yr-b"+(on?" lit":"")+(f.has("a"+i)?" open":"");
    h+=(T.k==="advent"&&i===lit)?'<button type="button" class="'+cls+' today" data-yrt="door" data-door="'+i+'" style="left:'+x+'%;--i:'+i+';--j:'+YR_J[i-1]+'" aria-label="An advent light, lit for '+i+' December. Open today’s door"><i></i></button>':'<span class="'+cls+'" style="left:'+x+'%;--i:'+i+';--j:'+YR_J[i-1]+'" aria-hidden="true"><i></i></span>'}
   /* holly and ivy, the evergreens of an Elizabethan Christmas, at alternate hooks */
   for(const k of [3,6,9,12,15,18,21]){h+='<span class="yr-orn'+(k%6?' yr-ivy':'')+'" style="left:'+(3+k*(94/24)).toFixed(2)+'%" aria-hidden="true">'+(k%6?YR_IVY:YR_HOLLY)+'</span>'}
   h+='<span class="yr-bow" aria-hidden="true">'+YR_BOW+'</span>';
-  h+=T.k==="advent"?'<span class="yr-holly" aria-hidden="true">'+YR_HOLLY+'</span>':T.k==="hogmanay"?'<button type="button" class="yr-holly yr-coal yr-tap" data-yrt="hogmanay" aria-label="A lump of coal tied with red ribbon, a first-footer’s gift. Happy Hogmanay">'+YR_COAL+'</button>':'<button type="button" class="yr-holly yr-tap" data-yrt="christmas" aria-label="A sprig of holly. Happy Christmas">'+YR_HOLLY+'</button>'}
+  h+=T.k==="advent"?'<span class="yr-holly" aria-hidden="true">'+YR_HOLLY+'</span>':T.k==="hogmanay"?'<button type="button" class="yr-holly yr-coal yr-tap" data-yrt="hogmanay" aria-label="A lump of coal tied with red ribbon, a first-footer’s gift. Happy Hogmanay">'+YR_COAL+'</button>':T.k==="twelfth"?'<button type="button" class="yr-holly yr-coal yr-tap" data-yrt="twelfth" aria-label="A slice of Twelfth Night cake with a bean in it and a paper crown on top">'+YR_CAKE+'</button>':'<button type="button" class="yr-holly yr-tap" data-yrt="christmas" aria-label="A sprig of holly. Happy Christmas">'+YR_HOLLY+'</button>'}
  else if(T.k==="halloween")h='<span class="yr-hang yr-bat" style="left:14%" aria-hidden="true"><i class="yr-str"></i>'+YR_BAT+'</span>'+yrHang("halloween",YR_BAT,"A bat, hanging from the masthead",52,"yr-bat yr-tap")+'<span class="yr-hang yr-bat" style="left:86%" aria-hidden="true"><i class="yr-str"></i>'+YR_BAT+'</span>';
  else if(T.k==="bonfire")h=yrHang("bonfire",YR_LANTERN,"A lantern, like Guy Fawkes’s",88,"yr-lantern yr-tap");
  else if(T.k==="valentine")h=yrHang("valentine",YR_HEART,"A heart with a dagger through it",88,"yr-heart yr-tap");
  else if(T.k==="shakespeare")h=yrHang("shakespeare",YR_QUILL,"A quill",88,"yr-quill yr-tap");
+ else if(YR_SOLO[T.k])h=yrHang(T.k,YR_SOLO[T.k][0],YR_SOLO[T.k][1],88,"yr-solo yr-tap"+(T.k==="candlemas"?" yr-lit":""));
  const d=document.createElement("div");d.id="yr";d.className="yr yr-"+T.k;d.innerHTML=h;bar.appendChild(d)}
 
 /* ---------- the cards ---------- */
@@ -16159,7 +16324,6 @@ function mkInner(){const Q=MARKME[MK.q],A=Q.a[MK.a],B=MARKLV.find(l=>+l[0]===A.l
 W8TOOLS.splice(2,0,["mark","Mark an answer","Be the examiner: what does it manage, which level, and what next?","tally"],["essay","A whole essay","One full answer, opened a paragraph at a time, with every move explained","quill"]);
 W8Y9.push("mark","essay");W8R.w8mk=mkInner;W8R.w8es=esInner;W8BOX.mark="w8mk";W8BOX.essay="w8es";
 {const t=lsGet("lf8-tool");if((t==="mark"||t==="essay")&&!w8y9())W8.tool=t}
-{const _r=renderW8;renderW8=function(){const v=_r.apply(this,arguments),p=document.querySelector("#w8-body .arc-top p");if(p&&!w8y9())p.textContent="Seven tools for the step from knowing the play to writing about it.";return v}}
 function w8Re(sel){const y=scrollY;renderW8();scrollTo(0,y);const f=sel&&document.querySelector(sel);if(f)f.focus({preventScroll:true});return f}
 document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-es],[data-mk]");if(!t)return;ev.stopImmediatePropagation();
  if(t.dataset.es){const [a,v]=t.dataset.es.split(":");if(a==="open"){const i=ES.open++;const f=w8Re("#es-"+i+" h4");if(f){const r=f.getBoundingClientRect();if(r.top>innerHeight*.5)window.scrollTo({top:scrollY+r.top-140,behavior:calm()?"auto":"smooth"})}}else if(a==="all"){ES.all=true;w8Re("#es-"+ES.open+" h4")}else{ES.sw=+v;w8Re('[data-es="sw:'+v+'"]')}return}
@@ -16277,6 +16441,80 @@ function saidHTML(){const X=SAIDAGAIN[SA.i],d=SA.pick!=null,O=saOpts(X),ok=d&&O[
 document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-dt],[data-sa]");if(!t)return;ev.stopImmediatePropagation();const y=scrollY;let f;
  if(t.dataset.dt){DT.i=+t.dataset.dt;f='[data-dt="'+DT.i+'"]'}else{const [a,v]=t.dataset.sa.split(":");if(a==="k"){SA.i=+v;SA.pick=null;f="#sa-h"}else{SA.pick=+v;f='.sa .q-actions .btn'}}
  renderArcs();scrollTo(0,y);const e=document.querySelector(f);if(e)e.focus({preventScroll:true})},true);
+/* ================= WORKSHOP: MAKE A CLAIM (25 Dec 2026) =================
+   #workshop-claim: from an exam question to the question underneath it, then a dial from ‘might’ to ‘proves’ that changes what the claim has to prove.
+   Data: CLAIMS and CLWORDS (src/content/20-claims.js). Nothing is saved: CM lasts for the visit. */
+const CM={q:0,pick:-1,d:0,seen:new Set([0])};
+const cmNew=()=>{CM.pick=-1;CM.d=0;CM.seen=new Set([0])};
+const cmOpen=()=>CM.pick===0;
+const cmOrd=q=>[[1,0,2],[0,2,1],[2,1,0],[1,2,0],[0,1,2],[2,0,1]][q%6];
+/* the dial: a half-circle in four parts, more heavily inked as the claim gets stronger, with a dagger for a pointer */
+function cmDial(d){const P=(r,a)=>{const t=a*Math.PI/180;return (170-r*Math.cos(t)).toFixed(1)+" "+(168-r*Math.sin(t)).toFixed(1)};let s="";
+ for(let i=0;i<4;i++){const a=i*45,b=a+45;s+='<g data-cm="d:'+i+'" class="cm-seg s'+i+(i===d?" on":"")+'"><path d="M'+P(152,a)+'A152 152 0 0 1 '+P(152,b)+'L'+P(66,b)+'A66 66 0 0 0 '+P(66,a)+'Z"/>';
+  const n=[4,8,14,0][i];for(let k=1;k<n;k++){const t=a+45*k/n;s+='<path class="cm-cut" d="M'+P(152,t)+'L'+P(152-[12,16,20][i],t)+'"/>'}
+  s+='<text transform="translate('+P(107,a+22.5).replace(" ",",")+') rotate('+(a+22.5-90)+')" text-anchor="middle" dominant-baseline="middle">'+CLWORDS[i][0]+'</text></g>'}
+ return '<svg class="cm-dial" viewBox="0 0 340 190" aria-hidden="true" focusable="false">'+s+'<g class="cm-hand" style="transform:rotate('+(d*45-67.5)+'deg)"><path d="M170 98L176.500 109L174.500 146H165.500L163.500 109Z"/><path class="cm-gd" d="M156 144H184V151H156Z"/><path d="M166 151H174V166H166Z"/></g><circle class="cm-hub" cx="170" cy="168" r="11"/><path class="cm-base" d="M6 176H334V181H6ZM22 185H318V187H22Z"/></svg>'}
+function cmInner(){const C=CLAIMS[CM.q],o=cmOpen(),p=CM.pick,D=C.d[CM.d];
+ let h='<div class="cm"><p class="es-n">Every essay question has another question inside it, one that you could argue about. Find it, and you have the start of a claim.</p><div class="seg cm-pick" role="group" aria-label="The question is about">'+CLAIMS.map((c,i)=>'<button type="button" data-cm="q:'+i+'" aria-pressed="'+(i===CM.q)+'">'+esc(c.n)+'</button>').join("")+'</div>'+
+  '<section class="cm-1"><div><p class="lab">'+(w8y9()?"The question":"The exam asks")+'</p><p class="es-qt" id="cm-q" tabindex="-1">'+esc(C.q)+'</p></div><div><h4>Which question could you argue about?</h4><div class="qz-opts">'+cmOrd(CM.q).map((k,i)=>{const a=C.ask[k];return '<button type="button" class="qz-opt'+(p<0?"":k===0&&o?" right":k===p?" wrong":o?" dim":"")+'" data-cm="a:'+k+'"'+(o?" disabled":"")+'><b>'+"ABC"[i]+'</b><span>'+esc(a[0])+'</span></button>'}).join("")+'</div>'+
+  (p<0?"":'<div class="qz-fb '+(o?"ok":"no")+'" role="status"><p>'+(o?"<b>Yes.</b> ":"<b>Not this one.</b> ")+esc(C.ask[p][1])+'</p></div>')+'</div></section>';
+ if(!o)return h+'</div>';
+ const best=CM.d===C.b,far=CM.d===3,all=CM.seen.size===4;
+ h+='<section class="cm-2" aria-labelledby="cm-h"><h4 id="cm-h" tabindex="-1">Now turn the dial</h4><p class="cm-lead">One small word changes how much you have to prove. Try all four, and decide which claim you would rather defend.</p><div class="cm-two"><div class="cm-l">'+cmDial(CM.d)+'<div class="cm-stops" role="group" aria-label="How strong is the claim?">'+CLWORDS.map((w,i)=>'<button type="button" data-cm="d:'+i+'" aria-pressed="'+(i===CM.d)+'">'+w[0]+(CM.seen.has(i)&&i!==CM.d?'<i aria-label="tried">·</i>':"")+'</button>').join("")+'</div><p class="cm-when">'+esc(CLWORDS[CM.d][1])+'</p></div>'+
+  '<div class="cm-r" role="status"><p class="cm-claim'+(far?" far":"")+'">'+esc(D[0]).replace(/\b(might|suggests|shows|proves)\b/,'<em>$1</em>')+'</p><dl><div><dt>You now have to prove</dt><dd>'+esc(D[1])+'</dd></div><div><dt>'+(far?"The line that breaks it":!CM.d?"A line to start from":CM.d===2&&C.b!==2?"The line that gets in the way":"A line that helps")+'</dt><dd><q class="cm-line">‘'+verse(D[2][1])+'’</q> <button type="button" class="linkish" data-g3read="'+esc(D[2][0]+"|"+D[2][1].split(" / ")[0])+'" title="Read it in the play">'+D[2][0]+'</button><br>'+esc(D[3])+'</dd></div></dl>'+
+  (all?'<p class="cm-best"><b>'+(best?"This is the one we would defend. ":"We would go for ‘"+CLWORDS[C.b][0]+"’. ")+'</b>'+esc(C.bw)+'</p>':'<p class="cm-left">'+numWord(4-CM.seen.size).replace(/^./,c=>c.toUpperCase())+' more to try.</p>')+'</div></div></section>';
+ if(all)h+='<section class="cm-3"><h4>Write your own</h4><p>Answer the same question in one sentence. You are allowed to disagree with ours: these are readings, and another one can be just as good if the lines support it.</p><p class="cm-frame">Shakespeare <i>suggests / shows</i> that … , because in <i>one scene</i> … , although in <i>another</i> …</p><p data-d="2">‘Although’ is worth the trouble. It makes you find the line that disagrees with you, and answer it before an examiner asks.</p><div class="q-actions"><button type="button" class="btn red" data-w8tool="build">Build the paragraph →</button><button type="button" class="btn" data-cm="next">Another question</button></div></section>';
+ return h+'</div>'}
+W8TOOLS.splice(0,0,["claim","Make a claim","Find the question inside the question, then turn the dial from ‘might’ to ‘proves’","scale"]);
+W8R.w8cm=cmInner;W8BOX.claim="w8cm";
+if(lsGet("lf8-tool")==="claim")W8.tool="claim";
+{const _r=renderW8;renderW8=function(){const v=_r.apply(this,arguments),p=document.querySelector("#w8-body .arc-top p");if(p)p.textContent=(w8y9()?"Four":"Eight")+" tools for the step from knowing the play to writing about it.";return v}}
+function cmGo(v){CM.d=v;CM.seen.add(v);w8Re('.cm-stops [data-cm="d:'+v+'"]')}
+document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-cm]");if(!t)return;ev.stopImmediatePropagation();const [a,v]=t.dataset.cm.split(":");
+ if(a==="q"){CM.q=+v;cmNew();w8Re('.cm-pick [data-cm="q:'+v+'"]')}
+ else if(a==="a"){CM.pick=+v;const f=w8Re(+v?'[data-cm="a:'+v+'"]':"#cm-h");if(!+v&&f){const y=f.getBoundingClientRect().top;if(y>innerHeight*.45)window.scrollTo({top:scrollY+y-150,behavior:calm()?"auto":"smooth"})}}
+ else if(a==="d"){const from=CM.d;cmGo(+v);const n=document.querySelector(".cm-hand");if(n&&!calm()&&from!==+v&&n.animate)n.animate([{transform:"rotate("+(from*45-67.5)+"deg)"},{transform:"rotate("+(v*45-67.5)+"deg)"}],{duration:520,easing:"cubic-bezier(.3,1.5,.5,1)"})}
+ else{CM.q=(CM.q+1)%CLAIMS.length;cmNew();const f=w8Re("#cm-q"),m=document.querySelector(".cm-pick");if(f&&m)window.scrollTo({top:Math.max(0,scrollY+m.getBoundingClientRect().top-140)})}},true);
+/* ================= AT HELL GATE (25 Dec 2026) =================
+   A game: five callers knock at the Porter's gate (GATE, src/content/21-gate.js). Three clues for each, then a judgement with a line on either side.
+   There is no right answer to the judgement, only a line to answer. Nothing is saved. */
+const GT={i:0,k:1,no:[],named:false,v:"",log:[],set:[]};
+const gtNext=()=>{GT.k=1;GT.no=[];GT.named=false;GT.v=""};
+const gtNew=()=>{GT.set=sample(GATE.map((_,i)=>i),5);GT.i=0;GT.log=[];gtNext()};
+/* the gate: a stone arch, fire and the caller behind it, and a studded door that swings back on its hinge */
+function gtDoor(g,open){let st="",pl="";for(let k=0;k<7;k++){const a=(200+k*23.3)*Math.PI/180;st+='<path class="p" d="M'+(120+104*Math.cos(a)).toFixed(1)+' '+(112+104*Math.sin(a)).toFixed(1)+'L'+(120+80*Math.cos(a)).toFixed(1)+' '+(112+80*Math.sin(a)).toFixed(1)+'" stroke-width="3"/>'}
+ for(const y of [130,166,202])st+='<path class="p" stroke-width="3" d="M16 '+y+'H40M200 '+(y+12)+'H224"/>';
+ for(const x of [66,93,120,147,174])pl+='<path class="ln" d="M'+x+' 36V240"/>';let nl="";for(const y of [84,206])for(let x=52;x<=188;x+=17)nl+='<circle class="st" cx="'+x+'" cy="'+y+'" r="2.600"/>';
+ return '<svg class="gt-art'+(open?" open":"")+'" viewBox="0 0 240 252" '+(open?'role="img" aria-label="The gate stands open, with firelight behind"':'role="img" aria-label="A heavy castle door, shut"')+' focusable="false"><defs><clipPath id="gt-arch"><path d="M42 244V112A78 78 0 0 1 198 112V244Z"/></clipPath></defs><g filter="url(#rough)"><path class="wall" d="M14 244V112A106 106 0 0 1 226 112V244Z"/>'+st+
+  '<g clip-path="url(#gt-arch)"><rect class="in" x="40" y="30" width="160" height="216"/><g class="who">'+(open?mpP(g,120,138,1.12):"")+'</g><g class="fire"><path d="M40 246V214Q48 220 52 200Q62 214 64 226Q72 210 70 192Q86 208 86 228Q96 218 98 204Q110 214 108 230Q120 216 118 196Q134 210 132 230Q142 220 146 202Q156 214 154 228Q168 214 168 194Q180 208 180 226Q190 216 200 204V246Z"/></g>'+
+  '<g class="leaf"><path class="wd" d="M42 244V112A78 78 0 0 1 198 112V244Z"/>'+pl+'<path class="bd" d="M42 78H198V90H42ZM42 200H198V212H42Z"/>'+nl+'<g class="kn"><path class="ring" d="M120 128a17 17 0 1 0 .1 0M120 135a10 10 0 1 1-.1 0"/><circle class="hd" cx="120" cy="126" r="8"/><circle class="ey" cx="117" cy="125" r="1.500"/><circle class="ey" cx="123" cy="125" r="1.500"/></g></g></g><path class="wall" d="M4 243H236V250H4Z"/></g></svg>'}
+function gtEnd(){const L=GT.log,one=L.filter(x=>x.k===1&&!x.no).length,row=v=>L.filter(x=>x.v===v).map(x=>{const C=GATE[x.c];return '<li>'+G(C.g)+'<div><b>'+esc(C.n)+'</b><span>‘'+verse(C[v][1])+'’ <i>'+C[v][0]+'</i></span></div></li>'}).join("")||'<li class="none">Nobody tonight.</li>';
+ return '<h3 id="gt-h" tabindex="-1">The gate is shut for the night</h3><blockquote class="gt-say">‘But this place is too cold for hell. I’ll devil-porter it no further.’ <span>2.3</span></blockquote><p>'+(one?"You knew "+(one===5?"all five":numWord(one)+" of the five")+" from the riddle alone.":"Every caller needed a second knock. The riddles get easier once you have met the people behind them.")+'</p><div class="gt-list"><section><h4>Let in</h4><ul>'+row("in")+'</ul></section><section><h4>Sent away</h4><ul>'+row("out")+'</ul></section></div>'+
+  '<p class="gt-ask"><b>Pick the one you found hardest.</b> Say it aloud in one sentence: ‘Although … , … , because …’</p><p data-d="3">The Porter’s real callers are a farmer, an equivocator and a tailor. What might Shakespeare want us to notice by letting in small sinners while a murderer is upstairs washing his hands?</p><div class="q-actions"><button type="button" class="btn red" data-gt="new">Open the gate again</button></div>'}
+function renderGate(){const m=$("#qz-main");if(!m)return;if(!GT.set.length)gtNew();
+ let h='<div class="qz-card gt"><p class="qz-kind">At Hell Gate'+(GT.i<5?" · caller "+(GT.i+1)+" of 5":"")+'</p>';
+ if(GT.i>=5){m.innerHTML=h+gtEnd()+'</div>';return}
+ const C=GATE[GT.set[GT.i]],done=GT.log.map(x=>x.c),nm=GT.named;
+ h+='<div class="gt-two"><div class="gt-pic">'+gtDoor(C.g,nm)+'<p class="gt-kn" aria-hidden="true">'+(nm?"":["Knock.","Knock, knock.","Knock, knock, knock."][GT.k-1])+'</p></div><div>';
+ if(!nm){h+=(GT.i||GT.k>1||GT.no.length?"":'<p class="gt-in">In 2.3 the Porter pretends to be the doorman of hell and jokes about who is knocking. Here are five callers he didn’t get to. The riddles are ours, in his manner.</p>')+
+   '<h3 id="gt-h" tabindex="-1">Who’s there?</h3><ol class="gt-cl"><li><q>'+esc(C.r)+'</q></li>'+(GT.k>1?'<li>'+esc(C.c)+'</li>':"")+(GT.k>2?'<li><q class="cm-line">‘'+verse(C.q[1])+'’</q> <span>'+esc(C.q[2])+' in '+C.q[0]+'.</span></li>':"")+'</ol>'+
+   '<div class="gt-names" role="group" aria-label="Who is knocking?">'+GATE.map((x,i)=>done.includes(i)?"":'<button type="button" data-gt="n:'+i+'"'+(GT.no.includes(i)?' disabled':"")+'>'+G(x.g)+'<span>'+esc(x.n)+'</span></button>').join("")+'</div><p class="sr-only" role="status">'+(GT.no.length?"Not "+esc(GATE[GT.no[GT.no.length-1]].n)+".":"")+'</p>'+(GT.k<3?'<div class="q-actions"><button type="button" class="btn" data-gt="k">Let them knock again</button></div>':"")}
+ else{h+='<h3 id="gt-h" tabindex="-1">'+esc(C.n)+'</h3><p class="gt-got">'+(GT.k===1&&!GT.no.length?"From the riddle alone.":"")+' <q>'+esc(C.r)+'</q></p>'+
+   (!GT.v?'<p class="gt-do"><b>Should the Porter let them in?</b> You decide, and there is a line for either answer.</p><div class="gt-ch"><button type="button" class="btn red" data-gt="v:in">Let them in</button><button type="button" class="btn" data-gt="v:out">Send them away</button></div>':
+    '<div class="gt-ev">'+[[GT.v,"A line on your side"],[GT.v==="in"?"out":"in","A line you would have to answer"]].map(([v,t])=>'<section><h4>'+t+'</h4><p><q class="cm-line">‘'+verse(C[v][1])+'’</q> <button type="button" class="linkish" data-g3read="'+esc(C[v][0]+"|"+C[v][1].split(" / ")[0])+'" title="Read it in the play">'+C[v][0]+'</button></p><p>'+esc(C[v][2])+'</p></section>').join("")+'</div><p class="gt-do" data-d="2">Has the second line changed your mind?</p><div class="q-actions"><button type="button" class="btn red" data-gt="next">'+(GT.i<4?"Next caller →":"Shut the gate →")+'</button><button type="button" class="btn" data-gt="v:'+(GT.v==="in"?"out":"in")+'">Change my mind</button></div>')}
+ m.innerHTML=h+'</div></div></div>'}
+{const _q=renderQZ;renderQZ=function(){return QZ.mode==="gate"?renderGate():_q.apply(this,arguments)}}
+GAME_MODES.push(["gate","At Hell Gate"]);GBLURB.gate="Name the Porter’s callers, then decide who gets in";GGLYPH.gate="door";
+GGROUPS.find(g=>g[0]==="Big picture")[2].unshift("gate");
+function gtMove(sel,kf,o){const n=document.querySelector(sel);if(n&&n.animate&&!calm())n.animate(kf,o)}
+document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-gt]");if(!t)return;ev.stopImmediatePropagation();const [a,v]=t.dataset.gt.split(":");let knock=false,sel="#gt-h";
+ if(a==="new")gtNew();else if(a==="k"){GT.k++;knock=true;sel=GT.k<3?'[data-gt="k"]':".gt-names button:not([disabled])"}
+ else if(a==="n"){if(+v===GT.set[GT.i])GT.named=true;else{GT.no.push(+v);if(GT.k<3)GT.k++;knock=true;sel=".gt-names button:not([disabled])"}}
+ else if(a==="v"){GT.v=v;sel='[data-gt="next"]'}
+ else{GT.log.push({c:GT.set[GT.i],v:GT.v,k:GT.k,no:GT.no.length});GT.i++;gtNext()}
+ g3Re();const f=$(sel);if(f)f.focus({preventScroll:true});
+ if(knock)for(let k=0;k<GT.k;k++){gtMove(".gt-art .kn",[{transform:"rotateX(0)"},{transform:"translateY(-7px)"},{transform:"none"}],{duration:170,delay:k*230});gtMove(".gt-art .leaf",[{transform:"none"},{transform:"translateX(2.500px)"},{transform:"none"}],{duration:120,delay:k*230+130})}
+ if(a==="n"&&GT.named){gtMove(".gt-art .leaf",[{transform:"scaleX(1)"},{transform:"scaleX(.2)"}],{duration:900,easing:"cubic-bezier(.5,0,.3,1)"});gtMove(".gt-art .who",[{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:700,delay:350,fill:"backwards"})}},true);
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
@@ -16594,7 +16832,7 @@ function routeHash(){
  let h=(location.hash||"").slice(1);let m;
  if(kqHash(h))return;
  if(h==="three"&&typeof thOpen==="function"){thOpen();return}
- if((m=h.match(/^workshop(?:-(build|models|fix|words|poster|mark|essay))?$/))){if(m[1]){W8.tool=(w8y9()&&W8Y9.includes(m[1]))?"fix":m[1];lsSet("lf8-tool",W8.tool)}setView("workshop",true);return}
+ if((m=h.match(/^workshop(?:-(build|models|fix|words|poster|mark|essay|claim))?$/))){if(m[1]){W8.tool=(w8y9()&&W8Y9.includes(m[1]))?"fix":m[1];lsSet("lf8-tool",W8.tool)}setView("workshop",true);return}
  if((m=h.match(/^steps(?:-(story|quotes|extract|write|exam|teachers))?(?:-([a-z]+))?$/))){S7.page=m[1]||"start";S7.sub=m[2]||null;if(S7.page==="quotes"&&S7.sub&&!s7qById(S7.sub))S7.sub=null;if(S7.page==="extract"&&S7.sub){if(S7X.some(x=>x.id===S7.sub)){S7.x=S7.sub;S7.pass=1;S7.xp={picked:[],checked:false}}else S7.sub=null}if(S7.page!=="quotes"&&S7.page!=="extract")S7.sub=null;
   lsSet("lf7-on","1");lsSet("lf7-last",S7.page+(S7.sub?"-"+S7.sub:""));setView("steps",true);setHash(false);window.scrollTo({top:0});return}
  if(!h&&lsGet("lf7-on")==="1"){const l=(lsGet("lf7-last")||"start").split("-");S7.page=S7P.includes(l[0])?l[0]:"start";S7.sub=l[1]||null;setView("steps",true);return}

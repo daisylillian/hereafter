@@ -1,0 +1,34 @@
+/* Workshop: Make a claim (25 Dec 2026) */
+.cm h4{font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0 0 8px;outline-offset:4px}
+.cm-pick{margin:14px 0 18px}
+.cm-1{display:grid;gap:18px 44px}.cm-1 .es-qt{outline-offset:4px;font-size:1.6rem}
+.cm-1 h4{font-size:1.35rem}.cm-1 .qz-opts{grid-template-columns:1fr}
+@media (min-width:900px){.cm-1{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.cm-two{grid-template-columns:minmax(0,400px) minmax(0,1fr)}}
+.cm-2,.cm-3{margin-top:26px;border-top:3px double var(--ink);padding-top:16px}.cm-lead,.cm-3>p{max-width:74ch;margin:0 0 14px}
+.cm-two{display:grid;gap:18px 52px;align-items:start}
+.cm-l{max-width:420px;width:100%;margin-inline:auto}
+.cm-dial{display:block;width:100%;height:auto}
+.cm-seg{cursor:pointer}.cm-seg>path:first-child{fill:var(--leaf);stroke:var(--ink);stroke-width:2.4}
+.cm-cut{stroke:var(--ink);stroke-width:2.6;fill:none}
+.cm-seg text{font-family:var(--f-display);font-size:21px;fill:var(--ink);pointer-events:none}
+.cm-seg.s3>path:first-child{fill:var(--blood-fill)}.cm-seg.s3 text{fill:var(--on-blood)}
+.cm-seg.on>path:first-child{fill:var(--ink)}.cm-seg.on text{fill:var(--paper)}.cm-seg.on .cm-cut{stroke:var(--paper)}
+.cm-seg.s3.on>path:first-child{fill:var(--blood-fill)}.cm-seg.s3.on text{fill:var(--on-blood)}
+.cm-seg:hover>path:first-child{stroke-width:4}
+.cm-hand{transform-origin:170px 168px}.cm-hand path{fill:var(--ink);stroke:var(--paper);stroke-width:1.5}.cm-hand .cm-gd{fill:var(--blood)}
+.cm-hub{fill:var(--ink);stroke:var(--paper);stroke-width:2}.cm-base{fill:var(--ink)}
+.cm-stops{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);margin-top:12px}
+.cm-stops button{font:inherit;font-family:var(--f-lab);color:var(--ink);background:none;border:0;border-left:1px solid var(--rule);min-height:44px;padding:4px 2px;cursor:pointer}.cm-stops button:first-child{border-left:0}
+.cm-stops [aria-pressed="true"]{background:var(--ink);color:var(--paper)}.cm-stops i{font-style:normal;color:var(--blood);margin-left:4px;font-weight:700}
+.cm-when{margin:10px 0 0;color:var(--ink-2);min-height:2.9em}
+.cm-claim{font-family:var(--f-display);font-size:1.75rem;line-height:1.25;margin:0 0 14px;max-width:30em}.cm-claim em{font-style:italic;color:var(--blood)}
+.cm-claim.far{text-decoration:line-through;text-decoration-color:var(--blood);text-decoration-thickness:2px}
+.cm-r dl{margin:0;display:grid}.cm-r dl>div{border-top:1px solid var(--rule);padding:10px 0;display:grid;gap:4px 22px}
+.cm-r dt{font-family:var(--f-lab);color:var(--ink-2)}.cm-r dd{margin:0;line-height:1.5;max-width:62ch}
+.cm-line{quotes:none;font-family:var(--f-display);font-style:italic;font-size:1.2rem;color:var(--blood)}
+@media (min-width:1100px){.cm-r dl>div{grid-template-columns:172px minmax(0,1fr)}}
+.cm-best,.cm-left{border-top:1px solid var(--ink);padding-top:12px;margin:4px 0 0;max-width:74ch}.cm-left{color:var(--ink-2);font-style:italic}
+.cm-frame{font-family:var(--f-display);font-size:1.4rem;line-height:1.4;border:1px dashed var(--ink);padding:14px 18px}.cm-frame i{color:var(--blood)}
+@media (max-width:640px){.cm-claim{font-size:1.45rem}.cm-1 .es-qt{font-size:1.35rem}.cm-when{min-height:0}.cm-l{max-width:330px}.cm-pick{display:grid;grid-template-columns:repeat(3,1fr)}.cm-pick button:nth-child(n+4){border-top:1px solid var(--ink)}}
+/* eight tools now: eight across on a wide screen, four and four on a laptop */
+@media (min-width:1300px){.w8tools:has(>:nth-child(8)){grid-template-columns:repeat(8,minmax(0,1fr))}.w8tools:has(>:nth-child(8)) .w8tool{padding-inline:11px}}
