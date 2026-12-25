@@ -3,7 +3,7 @@
 .ts-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}.ts h4{font-family:var(--f-lab);font-size:1rem;color:var(--ink-2);margin:18px 0 4px}.ts-two p{max-width:62ch;line-height:1.5}
 .ts-d{list-style:none;margin:0;padding:0}.ts-d li{padding:8px 0;border-top:1px solid var(--rule)}.ts-d q{display:block;font-family:var(--f-display);font-size:1.22rem;line-height:1.3;color:var(--blood)}
 .ts-trip s{text-decoration-color:var(--blood);text-decoration-thickness:2px}.ts-talk{font-family:var(--f-display);font-size:1.22rem;line-height:1.35}
-.ts-go{margin-top:22px}.ts-pr{border-top:1px solid var(--rule);margin-top:18px}.ts select{font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--ink-3);min-height:38px;padding:5px 8px;max-width:100%}
+.ts-go{margin-top:22px}.ts-pr{border-top:1px solid var(--rule);margin-top:18px}.ts select{font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--ink-3);min-height:38px;padding:5px 8px;max-width:100%}.ts .dn-head,.ts .dn-head>*{min-width:0;max-width:100%}
 @media (max-width:860px){.ts-two{grid-template-columns:minmax(0,1fr)}}
 .sheet{display:none}
 @media print{

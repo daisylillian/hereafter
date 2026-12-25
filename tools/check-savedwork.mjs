@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 let pw; try { pw = require("playwright"); } catch { try { pw = require("/opt/npm-tools/node_modules/playwright"); } catch { pw = require("/opt/node22/lib/node_modules/playwright"); } }
-const SRC = new URL("../dist/hereafter.html", import.meta.url);
+const SRC = process.argv[2] || new URL("../dist/hereafter.html", import.meta.url);
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 html = html.replace(MARK, "window.__sw={SW_VER,SW_FORMAT,swCollect,swExportText,swParse,swPlan,swRule,swMerge,SWS,PLAY,SCI};\n" + MARK);
@@ -232,7 +232,7 @@ console.log("11. Files with values of the wrong shape");
   const BAD = [["lf-mine", '{"x":1}'], ["lf-mine", '[1,null]'], ["lf-mine", '[{"t":1}]'], ["lf-mine", "garbage"], ["lf-myx", '{"a":1}'], ["lf-myx", '[[1]]'], ["lf-myx", '[["9.9",1,2,3]]'], ["lf-myx", '[["2.1",5,2,3]]'],
     ["lf-seen", '"str"'], ["lf-eggs", "{}"], ["lf-props", "5"], ["lf3-fam", "3"], ["lf-conf", "[1]"], ["lf-kc-9", "[]"], ["lf-kc-10", '{"1":"x"}'], ["lf5-fulfilled", "7"], ["lf5-fulfilled", "{}"], ["lf5-days", '{"a":1}'], ["lf5-days", '["a"]'],
     ["lf4-cxseen", "5"], ["lf4-cxseen", "{}"], ["lf4-cxconf", '"x"'], ["lf4-cxbest", "5"], ["lf6-seen", "{}"], ["lf6-seen", "5"], ["lf7-chk", "5"], ["lf7-chk", '{"story":5}'], ["lf7-chk", '{"story":"abc"}'],
-    ["lf5-hs", "5"], ["lf5-hs", "[]"], ["lf6-rs", "5"], ["lf6-rs", "[]"], ["lf9-ko", "3"], ["lf9-ko", '{"a":"x"}'], ["lf9-ribbon", "[1]"], ["lf9-ribbon", '{"h":5}'], ["lf3-clf", "[1]"], ["lf3-clf", '{"sc":5}'],
+    ["lf5-hs", "5"], ["lf5-hs", "[]"], ["lf6-rs", "5"], ["lf6-rs", "[]"], ["lf9-ko", "3"], ["lf9-ko", '{"a":"x"}'], ["lf9-three", "[1]"], ["lf9-three", '{"1":[9,1,1]}'], ["lf9-three", '{"1":"x"}'], ["lf9-ribbon", "[1]"], ["lf9-ribbon", '{"h":5}'], ["lf3-clf", "[1]"], ["lf3-clf", '{"sc":5}'],
     ["lf8-fix-lady", '<img src=x onerror="window.__xss=1">'], ["lf8-fix-lady", "5"], ["lf8-fix-lady", "6/5"], ["lf8-fix-lady", "3/5 "], ["lf8-fix-lady", '"3/5"']];
   const left = await page.evaluate(BAD => BAD.filter(([k, v]) => { const r = window.__sw.swParse(JSON.stringify({ app: "hereafter", format: 1, data: { [k]: v } })); return !(r.err === "nothing" && r.skipped === 1); }).map(x => x.join("=")), BAD);
   ok(!left.length, "all " + BAD.length + " wrong shapes are left out" + (left.length ? ": " + left.join(", ") : ""));
@@ -275,6 +275,23 @@ console.log("11c. First reading: its two keys");
   await ctx.close(); }
 { const { ctx, page } = await fresh({ hash: "#read-2.3" }); await seed(page, { "lf9-first": "1", "lf9-reach": "9.9", "lf-read": "2.3" }); await page.reload(); await page.waitForTimeout(500);
   ok((await page.evaluate(() => document.querySelector(".rd-turn .red")?.innerText.trim())) === "Next: 2.4 →", "a bad reach (9.9) falls back to the last scene read (2.3)"); await ctx.close(); }
+
+console.log("11c2. Three for today: its one key");
+{ const { ctx, page } = await fresh();
+  ok(await page.evaluate(() => window.__sw.swRule("lf9-three").join()) === "ticks,three", "lf9-three counts as progress, with its own way of joining");
+  const M = (h, f) => page.evaluate(([h, f]) => JSON.parse(window.__sw.swMerge("three", JSON.stringify(h), JSON.stringify(f))), [h, f]);
+  let m = await M({ 1: [3, 370, 360], 2: [1, 300, 299] }, { 1: [0, 366, 365], 2: [4, 200, 190], 5: [2, 361, 358] });
+  ok(JSON.stringify(m) === JSON.stringify({ 1: [0, 366, 365], 2: [1, 300, 299], 5: [2, 361, 358] }), "the more recent answer wins, line by line, and new lines are added: " + JSON.stringify(m));
+  m = await M({ 1: [1, 370, 360] }, { 1: [2, 363, 360] }); ok(m[1][0] === 2, "answered on the same day in both places: the taller plant is kept");
+  m = await M({ 1: [1, 370, 360] }, { 1: "x", 2: [9, 1, 1], 3: [1, 2], 4: [1, 2.5, 3] }); ok(JSON.stringify(m) === JSON.stringify({ 1: [1, 370, 360] }), "entries of the wrong shape are left out");
+  if (await page.$("#hs-three")) {   // the page part is on the test link only until it goes live; the rules above are always checked
+  await seed(page, { "lf9-three": JSON.stringify({ 1: [2, 1, 1], 999: [1, 1, 1], 2: [7, 1, 1] }) }); await page.reload(); await page.waitForTimeout(400);
+  ok((await page.getAttribute("#hs-three .th-bed", "aria-label")) === "Your seed bed: 1 seedling", "a saved line that no longer exists, or a stage out of range, is passed over without an error");
+  await openSW(page); await pasteImport(page, mkDoc({ "lf9-three": JSON.stringify({ 1: [3, 50, 40], 3: [0, 41, 40] }) }));
+  await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(800);
+  ok((await page.getAttribute("#hs-three .th-bed", "aria-label")) === "Your seed bed: 1 seed, 1 sapling", "after an import both devices' plants are in one bed");
+  }
+  await ctx.close(); }
 
 console.log("11d. Content notes: its one key");
 { const { ctx, page } = await fresh();

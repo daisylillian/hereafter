@@ -2,6 +2,7 @@
 #
 # Each line is one piece, joined in order with nothing added between them.
 # A path line inserts that file exactly as it is (bytes unchanged).
+# A line starting "#test " is left out of this build. tools/test-build.mjs puts it in, to make a page for the test link (work that changes saved work waits there for a yes).
 # A line starting with ">" is literal text: the rest of the line, after one optional space,
 # followed by a newline. A bare ">" therefore inserts an empty line.
 #
@@ -82,6 +83,7 @@ src/styles/46-printshop.css
 src/styles/47-wood.css
 src/styles/48-classquiz.css
 src/styles/49-teach.css
+#test src/styles/50-three.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -162,6 +164,7 @@ src/features/printshop.js
 src/features/wood.js
 src/features/classquiz.js
 src/features/teach.js
+#test src/features/three.js
 src/features/savedwork.js
 src/init.js
 > </script>

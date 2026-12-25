@@ -289,3 +289,8 @@ The list, what is next and where the new pieces are: `docs/CHRISTMAS-LIST.md`.
 - **Checks.** `check.mjs` reads `BEATS`. In journeys, `openJob(page, sel)` opens the Step by step job holding `sel`. Journeys run as if it were daytime, because the after-dark secret would otherwise appear at night.
 - **Desktop scale.** From 1101px the base is 15px (`44-scale.css`); smaller labels never drop under 12.5px (`max(12.5px, …rem)`); the page is `clamp(1320px, 84vw, 1520px)`. Daisy's window is about 1520 by 650, so look at that size as well as 1280 and 390. A page heading (`.arc-top > div:first-child > h2`) has its introduction beside it.
 - **Brief candles.** `bcFor(day)` gives the scene for a day; 29 days use all 29 scenes. **Who knows what?** marks each person with y, n or g (may guess).
+- **Creatures** (`BEASTS`): each has `lines` as [scene, words]; `check.mjs` checks them against `PLAY`. The woodcuts are functions, because `GL` gets some of its glyphs from stage 3, which loads later.
+- **Print shop**: `psDraw(canvas, scale)` draws the poster; screen, print and PNG all use it. It repaints when the web fonts arrive.
+- **Class quiz**: the three pictures are the code. `KQ` turns them into a scene limit and a seed, so every device builds the same questions with nothing sent. Changing the order of the 32 pictures or of the question makers changes every code.
+- **Teach a scene** (`TEACH`): `shPrint(html)` prints one sheet through a block that only shows on paper.
+- **Test-link pieces**: a manifest line starting `#test ` is left out of the live build and put in by `node tools/test-build.mjs out.html`. The journey and saved-work checks take a page path, so check that page too.

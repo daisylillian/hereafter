@@ -13,7 +13,8 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5};\n" + MARK);
+html = html.replace(MARK, "window.__x={CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
+const HAS3 = html.includes("function thOpen(");   // Three for today is on the test link only until it goes live (see "#test" in src/manifest.txt)
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
 const FILE = join(dir, "test.html");
@@ -2069,6 +2070,25 @@ async function j28(page) {
 }
 await run("J28 Class quiz and Teach a scene (1520px)", { hash: "#classroom", viewport: { width: 1520, height: 700 } }, j28);
 await run("J28 Class quiz and Teach a scene (390px)", { hash: "#classroom", viewport: { width: 390, height: 844 } }, j28);
+
+// ---------- J29: Three for today ----------
+async function j29(page) {
+  await page.waitForSelector("#hs-three"); await page.click('[data-th="open"]'); await page.waitForSelector(".th [data-tho]");
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem("lf9-three") || "{}"));
+  const answer = right => page.evaluate(r => { const T = window.__x.TH; document.querySelectorAll("[data-tho]")[T.opts.opts.findIndex(o => (o === T.opts.ans) === r)].click(); }, right);
+  await answer(true); let S = Object.values(await saved()); ok(S.length === 1 && S[0][0] === 1 && S[0][1] === S[0][2] + 1, "a right answer grows a shoot, due tomorrow: " + S[0]);
+  await page.click('[data-th="next"]'); await answer(false); S = Object.values(await saved()); ok(S.length === 2 && S.some(a => a[0] === 0), "a wrong one is planted again");
+  await page.click('[data-th="next"]'); await answer(true); await page.click('[data-th="next"]');
+  ok(/^Two of the three grew/.test(await text(page, "#th-end")) && await page.locator(".th-r li").count() === 3, "the end says what grew: " + await text(page, "#th-end"));
+  await page.evaluate(() => { location.hash = "#home"; }); await page.waitForSelector("#hs-three"); ok(/Today’s three are done/.test(await text(page, "#hs-three")), "the title page knows that today is done");
+  // a fortnight later: a sapling is asked for from its scene and speaker, and grows into a tree
+  await page.evaluate(() => { const o = JSON.parse(localStorage.getItem("lf9-three")), k = Object.keys(o)[0], t = o[k][2]; localStorage.setItem("lf9-three", JSON.stringify({ [k]: [3, t - 1, t - 15] })); location.hash = "#three"; });
+  await page.evaluate(() => { window.__x.TH.ids = null; location.hash = "#home"; }); await page.waitForSelector("#hs-three"); await page.click('[data-th="open"]'); await page.waitForSelector("#th-in"); ok(/Say it from a cue · sapling/i.test(await text(page, ".th")), "a sapling is asked from a cue");
+  await page.click('[data-th="show"]'); await page.click('[data-th="m:2"]'); S = Object.values(await saved()); ok(S.some(a => a[0] === 4 && a[1] === a[2] + 16), "I had it: a tree, back in sixteen days");
+  ok(/tree/.test(await page.getAttribute(".th .th-bed", "aria-label")), "the bed says what is in it: " + await page.getAttribute(".th .th-bed", "aria-label"));
+}
+if (HAS3) await run("J29 Three for today (1520px)", { hash: "#home", viewport: { width: 1520, height: 700 } }, j29);
+if (HAS3) await run("J29 Three for today (390px)", { hash: "#home", viewport: { width: 390, height: 844 } }, j29);
 
 await run("J26 Brief candles and Who knows what? (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j26);
 await run("J26 Brief candles and Who knows what? (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j26);

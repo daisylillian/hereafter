@@ -1,0 +1,9 @@
+/* Three for today: the seed bed */
+.th-bed{display:block;width:100%;height:auto;fill:var(--ink)}.th-bed .ts{fill:none;stroke:var(--ink);stroke-width:2}.th-bed .tc{fill:none;stroke:var(--paper);stroke-width:1.3}.th-bed .tg{fill:var(--gilt)}
+.th-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:end;border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:16px}.th-q{font-family:var(--f-display);font-style:italic;font-size:1.15rem;line-height:1.35;color:var(--ink-2)}
+.th textarea{display:block;width:100%;max-width:60ch;font:inherit;background:var(--paper);color:var(--ink);border:1px dashed var(--ink-3);padding:8px 10px;margin:8px 0}.th .th-full{color:var(--ink)}
+.th-r{list-style:none;margin:12px 0;padding:0;max-width:70ch}.th-r li{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;border-top:1px solid var(--rule);padding:7px 0;font-family:var(--f-display);font-size:1.12rem}.th-r i{color:var(--ink-2);font-size:1rem}
+.th-home{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:center}.th-home h2{font-family:var(--f-display);font-size:1.9rem}.th-home p{margin:6px 0 12px}
+@media (max-width:760px){.th-top,.th-home{grid-template-columns:minmax(0,1fr);gap:12px}.th-top>div{order:2}}
+@media (prefers-reduced-motion:no-preference){html:not([data-calm]) .grew{animation:thG 1.1s cubic-bezier(.2,.9,.3,1.15) both;transform-origin:0 0}}
+@keyframes thG{from{transform:scale(.35)}}

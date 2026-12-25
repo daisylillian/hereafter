@@ -10,14 +10,14 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☑ Desktop scale (Daisy asked, 25 Dec): `src/styles/44-scale.css`
 - ☑ **Brief candles**, a daily puzzle
 - ☑ **Who knows what?** at 1.6, 2.3, 3.4, 4.3 and 5.1: what is said in public, what each person knows, what we know
-- ☐ A woodcut **Bestiary**: the play's creatures, the lines they come in, and what each might do there
-- ☐ The **Print shop**: a pupil makes a broadside from a line, a woodcut, a border and a reason
-- ☐ **Birnam Wood** walks towards Dunsinane as the 24 moments are opened
-- ☐ A folded teacher's note for each major scene
-- ☐ Printable sheets: a scene at a glance, a rehearsal script, a debate sheet
-- ☐ **Class word**: three words on the board set the same tasks for everybody
-- ☐ **Three for today** and a revisit list (saved work: test link)
-- ☐ A literary accuracy review of what is new and what was there before
+- ☑ A woodcut **Bestiary**, now the Creatures tab in Context: the play's creatures, the lines they come in, and what each might do there
+- ☑ The **Print shop**: a pupil makes a broadside from a line, a woodcut, a border and a reason
+- ☑ **Birnam Wood** walks towards Dunsinane as the 24 moments are opened
+- ☑ **Teach a scene** (Classroom): a page for each of sixteen scenes
+- ☑ Printable sheets: the teaching page, a scene at a glance, a rehearsal script by beat
+- ☑ **Class quiz**: three pictures on the board give every pupil the same ten questions
+- ◐ **Three for today** (saved work): built, on the test link until Daisy says yes. Its pieces are marked `#test` in `src/manifest.txt`; `node tools/test-build.mjs` makes the page. To put it live, take the marks off and drop the two “until it goes live” conditions in the checks
+- ☑ A literary accuracy review: 38 corrections. ☐ Still to read: stages 5, 6, 9, 10 and 11, `stageit.js`, core 06, 10 and 11
 
 ## Round two
 **Learning and exam**
@@ -32,6 +32,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☐ The question under the question: turn any exam wording into a claim you can argue
 
 **Games**
+- ☐ Improve the games already there (Daisy, 25 Dec): feedback that teaches, woodcuts, clearer starts and ends
 - ☐ A two-team game for the board
 - ☐ Order the night: put 2.1 to 2.3 back in order, with the bell, the knocking and the owl
 - ☐ Finish the line, spoken: say it, then see it
@@ -51,7 +52,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☐ More secrets, each with a line to learn inside it
 - ☐ Insults and compliments: build one only from words in the play
 
-**Look, art, motion**
+**Look, art, motion** (Daisy, 25 Dec: keep pushing pictures, movement and layout in every batch)
 - ☐ A drop cap woodcut for each act
 - ☐ Motif pictures that change across the play: the crown, the candle, the hands
 - ☐ Decorated end-pieces between sections, in place of plain rules
@@ -68,7 +69,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 **Under the bonnet**
 - ☐ Fold stage patches into the functions they patch, one stage at a time
 - ☐ Drop styles that nothing uses
-- ☐ Read every line of pupil copy again for clichés, slogans and anything vague
+- ☐ Read every line of pupil copy again for clichés, slogans, repetition and anything vague; clear at Story, Study and Stretch alike (Daisy, 25 Dec)
 
 ## Where things are (25 Dec)
 | What | File |
@@ -84,3 +85,9 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 | Desktop scale and page width | `src/styles/44-scale.css` |
 | Brief candles | `src/content/10-candles.js`, `src/features/candles.js`, `src/styles/42-candles.css` |
 | Who knows what? | `src/content/11-knows.js`, `src/features/knows.js`, `src/styles/43-knows.css` |
+| Creatures | `src/content/12-beasts-art.js`, `src/content/13-beasts.js`, `src/features/beasts.js`, `src/styles/45-beasts.css` |
+| Print shop | `src/features/printshop.js`, `src/styles/46-printshop.css` |
+| Birnam Wood | `src/features/wood.js`, `src/styles/47-wood.css` |
+| Class quiz | `src/features/classquiz.js`, `src/styles/48-classquiz.css` |
+| Teach a scene and its sheets | `src/content/14-teach.js`, `src/features/teach.js`, `src/styles/49-teach.css` |
+| Three for today (test link) | `src/features/three.js`, `src/styles/50-three.css`, rules in `src/features/savedwork.js` |
