@@ -2027,6 +2027,27 @@ await run("J24 Stage it, the exam half-title and the Menu woodcuts (390px)", { h
 await run("J25 Shorter pages (1280px)", { hash: "#read-3.4" }, j25);
 await run("J25 Shorter pages (390px)", { hash: "#read-3.4", viewport: { width: 390, height: 844 } }, j25);
 
+// ---------- J27: Creatures, the Print shop and Birnam Wood ----------
+async function j27(page) {
+  await page.waitForSelector("#bs-page");
+  ok(await page.locator(".bs-ix [data-bs]").count() === 16, "sixteen creatures");
+  await page.click('.bs-ix [data-bs="6"]');
+  ok((await text(page, "#bs-h")) === "Of the Owle." && await page.evaluate(() => document.activeElement.id === "bs-page"), "one click opens the owl, and the focus follows");
+  await page.click('#bs-page [data-ps="beast"]'); await page.waitForSelector("#ps-cv");
+  ok(/it was the owl that shrieked/.test(await page.getAttribute("#ps-cv", "aria-label")) && await page.getAttribute('[data-ps="c:owl"]', "aria-pressed") === "true", "Make a poster takes the line and the woodcut to the Print shop");
+  const pic = () => page.evaluate(() => new Promise(r => setTimeout(() => r(document.querySelector("#ps-cv").toDataURL().length), 300)));
+  const p0 = await pic(); await page.click('[data-ps="w:4"]'); const p1 = await pic(); ok(p1 !== p0, "a large word changes the poster");
+  await page.fill("#ps-why", "Because nobody answers it."); ok(await pic() !== p1 && /Because nobody answers it/.test(await page.getAttribute("#ps-cv", "aria-label")), "the reason is printed on it");
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.click('[data-ps="save"]')]); ok(/^macbeth-[a-z-]+\.png$/.test(dl.suggestedFilename()), "Save gives a picture: " + dl.suggestedFilename());
+  await page.click('[data-ps="deal"]'); ok(/^The .+, with a line from \d\.\d/.test(await text(page, "#ps-m")), "Deal me a pair: " + await text(page, "#ps-m"));
+  await page.evaluate(() => { location.hash = "#read-3.4"; }); await page.waitForSelector(".bs-side", { state: "attached" });
+  await page.click('.bs-side [data-bsgo]'); await page.waitForSelector("#bs-page"); ok(/^Of the /.test(await text(page, "#bs-h")), "a scene's creature opens its page: " + await text(page, "#bs-h"));
+  await page.evaluate(() => { location.hash = "#home"; }); await page.waitForSelector(".wd");
+  const n = await page.evaluate(() => [document.querySelectorAll(".wd .wm > g").length, document.querySelectorAll(".wd .wo").length]); ok(n[0] + n[1] === 24 && n[0] > 0, "Birnam Wood: " + n[0] + " marching, " + n[1] + " still standing");
+}
+await run("J27 Creatures, Print shop, Birnam Wood (1520px)", { hash: "#context-creatures", viewport: { width: 1520, height: 700 } }, j27);
+await run("J27 Creatures, Print shop, Birnam Wood (390px)", { hash: "#context-creatures", viewport: { width: 390, height: 844 } }, j27);
+
 await run("J26 Brief candles and Who knows what? (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j26);
 await run("J26 Brief candles and Who knows what? (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j26);
 

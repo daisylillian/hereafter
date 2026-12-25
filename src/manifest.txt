@@ -79,6 +79,7 @@ src/styles/43-knows.css
 src/styles/44-scale.css
 src/styles/45-beasts.css
 src/styles/46-printshop.css
+src/styles/47-wood.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -155,6 +156,7 @@ src/features/candles.js
 src/features/knows.js
 src/features/beasts.js
 src/features/printshop.js
+src/features/wood.js
 src/features/savedwork.js
 src/init.js
 > </script>
