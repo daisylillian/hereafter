@@ -49,7 +49,7 @@ function tr12HTML(k){const t=TR12[k],s=tr12S();
  return '<section class="tr12" aria-labelledby="tr12-h"><h4 id="tr12-h"><span class="tr12-pil" aria-hidden="true">¶</span>Now use it</h4>'+
   '<p class="tr12-lead">Now use what you noticed in one sentence.</p><p class="tr12-p" id="tr12-p">'+esc(t[0])+'</p>'+
   '<label class="sr-only" for="tr12-in">Your sentence (optional)</label><textarea id="tr12-in" data-tr12-in rows="2" aria-describedby="tr12-p" placeholder="'+esc(t[1])+'">'+esc(s.txt)+'</textarea>'+
-  '<div class="tr12-row"><button type="button" class="btn" data-tr12="copy">Copy</button><button type="button" class="btn" data-tr12="skip" aria-label="Skip this task">Skip</button><span class="tr12-note">Optional. Nothing is saved or marked.</span></div></section>'}
+  '<div class="tr12-row"><button type="button" class="btn" data-tr12="copy">Copy</button><button type="button" class="btn" data-tr12="skip" aria-label="Skip this task">Skip</button><span class="tr12-note">Not saved. Copy it to keep it.</span></div></section>'}
 function tr12Sync(){if(typeof S==="undefined"||S.view!=="quiz")return;const m=document.getElementById("qz-main");if(!m)return;
  const k=QZ.mode,s=tr12S(),old=m.querySelector(":scope > .tr12");let tok=TR12[k]?tr12End(k):null;
  if(tok&&s.skip===tok)tok=null;

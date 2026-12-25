@@ -61,7 +61,7 @@ function rr12HTML(id){const d=RR12[id];if(!d)return"";const t=rr12St(id),done=rr
    '<label class="rr12-try-h" for="rr12-in">Which reading do you find more convincing? Say why in one sentence, using a line.</label>'+
    '<textarea id="rr12-in" data-rr12-in rows="2" placeholder="I find the ___ reading more convincing because…">'+esc(t.txt)+'</textarea>'+
    '<p class="rr12-tip">You can also argue both: one reading on the surface, the other underneath.</p>'+
-   '<div class="rr12-row"><button type="button" class="btn" data-rr12="copy">Copy</button><button type="button" class="btn" data-rr12="again">Start again</button><span class="rr12-note">Optional. Nothing is saved or marked.</span></div></div>':'')+
+   '<div class="rr12-row"><button type="button" class="btn" data-rr12="copy">Copy</button><button type="button" class="btn" data-rr12="again">Start again</button><span class="rr12-note">Not saved. Copy it to keep it.</span></div></div>':'')+
  '</section>'}
 function rr12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;if(!RR12[id])return;const d=RR12[id];
  const pg=document.querySelector("#read-body .rd-page");if(!pg)return;const old=pg.querySelector(".rr12");if(old)(old.closest(".tk12")||old).remove();

@@ -2,15 +2,15 @@
 const DEC=[
  {e:3,sc:"1.3",set:"Three strange women hail you as Thane of Cawdor and future king. Minutes later a messenger confirms it: you are Thane of Cawdor.",sh:0,o:[
   {t:"Write to your wife and tell her everything.",out:"You share the secret with the one person most ready to act on it. ‘My dearest partner of greatness’: the letter sets everything in motion."},
-  {t:"Agree with Banquo that it is a devil’s trick, and say nothing.",out:"You treat the witches as Banquo does, as ‘instruments of darkness’ that ‘tell us truths’ to betray us. You may still be king one day, honestly. The play would be very short."}]},
+  {t:"Agree with Banquo that it is a devil’s trick, and say nothing.",out:"You treat the witches as Banquo does, as ‘instruments of darkness’ that ‘tell us truths’ to betray us. You may still become king one day, and honestly. The play would be very short."}]},
  {e:4,sc:"1.4",set:"In front of the whole court, King Duncan names his son Malcolm as heir to the throne.",sh:1,o:[
   {t:"Wait: ‘If chance will have me king, why chance may crown me, / Without my stir.’",out:"You leave it to fate, as you briefly thought of doing in 1.3. Malcolm is young; much could happen, none of it by your hand."},
   {t:"See Malcolm as ‘a step / On which I must fall down, or else o’er-leap’.",out:"You ask the stars to hide your ‘black and deep desires’. A thought has become a desire."}]},
  {e:7,sc:"1.7",set:"You have argued yourself out of murder: Duncan is your king, your kinsman and your guest. Your wife calls you a coward.",sh:1,o:[
   {t:"Hold firm: ‘I dare do all that may become a man, / Who dares do more, is none.’",out:"You keep your own idea of what a man is. Duncan wakes in the morning. Your wife may never forgive you, but Scotland stays at peace."},
-  {t:"‘I am settled.’",out:"You bend ‘each corporal agent to this terrible feat’. Everything that follows begins here.",b:1}]},
+  {t:"‘I am settled.’",out:"You bend ‘each corporal agent to this terrible feat’. Duncan will die tonight.",b:1}]},
  {e:11,sc:"2.3",set:"Morning. Macduff has found Duncan’s body. The drugged servants lie smeared with blood, their daggers beside them.",sh:0,o:[
-  {t:"Kill the servants in a show of ‘fury’ before anyone can question them.",out:"The only witnesses are silenced. It looks like loyalty. It is the second murder.",b:2},
+  {t:"Kill the servants in a show of ‘fury’ before anyone can question them.",out:"The only witnesses are silenced, and it looks like loyalty. Two more murders.",b:2},
   {t:"Leave them alive to be questioned.",out:"Dazed and terrified, they swear they are innocent. Questions begin to turn towards the host whose castle it was."}]},
  {e:13,sc:"3.1",set:"You are king. But the witches promised Banquo’s sons the crown, and Banquo is starting to suspect you.",sh:1,o:[
   {t:"Accept a ‘fruitless crown’: you are king, whoever comes after.",out:"You rule without an heir, but without more blood. Banquo keeps his suspicions; Fleance grows up."},
@@ -19,7 +19,7 @@ const DEC=[
   {t:"Order the murder of Macduff’s wife, children and servants.",out:"‘The very firstlings of my heart shall be / The firstlings of my hand.’ An innocent family dies, and Macduff gains a reason for revenge.",b:3},
   {t:"Trust the prophecy: ‘Then live, Macduff: what need I fear of thee?’",out:"You spare his family. Macduff still comes for you, but for Scotland rather than for revenge."}]},
  {e:23,sc:"5.8",set:"Macduff tells you he was ‘from his mother’s womb / Untimely ripped’. He offers you your life, as a tyrant put on show for the crowds.",sh:1,o:[
-  {t:"Yield.",out:"You live, on display, under a painted sign that names you a tyrant. A smaller ending. Braver, or more shameful? The play has its own answer."},
+  {t:"Yield.",out:"You live, on display, under a painted sign that names you a tyrant. Would that be braver, or more shameful?"},
   {t:"‘Lay on, Macduff.’",out:"You fight a battle you know you cannot win, and Macduff kills you. Courage, or despair?",b:1}]}
 ];
 const HEAD=[
@@ -31,9 +31,9 @@ const HEAD=[
  {e:16,spin:"KING TAKEN ILL AT STATE BANQUET; GUESTS SENT HOME EARLY",truth:"Macbeth shouts at an empty chair in front of the whole court"},
  {e:18,spin:"TRAITOR MACDUFF FLEES TO ENGLAND, ABANDONING WIFE AND CHILDREN",truth:"Tyrant slaughters Macduff’s wife and children at Fife"},
  {e:20,spin:"QUEEN RESTING AFTER A SHORT ILLNESS, SAYS PALACE",truth:"Queen walks the castle at night, scrubbing at blood no one else can see"},
- {e:21,spin:"LOYAL THANES RALLY TO THEIR KING AT DUNSINANE",truth:"Thanes desert Macbeth; those who stay obey only out of fear"},
+ {e:21,spin:"LOYAL THANES RALLY TO THEIR KING AT DUNSINANE",truth:"Thanes desert Macbeth; those who stay only follow orders"},
  {e:22,spin:"ENEMY ARMY HIDES IN WOODLAND; KING UNCONCERNED",truth:"Birnam Wood comes to Dunsinane, and the king begins to doubt"},
- {e:24,spin:"BUTCHER SLAIN: SCOTLAND FREED BY GOOD KING MALCOLM",truth:"A man who once had a conscience dies fighting, alone",note:"The last one is Malcolm’s official version, not Macbeth’s. Every new ruler tells the story their way."}
+ {e:24,spin:"BUTCHER SLAIN: SCOTLAND FREED BY GOOD KING MALCOLM",truth:"A man who once had a conscience dies fighting, alone",note:"This one is Malcolm’s official version, not Macbeth’s. Every new ruler tells the story their way."}
 ];
 const INSULTS=[
  ["Infirm of purpose","Lady Macbeth","Macbeth",10,"She mocks her husband for being too frightened to take the daggers back.","Who is really in control here? By 5.1 their roles have reversed."],
@@ -64,7 +64,7 @@ const GAME_MODES=[["round","Ten questions"],["blitz","Against the clock"],["whos
 function renderBe(){
  const m=$("#qz-main"),D=GM.dec,dots='<div class="be-path" aria-label="Your path so far">'+DEC.map((d,k)=>'<i class="'+(k<D.path.length?(D.path[k]===d.sh?"same":"diff"):k===D.k?"cur":"")+'"></i>').join("")+'</div>';
  if(D.k>=DEC.length){const same=D.path.filter((p,k)=>p===DEC[k].sh).length,blood=D.path.reduce((a,p,k)=>a+(DEC[k].o[p].b||0),0);
-  const v=same===7?"You are Shakespeare’s Macbeth. Every step was a choice, and you took each one.":same>=4?"You followed him part of the way, then turned back. The tragedy could have stopped wherever you did.":same>=1?"You would have been a footnote in Holinshed’s Chronicles: a loyal thane who once heard a strange prophecy.":"You are Banquo. You heard the same promise, and waited.";
+  const v=same===7?"You are Shakespeare’s Macbeth. Every step was a choice, and you took each one.":same>=4?"You followed him some of the way. The tragedy could have stopped wherever you chose differently.":same>=1?"You made very different choices. Shakespeare might have had no tragedy to write.":"You are Banquo. You heard the same promise, and waited.";
   m.innerHTML='<div class="qz-card be">'+dots+'<p class="qz-kind">Your Macbeth</p><p class="qz-big">'+same+'<small>/7</small></p><p class="be-sub">choices the same as Shakespeare’s Macbeth · blood on your hands: '+(blood?'<span class="drops">'+'<i></i>'.repeat(blood)+'</span>':"none")+'</p><blockquote class="qz-verdict">'+esc(v)+'</blockquote><ol class="be-list">'+DEC.map((d,k)=>'<li class="'+(D.path[k]===d.sh?"same":"diff")+'"><span class="mono">'+d.sc+'</span> '+esc(d.o[D.path[k]].t)+(D.path[k]===d.sh?"":' <em>Shakespeare’s Macbeth: '+esc(d.o[d.sh].t)+'</em>')+'</li>').join("")+'</ol><div class="be-point"><p class="mono">The point</p><p>The witches spoke to Macbeth once before the murder. On one reading, every decision after that was his own, and that is what makes the play a tragedy rather than a trap.</p><p class="be-q"><b>Argue it:</b> which of these seven choices was the point of no return?</p></div><div class="q-actions"><button type="button" class="btn red" data-be-restart>Play again</button></div></div>';return}
  const d=DEC[D.k],p=D.picked;
  m.innerHTML='<div class="qz-card be">'+dots+'<p class="qz-kind">Be Macbeth · decision '+(D.k+1)+' of 7 · '+d.sc+'</p><p class="be-set">'+esc(d.set)+'</p><p class="qz-ask">What do you do?</p><div class="qz-opts">'+d.o.map((o,k)=>'<button type="button" class="qz-opt be-opt'+(p!=null?(k===p?" chosen":""):"")+'" '+(p!=null?"disabled":'data-be="'+k+'"')+'>'+verse(o.t).replace(/<br>/g," / ")+'</button>').join("")+'</div>'+

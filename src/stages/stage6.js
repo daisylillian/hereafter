@@ -44,7 +44,7 @@ const RS6=[
    {id:"nt18",src:"National Theatre",t:"Macbeth",lv:"a",prod:1,url:"https://www.dramaonlinelibrary.com/video?docid=do-9781350932906&tocid=do-9781350932906_6263819128001",dir:"Rufus Norris",cast:"Rory Kinnear & Anne-Marie Duff",yr:"2018",fmt:"Video",len:"2 hrs 15 mins",sub:1,acc:"do"},
    {id:"nt17",src:"National Theatre",t:"Macbeth",lv:"a",prod:1,url:"https://www.dramaonlinelibrary.com/video?docid=do-9781350935143&tocid=do-9781350935143_6083701777001",dir:"Justin Audibert",yr:"2017",fmt:"Video",len:"1 hr 23 mins",sub:1,acc:"do",note:"A shorter version: under an hour and a half."},
    {id:"bbc4",src:"BBC Four",t:"Macbeth",lv:"a",prod:1,url:"https://era.org.uk/shakespeare-resource/macbeth/",dir:"Rupert Goold",cast:"Patrick Stewart & Kate Fleetwood",yr:"2010",fmt:"Video",len:"2 hrs 31 mins",sub:1,acc:"era"}]]]},
- {id:"further",g:"candle",lab:"Go further",h:"For the top grades",d:"Scholars, libraries and archives. Read one of these and you will have something to say that nobody else in the exam hall has.",grp:[
+ {id:"further",g:"candle",lab:"Go further",h:"For the top grades",d:"Scholars, libraries and archives. Read one of these for an idea that goes beyond the usual revision notes.",grp:[
   ["The British Library · Discovering Literature",[
    {id:"bl-context",src:"The British Library",t:"Macbeth in context",lv:"x",url:"https://padlet.com/discovering_literature/macbeth-in-context-pnu5evzzfm9ar7wn",d:"Witchcraft, kingship and the Gunpowder Plot, with documents from the time."},
    {id:"bl-tragedy",src:"The British Library",t:"An introduction to Shakespearean tragedy",lv:"x",url:"https://padlet.com/discovering_literature/an-introduction-to-shakespearean-tragedy-x7q33q3mj6etw96l",d:"What makes a tragedy, and how Macbeth fits."},
@@ -58,7 +58,7 @@ const RS6=[
 const RS6START=[
  ["New to the play?","Get the story straight first.",[["nofear","No Fear Shakespeare","Read"],["crash","Crash Course: Macbeth","Video"],["draper","A Frankly Silly Beginner’s Guide","Video"]]],
  ["Revising for the exam?","Quick wins for GCSE.",[["bb-flash","Bitesize quotation flashcards","Test"],["dystopia","DystopiaJunkie’s revision videos","Playlist"],["sounds-mac","The Bitesize Macbeth podcast","Listen"]]],
- ["Aiming for the top grades?","Something nobody else in the hall will say.",[["bl-context","Macbeth in context","Read"],["iot","In Our Time: Macbeth","Listen"],["smith","Emma Smith’s Oxford lecture","Listen"]]]];
+ ["Aiming for the top grades?","Ideas beyond the usual revision notes.",[["bl-context","Macbeth in context","Read"],["iot","In Our Time: Macbeth","Listen"],["smith","Emma Smith’s Oxford lecture","Listen"]]]];
 const RS6LV={a:"Everyone",s:"Story",x:"Stretch"};
 const RS6DO={user:"OAKEL",pass:"DENGZW"};
 const RS6ALL=[];RS6.forEach(s=>s.grp.forEach(g=>g[1].forEach(it=>{it.sec=s.id;RS6ALL.push(it)})));
@@ -119,7 +119,7 @@ PRO5[0].push(
  ["Fear not the words, though old and strange: / read them side by side, and watch them change.","res:item:nofear"],
  ["A poor player struts and frets his hour: / press play, and feel the poet’s power.","res:watch","","5.5"]);
 PRO5[1].push(
- ["Ten thousand lines? Thou needest few: / the Bitesize cards shall see thee through.","res:item:bb-flash","g"],
+ ["Two thousand lines? Thou needest few: / the Bitesize cards shall see thee through.","res:item:bb-flash","g"],
  ["Lend thine ear, and hear us speak: / the podcasts wait for those who seek.","res:listen"]);
 PRO5[2].push(
  ["The scholars’ shelves are open wide: / go further, with the library for guide.","res:further"],

@@ -9,7 +9,7 @@ character:[
   {e:13,q:"To be thus is nothing, but to be safely thus",n:"King, but not secure: he plans Banquo’s murder alone."},
   {e:16,q:"I am in blood / Stepped in so far",n:"Going back would be as hard as going on, so he goes on."},
   {e:18,q:"The very firstlings of my heart shall be / The firstlings of my hand",n:"No hesitation left: he orders children killed."},
-  {e:22,q:"Signifying nothing",n:"He has everything he wanted, and feels nothing."},
+  {e:22,q:"Signifying nothing",n:"The crown is his, but life now seems empty."},
   {e:23,q:"Lay on, Macduff",n:"He dies fighting: a warrior again, but now a tyrant."}]},
  {id:"lady",name:"Lady Macbeth",role:"Macbeth’s wife, later Queen",thesis:"From commanding the spirits to scrubbing at her hands.",steps:[
   {e:5,q:"unsex me here",n:"She asks to be emptied of pity so that she can act."},
@@ -140,7 +140,7 @@ motif:[
   {e:16,q:"It will have blood they say: blood will have blood",n:"Blood breeds blood: one killing demands the next."},
   {e:20,q:"Out, damned spot",n:"The stain returns in her mind, where no water can reach."},
   {e:23,q:"my soul is too much charged / With blood of thine already",n:"Facing Macduff, Macbeth feels the weight of what he has done."}]},
- {id:"sleep",name:"Sleep",gloss:"Promised, murdered, lost.",thesis:"Promised, murdered, lost: sleep measures a clear conscience.",steps:[
+ {id:"sleep",name:"Sleep",gloss:"Promised, murdered, lost.",thesis:"Promised, murdered, lost: the guilty cannot sleep in this play.",steps:[
   {e:8,q:"A heavy summons lies like lead upon me, / And yet I would not sleep",n:"Banquo is afraid of what he might dream."},
   {e:9,q:"Macbeth does murder sleep",n:"Killing a sleeping king kills sleep itself."},
   {e:14,q:"these terrible dreams / That shake us nightly",n:"The new king and queen cannot rest; he envies Duncan, who ‘sleeps well’."},
@@ -169,7 +169,7 @@ motif:[
   {e:10,q:"Get on your nightgown",n:"Clothes as disguise: they must look as if they have been asleep."},
   {e:12,q:"Lest our old robes sit easier than our new",n:"Macduff fears the new reign will fit badly."},
   {e:21,q:"like a giant’s robe / Upon a dwarfish thief",n:"The stolen title swamps him."}]},
- {id:"children",name:"Children & lineage",gloss:"Heirs, babes and the future.",thesis:"Power is measured by what survives its holder.",steps:[
+ {id:"children",name:"Children & lineage",gloss:"Heirs, babes and the future.",thesis:"Macbeth can take a crown, but he cannot pass it on.",steps:[
   {e:3,q:"Thou shalt get kings, though thou be none",n:"Banquo’s children are promised the crown."},
   {e:7,q:"pity, like a naked new-born babe",n:"The babe stands for pity, and Lady Macbeth imagines destroying one."},
   {e:13,q:"Upon my head they placed a fruitless crown",n:"Macbeth has no heir: his crown has no future."},

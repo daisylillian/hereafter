@@ -1,7 +1,7 @@
 const ECHOES=[
  {a:1,b:3,n:"The witches’ paradox becomes Macbeth’s first line, ‘So foul and fair a day I have not seen’. He speaks their language before he has met them."},
- {a:2,b:24,n:"The play opens with a traitor’s head fixed ‘upon our battlements’ and closes with Macbeth’s head carried in. Order is restored by the same kind of violence that began it."},
- {a:3,b:17,n:"In 1.3 the witches come to Macbeth; in 4.1 he goes to them. From temptation to dependence."},
+ {a:2,b:24,n:"In 1.2 a traitor’s head is fixed ‘upon our battlements’; in 5.9 Macbeth’s head is carried in. Order is restored by the same kind of violence that began it."},
+ {a:3,b:17,n:"In 1.3 the witches come to Macbeth; in 4.1 he goes to them. Now he depends on what they tell him."},
  {a:3,b:22,n:"‘King hereafter’ becomes ‘She should have died hereafter’. The promised future now holds only death."},
  {a:3,b:21,n:"‘Borrowed robes’ in 1.3; ‘a giant’s robe / Upon a dwarfish thief’ in 5.2. The title never fitted."},
  {a:4,b:5,n:"Macbeth asks the stars to hide his desires; in the next scene his wife asks thick night to hide her knife. They share a language before they have even spoken."},
@@ -21,7 +21,7 @@ const EXPLODE={
   f:["How does the chant make the audience feel?","Unsettled. The rhyme and heavy rhythm sound like a spell, confident and sinister, so we begin the play off balance."],
   a:["Why might Shakespeare open the play with this line?","He makes uncertainty the rule before any human appears: every appearance in the play may now be a lie."],
   l:["Where does this idea come back?","Macbeth’s first line echoes it (1.3); the serpent under the flower (1.5); equivocation (2.3, 4.1, 5.5)."]},
-  w:"The witches’ chiasmus ‘Fair is foul, and foul is fair’ reverses its own terms, so the play begins in a world where good and evil cannot be told apart. Shakespeare places the paradox before any human speaks, which makes moral confusion the condition of the whole play: a condition Macbeth unknowingly enters when his first line, ‘So foul and fair a day’, repeats the witches’ words."},
+  w:"The witches’ chiasmus ‘Fair is foul, and foul is fair’ reverses its own terms, so the play begins in a world where good and evil cannot be told apart. Shakespeare places the paradox before any human speaks, which makes moral confusion part of the play from the start. Macbeth unknowingly joins in when his first line, ‘So foul and fair a day’, repeats the witches’ words."},
  5:{q:"Come you spirits / That tend on mortal thoughts, unsex me here",s:"Lady Macbeth · 1.5",L:{
   m:["What two meanings can ‘mortal’ carry? What does ‘unsex’ ask for?","‘Mortal’ means both human and deadly: the spirits serve murderous human thoughts. ‘Unsex’ asks them to strip away everything she links with being a woman."],
   i:["What image of her body does the speech create?","Her body as a container to be emptied and refilled ‘from the crown to the toe, top-full / Of direst cruelty’. Even her milk is to become gall, a poison."],
@@ -52,7 +52,7 @@ const EXPLODE={
   w:"Macbeth’s question, ‘Is this a dagger which I see before me’, stages his divided mind: the dagger’s handle turns ‘toward my hand’ as though inviting the murder, yet he cannot say whether it is real or ‘a dagger of the mind’. Shakespeare leaves the uncertainty unresolved, so that the audience, like Macbeth, cannot tell whether the supernatural is driving him or merely showing him where he was already going."},
  10:{q:"Will all great Neptune’s ocean wash this blood / Clean from my hand?",s:"Macbeth · 2.2",L:{
   m:["What answer does he expect?","No. The rhetorical question says the guilt is permanent; his hand would turn the sea red instead."],
-  i:["How big is the image?","Vast: a god’s entire ocean against one bloody hand, and losing. Hyperbole that turns ‘the green, one red’."],
+  i:["How big is the image?","Vast: a god’s whole ocean could not clean one hand. This is hyperbole: his blood would turn the green sea red."],
   f:["What is his state of mind?","Horror and despair. ‘Every noise appals’ him."],
   a:["Why the contrast with Lady Macbeth?","Her ‘little water’ makes his guilt look spiritual and hers practical, a contrast the play will later reverse."],
   l:["Where does blood return?","‘Blood will have blood’ (3.4); ‘Out, damned spot’ (5.1); ‘all the perfumes of Arabia’ (5.1)."]},
@@ -60,10 +60,10 @@ const EXPLODE={
  14:{q:"O, full of scorpions is my mind, dear wife",s:"Macbeth · 3.2",L:{
   m:["What does he say is in his mind?","His mind is crowded with scorpions: a metaphor for thoughts that sting and poison him."],
   i:["What do you picture?","Small, hidden, venomous creatures swarming inside a closed space that he cannot escape."],
-  f:["What do you notice about ‘dear wife’?","Torment and dread, yet ‘dear wife’ is tender. Intimacy sits beside a secret: he will not tell her his plan for Banquo."],
-  a:["What might Shakespeare be showing about kingship?","A king whom the crown has made less secure, not more: one murder breeds the fear that demands another."],
+  f:["What do you notice about ‘dear wife’?","It is tender, in a line about torment. Yet he is hiding something: he will not tell her his plan for Banquo."],
+  a:["What might Shakespeare be showing about kingship?","Being king has made him feel less safe. One murder makes him afraid, and fear leads him to the next."],
   l:["Where does this connect?","The snake ‘scorched’, not killed (3.2); sleep murdered (2.2); ‘black and deep desires’ (1.4); conscience as punishment."]},
-  w:"Macbeth’s cry that his mind is ‘full of scorpions’ turns guilt into physical torment: the metaphor crowds his mind with small, hidden creatures whose sting he cannot escape. The tenderness of ‘dear wife’ makes the line more unsettling, because Macbeth is about to shut his wife out of his next murder. Shakespeare suggests that the crown has brought not security but a mind that poisons itself."},
+  w:"Macbeth’s cry that his mind is ‘full of scorpions’ turns guilt into physical torment: the metaphor crowds his mind with small, hidden creatures whose sting he cannot escape. The tenderness of ‘dear wife’ makes the line more unsettling, because Macbeth is about to shut his wife out of his next murder. The crown, Shakespeare suggests, has cost Macbeth his peace of mind."},
  18:{q:"The very firstlings of my heart shall be / The firstlings of my hand",s:"Macbeth · 4.1",L:{
   m:["What are ‘firstlings’?","The first-born of animals, or the first of anything. He will act on his very first impulse, instantly."],
   i:["Heart and hand: what shape does the line make?","A straight line from feeling to action, with no gap for thought in between."],

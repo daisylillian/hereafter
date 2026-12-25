@@ -115,7 +115,7 @@ function pl12HTML(){const s=sk12S().pl,d=PL12[s.i],T=cl12Toks(d.f),nOver=T.filte
  if(!s.shown)h+='<div class="sk12-row"><button type="button" class="btn" data-pl12="careful">Compare with a careful version</button></div></div>';
  else h+='<div class="sk12-cols"><div><p class="sk12-lab">Fluent</p><p class="sk12-para">'+marked()+'</p></div><div><p class="sk12-lab sk12-lab-a">Careful</p><p class="sk12-para" id="pl12-c">'+esc(d.c)+'</p></div></div>'+
   '<p class="sk12-lab">What keeps it careful</p><ul class="sk12-moves">'+d.m.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
-  '<div class="sk12-row"><button type="button" class="btn" data-pl12="copy">Copy mine</button><span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div>';
+  '<div class="sk12-row"><button type="button" class="btn" data-pl12="copy">Copy mine</button><span class="sk12-note">Not saved. Copy it to keep it.</span></div></div>';
  return h+pl12Foot(s)}
 const pl12Foot=s=>(PL12.length>1?'<div class="sk12-row"><button type="button" class="btn" data-pl12="next">Another passage</button><span class="sk12-count">Passage '+(s.i+1)+' of '+PL12.length+'</span></div>':'')+'</section>';
 /* ---------- Persuasion in 1.7 ---------- */
@@ -148,7 +148,7 @@ function ps12HTML(){const s=sk12S().ps,M=PS12.m,n=s.mv.length;
   '<div class="sk12-row"><button type="button" class="btn" data-ps12="unshow">Just show me</button></div>';
  if(done)h+='<p class="sk12-sum"><span class="sk12-tag">A reading</span>'+esc(PS12.w)+'</p><label class="sk12-try" for="ps12-in">In one sentence, using a line: how does she win?</label>'+
   '<textarea id="ps12-in" data-ps12-in rows="2" placeholder="She wins by…">'+esc(s.txt)+'</textarea>'+
-  '<div class="sk12-row"><button type="button" class="btn" data-ps12="copy">Copy</button><button type="button" class="btn" data-ps12="again">Start again</button><span class="sk12-note">Optional. Nothing is saved or marked.</span></div>';
+  '<div class="sk12-row"><button type="button" class="btn" data-ps12="copy">Copy</button><button type="button" class="btn" data-ps12="again">Start again</button><span class="sk12-note">Not saved. Copy it to keep it.</span></div>';
  return h+'</div></section>'}
 /* ---------- Scene hinges ---------- */
 function hg12St(id){const s=sk12S().hg;return s[id]||(s[id]={turn:null,shown:false,t:{s:"",e:"",q:""}})}
@@ -165,7 +165,7 @@ function hg12HTML(id){const d=HG12[id];if(!d)return"";const s=hg12St(id),sh=s.sh
  h+='</div><div class="sk12-card"><p class="sk12-step">3 · How does it end?</p>'+box("e","Who is left, what has changed, the last words.","It ends with…")+sug(d.e[0],d.e[1])+'</div>'+
   '<div class="sk12-card"><p class="sk12-step">4 · What question does it leave?</p>'+box("q","What does the next scene need to answer?","We want to know…")+sug(d.q)+'</div></div>'+
   '<div class="sk12-row">'+(sh?'<button type="button" class="btn" data-hg12="copy">Copy my account</button><button type="button" class="btn" data-hg12="again">Start again</button>':'<button type="button" class="btn" data-hg12="show">Show a suggested account</button>')+
-  '<span class="sk12-note">Optional. Nothing is saved or marked.</span></div></section>';
+  '<span class="sk12-note">Not saved. Copy it to keep it.</span></div></section>';
  return h}
 /* ---------- mount and events ---------- */
 function sk12Block(id){return(id==="1.3"?pl12HTML():"")+(id==="1.7"?ps12HTML():"")+(HG12[id]?hg12HTML(id):"")}

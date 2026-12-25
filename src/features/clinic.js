@@ -18,21 +18,21 @@ const CL12=[
    ["Be innocent of the knowledge, dearest chuck,","3.2","Later he plans Banquo’s murder and keeps her out of it."]],
   o:[["Macbeth controls Lady Macbeth completely: she only does what he wants.","Just as sure of itself, the other way round, and it ignores 1.7."],
    ["Lady Macbeth is quite an important character in the play.","Safe, but too vague to argue with: it says nothing about Macbeth."],
-   ["Lady Macbeth pushes Macbeth hard towards killing Duncan, but the desire to be king is already his, and later he acts without her.","Qualified and supported: it keeps what is true in the claim and adds the evidence against."]],
+   ["Lady Macbeth pushes Macbeth hard towards killing Duncan, but the desire to be king is already his, and later he acts without her.","Careful and supported: it keeps what is true in the claim and adds the evidence against."]],
   b:2,m:["‘pushes … hard’ in place of ‘controls completely’: a verb the evidence can carry","‘but … already his’ brings in the evidence against","‘later he acts without her’ shows the balance changes over the play"]},
  {c:"The witches [make] Macbeth kill Duncan, so he is [not to blame].",
   f:[["All hail Macbeth, that shalt be king hereafter.","1.3","The prophecy puts the crown in his mind, and the murder follows from it."]],
   a:[["If chance will have me king, why chance may crown me, / Without my stir.","1.3","He sees for himself that he could wait for chance: the witches never tell him to kill."]],
   o:[["The witches can be read as tempting Macbeth, but they never tell him to kill, so the choice to murder is still his.","Hedged and fair to both sides: it keeps the witches’ part and says where the choice lies."],
-   ["The witches have nothing to do with what Macbeth does.","Just as sure of itself, the other way round, and it ignores 1.3."],
+   ["The witches have nothing to do with what Macbeth does.","This swings too far the other way, and it ignores 1.3."],
    ["The witches are a bit to blame and Macbeth is a bit to blame.","Hedged, but vague: it does not say how, or point to any words."]],
   b:0,m:["‘can be read as’ shows it is a reading, not a fact","‘tempting’ in place of ‘make’: they put the idea there, but do not force it","‘but … still his’ brings in the evidence against"]},
  {c:"Macduff is [simply] a [coward] who [does not care] about his family.",
   f:[["His flight was madness.","4.2","His own wife cannot see a good reason for him leaving them."]],
   a:[["He is noble, wise, judicious, and best knows / The fits o’th’ season.","4.2","Ross defends him: he may know something about the danger that we do not."],
    ["But I must also feel it as a man:","4.3","When he hears the news, he insists on feeling his grief, not hiding it."]],
-  o:[["Macduff is a perfect hero who did nothing wrong.","Just as sure of itself, the other way round, and it ignores his wife’s words."],
-   ["Leaving his family can be read as a terrible misjudgement, but Ross defends his reasons and Macduff’s grief shows how much he cares.","Qualified and supported: it keeps the charge, calls it a reading, and answers it with evidence."],
+  o:[["Macduff is a perfect hero who did nothing wrong.","This overclaims in the opposite direction, and it ignores his wife’s words."],
+   ["Leaving his family can be read as a terrible misjudgement, but Ross defends his reasons and Macduff’s grief shows how much he cares.","Careful and supported: it keeps the charge, calls it a reading, and answers it with evidence."],
    ["Macduff’s actions are hard to judge.","True, perhaps, but it gives up: it does not say what makes them hard to judge."]],
   b:1,m:["‘can be read as … misjudgement’ in place of ‘simply a coward’: a reading, with a more exact word","‘but Ross defends his reasons’ brings in a second view from the same scene","‘his grief shows how much he cares’ answers ‘does not care’ with evidence"]},
  {c:"Duncan is a [foolish] king who [deserves] to be killed.",
@@ -40,7 +40,7 @@ const CL12=[
   a:[["his virtues / Will plead like angels, trumpet-tongued, against / The deep damnation of his taking off;","1.7","Even his murderer calls him virtuous and calls killing him ‘deep damnation’."]],
   o:[["Duncan is not a very good judge of people.","Closer to the evidence, but it drops the point about his murder."],
    ["Duncan is a perfect king and the play shows no weakness in him at all.","Just as sure of itself, the other way round, and it ignores 1.4."],
-   ["Duncan can be read as too trusting, but even Macbeth sees him as virtuous, and the play presents his murder as a terrible wrong.","Qualified and supported: a fair criticism, balanced by evidence on the other side."]],
+   ["Duncan can be read as too trusting, but even Macbeth sees him as virtuous, and the play presents his murder as a terrible wrong.","Careful and supported: a fair criticism, balanced by evidence on the other side."]],
   b:2,m:["‘too trusting’ in place of ‘foolish’: a weakness the evidence shows","‘can be read as’ shows it is a reading","‘but even Macbeth sees him as virtuous’ brings in the evidence against ‘deserves’"]}];
 function cl12S(){return cl12S.s||(cl12S.s={i:0,sel:[],checked:false,pick:null,shown:false,txt:""})}
 const cl12Lines=d=>d.f.concat(d.a);
@@ -74,9 +74,9 @@ function cl12HTML(){const it=cl12Item();if(!it)return"";const d=it.d,s=cl12S(),T
     '<p class="cl12-lab">Three ways to repair it</p><ul class="cl12-notes cl12-vers">'+d.o.map((x,i)=>'<li class="'+(i===d.b?'cl12-best':'')+'"><span class="cl12-k">'+(i===d.b?'Fairest':'Weaker')+(i===s.pick&&!s.shown?' · your choice':'')+'</span><span class="cl12-v">'+esc(x[0])+'</span><span class="cl12-why">'+esc(x[1])+'</span></li>').join("")+'</ul></div>'+
     '<div class="cl12-card"><p class="cl12-step">3 · The repaired claim</p><p class="cl12-fair"><span class="cl12-tag">One way to put it</span>'+esc(d.o[d.b][0])+'</p>'+
     '<p class="cl12-lab">What makes it fairer</p><ul class="cl12-moves">'+d.m.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
-    '<label class="cl12-try" for="cl12-in">Now repair it in your own words: hedge it, qualify it, and use one line from each side.</label>'+
+    '<label class="cl12-try" for="cl12-in">Now repair it in your own words: add ‘may’ or ‘but’, and use one line from each side.</label>'+
     '<textarea id="cl12-in" data-cl12-in rows="3" placeholder="It can be argued that … , but …">'+esc(s.txt)+'</textarea>'+
-    '<div class="cl12-row"><button type="button" class="btn" data-cl12="copy">Copy</button>'+(it.of>1?'<button type="button" class="btn" data-cl12="next">Another claim</button>':'')+'<span class="cl12-note">Optional. Nothing is saved or marked.</span></div></div>'}}
+    '<div class="cl12-row"><button type="button" class="btn" data-cl12="copy">Copy</button>'+(it.of>1?'<button type="button" class="btn" data-cl12="next">Another claim</button>':'')+'<span class="cl12-note">Not saved. Copy it to keep it.</span></div></div>'}}
  return h+'<p class="cl12-count">Claim '+it.n+' of '+it.of+'</p></section>'}
 function cl12Mount(){if(QV.mode!=="bank")return;const body=$("#quotes-body");if(!body)return;const old=body.querySelector(":scope > .cl12");if(old)old.remove();
  const h=cl12HTML();if(h)body.insertAdjacentHTML("beforeend",h)}

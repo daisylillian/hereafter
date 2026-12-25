@@ -26,7 +26,7 @@ const KN12={
  ["An English army is ready to march.","nyyy","Ross is told a little later, when he says how badly Scotland needs help.","Old Siward with ten thousand warlike men","4.3"]],
  s:["And all my children?","Macduff"],w:"Macduff asks an ordinary question, but the audience knows… Shakespeare makes us wait because…"},
 "5.1":{q:"Lady Macbeth is rubbing her hands. Who knows what?",p:["The Doctor","The Gentlewoman","Lady Macbeth"],f:[
- ["She is asleep.","yyny","The two who are watching can see it. She cannot tell them so.","Ay, but their sense are shut.","5.1"],
+ ["She is asleep.","yyny","The two who are watching can see it. She does not know it herself.","Ay, but their sense are shut.","5.1"],
  ["Two people are listening.","yyny","The secret that she once kept so carefully is now spoken in front of a witness who writes it down.","I will set down what comes from her","5.1"],
  ["Whose blood she thinks is on her hands.","ggyy","She never says the name. The watchers hear ‘the old man’, and may understand more than they want to.","Yet who would have thought the old man to have had so much blood in him?","5.1"]],
  s:["I think, but dare not speak.","The Doctor"],w:"Lady Macbeth does not know that… The audience, who heard her in 1.5 and 2.2, …"}};

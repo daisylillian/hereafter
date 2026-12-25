@@ -126,7 +126,7 @@ const EV=[
  arc:["‘Settled’ but uneasy","Sees what may not be there","Sees Banquo’s ghost (3.4)"],
  then:{t:"Macbeth follows the dagger, and murders Duncan offstage.",to:9},
  insight:"The dagger shows Macbeth’s divided mind on stage: we cannot be sure whether it is supernatural or ‘a dagger of the mind’.",
- deep:["His questions (‘Art thou not…?’, ‘Or art thou but…?’) reveal a mind arguing with itself. The dagger ‘marshall’st me the way that I was going’: it leads where he was already heading, which is the fate and free-will problem in a single line. <span class='ao'>AO2</span>","Banquo, by contrast, prays to ‘Merciful powers’ to restrain his ‘cursèd thoughts’. The same temptation, resisted. <span class='ao'>AO1</span>"],
+ deep:["His questions (‘Art thou not…?’, ‘Or art thou but…?’) reveal a mind arguing with itself. The dagger ‘marshall’st me the way that I was going’: it leads where he was already heading, which is the fate and free-will problem in a single line. <span class='ao'>AO2</span>","Banquo, by contrast, prays to ‘Merciful powers’ to restrain his ‘cursèd thoughts’. He is tempted too, but resists. <span class='ao'>AO1</span>"],
  debate:"Is the dagger sent by the witches, or made by Macbeth’s own mind?",explode:1},
 
 {id:9,act:2,sc:"2.2",place:"Inverness: the castle at night",title:"Macbeth does murder sleep",short:"Duncan is killed offstage.",glyph:"sleep",
@@ -196,7 +196,7 @@ const EV=[
  arc:["Planned the first murder with his wife","Plots alone and manipulates the murderers","Keeps his wife ‘innocent of the knowledge’ (3.2)"],
  then:{t:"Macbeth sends the murderers after Banquo and Fleance.",to:15},
  insight:"Images of barrenness make Macbeth’s kingship feel temporary: he has the crown but cannot control who inherits it.",
- deep:["Banquo suspects but says nothing, perhaps because the prophecy favours him too. Macbeth then uses Lady Macbeth’s tactic on the murderers: ‘Ay, in the catalogue ye go for men’. The pupil has learned from the teacher. <span class='ao'>AO1</span>","‘Come fate into the list, / And champion me to th’utterance’: Macbeth challenges fate to single combat. Having used a prophecy, he now fights one. <span class='ao'>AO2</span>"],
+ deep:["Banquo suspects but says nothing, perhaps because the prophecy favours him too. Macbeth then uses Lady Macbeth’s tactic on the murderers: ‘Ay, in the catalogue ye go for men’. He learned it from her. <span class='ao'>AO1</span>","‘Come fate into the list, / And champion me to th’utterance’: Macbeth challenges fate to single combat. Having used a prophecy, he now fights one. <span class='ao'>AO2</span>"],
  debate:"Why doesn’t Banquo tell anyone what he suspects?"},
 
 {id:14,act:3,sc:"3.2",place:"Forres: the palace",title:"Full of scorpions",short:"He shuts his wife out.",glyph:"scorpion",
@@ -251,7 +251,7 @@ const EV=[
  arc:["Met the witches by chance (1.3)","Demands answers from them","Clings to the prophecies to the end (5.3–5.8)"],
  then:{t:"Macbeth feels safe, then learns Macduff has fled to England, and takes revenge on Macduff’s family.",to:18},
  insight:"Equivocation becomes the play’s method: the prophecies are true, but Macbeth hears the meaning he wants.",
- deep:["The witches once came to him; now he seeks them out. He has moved from temptation to dependence. Each apparition can be read as a disguised clue: an armed head (his own, later cut off), a bloody child (Macduff, ‘untimely ripped’), a crowned child holding a tree (Malcolm, with Birnam’s branches). <span class='ao'>AO2</span>","The procession of eight kings, the last holding a mirror, is often read as reaching out towards James I, who claimed Banquo as an ancestor. <span class='ao'>AO3</span>"],
+ deep:["The witches once came to him; now he seeks them out. They tempted him in Act 1, and by Act 4 he depends on them. Each apparition can be read as a disguised clue: an armed head (his own, later cut off), a bloody child (Macduff, ‘untimely ripped’), a crowned child holding a tree (Malcolm, with Birnam’s branches). <span class='ao'>AO2</span>","The procession of eight kings, the last holding a mirror, is often read as reaching out towards James I, who claimed Banquo as an ancestor. <span class='ao'>AO3</span>"],
  debate:"If the prophecies are true, are they lies?"},
 
 {id:18,act:4,sc:"4.1–4.2",place:"Fife: Macduff’s castle",title:"Macbeth becomes the tyrant",short:"Macduff’s family is killed.",glyph:"nest",
@@ -303,11 +303,11 @@ const EV=[
  q:{t:"now does he feel his title / Hang loose about him, like a giant’s robe / Upon a dwarfish thief.",s:"Angus",gap:"giant’s robe"},
  q2:{t:"I have lived long enough: my way of life / Is fallen into the sere, the yellow leaf",s:"Macbeth",gap:"yellow"},
  method:"Metaphor · scenes that alternate",
- change:"Macbeth has the title but not the loyalty: his power collapses before his body does.",
+ change:"Macbeth still has the title, but his lords have stopped obeying him.",
  arc:null,
  then:{t:"Malcolm’s soldiers cut branches from Birnam Wood, and the wood appears to move.",to:22},
  insight:"Clothing imagery suggests that authority cannot simply be put on like a costume.",
- deep:["Scenes now alternate between the growing army outside and the shrinking court inside, and the rhythm itself tightens the trap. <span class='ao'>AO2</span>","Macbeth asks the Doctor to ‘cast / The water of my land, find her disease’. He cannot see that he is the disease. <span class='ao'>AO1</span>"]},
+ deep:["Scenes now alternate between the growing army outside and the shrinking court inside, so we feel the army closing in on Macbeth. <span class='ao'>AO2</span>","Macbeth asks the Doctor to ‘cast / The water of my land, find her disease’. He cannot see that he is the disease. <span class='ao'>AO1</span>"]},
 
 {id:22,act:5,sc:"5.5",place:"Dunsinane: within the castle",title:"Tomorrow, and tomorrow",short:"Life signifies nothing.",glyph:"snuff",
  chars:["macbeth","seyton","messenger"],
@@ -316,7 +316,7 @@ const EV=[
  q:{t:"Tomorrow, and tomorrow, and tomorrow, / Creeps in this petty pace from day to day",s:"Macbeth",gap:"petty pace"},
  q2:{t:"Out, out, brief candle, / Life’s but a walking shadow",s:"Macbeth",gap:"candle"},
  method:"Soliloquy (Seyton may still be there) · repetition · theatre as metaphor",
- change:"Macbeth has everything he wanted and finds that it means nothing.",
+ change:"Macbeth won the crown he wanted, and now finds that life means nothing.",
  arc:["‘I dare do all that may become a man’ (1.7)","‘Told by an idiot… / Signifying nothing’","Fights on without hope (5.7)"],
  then:{t:"The wood moves, one of the witches’ promises collapses, and Macbeth goes out to fight.",to:23},
  insight:"The speech turns Macbeth’s defeat into a bleak meditation on time and meaning, and on what the pursuit of power has cost.",
@@ -333,7 +333,7 @@ const EV=[
  change:"Macbeth finally understands the witches’ language, and chooses to fight anyway.",
  arc:["‘Brave Macbeth’ the warrior (1.2)","A warrior again, trapped like a baited bear","‘This dead butcher’ (5.9)"],
  then:{t:"Macbeth’s head is brought to Malcolm, and the rightful line returns.",to:24},
- insight:"Macbeth falls not because the prophecy was false, but because he trusted his own reading of it.",
+ insight:"The prophecy was true. Macbeth falls because he trusted his own reading of it.",
  deep:["‘And be these juggling fiends no more believed / That palter with us in a double sense’: Macbeth names equivocation at the moment it destroys him. His final ‘Lay on, Macduff’ can be played as courage recovered or as despair. <span class='ao'>AO2</span>","Bear-baiting, in which a chained bear was attacked by dogs, was a popular entertainment near the Globe. The image makes Macbeth both ferocious and pitiable. <span class='ao'>AO3</span>"],
  debate:"Does Macbeth die a villain, a hero, or both?"},
 

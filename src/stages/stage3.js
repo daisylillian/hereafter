@@ -166,20 +166,20 @@ const PROPS=[
  ["1.1","Gray-Malkin, the grey cat","I come, Gray-Malkin.","First Witch","A familiar: an evil spirit in animal form that serves a witch. King James described such spirits in his <i>Daemonologie</i> (1597). The witches answer their familiars’ calls and leave, so they too take orders. From whom?"],
  ["1.2","A traitor’s head","And fixed his head upon our battlements.","Captain","Macdonald’s head ends up on Duncan’s walls. In 5.9 Macbeth’s head is carried on stage. The play is framed by two traitors’ heads, and the hero of the first is the traitor of the second."],
  ["1.3","The sieve","But in a sieve I’ll thither sail, / And like a rat without a tail, / I’ll do, I’ll do, and I’ll do.","First Witch","In 1590 the North Berwick witches were accused of sailing in sieves to raise storms against King James’s ship. Yet this witch admits ‘his bark cannot be lost’: she can torment the sailor, not sink him. Their power has limits. Keep that in mind when you judge what they do to Macbeth."],
- ["1.4","The star that hides","Stars, hide your fires, / Let not light see my black and deep desires.","Macbeth","Macbeth asks heaven not to watch. Light and dark become the play’s moral code: one scene later his wife calls on ‘thick night’ in almost the same words. They share a language before they share a plan."],
+ ["1.4","The star that hides","Stars, hide your fires, / Let not light see my black and deep desires.","Macbeth","Macbeth asks heaven not to watch. Light and dark become the play’s moral code: one scene later his wife calls on ‘thick night’ in almost the same words. She has not yet heard him say it."],
  ["1.5","The raven","The raven himself is hoarse / That croaks the fatal entrance of Duncan / Under my battlements.","Lady Macbeth","Ravens were birds of ill omen, believed to foretell death. This one is hoarse from croaking: she talks as if Duncan’s death is already announced, before anything has been decided."],
  ["1.6","The martlet’s nest","Hath made his pendent bed, and procreant cradle","Banquo","Banquo admires a castle where birds nest safely and ‘The air is delicate’. The audience knows it is a trap. Hold on to the nest: it comes back, broken, at Macduff’s castle in 4.2."],
- ["1.7","The poor cat","Like the poor cat i’th’ adage?","Lady Macbeth","The proverb: the cat wanted the fish but would not wet its paws. She turns his conscience into a joke about a timid cat. Mockery, not argument, wins her the scene."],
- ["2.1","Duncan’s diamond","This diamond he greets your wife withal, / By the name of most kind hostess","Banquo","Duncan’s last act is a gift to the woman planning his death, and Banquo hands it to Macbeth minutes before the dagger speech. Generosity meets treachery in a single prop."],
- ["2.2","The owl","it was the owl that shrieked, / The fatal bellman, which gives the stern’st good night.","Lady Macbeth","The bellman rang outside a condemned prisoner’s cell on the night before execution. She hears nature tolling for Duncan, and she does not flinch."],
+ ["1.7","The poor cat","Like the poor cat i’th’ adage?","Lady Macbeth","The proverb: the cat wanted the fish but would not wet its paws. She turns his conscience into a joke about a timid cat. Her mockery may work on him better than any argument."],
+ ["2.1","Duncan’s diamond","This diamond he greets your wife withal, / By the name of most kind hostess","Banquo","Duncan’s last act is a gift to the woman planning his death, and Banquo hands it to Macbeth minutes before the dagger speech. Macbeth takes the gift and goes on with the plan."],
+ ["2.2","The owl","it was the owl that shrieked, / The fatal bellman, which gives the stern’st good night.","Lady Macbeth","The bellman rang outside a condemned prisoner’s cell on the night before execution. It startles her (‘Hark, peace’), though she is quick to explain it."],
  ["2.3","The tailor’s goose","Come in, tailor; here you may roast your goose.","The Porter","A tailor’s ‘goose’ was the iron he heated to press cloth. The Porter plays the gatekeeper of hell, letting in sinners, including an ‘equivocator’: probably a jab at the Jesuit Henry Garnet, tried after the Gunpowder Plot in 1606."],
- ["2.4","Duncan’s horses","’Tis said they eat each other.","Old Man","Kill the king and the whole of nature rebels: the Great Chain of Being snaps. The finest horses in Scotland turn cannibal, a picture of what its nobles are about to do to one another."],
- ["3.1","The barren sceptre","Upon my head they placed a fruitless crown / And put a barren sceptre in my gripe","Macbeth","Crown and sceptre, but no child to pass them on. Macbeth’s ambition finds a new target, not the throne but the future, and that is why Banquo and Fleance must die."],
+ ["2.4","Duncan’s horses","’Tis said they eat each other.","Old Man","With the king murdered, the whole of nature seems to rebel. The finest horses in Scotland turn cannibal: perhaps a picture of what its nobles are about to do to one another."],
+ ["3.1","The barren sceptre","Upon my head they placed a fruitless crown / And put a barren sceptre in my gripe","Macbeth","Crown and sceptre, but no child to pass them on. Macbeth has the throne and now wants to choose who comes after him, so he decides that Banquo and Fleance must die."],
  ["3.2","The beetle","The shard-born beetle, with his drowsy hums, / Hath rung night’s yawning peal","Macbeth","His language turns lush and drowsy as he hints at a murder he will not name. The night images now belong to him, not to his wife: he has taken over her part."],
  ["3.3","The struck-out torch","Who did strike out the light?","Third Murderer","In the dark the murderers do only half the job, and Fleance escapes. Darkness was meant to hide the crime; here it saves the prophecy."],
  ["3.4","The raised cup","I drink to the general joy o’the whole table, / And to our dear friend Banquo, whom we miss","Macbeth","He toasts the man he has just had killed, and the ghost appears. The lie told for show calls up the very thing it hides."],
  ["3.5","The vaporous drop","Upon the corner of the moon / There hangs a vaporous drop profound","Hecate","Hecate will distil this drop into spirits that make Macbeth over-confident, because ‘security / Is mortals’ chiefest enemy’. Many scholars think Thomas Middleton added her scenes."],
- ["3.6","The holy angel","Some holy angel / Fly to the court of England and unfold / His message ere he come","Lennox","Scotland can only be rescued from outside. Lennox turns politics into prayer: the English king is ‘the most pious Edward’, everything Macbeth is not."],
+ ["3.6","The holy angel","Some holy angel / Fly to the court of England and unfold / His message ere he come","Lennox","Scotland can only be rescued from outside. Lennox turns politics into prayer: the English king is ‘the most pious Edward’, while Macbeth is called a ‘tyrant’."],
  ["4.1","The eighth king’s glass","And yet the eighth appears, who bears a glass / Which shows me many more","Macbeth","The mirror shows Banquo’s line stretching on beyond the stage, towards King James, who believed he was Banquo’s heir. Macbeth sees a future he can never own."],
  ["4.2","The wren","the poor wren, / The most diminutive of birds, will fight, / Her young ones in her nest, against the owl.","Lady Macduff","She says a tiny bird would do what her husband has not. The owl that shrieked at Duncan’s death returns as the predator. Is Macduff a coward or a patriot? The play makes him answer in 4.3."],
  ["4.3","The golden stamp","Hanging a golden stamp about their necks, / Put on with holy prayers","Malcolm","English kings were believed to cure scrofula, ‘the king’s evil’, by touch, and gave each sufferer a gold coin. James I kept up the custom. The good king heals his country; the tyrant makes it sick."],
@@ -188,7 +188,7 @@ const PROPS=[
  ["5.3","The armour","I’ll fight, till from my bones my flesh be hacked. / Give me my armour.","Macbeth","He calls for his armour too early, then half-takes it off, then calls again. The fearless soldier of 1.2 is still in there, fighting without hope."],
  ["5.4","Birnam bough","Let every soldier hew him down a bough / And bear’t before him","Malcolm","A sensible piece of camouflage fulfils an impossible-sounding prophecy. The witches told the truth, but not the whole truth."],
  ["5.5","The poor player","Life’s but a walking shadow, a poor player, / That struts and frets his hour upon the stage","Macbeth","An actor said this on a stage. In the middle of a performance Macbeth calls life a bad performance: the play reminds us it is a play, and that every part ends."],
- ["5.6","The trumpet","Make all our trumpets speak, give them all breath, / Those clamorous harbingers of blood and death.","Macduff","A rhyming couplet like a fanfare. Noise, colour and order: Malcolm’s army is everything Macbeth’s lonely castle is not."],
+ ["5.6","The trumpet","Make all our trumpets speak, give them all breath, / Those clamorous harbingers of blood and death.","Macduff","A rhyming couplet like a fanfare. Noise, colour and order: Malcolm’s army sounds united, while Macbeth has just been left almost alone."],
  ["5.7","The bear’s stake","They have tied me to a stake; I cannot fly, / But bear-like I must fight the course.","Macbeth","In bear-baiting a chained bear fought dogs for a paying crowd, at Paris Garden, close to the Globe. The king now sees himself as an animal on show."],
  ["5.8","The painted sign","We’ll have thee, as our rarer monsters are, / Painted upon a pole, and underwrit, / ‘Here may you see the tyrant’.","Macduff","Freak-shows hung painted signs outside their booths. Macduff offers Macbeth his life as a sideshow. Macbeth chooses to fight: ‘Lay on, Macduff’."],
  ["5.9","The Stone of Scone","Whom we invite to see us crowned at Scone.","Malcolm","Scottish kings were crowned at Scone on the Stone of Destiny. Edward I took it to Westminster in 1296; it went back to Scotland in 1996, and south again for the coronation of 2023. The play ends where Macbeth’s reign began: ‘He is already named, and gone to Scone / To be invested’ (2.4)."]
@@ -252,7 +252,7 @@ const EQV=[
  ["Lady Macbeth dies on stage.",0,"Her death happens offstage: a cry of women, then Seyton’s report. Malcolm later reports that she is thought to have taken her own life ‘by self and violent hands’.",22,2],
  ["Macbeth’s reply to his wife’s death begins ‘She should have died hereafter’.",1,"5.5. ‘Hereafter’ was the witches’ word for his future as king.",22,2],
  ["Birnam Wood seems to move because soldiers carry branches as camouflage.",1,"Malcolm’s order in 5.4. A practical trick fulfils a supernatural promise.",22,2],
- ["Macduff was ‘from his mother’s womb / Untimely ripped’.",1,"Born by Caesarean section, so in Macbeth’s literal-minded reading not ‘born’ of woman.",23,2],
+ ["Macduff was ‘from his mother’s womb / Untimely ripped’.",1,"Born by Caesarean section, so not ‘born’ in the usual sense. The promise had a gap in it.",23,2],
  ["Macduff kills Young Siward.",0,"Macbeth kills him in single combat in 5.7, which convinces Macbeth his charm still works.",23,2],
  ["Duncan calls Macbeth ‘O valiant cousin, worthy gentleman’.",1,"1.2. Duncan trusts the man who will kill him; the Captain has just described Macbeth cutting a man open.",2,2],
  ["Macbeth’s last speech ends ‘And damned be him, that first cries, “Hold, enough”’.",1,"5.8. He fights knowing the prophecy has betrayed him. Courage or despair?",23,2],
@@ -265,7 +265,7 @@ const EQV=[
  ["Lady Macbeth speaks in prose in the sleepwalking scene.",1,"Her controlled verse of Acts 1 and 2 has collapsed into broken prose: the form shows the mind.",20,3],
  ["King James I wrote a book about witchcraft.",1,"<i>Daemonologie</i>, 1597. He had attended witch trials himself.",1,3],
  ["In Holinshed’s Chronicles, Shakespeare’s source, Banquo helps Macbeth kill Duncan.",1,"In Holinshed Banquo is an accomplice. Shakespeare makes him innocent, probably because King James claimed descent from him.",13,3],
- ["The real Macbeth ruled Scotland for about seventeen years.",1,"From 1040 to 1057, by most accounts reasonably well. Shakespeare compresses his reign into a few weeks of terror.",21,3],
+ ["The real Macbeth ruled Scotland for about seventeen years.",1,"From 1040 to 1057, by most accounts reasonably well. Shakespeare squeezes the reign into what feels like a few months.",21,3],
  ["The ‘equivocator’ in the Porter’s speech is often linked to the Gunpowder Plot trials.",1,"The Jesuit Henry Garnet defended equivocation at his trial in 1606, shortly before the play was written.",11,3],
  ["‘Weïrd’ in ‘the weïrd sisters’ means odd or strange.",0,"It comes from Old English ‘wyrd’, fate. The weïrd sisters are the sisters of fate, which is far more frightening than ‘odd’.",3,3],
  ["Many scholars think Shakespeare added the Hecate scenes late in his career.",0,"Many think they were added by Thomas Middleton, whose play <i>The Witch</i> contains the songs the Folio calls for.",17,3],
@@ -290,7 +290,7 @@ const ECHO2=[
  ["that shalt be king hereafter","1.3","She should have died hereafter","5.5","The witches’ promised future ends in a word about death."],
  ["why do you dress me / In borrowed robes?","1.3","like a giant’s robe / Upon a dwarfish thief","5.2","The clothes of power never fit him."],
  ["For brave Macbeth (well he deserves that name)","1.2","Of this dead butcher","5.9","From the hero’s epithet to the tyrant’s."],
- ["fixed his head upon our battlements","1.2","Th’usurper’s cursèd head","5.9","The play opens and closes with a traitor’s head."],
+ ["fixed his head upon our battlements","1.2","Th’usurper’s cursèd head","5.9","A traitor’s head is displayed near the start (1.2) and at the end (5.9)."],
  ["Thou shalt get kings, though thou be none","1.3","Upon my head they placed a fruitless crown","3.1","Banquo’s promise is Macbeth’s torment."],
  ["Will all great Neptune’s ocean wash this blood / Clean from my hand?","2.2","All the perfumes of Arabia will not sweeten this little hand.","5.1","His guilt is ocean-sized from the start; hers arrives later, and smells."],
  ["unsex me here","1.5","But I must also feel it as a man","4.3","Two ideas of manhood: hers rejects feeling, Macduff’s includes it."],
@@ -301,9 +301,9 @@ const ECHO2=[
 /* Diagnose the line: [line, technique, target words, why it works, scene, level] */
 const DIAG=[
  ["O, full of scorpions is my mind, dear wife","Metaphor",["scorpions"],"The scorpions are already inside him. Stinging, crawling, poisonous thoughts he cannot escape.","3.2",1],
- ["Look like the innocent flower, / But be the serpent under’t","Imperative",["Look","be"],"Two commands. Lady Macbeth is not advising, she is directing her husband like an actor.","1.5",1],
+ ["Look like the innocent flower, / But be the serpent under’t","Imperative",["Look","be"],"Two commands: Lady Macbeth directs her husband as if he were an actor.","1.5",1],
  ["Look like the innocent flower, / But be the serpent under’t","Antithesis",["flower","serpent"],"Innocent flower against hidden serpent: appearance against reality, and an echo of the serpent in Eden.","1.5",3],
- ["Fly, good Fleance, fly, fly, fly","Repetition",["fly"],"Four ‘fly’s in one line: Banquo’s last breath goes on saving his son, and the prophecy.","3.3",1],
+ ["Fly, good Fleance, fly, fly, fly","Repetition",["fly"],"Four ‘fly’s in one line. Banquo spends his last breath on saving his son, which keeps the prophecy alive.","3.3",1],
  ["Out, out, brief candle","Metaphor",["candle"],"Life is a candle: short, flickering, easily snuffed. It is also the candle his wife carried.","5.5",1],
  ["Life’s but a walking shadow, a poor player","Metaphor",["shadow","player"],"Life is an actor strutting for an hour, then forgotten. Spoken by an actor, on a stage.","5.5",1],
  ["There the grown serpent lies; the worm that’s fled","Metaphor",["serpent","worm"],"Banquo is the grown snake, Fleance the young worm whose venom will come later. People become vermin to him.","3.4",1],
@@ -311,8 +311,8 @@ const DIAG=[
  ["Your face, my thane, is as a book, where men / May read strange matters","Simile",["as","book"],"His face is as readable as a book: his guilt shows, so she must teach him to hide it.","1.5",1],
  ["We have scorched the snake, not killed it","Metaphor",["snake"],"The danger is wounded, not dead. Banquo and Fleance are the snake that will recover and strike.","3.2",1],
  ["Will all great Neptune’s ocean wash this blood / Clean from my hand?","Hyperbole",["Neptune’s","ocean","great"],"All the ocean for a little blood: the exaggeration measures his guilt, not the stain.","2.2",2],
- ["The multitudinous seas incarnadine, / Making the green one red","Hyperbole",["multitudinous","seas","incarnadine"],"His hand would turn every sea red. A polysyllabic, Latinate line, then a blunt monosyllabic one.","2.2",2],
- ["He that’s coming / Must be provided for","Euphemism",["provided"],"‘Provided for’ sounds like hospitality. It means murder. She cannot yet say the word.","1.5",2],
+ ["The multitudinous seas incarnadine, / Making the green, one red","Hyperbole",["multitudinous","seas","incarnadine"],"His hand would turn every sea red. A line of long, Latin-sounding words, then a line of short, plain ones.","2.2",2],
+ ["He that’s coming / Must be provided for","Euphemism",["provided"],"‘Provided for’ sounds like hospitality, but it means murder, a word she avoids.","1.5",2],
  ["The deep damnation of his taking off","Euphemism",["taking","off"],"‘Taking off’ softens killing into removal, but ‘deep damnation’ around it gives the game away.","1.7",2],
  ["The deep damnation of his taking off","Alliteration",["deep","damnation"],"Heavy ‘d’ sounds toll like a bell. He hears the consequence before the act.","1.7",2],
  ["The night has been unruly","Pathetic fallacy",["unruly"],"The weather mirrors the murder: the night itself has broken the rules.","2.3",2],
@@ -326,7 +326,7 @@ const DIAG=[
  ["Meet we the medicine of the sickly weal","Metaphor",["medicine","sickly"],"Scotland is a sick body and Malcolm its cure: the disease imagery of Act 5.","5.2",2],
  ["He was a gentleman on whom I built / An absolute trust.","Dramatic irony",["absolute","trust"],"Duncan says this about the old traitor Cawdor, and at that moment the new Cawdor walks in.","1.4",2],
  ["So foul and fair a day I have not seen.","Oxymoron",["foul","fair"],"Opposites joined in one phrase. Macbeth echoes the witches before he has met them.","1.3",3],
- ["Fair is foul, and foul is fair","Chiasmus",["fair","foul"],"The words cross over and reverse (ABBA). The structure of the line enacts the moral inversion.","1.1",3],
+ ["Fair is foul, and foul is fair","Chiasmus",["fair","foul"],"The words cross over and reverse (ABBA). The line swaps its words round, just as good and evil change places.","1.1",3],
  ["Stars, hide your fires","Apostrophe",["stars"],"He speaks directly to the stars, as if heaven could be told not to look.","1.4",3],
  ["Come thick night, / And pall thee in the dunnest smoke of hell","Apostrophe",["night"],"She addresses night itself and orders it to wear a funeral cloth of smoke.","1.5",3],
  ["And with some sweet oblivious antidote / Cleanse the stuffed bosom of that perilous stuff","Sibilance",["sweet","oblivious","cleanse","stuffed","stuff"],"Hissing ‘s’ sounds: a sigh, a wish to rinse the mind clean. He is talking about his wife, and himself.","5.3",3],
@@ -338,7 +338,7 @@ const DIAG=[
 /* Lay on, Macduff: exam-skill questions. {lv,y9,ask,quote,o:[...],a,why,ao}. loQ shuffles the options each time, so no option text or why may depend on its position. */
 const LAYON=[
  {lv:1,y9:1,ask:"Which is the best analytical sentence about this quotation?",quote:"O, full of scorpions is my mind, dear wife",o:["Macbeth says his mind is full of scorpions.","Shakespeare uses a metaphor here.","The scorpions suggest stinging, poisonous thoughts Macbeth cannot escape, showing that becoming king has brought torment, not peace."],a:2,why:"One retells and one only spots a feature. The best says what the image suggests and why it matters.",ao:"AO2"},
- {lv:1,y9:1,ask:"Which quotation best supports this point? Lady Macbeth is more ruthless than her husband in Act 1.",o:["‘The raven himself is hoarse’","‘Come, you spirits / That tend on mortal thoughts, unsex me here’","‘Is this a dagger which I see before me’"],a:1,why:"She actively calls for cruelty. The raven is atmospheric; the dagger is Macbeth’s.",ao:"AO1"},
+ {lv:1,y9:1,ask:"Which quotation best supports this point? Lady Macbeth is more ruthless than her husband in Act 1.",o:["‘The raven himself is hoarse’","‘Come you spirits / That tend on mortal thoughts, unsex me here’","‘Is this a dagger which I see before me’"],a:1,why:"She actively calls for cruelty. The raven is atmospheric; the dagger is Macbeth’s.",ao:"AO1"},
  {lv:1,y9:1,ask:"Which is the strongest opening for an answer about guilt?",o:["Macbeth is a play by William Shakespeare written in 1606.","In this essay I am going to write about guilt.","Shakespeare presents guilt as a punishment that grows in secret: Macbeth hears it at once, but his wife only breaks under it later."],a:2,why:"Start with an argument. The others waste the examiner’s first minute.",ao:"AO1"},
  {lv:1,y9:1,ask:"Which of these is a quotation embedded well?",o:["Macbeth says “O, full of scorpions is my mind, dear wife”.","Macbeth’s mind is ‘full of scorpions’, as if his own thoughts could sting him.","Macbeth says a quote. “O, full of scorpions is my mind, dear wife.” This shows he is upset."],a:1,why:"Short, precise and woven into your own sentence, then immediately interpreted.",ao:"AO1"},
  {lv:1,y9:1,ask:"Which word in this quotation is most worth zooming in on?",quote:"Look like the innocent flower, / But be the serpent under’t",o:["‘like’","‘serpent’","‘the’"],a:1,why:"‘Serpent’ carries the richest connotations: hidden danger, temptation, the devil in Eden.",ao:"AO2"},
@@ -457,7 +457,7 @@ function wcount(w){return (mlData().text.match(new RegExp("\\b"+w+"s?\\b","g"))|
 const AN=a=>"Act "+ACTS[a].r;
 function mlQ(){const D=mlData();for(let t=0;t<40;t++){const ty=rnd(6);let q=null;
  if(ty===0){const si=rnd(PLAY.length),c=MAINS.filter(k=>D.sw[k]&&D.sw[k][si]>=25);if(c.length<2)continue;const [a,b]=sample(c,2),x=D.sw[a][si],y=D.sw[b][si];if(Math.abs(x-y)/Math.max(x,y)<.12)continue;
-  q={ask:"In "+PLAY[si].id+" (‘"+PLAY[si].t+"’), who speaks more words?",A:SPNAME[a],B:SPNAME[b],x,y,unit:"words",note:"Share of the talk is share of the power in a scene. Ask why the quieter one is quiet.",go:PLAY[si].id}}
+  q={ask:"In "+PLAY[si].id+" (‘"+PLAY[si].t+"’), who speaks more words?",A:SPNAME[a],B:SPNAME[b],x,y,unit:"words",note:"The one with most to say usually controls the scene, but not always. Ask why the quieter one is quiet.",go:PLAY[si].id}}
  else if(ty===1){const a=rnd(5),c=MAINS.filter(k=>D.aw[k]&&D.aw[k][a]>=120);if(c.length<2)continue;const [p,r]=sample(c,2),x=D.aw[p][a],y=D.aw[r][a];if(Math.abs(x-y)/Math.max(x,y)<.12)continue;
   q={ask:"Across "+AN(a)+", who speaks more words?",A:SPNAME[p],B:SPNAME[r],x,y,unit:"words",note:"Whole-act counts show who drives each stage of the story."}}
  else if(ty===2){const k=["lady","macbeth","banquo","macduff","malcolm","witches"][rnd(6)],acts=[0,1,2,3,4].filter(a=>D.aw[k][a]>0);if(acts.length<2)continue;const [a,b]=sample(acts,2).sort((m,n)=>m-n),x=D.aw[k][a],y=D.aw[k][b];if(Math.abs(x-y)/Math.max(x,y)<.12)continue;
@@ -744,7 +744,7 @@ const X3={
  f:["What mood does it create?","Hope, but also how desperate things are: only heaven can help now."],
  a:["Why give politics the language of prayer?","It turns the war against Macbeth into a holy cause."],
  l:["Where does that holy cause appear?","‘the most pious Edward’ (3.6); the king who heals by touch (4.3); ‘by the grace of grace’ (5.9)."]},
- w:"Lennox’s prayer, ‘Some holy angel / Fly to the court of England’, turns a request for an army into an appeal to heaven. Shakespeare frames resistance to Macbeth as sacred, so the English invasion arrives not as foreign interference but as Scotland’s cure, which prepares for the saintly King Edward of 4.3.",
+ w:"Lennox’s prayer, ‘Some holy angel / Fly to the court of England’, turns a request for an army into an appeal to heaven. Shakespeare frames resistance to Macbeth as sacred, so the English army arrives as Scotland’s cure, which prepares for the saintly King Edward of 4.3.",
  p:"Lennox hopes an angel will speed Macduff’s message to England so help can come soon.",
  k:[["unfold","reveal, deliver"],["ere","before"]],
  st:"Consider how carefully the play makes an English invasion of Scotland look holy, in a play written early in the reign of a Scottish king newly on the English throne.",cx:"rule",cxw:"Good kings were thought to be God’s deputies; a pious English king fits that model, Macbeth breaks it."},
@@ -767,7 +767,7 @@ const X3={
  w:"Macduff’s couplet, ‘Make all our trumpets speak… / Those clamorous harbingers of blood and death’, closes the scene like a fanfare. Shakespeare contrasts the army’s unified, noisy purpose with Macbeth’s solitary despair in 5.5, and the personified trumpets announce that the violence about to happen is lawful and public.",
  p:"Macduff orders all the trumpets to sound the attack. They announce blood and death.",
  k:[["clamorous","loud"],["harbingers","messengers sent ahead"]],
- st:"Is the new order really less violent than the old? The trumpets announce ‘blood and death’ too.",cx:"rule",cxw:"Rightful war in a lawful cause was thought very different from murder."},
+ st:"Is the new order really less violent than the old? The trumpets announce ‘blood and death’ too.",cx:"rule",cxw:"A war to remove a usurper was thought very different from murder."},
 "x4_2":{q:"the poor wren, / The most diminutive of birds, will fight, / Her young ones in her nest, against the owl.",s:"Lady Macduff · 4.2",ev:18,sc:"4.2",L:{
  m:["What is she saying about her husband?","Even a tiny bird fights to protect its young; Macduff has not."],
  i:["What do you picture?","A tiny wren facing an owl at the nest."],
@@ -784,7 +784,7 @@ const X3={
  f:["Do we pity him?","Partly: he is cornered and alone."],
  a:["Why use a popular entertainment?","Bear-baiting happened near the Globe; the audience would recognise a spectacle of cruelty."],
  l:["What earlier images does it reverse?","‘brave Macbeth’ the hunter (1.2); now he is the hunted."]},
- w:"Macbeth’s image of himself tied ‘to a stake’, forced to ‘fight the course’ ‘bear-like’, turns the king into an animal in a blood-sport. Shakespeare draws on the bear-baiting pits near the Globe to make Macbeth a spectacle, a trapped beast whose courage is now only the courage of no escape.",
+ w:"Macbeth’s image of himself tied ‘to a stake’, forced to ‘fight the course’ ‘bear-like’, turns the king into an animal in a blood-sport. Shakespeare draws on the bear-baiting pits near the Globe to make Macbeth a spectacle, a trapped beast who is brave because he cannot escape.",
  p:"Macbeth says he is like a bear chained to a post: he cannot run away, so he must fight.",
  k:[["stake","a post a bear was chained to"],["course","a round of the fight"]],
  st:"Courage without choice: is it still courage?",cx:"stage",cxw:"Bear-baiting at Paris Garden was a neighbour and rival to Bankside theatres."}
