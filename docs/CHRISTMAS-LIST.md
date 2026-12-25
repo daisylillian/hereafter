@@ -22,9 +22,9 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 ## Round two
 **Learning and exam**
 - ☐ Try before the reveal: write a line, then see the model
-- ☐ By heart: a quotation that loses a word at a time until it is known
-- ☐ Mark an answer: three short answers to the same question, put in order, then matched to AQA's levels
-- ☐ A whole essay, planned and annotated, that opens a paragraph at a time
+- ☑ By heart: Memorise, on the Organiser, already takes a word away at a time
+- ☑ Mark an answer: three short answers to each of two questions, checked, matched to AQA's level words, and given a next step
+- ☑ A whole essay, planned and annotated, that opens a paragraph at a time
 - ☐ Same words, different mouth: echoes between characters (‘fair is foul’ and ‘so foul and fair’)
 - ☐ Shown, heard or reported: which violence we see, and why the rest is told
 - ☐ Methods by scene: what Shakespeare is doing here, and three to name with confidence
@@ -36,7 +36,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☐ A two-team game for the board
 - ☐ Order the night: put 2.1 to 2.3 back in order, with the bell, the knocking and the owl
 - ☐ Finish the line, spoken: say it, then see it
-- ☐ Mystery cards: five clues to a moment, drawn as woodcuts
+- ☑ Read the picture: a woodcut, and which line or moment it shows
 
 **Teachers**
 - ☐ Five-minute starters, one for each scene
@@ -54,13 +54,13 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 
 **Look, art, motion** (Daisy, 25 Dec: keep pushing pictures, movement and layout in every batch)
 - ☐ A drop cap woodcut for each act
-- ☐ Motif pictures that change across the play: the crown, the candle, the hands
+- ☑ Motif pictures that change across the play: 62 woodcuts, one for each step of ten motifs; 45 more, so every bank quotation has one
 - ☐ Decorated end-pieces between sections, in place of plain rules
 - ☐ A look over every drawing at full size, mending the weakest
 - ☐ Scene pictures that answer to one touch where the scene turns on a gesture
 
 **Finding your way, phones, reach**
-- ☐ On a phone, Menu beside the title so that the page starts sooner
+- ☑ On a phone, Menu beside the title so that the page starts sooner
 - ☐ One or two lines of introduction on a phone, not four
 - ☐ A long phrase with a gloss wraps like ordinary text on a phone (3.4, ‘Tis better thee without’)
 - ☐ Arrow keys on every row of tabs
@@ -91,4 +91,6 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 | Class quiz | `src/features/classquiz.js`, `src/styles/48-classquiz.css` |
 | Teach a scene and its sheets | `src/content/14-teach.js`, `src/features/teach.js`, `src/styles/49-teach.css` |
 | Three for today (test link) | `src/features/three.js`, `src/styles/50-three.css`, rules in `src/features/savedwork.js` |
+| Woodcuts for motifs and quotations, Read the picture, the crown on the Organiser | `src/content/15-plates.js`, `src/content/16-plates-quotes.js`, `src/features/plates.js`, `src/styles/52-plates.css` |
+| Mark an answer, A whole essay | `src/content/17-essay.js`, `src/features/essay.js`, `src/styles/53-essay.css` |
 | Pictures, movement and reviews in the games | `src/features/gamestage.js`, `src/styles/51-gamestage.css` |
