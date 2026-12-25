@@ -6,7 +6,7 @@ const PEOPLE={
    ["Ambitious, and knows it","Vaulting ambition, which o’er-leaps itself",7,"He names his motive and predicts its failure. That self-knowledge makes him responsible."],
    ["Imaginative and guilt-ridden","O, full of scorpions is my mind, dear wife",14,"His vivid imagination shows him the horror of his deeds, before and after he commits them."],
    ["Increasingly ruthless","The very firstlings of my heart shall be / The firstlings of my hand",18,"Thought and action become one. The hesitation that defined him in Act 1 disappears."]],
-  foils:[["banquo","Hears a similar prophecy and resists it."],["macduff","A warrior whose manhood includes feeling."],["duncan","A king who rules by trust, not fear."]],
+  foils:[["banquo","Hears a similar prophecy and resists it."],["macduff","A warrior whose manhood includes feeling."],["duncan","A king who rules by trusting people."]],
   readings:[["A victim of forces beyond him","The witches, his wife and fate all push him. Even the dagger ‘marshall’st me the way that I was going’."],["The author of his own fall","He hears predictions, not orders, and argues himself out of murder in 1.7 before choosing it. The witches never tell him to kill."]],
   ladder:["Macbeth changes from a brave soldier into a cruel tyrant because of his ambition.",
    "Shakespeare presents Macbeth as a man whose ambition gradually overwhelms his conscience: although he recognises in 1.7 that his only motive is ‘vaulting ambition’, he chooses to murder Duncan, and by 4.1 he kills without hesitation.",

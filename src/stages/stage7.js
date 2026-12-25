@@ -84,7 +84,7 @@ const S7Q=[
   l:["What does his fear make him do?","He has Banquo killed (3.3), and later Macduff’s family (4.2)."]},
  w:"Shakespeare presents Macbeth as tormented by fear after he becomes king. He says his mind is ‘full of scorpions’. The image of scorpions suggests that his thoughts are painful and poisonous, so being king has not made him feel safe. Later, this fear leads him to kill Macduff’s family.",
  gap:"He says his mind is ‘full of scorpions’. The image of scorpions suggests that his thoughts are [[painful and poisonous]], so being king has not made him feel [[safe]].",
- fx:[["Fear","His mind is full of danger."],["Power","Power brings fear, not safety."],["Guilt","His crimes poison his thoughts."],["Relationships","He calls her ‘dear wife’, but will not tell her his plan."]]},
+ fx:[["Fear","His mind is full of danger."],["Power","Power brings fear."],["Guilt","His crimes poison his thoughts."],["Relationships","He calls her ‘dear wife’, but will not tell her his plan."]]},
 
 {id:"spot",t:"Out, damned spot",full:"Out, damned spot: out, I say.",sp:"Lady Macbeth",sc:"5.1",tier:"m",g:"candle",sn:8,gw:"spot",
  say:"Lady Macbeth is sleepwalking. She tries to rub a spot of blood off her hand. There is no blood there.",k:[["damned","cursed; sent to hell"],["spot","a small mark"]],
@@ -93,8 +93,8 @@ const S7Q=[
   f:["How does the audience feel?","Shocked, and perhaps sorry for her. She was so strong before."],
   a:["Why does Shakespeare show her like this?","To show that guilt cannot be washed away. Her strength has broken."],
   l:["What did she say earlier?","‘A little water clears us of this deed’ (2.2). She was wrong."]},
- w:"Shakespeare presents Lady Macbeth as destroyed by guilt. In her sleep she orders, ‘Out, damned spot’. The word ‘damned’ suggests that she fears hell, so the stain is really guilt, not dirt. Earlier she said ‘a little water’ would clean them, so Shakespeare shows how wrong she was.",
- gap:"The word ‘damned’ suggests that she fears [[hell]], so the stain is really [[guilt]], not dirt.",
+ w:"Shakespeare presents Lady Macbeth as destroyed by guilt. In her sleep she orders, ‘Out, damned spot’. The word ‘damned’ suggests that she fears hell, so the stain is really her guilt. Earlier she said ‘a little water’ would clean them, so Shakespeare shows how wrong she was.",
+ gap:"The word ‘damned’ suggests that she fears [[hell]], so the stain is really her [[guilt]].",
  fx:[["Guilt","Guilt is a stain she cannot remove."],["Change","Strong in Act 1, broken in Act 5."],["Men and women","She asked to lose her womanly feelings. Now she is weak and alone."],["Consequences","The murder destroys her mind."]]},
 
 {id:"graces",t:"The king-becoming graces",full:"The king-becoming graces, / As justice, verity, temperance, stableness, / Bounty, perseverance, mercy, lowliness, / Devotion, patience, courage, fortitude",sp:"Malcolm",sc:"4.3",tier:"m",g:"sunrise",sn:7,gw:"graces",
@@ -158,7 +158,7 @@ const S7Q=[
  L:{m:["Who is the ‘something wicked’?","Macbeth. Even the witches now call him evil."],
   i:["What picture do we get?","A witch feeling evil in her body, like a warning."],
   f:["How does it feel?","Creepy and sad. Even the witches think Macbeth is wicked."],
-  a:["Why does Shakespeare do this?","To show how far Macbeth has fallen. He is ‘something’, not even ‘someone’."],
+  a:["Why does Shakespeare do this?","To show how far Macbeth has fallen. He is ‘something’. She doesn’t even say ‘someone’."],
   l:["What was he called before?","‘Brave Macbeth’ (1.2). Now he is ‘wicked’."]},
  w:"Shakespeare shows how evil Macbeth has become by Act 4. The witch says ‘something wicked this way comes’. The word ‘something’ suggests that he is hardly human any more. This contrasts with ‘brave Macbeth’ in 1.2, so we see how much he has changed.",
  gap:"The word ‘something’ suggests that he is hardly [[human]] any more. This contrasts with ‘brave Macbeth’ in 1.2, so we see how much he has [[changed]].",
@@ -314,7 +314,7 @@ const S7PB=[
  {id:"ambition",n:"Ambition",q:"How does Shakespeare present Macbeth’s ambition?",p:["Shakespeare presents Macbeth’s ambition as dangerous, and Macbeth knows it.","He admits that he has only ‘vaulting ambition’.","The image of vaulting suggests a jump that goes too far, so Macbeth can see that his ambition will make him fall.","Later, once he is king, his ambition turns into fear, as his mind becomes ‘full of scorpions’."]},
  {id:"guilt",n:"Guilt",q:"How does Shakespeare present Macbeth’s guilt?",p:["Shakespeare presents Macbeth’s guilt as an instant punishment inside his mind.","Straight after the murder, he hears a voice say that he has ‘murdered sleep’.","This suggests that sleep is like an innocent victim, so by killing Duncan, Macbeth has also destroyed his own peace.","This guilt grows later, when Banquo’s ghost appears at the feast and Macbeth loses control in front of everyone."]},
  {id:"man",n:"Being a man",q:"How does Shakespeare present ideas about being a man?",p:["Shakespeare shows that Lady Macbeth controls Macbeth by questioning his manhood.","She tells him, ‘When you durst do it, then you were a man’.","This suggests that a ‘man’ is someone who dares to kill, so she makes Macbeth feel weak and ashamed for changing his mind.","In contrast, Macduff later says he must ‘feel it as a man’, showing that a real man can also feel grief."]},
- {id:"power",n:"Fear and power",q:"How does Shakespeare present power in the play?",p:["Shakespeare shows that becoming king does not make Macbeth feel safe.","He tells his wife that his mind is ‘full of scorpions’.","The image of scorpions suggests that his thoughts are painful and poisonous, so power has brought him fear, not peace.","This fear makes him more violent, as he goes on to order the murder of Macduff’s family."]},
+ {id:"power",n:"Fear and power",q:"How does Shakespeare present power in the play?",p:["Shakespeare shows that becoming king does not make Macbeth feel safe.","He tells his wife that his mind is ‘full of scorpions’.","The image of scorpions suggests that his thoughts are painful and poisonous, so power has made him afraid.","This fear makes him more violent, as he goes on to order the murder of Macduff’s family."]},
  {id:"lady",n:"Lady Macbeth",q:"How does Shakespeare present Lady Macbeth’s guilt?",p:["Shakespeare presents Lady Macbeth’s guilt as something that destroys her mind.","While sleepwalking, she rubs her hands and cries, ‘Out, damned spot’.","The word ‘damned’ suggests that she fears hell, so the spot is not really blood but guilt that she cannot wash away.","This reverses what she said after Duncan’s murder: ‘A little water clears us of this deed’."]},
  {id:"king",n:"Kingship",q:"How does Shakespeare present good and bad kings?",p:["Shakespeare contrasts a good king with Macbeth’s cruel rule.","Malcolm lists the ‘king-becoming graces’, such as ‘justice’, ‘mercy’ and ‘courage’.","The long list suggests that a good king must have many good qualities, and the audience notices that Macbeth has courage in battle but lacks key moral virtues such as justice and mercy.","This links to Duncan, who ruled in a gentle, ‘meek’ way, and it prepares us for Malcolm to restore order at the end."]}
 ];
@@ -341,7 +341,7 @@ const S7BUILD={
 const S7PAIRS=[
  {a:"brave",b:"butcher",r:"change",n:"The same violence is first praised as bravery, then judged as butchery."},
  {a:"water",b:"spot",r:"contrast",n:"She thought guilt would wash off, but in 5.1 it stays."},
- {a:"vaulting",b:"scorpions",r:"consequence",n:"Ambition wins him the crown, but it brings fear, not peace."},
+ {a:"vaulting",b:"scorpions",r:"consequence",n:"Ambition wins him the crown, but he is frightened from then on."},
  {a:"sleep",b:"spot",r:"same",n:"Both Macbeths lose their sleep, and their peace, to guilt."}
 ];
 const S7REL={same:["=","Same","Similarly, …"],change:["→","Change","At first …, but later …"],contrast:["≠","Contrast","However, … / In contrast, …"],consequence:["⇒","Consequence","This leads to …"],develops:["↗","Develops","This grows later, when …"]};

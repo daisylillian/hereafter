@@ -163,7 +163,7 @@ motif:[
   {e:15,q:"Who did strike out the light?",n:"The light goes out, and Fleance escapes."},
   {e:20,q:"she has light by her continually; ’tis her command",n:"She who called for darkness now cannot bear it."},
   {e:22,q:"Out, out, brief candle",n:"Life itself becomes a candle about to go out."}]},
- {id:"clothing",name:"Clothing",gloss:"Titles are worn, not owned.",thesis:"Titles are worn, not owned: ask each time whether the garment fits.",steps:[
+ {id:"clothing",name:"Clothing",gloss:"Titles as borrowed clothes.",thesis:"A title can be put on like a coat: ask each time whether the garment fits.",steps:[
   {e:3,q:"why do you dress me / In borrowed robes?",n:"A title that belongs to someone else, worn like his clothes."},
   {e:7,q:"Was the hope drunk / Wherein you dressed yourself?",n:"Lady Macbeth mocks his ambition as clothing he has taken off."},
   {e:10,q:"Get on your nightgown",n:"Clothes as disguise: they must look as if they have been asleep."},
@@ -203,7 +203,7 @@ motif:[
  {id:"disease",name:"Disease & cure",gloss:"A sick country, a sick mind.",thesis:"Scotland is sick: watch who claims they can cure it.",steps:[
   {e:14,q:"After life’s fitful fever, he sleeps well",n:"Macbeth sees life itself as a fever; only the dead rest."},
   {e:19,q:"Let’s make us medicines of our great revenge, / To cure this deadly grief",n:"Revenge offered as medicine; England has a king who heals by touch."},
-  {e:20,q:"More needs she the divine than the physician",n:"The Doctor judges her sickness to be of the soul, not the body."},
+  {e:20,q:"More needs she the divine than the physician",n:"The Doctor judges that her soul is sick, and that medicine can’t help."},
   {e:21,q:"Canst thou not minister to a mind diseased",n:"He asks about his wife, but may mean himself as well."}]}
 ]};
 

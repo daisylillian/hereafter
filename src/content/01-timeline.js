@@ -42,7 +42,7 @@ const EV=[
  arc:["A general in Duncan’s army","Praised as ‘brave’ and ‘noble’","Called ‘this dead butcher’ (5.9)"],
  then:{t:"Duncan makes Macbeth Thane of Cawdor, so the first prophecy comes true before Macbeth even hears it.",to:3},
  insight:"Macbeth’s later violence is disturbing partly because the same skill at killing is what first makes him a hero.",
- deep:["The Captain’s images are extreme: Macbeth ‘unseamed’ Macdonald ‘from the nave to th’ chops’ and fixed his head on the battlements. Admiration and horror sit side by side. <span class='ao'>AO2</span>","Macbeth inherits the title of a traitor whom Duncan trusted completely. In this society violence in the king’s service is honourable; the same act against the king is the worst of crimes. The difference is loyalty, not bloodshed. <span class='ao'>AO3</span>"],
+ deep:["The Captain’s images are extreme: Macbeth ‘unseamed’ Macdonald ‘from the nave to th’ chops’ and fixed his head on the battlements. Admiration and horror sit side by side. <span class='ao'>AO2</span>","Macbeth inherits the title of a traitor whom Duncan trusted completely. In this society violence in the king’s service is honourable; the same act against the king is the worst of crimes. Both kill. The difference is who they are loyal to. <span class='ao'>AO3</span>"],
  debate:"Is the Macbeth of 1.2 a good man, or just a useful one?"},
 
 {id:3,act:1,sc:"1.3",place:"A heath",title:"The prophecy",short:"Macbeth will be Cawdor, then king.",glyph:"crownDotted",
@@ -265,7 +265,7 @@ const EV=[
  arc:["Agonised hesitation before killing Duncan (1.7)","Kills without a moment’s thought","‘I have almost forgot the taste of fears’ (5.5)"],
  then:{t:"Macduff’s grief becomes a reason for revenge.",to:19},
  insight:"Compare this speed with Macbeth’s hesitation in 1.7: Shakespeare shows his moral decline through the structure of the play.",
- deep:["‘Firstlings’ are the first-born of animals, or first thoughts. Macbeth will act on his first impulse, with no gap for conscience. <span class='ao'>AO2</span>","Lady Macduff’s image of the tiny wren defending her nest against the owl shows what a natural parent does, and what the absent Macduff has not done. Killing a child on stage marks Macbeth’s reign as tyranny: he kills the innocent, not his enemies. <span class='ao'>AO3</span>"],
+ deep:["‘Firstlings’ are the first-born of animals, or first thoughts. Macbeth will act on his first impulse, with no gap for conscience. <span class='ao'>AO2</span>","Lady Macduff’s image of the tiny wren defending her nest against the owl shows what a natural parent does, and what the absent Macduff has not done. Killing a child on stage marks Macbeth’s reign as tyranny: these people were never a danger to him. <span class='ao'>AO3</span>"],
  debate:"Is Macduff partly to blame for leaving his family?",explode:1},
 
 {id:19,act:4,sc:"4.3",place:"England: the king’s palace",title:"Feel it as a man",short:"Grief turns to resolve.",glyph:"land",
@@ -293,7 +293,7 @@ const EV=[
  arc:["‘A little water clears us of this deed’ (2.2)","Scrubs at blood in her sleep","Her death is reported (5.5)"],
  then:{t:"Her death will be reported to Macbeth on the eve of battle.",to:22},
  insight:"Shakespeare completes the blood and sleep patterns with a devastating reversal: guilt she pushed down returns without her control.",
- deep:["Lady Macbeth, who spoke commanding verse, now speaks broken prose. The form itself shows her mind coming apart. ‘What’s done, cannot be undone’ echoes her own ‘what’s done, is done’ from 3.2. <span class='ao'>AO2</span>","She asked darkness to hide her in 1.5; now ‘she has light by her continually’. The Doctor’s verdict says her sickness is of the soul, not the body. <span class='ao'>AO3</span>"],
+ deep:["Lady Macbeth, who spoke commanding verse, now speaks broken prose. The form itself shows her mind coming apart. ‘What’s done, cannot be undone’ echoes her own ‘what’s done, is done’ from 3.2. <span class='ao'>AO2</span>","She asked darkness to hide her in 1.5; now ‘she has light by her continually’. The Doctor’s verdict is that her soul is sick, and medicine can’t reach it. <span class='ao'>AO3</span>"],
  debate:"Should we pity Lady Macbeth here?",explode:1},
 
 {id:21,act:5,sc:"5.2–5.3",place:"Near Dunsinane; the castle",title:"The giant’s robe",short:"The lords desert Macbeth.",glyph:"robe",
