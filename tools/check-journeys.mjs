@@ -221,7 +221,7 @@ async function j3(page) {
 // ---------- J4: reload and return ----------
 async function j4(page) {
   await page.evaluate(() => { location.hash = "#read-2.2"; }); await page.reload(); await page.waitForSelector("#rd-title");   // a hash-only goto would not reload
-  await page.click('[data-rgl="margin"]'); await page.reload(); await page.waitForSelector("#rd-title");
+  await readTools(page); await page.click('[data-rgl="margin"]'); await page.reload(); await page.waitForSelector("#rd-title");
   ok(await page.evaluate(() => location.hash) === "#read-2.2", "reload keeps #read-2.2");
   const t22 = await page.evaluate(() => window.__x.PLAY[window.__x.SCI["2.2"]].t);
   ok(await text(page, "#rd-title") === t22, "and shows the 2.2 scene: " + t22);
@@ -401,7 +401,7 @@ async function j7(page) {
   await page.mouse.wheel(0, 2000); await settle(page); r = await g();
   ok(r.hidden, "scrolling the word off screen closes it");
   // margin mode on a phone: the glossary sits below the play, so a tap must not jump the page there
-  await page.click('[data-rgl="margin"]'); await settle(page);
+  await readTools(page); await page.click('[data-rgl="margin"]'); await settle(page);
   const m = page.locator('#rd-text .gw[data-gw="6"]'); await m.scrollIntoViewIfNeeded(); await settle(page);
   const y0 = await page.evaluate(() => scrollY); await m.click(); await settle(page);
   ok(await page.evaluate(y => Math.abs(scrollY - y) < 4 && !document.getElementById("gpop").hidden, y0), "margin mode at 390px: the page stays put and the popover shows");
@@ -2208,6 +2208,33 @@ async function j37(page, phone) {
 }
 await run("J37 Margin notes (1520px)", { hash: "#read-3.4", viewport: { width: 1520, height: 700 } }, p => j37(p, false));
 await run("J37 Margin notes (390px)", { hash: "#read-3.4", viewport: { width: 390, height: 844 } }, p => j37(p, true));
+
+// ---------- J38: five questions, each harder than the last, in the Play and on the board ----------
+async function j38(page) {
+  const box = page.locator('[data-tk12="ld"]'); await box.locator("summary").first().click(); ok(await box.locator(".ld-n button").count() === 5 && !await box.locator(".ld-a").count(), "five questions, with no answer showing");
+  await box.locator("textarea").fill("the daggers"); await box.locator('[data-ld="hint"]').click(); ok(await box.locator("textarea").inputValue() === "the daggers" && /notices before he does/.test(await box.locator(".ld-h").textContent()), "a hint leaves what was typed alone");
+  await box.locator('[data-ld="show"]').click(); ok(/The daggers/.test(await box.locator(".ld-a").textContent()) && await page.evaluate(() => document.activeElement.dataset.ld) === "g:1", "the answer, then the next question ready");
+  await box.locator('.q-actions [data-ld="g:1"]').click(); ok(await box.locator("textarea").inputValue() === "" && await box.locator('.ld-n [aria-current="step"]').textContent() === "2Say what it means", "the next question has its own empty box");
+  await box.locator('.ld-n [data-ld="g:0"]').click(); ok(await box.locator("textarea").inputValue() === "the daggers", "going back finds what was typed");
+  await page.goto(page.url().replace(/#.*/, "#classroom")); await page.waitForSelector("#cl-main"); await page.locator("[data-cl-mode=ladder]").click(); await page.selectOption("#ld-sc", "5.1");
+  for (let k = 0; k < 5; k++) { await page.click(`.ld.board .ld-n [data-ld="g:${k}"]`); await page.click('.ld.board [data-ld="show"]'); }
+  ok(await page.locator(".ld-art.done").count() === 1 && !await page.locator(".ld.board textarea").count(), "on the board, five answers raise the flag");
+}
+await run("J38 Five questions (1520px)", { hash: "#read-2.2", viewport: { width: 1520, height: 700 } }, j38);
+await run("J38 Five questions (390px)", { hash: "#read-2.2", viewport: { width: 390, height: 844 } }, j38);
+
+// ---------- J39: a cover lesson that moves itself on ----------
+async function j39(page) {
+  await page.click("[data-cl-mode=cover]"); await page.selectOption("#cv-sc", "3.4"); ok(await page.locator(".cv-s li").count() === 6 && /5:00/.test(await text(page, "#cv-t")) && /Start the lesson/.test(await text(page, '[data-cv="run"]')), "six stages, five minutes on the first");
+  await page.evaluate(() => { const r = Date.now; window.__skip = 0; Date.now = () => r() + window.__skip; });
+  await page.click('[data-cv="run"]'); await page.evaluate(() => { window.__skip = 301000; }); await page.waitForFunction(() => /What happens in 3.4/.test(document.querySelector("#cv-m").textContent), null, { timeout: 4000 });
+  ok(await page.locator('.cv-s [aria-current="step"]').getAttribute("data-cv") === "to:1" && await page.locator(".cv-b li").count() === 8, "when the time is up it moves on by itself");
+  await page.click('[data-cv="run"]'); const a = await text(page, "#cv-t"); await page.evaluate(() => { window.__skip += 60000; }); await page.waitForTimeout(1200); ok(await text(page, "#cv-t") === a && /Carry on|Start the clock/.test(await text(page, '[data-cv="run"]')), "the clock can be held");
+  await page.click('.cv-s [data-cv="to:3"]'); await page.click('[data-cv="hint"]'); ok(await page.locator(".cv-q li em").count() === 5, "five questions, with hints when they are wanted");
+  await page.evaluate(() => { window.print = () => { window.__printed = document.querySelector(".sheet").innerText; }; }); await page.click('[data-cv="print"]'); await page.waitForFunction(() => window.__printed); ok(/Cover lesson, fifty minutes/.test(await page.evaluate(() => document.querySelector(".sheet").textContent)) && await page.locator(".sheet li").count() === 10, "the plan prints with its questions and answers");
+}
+await run("J39 Cover lesson (1520px)", { hash: "#classroom", viewport: { width: 1520, height: 700 } }, j39);
+await run("J39 Cover lesson (390px)", { hash: "#classroom", viewport: { width: 390, height: 844 } }, j39);
 
 // ---------- J29: Three for today ----------
 async function j29(page) {

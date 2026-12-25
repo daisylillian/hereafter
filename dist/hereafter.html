@@ -5425,6 +5425,41 @@ html:not([data-calm]) .gi-w.go b{animation:giGo .5s var(--d) cubic-bezier(.2,.8,
 @media print{.mg{display:none}}
 .rt-fold{border-block:1px solid var(--rule);margin:16px 0 6px}.rt-fold summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-family:var(--f-lab)}.rt-fold summary::after{content:"+";margin-left:auto;font-family:var(--f-num);font-size:1.3rem;color:var(--blood)}.rt-fold[open] summary::after{content:"–"}.rt-fold .rd-tools{border:0;margin:0;padding:4px 0 14px}
 @media (min-width:1240px){.has-mg .rl{margin-left:0;padding-left:0}.has-mg .mg{font-size:1rem}}
+/* Five questions up the wall (25 Dec 2026) */
+.ld{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 34px;align-items:start;padding-top:6px}
+@media (min-width:760px){.ld{grid-template-columns:190px minmax(0,1fr)}.ld.board{grid-template-columns:minmax(200px,280px) minmax(0,1fr)}}
+.ld-art{display:block;width:100%;height:auto;color:var(--ink);overflow:visible}.ld-art path,.ld-art circle{fill:currentColor}.ld-art .p{fill:var(--leaf)}.ld-art .r{fill:var(--blood)}.ld-art .sp{fill:none;stroke:var(--leaf)}
+.ld-art .ld-r,.ld-art .ld-r path{stroke:var(--leaf);stroke-width:1.6;paint-order:stroke}
+.ld-m{transform:translate(calc(var(--k)*14.8px),calc(var(--k)*-44px))}.ld-m path,.ld-m circle{stroke:var(--leaf);stroke-width:1.6;paint-order:stroke}
+.ld-art .fl{opacity:.0}.ld-art.done .fl{opacity:1}
+.ld-n{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--ink)}
+.ld-n li+li{border-left:1px solid var(--rule)}.ld-n button{width:100%;height:100%;min-height:44px;font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;padding:6px 4px;display:grid;justify-items:center;align-content:center;gap:2px;line-height:1.15}
+.ld-n b{font-family:var(--f-num);font-weight:400;font-size:1.2rem}.ld-n span{font-family:var(--f-lab);font-size:max(12.5px,.85rem);text-align:center}.ld-n .up b::after{content:" ✓";color:var(--verdigris)}
+.ld-n [aria-current]{background:var(--ink);color:var(--paper)}.ld-n [aria-current].up b::after{color:var(--paper)}
+.ld-q{font-family:var(--f-display);font-size:1.5rem;line-height:1.3;max-width:42em;margin:0 0 12px;outline-offset:4px}.ld-h,.ld-a{border-top:1px solid var(--ink);padding-top:10px;margin:0 0 12px;max-width:68ch;line-height:1.5}.ld-a p{margin:0 0 8px}.ld-h b,.ld-a b{font-family:var(--f-lab);font-weight:500;color:var(--blood);margin-right:6px}.ld-c{color:var(--ink-2)}
+.ld-l{display:block;color:var(--ink-2);margin-bottom:4px}.ld textarea{width:100%;max-width:68ch;display:block;margin-bottom:12px}
+.ld.board .ld-q{font-size:clamp(1.7rem,3vw,2.5rem)}.ld.board .ld-a,.ld.board .ld-h{font-size:clamp(1.15rem,1.6vw,1.4rem)}
+@media (max-width:759px){.ld-pic{width:120px;margin-inline:auto}.ld.board .ld-pic{width:150px}.ld-n span{display:none}.ld-n [aria-current] span{display:block}.ld-n{grid-template-columns:repeat(5,auto)}.ld-n li:has([aria-current]){flex:1}}
+.ld-art.done .ld-m{transform:translate(72px,-213px)}
+.ld textarea{font:inherit;line-height:1.45;color:var(--ink);background:var(--leaf);border:1px solid var(--ink-3);padding:10px 12px}
+.ld .q-actions{margin-bottom:14px}
+/* Cover lesson (25 Dec 2026) */
+.cv-s{list-style:none;display:flex;margin:14px 0 22px;padding:0;border:1px solid var(--ink)}.cv-s li{min-width:0}.cv-s li+li{border-left:1px solid var(--ink)}
+.cv-s button{position:relative;width:100%;height:100%;min-height:52px;font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;padding:6px 8px;display:grid;align-content:center;justify-items:start;text-align:left;line-height:1.15;overflow:hidden;isolation:isolate}
+.cv-s i{position:absolute;inset:auto 0 0 0;height:5px;background:var(--blood);transform:scaleX(var(--f));transform-origin:0 50%;z-index:-1}
+.cv-s span{font-family:var(--f-lab)}.cv-s small{font-size:max(12.5px,.8rem);color:var(--ink-2)}.cv-s [aria-current]{background:var(--ink);color:var(--paper)}.cv-s [aria-current] small{color:var(--paper)}
+.cv-two{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px 40px;align-items:start}.cv-m{outline-offset:8px}.cv-m h3{font-family:var(--f-display);font-weight:400;font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.1;margin:0 0 10px}
+.cv-do{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.45;max-width:58ch;border-top:1px solid var(--ink);padding-top:12px;margin:18px 0 0}.cv-a{font-size:clamp(1.1rem,1.5vw,1.3rem);max-width:60ch;border-top:3px double var(--ink);padding-top:12px;margin-top:18px}
+.cv-b{margin:16px 0 0;padding:0;list-style:none;counter-reset:b;display:grid;gap:10px 34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.cv-b li{counter-increment:b;position:relative;padding-left:34px;line-height:1.4}.cv-b li::before{content:counter(b);position:absolute;left:0;top:-2px;font-family:var(--f-num);font-size:1.5rem;color:var(--blood)}.cv-b b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.25rem}
+.cv-p{list-style:none;margin:16px 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.cv-p li{border:1px solid var(--ink);padding:8px 14px}.cv-p b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.25rem}.cv-p span{color:var(--ink-2)}
+.cv-q{margin:10px 0 14px;padding:0;list-style:none;counter-reset:q;max-width:76ch}.cv-q li{counter-increment:q;position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--rule);font-size:clamp(1.12rem,1.5vw,1.32rem);line-height:1.4}.cv-q li::before{content:counter(q);position:absolute;left:0;top:8px;font-family:var(--f-num);font-size:1.8rem;line-height:1;color:var(--blood)}.cv-q .lab{display:block;margin:0 0 2px;font-size:max(12.5px,.62em);line-height:1.35}.cv-q em{display:block;font-size:.88em;color:var(--ink-2)}
+.cv-l{margin:0;font-family:var(--f-display);font-style:italic;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.2;color:var(--blood)}.cv-l span{display:block;font-style:normal;font-size:1.1rem;color:var(--ink-2);margin-top:8px}
+.cv-ad{border-top:1px solid var(--rule);margin:22px 0 14px;padding-top:12px;color:var(--ink-2);max-width:86ch}.cv-ad b{font-family:var(--f-lab);font-weight:500;color:var(--ink);margin-right:6px}
+@media (max-width:760px){.cv-two{grid-template-columns:1fr}.cv-s{display:grid;grid-template-columns:repeat(3,1fr)}.cv-s li:nth-child(4){border-left:0}.cv-s li:nth-child(n+4){border-top:1px solid var(--ink)}.cv .st5-side{order:-1}}
+.sheet h2 small{font-size:10pt;color:var(--ink-2)}
+.cv-m>.small-btn{margin-top:16px}.cv-an .lab{font-family:var(--f-body);font-variant:normal;letter-spacing:0;text-transform:none;font-size:.8em;color:var(--ink-2)}
+@media (min-width:1240px){.cv-q{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.cv-q li:last-child{grid-column:1/-1}}
+.cv select,.ld select{max-width:100%;min-width:0}.cv .dn-head,.cv .dn-head>*{min-width:0;max-width:100%}.cv select{font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--ink-3);min-height:38px;padding:4px 8px}#ld-sc{font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--ink-3);min-height:38px;padding:4px 8px;max-width:100%}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -8640,6 +8675,85 @@ const MARGIN={
 "5.9":[["this dead butcher, and his fiend-like queen","Labels","Malcolm sums them up in half a sentence. We have watched them for five acts: is that all they were?"],
  ["the time is free","Short statement","Four small words, after so many long tangled ones. Macduff sounds like someone breathing out."],
  ["by the grace of grace","Religious language","The new king thanks God. Macbeth found that he couldn’t say ‘Amen’."]]
+};
+/* ================= CONTENT: FIVE QUESTIONS UP THE WALL (25 Dec 2026) =================
+   Twelve scenes, five questions each, from finding a line to arguing a case (src/features/ladder.js, at the end of a scene in the Play and in the Classroom).
+   Each is [question, hint, one good answer]. The fifth answer is a reading, and the page says "One good answer".
+   Words in ‘ ’ must match PLAY; tools/check.mjs checks them. */
+const LADNAMES=["Find it","Say what it means","Look at the words","Link it","Argue it"];
+const LADDER={
+"1.3":[
+ ["What three titles do the witches give Macbeth?","One is his already, one is his without his knowing it, and one is in the future.","Thane of Glamis, Thane of Cawdor, and king hereafter."],
+ ["Banquo asks Macbeth why he seems ‘to fear / Things that do sound so fair’. What has he noticed?","Think about how you would expect somebody to look when they are told they will be king.","Macbeth has jumped. He ought to be pleased, and he looks frightened, as if he has been caught thinking about something."],
+ ["Macbeth says that the news ‘Cannot be ill; cannot be good’. What does the shape of that line show us?","Look at the two halves.","The halves match, except that they say opposite things. He is stuck in the middle, arguing with himself and not winning."],
+ ["Macbeth’s first words are ‘So foul and fair a day I have not seen.’ What do they remind you of, and why does it matter?","Go back to the last lines of 1.1.","The witches said ‘Fair is foul, and foul is fair’. He is using their words before he has met them, so we link him with them straight away."],
+ ["Do the witches put murder into Macbeth’s head?","Find the first person who says the word.","Shakespeare suggests that they don’t have to. They promise a crown and say nothing about how he will get it. ‘Murder’ is Macbeth’s own word, in his own private speech, so the danger seems to be in him already."]],
+"1.5":[
+ ["What does Lady Macbeth say her husband’s nature is ‘too full’ of?","It is something you would give a baby.","The ‘milk of human kindness’."],
+ ["What is she worried that Macbeth will do?","Look at what she says straight after she has read the letter.","Nothing. He wants to be king, but she thinks he is too kind to take the quickest way there."],
+ ["She asks the spirits to ‘unsex me here’. What does that word suggest about how she sees being a woman?","What does she want them to take away?","She thinks that a woman is expected to be gentle, and that gentleness would stop her. She wants it removed, as if it were part of her body."],
+ ["She tells Macbeth to ‘look like the innocent flower, / But be the serpent under’t’. Where else in Act 1 do looks and truth pull apart?","Try the witches in 1.1, or Duncan in 1.4.","In 1.4 Duncan says that there is no way to read a person’s mind in their face. She is teaching her husband to make sure of it."],
+ ["Is Lady Macbeth powerful in this scene?","She gives a lot of orders. Who is she giving them to?","In part. She plans everything, and Macbeth hardly speaks. But she has to ask the spirits for help, and she wouldn’t ask to be filled with cruelty if she were already full of it. Her power sounds like an effort."]],
+"1.7":[
+ ["Find two reasons Macbeth gives for not killing Duncan.","He counts them: ‘First, as I am …’","Any two: he is Duncan’s kinsman, his subject and his host, and Duncan has been a good king."],
+ ["What does Macbeth say is the only thing driving him on?","It comes at the end of his long speech, and it has to do with a horse.","‘Vaulting ambition’. He has no good reason to do it, only the wish to have more."],
+ ["Look at ‘If it were done, when ’tis done, then ’twere well / It were done quickly’. Why doesn’t he say what ‘it’ is?","Count how many times he says ‘done’.","He keeps going round the word and never says ‘murder’. He can plan it, but he can’t bear to name it."],
+ ["Lady Macbeth says ‘When you durst do it, then you were a man’. Who else in the play is told how a man should behave?","Try 3.1, or the end of 4.3.","In 3.1 Macbeth says something very similar to the murderers, so he has learnt the trick. In 4.3 Macduff answers it: he must ‘feel it as a man’ as well."],
+ ["Who is more to blame for Macbeth’s decision, him or his wife?","He has said no before she says anything. What does he say after she has finished?","She pushes him hard, and he changes his mind only after she has questioned his courage. But he has already listed every reason against it, so nobody has tricked him. Shakespeare shows a man who is persuaded to do what he already wanted."]],
+"2.1":[
+ ["What time is it, and how do we know?","Listen to Banquo and Fleance at the very start.","After midnight. Fleance says that the moon has gone down, and Banquo says that she sets at twelve."],
+ ["Why can’t Banquo sleep?","He asks the ‘Merciful powers’ for help.","He keeps having ‘cursèd thoughts’. He seems to be tempted by what the witches said, and he is afraid of his own dreams."],
+ ["Macbeth calls the dagger ‘A dagger of the mind, a false creation’. What does that tell us about him?","Does he believe in it or not?","He knows that it isn’t real, and he follows it anyway. His mind is working well enough to spot the trick, and it doesn’t save him."],
+ ["Macbeth sees something that may not be there. When does that happen again?","Think of a crowded room in Act 3.","At the banquet in 3.4 he sees Banquo’s ghost, and nobody else does. By then he can’t hide it."],
+ ["Is the dagger leading Macbeth, or is he leading himself?","‘Thou marshall’st me the way that I was going’: which way was he going before he saw it?","Shakespeare leaves room for both, but Macbeth’s own words suggest the second. The dagger points ‘the way that I was going’. He had already chosen the door; he would just like to feel that he was shown to it."]],
+"2.2":[
+ ["What has Macbeth brought with him that he should have left behind?","Lady Macbeth notices before he does.","The daggers."],
+ ["Why is Macbeth upset that he couldn’t say ‘Amen’?","What would it have meant if he could?","He needed a blessing and the word stuck in his throat. He feels that he has been cut off from God."],
+ ["He asks ‘Will all great Neptune’s ocean wash this blood / Clean from my hand?’ Why choose something as big as an ocean?","Compare it with what is on his hand.","The blood is a small amount, and the guilt isn’t. The size of the sea tells us the size of what he feels."],
+ ["Lady Macbeth says ‘A little water clears us of this deed’. What happens to that idea later?","Look at 5.1.","In 5.1 she can’t get her hands clean, asleep, with no blood on them. She has ended up where he was in this scene."],
+ ["Who is stronger in this scene?","She takes the daggers back. But what does she say about her father?","Lady Macbeth acts while he stands still, so she looks stronger. Yet she admits that she couldn’t do it herself, because Duncan looked like her father. One reading is that she isn’t less shaken than he is, only quicker to cover it."]],
+"2.3":[
+ ["Who finds Duncan’s body?","He came to wake the King.","Macduff."],
+ ["What place does the Porter pretend to be guarding?","He says that he will ‘devil-porter it no further’.","The gate of hell."],
+ ["Macbeth describes Duncan’s ‘silver skin laced with his golden blood’. Does it sound like grief?","Would you talk like that if you had just had a terrible shock?","It is very beautiful, and that is the trouble with it. It sounds prepared, and it makes a murder sound like jewellery."],
+ ["The Porter jokes about an ‘equivocator’, somebody who tells the truth in order to mislead. Who else in the play does that?","Remember what is promised in 4.1.","The witches. The Apparitions’ promises are true word by word, and they let Macbeth fool himself. By 5.5 he calls it ‘th’equivocation of the fiend’."],
+ ["Why does Shakespeare put jokes straight after a murder?","What do we know that the Porter doesn’t?","The laugh gives us a rest, but we know what is upstairs, so the jokes make the wait worse. They also tell the truth by accident: the Porter plays at living in hell, and Macbeth has just turned the castle into it."]],
+"3.1":[
+ ["What does Banquo suspect?","He tells us in the first three lines.","That Macbeth ‘played’st most foully’ to become king."],
+ ["Why does Macbeth think that he has murdered Duncan for nothing?","What were Banquo’s children promised?","Banquo’s descendants will be kings, not his. He has done the crime, and another family will have the reward."],
+ ["Macbeth says that he has a ‘fruitless crown’ and a ‘barren sceptre’. What do the two describing words have in common?","Both could be said of a tree or a field.","Both mean that nothing will grow. He has the things a king holds, and no child to give them to."],
+ ["How does Macbeth persuade the murderers, and where have we heard it before?","‘Ay, in the catalogue ye go for men’.","He questions whether they are real men, as Lady Macbeth did to him in 1.7. He has picked up her method."],
+ ["Has Macbeth changed since Duncan’s murder?","Who planned the first murder, and who is planning this one? Does he see a dagger this time?","Yes. In 1.7 he argued against himself for a whole speech and needed his wife to push him. Here he plans alone, hires other people and feels no doubt. What frightens him now is losing what the crime has bought him."]],
+"3.4":[
+ ["Where does the Ghost sit?","Macbeth says that ‘The table’s full.’","In Macbeth’s own place."],
+ ["What excuse does Lady Macbeth make for him?","She talks to the guests as if this were quite normal.","She says that he often has fits like this, and has had them since he was young. She asks them to take no notice and eat."],
+ ["He is ‘cabined, cribbed, confined, bound in’. What do the sounds add to the meaning?","Say it aloud and feel where your mouth shuts.","Three hard ‘c’ sounds in a row, one after another, like bolts. The words trap your mouth in the way that he feels trapped."],
+ ["At the start guests are told ‘You know your own degrees, sit down’. At the end she says ‘Stand not upon the order of your going’. What has changed?","‘Degrees’ means rank: who sits above whom.","The feast begins with everybody in their proper place and ends with everybody rushing out. Macbeth can’t keep order at his own table, and Scotland is going the same way."],
+ ["Is this the moment when Macbeth starts to lose?","What does he lose here: the crown, his friends, his wife’s help, or himself?","You could say so. Nothing is taken from him, but the lords have seen him terrified, and after this scene they start to talk. His wife covers for him for the last time. Others would choose 3.3, when Fleance escapes."]],
+"4.1":[
+ ["What are the three Apparitions?","One wears a helmet, and two are very young.","An armed head, a bloody child, and a child wearing a crown with a tree in its hand."],
+ ["Why does Macbeth feel safe after he has listened to them?","Take their words at face value, as he does.","He is told that nobody born of a woman can harm him, and that he won’t be beaten until a wood walks up a hill. Neither sounds possible."],
+ ["The witches say ‘Something wicked this way comes.’ Why ‘something’, and not ‘someone’?","Think about who is saying it.","It makes him a thing and not a person. When witches call you wicked, you have come a long way."],
+ ["How is this meeting with the witches different from the one in 1.3?","Who went looking for whom?","In 1.3 they waited for him, and he asked them to stay. Now he goes to find them, and orders them to answer. He needs them, and he doesn’t even notice it."],
+ ["Macbeth says ‘The very firstlings of my heart shall be / The firstlings of my hand.’ Is this the point at which we stop feeling sorry for him?","What does he decide to do in the next few lines, and who will be hurt by it?","For many people it is. He used to argue with himself; now he promises to act before he can think, and the first victims are a mother and her children. They can’t threaten him, so he can’t even call it safety."]],
+"4.3":[
+ ["What news does Ross bring Macduff?","He puts it off for as long as he can.","His wife and children, and everyone else in the castle, have been killed."],
+ ["Why does Malcolm say that he would be a terrible king?","He takes it all back afterwards.","It is a test. He wants to see whether Macduff cares about Scotland, or would follow anybody."],
+ ["Macduff says ‘All my pretty ones? / Did you say all?’ What do the questions tell us?","He has already been told the answer.","He has heard it, but he can’t take it in. The sentences get shorter, as if he can hardly breathe."],
+ ["Malcolm tells him to ‘Dispute it like a man.’ What did that word mean in 1.7?","Compare it with Macduff’s reply.","In 1.7 being a man meant daring to kill. Macduff says ‘I must also feel it as a man’. He will fight, but he won’t pretend that it doesn’t hurt."],
+ ["What makes a good king, according to this scene?","There is a list. Is anyone in the play like that?","Malcolm lists twelve qualities, such as justice and mercy, and Edward of England seems to have them. But the scene also shows Malcolm being careful, which his father wasn’t. Shakespeare suggests that goodness needs good judgement to go with it."]],
+"5.1":[
+ ["Who is watching Lady Macbeth?","One of them has been called in, and has watched for two nights.","A Doctor and a Gentlewoman who looks after her."],
+ ["What does she think is on her hands?","‘Yet here’s a spot.’","Blood. She can see it and smell it, though there is nothing there."],
+ ["She says ‘Out, damned spot: out, I say.’ What has happened to the way she speaks?","Compare it with ‘Come you spirits’ in 1.5.","She used to give orders to spirits, in verse. Now she gives them to a stain, in broken bits of prose, and it doesn’t obey."],
+ ["‘What’s done, cannot be undone.’ When did she say something like this before?","She was comforting her husband, in Act 3.","In 3.2 she said ‘what’s done, is done’, and meant that he should stop thinking about it. The words have hardly changed, and now they mean that she never can."],
+ ["Does the play want us to feel sorry for her?","The Doctor has heard everything. What does he say she needs?","It seems to, without letting her off. She remembers Duncan, Lady Macduff and Banquo, so we can’t forget them either. But the Doctor hears it all and says ‘God, God forgive us all’, and he counts himself in."]],
+"5.5":[
+ ["What news does Seyton bring?","Macbeth has just heard a cry.","‘The Queen, my lord, is dead.’"],
+ ["Macbeth says ‘I have almost forgot the taste of fears.’ Is that a good thing?","Think about what sort of person feels nothing when they hear a scream.","He isn’t being brave. So many terrible things have happened that nothing shocks him now, even this."],
+ ["‘Tomorrow, and tomorrow, and tomorrow, / Creeps in this petty pace’. How does the line sound like what it says?","Try to say it quickly.","You can’t hurry it. The same long word comes three times, joined by ‘and’, so the line creeps along like the days."],
+ ["‘Out, out, brief candle.’ Where have we just seen a candle?","Who was carrying it?","Lady Macbeth carried one in 5.1, and had it by her all the time. When he talks about a candle going out, we may think of her even if he doesn’t."],
+ ["He calls life a tale ‘Signifying nothing.’ Is that the message of the play?","Who is speaking, and what has he just heard?","It is what Macbeth believes at his lowest point, and that isn’t the same as what Shakespeare believes. Four scenes later a new king promises to put things right. The speech shows what murder has done to one man: he has emptied his own life, and he blames life for it."]]
 };
 const SCI={};PLAY.forEach((s,i)=>{SCI[s.id]=i});
 const SPK=[
@@ -16648,6 +16762,76 @@ document.addEventListener("keydown",ev=>{const t=ev.target;if((ev.key==="Enter"|
 const RTF={open:false,ph:matchMedia("(max-width:640px)")};
 {const _rr=renderRead;renderRead=function(){const v=_rr.apply(this,arguments),t=document.querySelector("#read-body .rd-tools");
  if(t&&RTF.ph.matches){const d=document.createElement("details");d.className="rt-fold";d.open=RTF.open;d.innerHTML="<summary>Reading tools</summary>";t.before(d);d.append(t);d.addEventListener("toggle",()=>{RTF.open=d.open})}return v}}
+/* ================= FIVE QUESTIONS UP THE WALL (25 Dec 2026) =================
+   LADDER (src/content/23-ladder.js): twelve scenes, five questions each, from finding a line to arguing a case. At the end of the scene in the Play,
+   folded, and on the board in the Classroom (mode "ladder"). A pupil may start on any rung. What they type lasts for the visit and is not saved. */
+const LD={};
+const ldS=id=>LD[id]||(LD[id]={i:0,hint:false,show:false,t:["","","","",""],up:new Set()});
+function ldArt(i,done){let r="";for(let k=0;k<11;k++){const y=292-k*22,x=52+k*7.4;r+='<path d="M'+x.toFixed(1)+' '+y+'l44 3v5l-44 -3Z"/>'}
+ const st=[[118,120],[158,150],[124,178],[170,206],[130,236],[164,262],[186,96],[176,128]].map(([x,y])=>'<path class="sp" stroke-width="2" d="M'+x+' '+y+'h16"/>').join("");
+ return '<svg class="ld-art'+(done?" done":"")+'" viewBox="0 -16 220 328" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M108 304V66H122V80H136V66H150V80H164V66H178V80H192V66H206V304Z"/>'+st+'<path class="p" d="M150 104q8 -14 16 0v24h-16Z"/><g class="fl"><path d="M176 66V22H180V66Z"/><path class="r" d="M180 24L212 32L180 44Z"/></g>'+
+  '<path d="M44 300L126 52H133L51 300ZM88 304L170 56H177L95 304Z" class="ld-r"/><g class="ld-r">'+r+'</g><path d="M0 300Q60 294 120 301T220 299V308Q160 312 110 308T0 309Z"/>'+
+  '<g class="ld-m" style="--k:'+i+'"><circle cx="66" cy="206" r="9"/><path d="M56 216Q68 210 78 218L74 250L82 270L74 274L64 254L58 252L54 280L45 279L48 246Z"/><path d="M72 216L92 196L97 201L78 226ZM60 218L74 194L80 198L68 226Z"/><path class="r" d="M58 217Q42 232 40 254L56 250L60 226Z"/></g></g></svg>'}
+function ldHTML(id,board){const L=LADDER[id],s=ldS(id),i=s.i,Q=L[i],all=s.up.size===5;
+ return '<div class="ld'+(board?" board":"")+'" data-ldsc="'+id+'"><div class="ld-pic">'+ldArt(i,all)+'</div><div class="ld-b"><ol class="ld-n">'+LADNAMES.map((n,k)=>'<li><button type="button" data-ld="g:'+k+'"'+(k===i?' aria-current="step"':"")+' class="'+(s.up.has(k)?"up":"")+'"><b>'+(k+1)+'</b><span>'+n+'</span></button></li>').join("")+'</ol>'+
+  '<p class="ld-q" tabindex="-1">'+esc(Q[0])+'</p>'+(s.hint?'<p class="ld-h"><b>Hint</b> '+esc(Q[1])+'</p>':"")+
+  (board?"":'<label class="ld-l" for="ld-t-'+id+'">Have a go first. This box isn’t saved.</label><textarea id="ld-t-'+id+'" rows="'+(i>2?4:2)+'" data-ldt="'+id+'">'+esc(s.t[i])+'</textarea>')+
+  (s.show?'<div class="ld-a" role="status"><p><b>'+(i<2?"The answer":"One good answer")+'</b> '+esc(Q[2])+'</p>'+(i>1?'<p class="ld-c" data-d="2">'+(i===4?"You may well disagree. If you do, which line is on your side?":"What have you got that this answer hasn’t?")+'</p>':"")+'</div>':"")+
+  '<div class="q-actions">'+(s.show?(i<4?'<button type="button" class="btn red" data-ld="g:'+(i+1)+'" data-cl-new>Up to question '+(i+2)+' →</button>':'<button type="button" class="btn red" data-ld="end">'+(all?"Climb it again":"Back to a question I missed")+'</button>'):'<button type="button" class="btn red" data-ld="show" data-cl-reveal>'+(i<2?"See the answer":"See one good answer")+'</button>')+(s.hint||s.show?"":'<button type="button" class="btn" data-ld="hint">Give me a hint</button>')+'</div></div></div>'}
+/* in the Play */
+{const _rr=renderRead;renderRead=function(){const v=_rr.apply(this,arguments),id=PLAY[R.si]&&PLAY[R.si].id,pg=document.querySelector("#read-body .rd-page");
+ if(LADDER[id]&&pg&&!frOn()){const at=pg.querySelector(":scope > .tk12")||pg.querySelector(":scope > .ns12")||pg.querySelector(":scope > .rd-turn"),h=tk12Wrap("ld","Five questions","Each one harder than the last. Climb as far as you can.",ldHTML(id));if(at)at.insertAdjacentHTML("beforebegin",h);else pg.insertAdjacentHTML("beforeend",h)}return v}}
+/* on the board */
+const LDC={sc:""};
+CL_MODES.splice(CL_MODES.findIndex(m=>m[0]==="plenary"),0,["ladder","Five questions"]);CLG.find(g=>g[0]==="Check")[1].unshift("ladder");
+function ldBoard(){const ids=Object.keys(LADDER).filter(scIn);if(!ids.length)return '<div class="qz-card board"><p class="disc-q">Nothing yet. The first set of questions is for 1.3.</p></div>';if(!ids.includes(LDC.sc))LDC.sc=ids.includes(CL.f.sc)?CL.f.sc:ids[ids.length-1];
+ return '<div class="qz-card board"><div class="dn-head"><p class="qz-kind">Five questions, each harder than the last</p><div class="q-actions"><label class="sr-only" for="ld-sc">Scene</label><select id="ld-sc">'+ids.map(k=>'<option value="'+k+'"'+(k===LDC.sc?" selected":"")+'>'+k+' · '+esc(PLAY[SCI[k]].t)+'</option>').join("")+'</select></div></div>'+ldHTML(LDC.sc,true)+'</div>'}
+{const _c=renderCL;renderCL=function(){const m=$("#cl-main");if(m&&CL.mode==="ladder"){m.innerHTML=ldBoard();return}return _c.apply(this,arguments)}}
+document.addEventListener("change",ev=>{if(ev.target.id==="ld-sc"){LDC.sc=ev.target.value;renderCL();const s=$("#ld-sc");if(s)s.focus({preventScroll:true})}});
+document.addEventListener("input",ev=>{const id=ev.target.dataset&&ev.target.dataset.ldt;if(id){const s=ldS(id);s.t[s.i]=ev.target.value}});
+document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-ld]");if(!t)return;ev.stopImmediatePropagation();const box=t.closest(".ld"),id=box.dataset.ldsc,s=ldS(id),[a,v]=t.dataset.ld.split(":"),was=s.i;let f=".ld-q";
+ if(a==="hint"){s.hint=true;f='[data-ld="show"]'}else if(a==="show"){s.show=true;s.up.add(s.i);f=s.i<4?'.q-actions [data-ld="g:'+(s.i+1)+'"]':'[data-ld="end"]'}
+ else{s.i=a==="g"?+v:s.up.size===5?0:[0,1,2,3,4].find(k=>!s.up.has(k));if(a==="end"&&s.up.size===5){s.up.clear();s.t=["","","","",""]}s.hint=s.show=false}
+ const y=scrollY,board=box.classList.contains("board");box.outerHTML=ldHTML(id,board);scrollTo(0,y);const n=document.querySelector('.ld[data-ldsc="'+id+'"]'),e=n&&n.querySelector(f);if(e)e.focus({preventScroll:true});
+ const m=n&&n.querySelector(".ld-m");if(m&&m.animate&&!calm()&&(was!==s.i)){const p=k=>({transform:"translate("+k*14.8+"px,"+-k*44+"px)"});m.animate([p(was),p(s.i)],{duration:Math.abs(was-s.i)*420,easing:"steps("+Math.abs(was-s.i)*4+",end)"})}},true);
+/* ================= COVER LESSON (25 Dec 2026) =================
+   Classroom, Plan: fifty minutes on one of the twelve LADDER scenes, for a room without its English teacher. Six stages that move on by themselves, each
+   written to the class, with one line for the adult. Made from STARTERS, BEATS, the scene's own summary and speakers, LADDER and NS12. Also a sheet to print. Nothing is saved. */
+const CVM=[["Start",5],["What happens",6],["Read it aloud",15],["Five questions",15],["Check",6],["Before you go",3]];
+const CVL={sc:"",k:0,left:300,run:false,h:null,end:0,hint:false,ans:false};
+const cvStop=()=>{clearInterval(CVL.h);CVL.h=null;CVL.run=false};
+const cvTo=k=>{CVL.k=k;CVL.left=CVM[k][1]*60;CVL.end=Date.now()+CVL.left*1000;CVL.hint=CVL.ans=false};
+const cvIds=()=>Object.keys(LADDER).filter(scIn);
+function cvParts(id){const st=sceneStats(SCI[id]),tot=st.by.reduce((a,b)=>a+b[1],0)||1;return st.by.map(([k,n])=>[SPNAME[k]||k,n/tot>.3?"a big part":n/tot>.1?"a fair amount":"a few lines"])}
+/* [what the class does, extra HTML, what the adult needs to know] */
+function cvStage(k,id){const s=PLAY[SCI[id]],B=BEATS[id]||[],T=STARTERS[id],L=LADDER[id],r=(NS12[id]||{}).r;
+ return [()=>['<h3>'+esc(T.t)+'</h3><p class="st5-do">'+esc(T.d)+'</p>'+(T.L?'<ul class="st5-l'+(T.L.some(x=>x.length>30)?" long":"")+'">'+T.L.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':"")+(CVL.ans?'<p class="cv-a">'+esc(T.a)+'</p>':'<button type="button" class="small-btn" data-cv="ans">Show the answer</button>'),"Let them talk in pairs for four minutes, then show the answer. You don’t need to know the play."],
+ ()=>['<h3>What happens in '+id+'</h3><p class="st5-do">'+esc(s.sum)+'</p>'+(B.length?'<ol class="cv-b">'+B.map(b=>'<li><b>'+esc(b[1])+'</b> '+esc(b[2])+'</li>').join("")+'</ol><p class="cv-do">Draw '+numWord(B.length)+' boxes in your book, one for each part. Put a stick figure and no more than four words in each.</p>':'<p class="cv-do">Draw it as a comic strip of four boxes, with no more than four words in each.</p>'),"Speed matters more than art. If somebody finishes early, ask them to add what one character is feeling in each box."],
+ ()=>['<h3>Read it aloud</h3><p class="st5-do">Choose readers, and swap them '+(B.length?"at the start of each part":"halfway through")+'. Everyone else follows the words. When you stop, somebody says in one sentence what has just changed.</p><ul class="cv-p">'+cvParts(id).map(p=>'<li><b>'+esc(p[0])+'</b><span>'+p[1]+'</span></li>').join("")+'</ul><button type="button" class="btn red" data-g3read="'+id+'|">Open the scene</button>',"The scene opens on the board. Come back with the Classroom tab: the clock keeps going. Nobody has to read who doesn’t want to."],
+ ()=>['<h3>Five questions, each harder than the last</h3><ol class="cv-q">'+L.map((q,i)=>'<li><span class="lab">'+LADNAMES[i]+'</span>'+esc(q[0])+(CVL.hint?'<em>'+esc(q[1])+'</em>':"")+'</li>').join("")+'</ol><button type="button" class="small-btn" data-cv="hint">'+(CVL.hint?"Hide the hints":"Show the hints")+'</button><p class="cv-do">Work alone, in full sentences. Start with any question you like, and get as far as you can.</p>',"Quiet work. After about five minutes, show the hints. Nobody is expected to finish all five."],
+ ()=>['<h3>Check your answers</h3><ol class="cv-q cv-an">'+L.map((q,i)=>'<li><span class="lab">'+esc(q[0])+'</span>'+esc(q[2])+'</li>').join("")+'</ol><p class="cv-do">Tick what you have, and add what you missed in another colour. Questions 4 and 5 have more than one good answer: if yours is different, write down the line that proves it.</p>',"Read the first three aloud together. For the last two, ask who disagrees, and why."],
+ ()=>['<h3>One line to take with you</h3>'+(r?'<blockquote class="cv-l">‘'+verse(r[0])+'’<span>'+esc(r[1])+', '+id+'</span></blockquote>':"")+'<p class="cv-do">Read it twice. Cover it, write it down, and check. Then leave your teacher one question about this scene.</p>',"Collect the questions on the way out, and leave them with the books."]][k]()}
+function cvStrip(){const tot=50;let a=0;return '<ol class="cv-s">'+CVM.map(([n,m],k)=>{const f=k<CVL.k?1:k>CVL.k?0:1-CVL.left/(m*60);const h='<li style="flex:'+m+'"><button type="button" data-cv="to:'+k+'"'+(k===CVL.k?' aria-current="step"':"")+'><i style="--f:'+f.toFixed(4)+'"></i><span>'+n+'</span><small>'+m+' min</small></button></li>';a+=m;return h}).join("")+'</ol>'}
+function cvHTML(){const ids=cvIds();if(!ids.length)return '<div class="qz-card board"><p class="disc-q">Nothing yet. The first cover lesson is for 1.3.</p></div>';if(!ids.includes(CVL.sc)){cvStop();CVL.sc=ids.includes(CL.f.sc)?CL.f.sc:ids[ids.length-1];cvTo(0)}
+ const id=CVL.sc,[h,ad]=cvStage(CVL.k,id),n=CVM.length;
+ return '<div class="qz-card board cv"><div class="dn-head"><p class="qz-kind">Cover lesson · fifty minutes on '+id+'</p><div class="q-actions"><label class="sr-only" for="cv-sc">Scene</label><select id="cv-sc">'+ids.map(k=>'<option value="'+k+'"'+(k===id?" selected":"")+'>'+k+' · '+esc(PLAY[SCI[k]].t)+'</option>').join("")+'</select><button type="button" class="small-btn" data-cv="print">Print the plan</button></div></div>'+cvStrip()+
+ '<div class="cv-two"><div class="cv-m" id="cv-m" tabindex="-1">'+h+'</div><div class="st5-side"><div class="st5-can" id="cv-can">'+burnCandle(CVL.left/(CVM[CVL.k][1]*60))+'</div><p class="st5-t" id="cv-t" role="timer">'+mmss(CVL.left)+'</p><button type="button" class="small-btn'+(CVL.run?"":" red")+'" data-cv="run">'+(CVL.run?"Hold it here":!CVL.left?"Start again":CVL.left===CVM[CVL.k][1]*60?(CVL.k?"Start the clock":"Start the lesson"):"Carry on")+'</button></div></div>'+
+ '<p class="cv-ad"><b>For the adult in the room</b> '+esc(ad)+'</p><div class="q-actions">'+(CVL.k?'<button type="button" class="small-btn" data-cv="to:'+(CVL.k-1)+'">← '+CVM[CVL.k-1][0]+'</button>':"")+(CVL.k<n-1?'<button type="button" class="small-btn" data-cv="to:'+(CVL.k+1)+'" data-cl-new>'+CVM[CVL.k+1][0]+' →</button>':"")+'</div></div>'}
+function cvTick(){CVL.left=Math.max(0,Math.round((CVL.end-Date.now())/1000));const here=S.view==="classroom"&&CL.mode==="cover"&&$("#cv-t");
+ if(CVL.left<=0){if(CVL.k<CVM.length-1){const over=Date.now()-CVL.end;cvTo(CVL.k+1);CVL.end-=Math.min(over,CVL.left*1000)}else cvStop();if(here){const y=scrollY;renderCL();scrollTo(0,y);const m=$("#cv-m");if(m)m.focus({preventScroll:true})}return}
+ if(!here)return;$("#cv-t").textContent=mmss(CVL.left);const f=CVL.left/(CVM[CVL.k][1]*60),s=$("#cv-can").firstChild;s.style.setProperty("--h",(.06+f*.94).toFixed(4));s.style.setProperty("--y",((1-f)*103).toFixed(1)+"px");s.classList.toggle("low",f<.2);const i=document.querySelector('.cv-s [aria-current] i');if(i)i.style.setProperty("--f",(1-f).toFixed(4))}
+function cvSheet(id){const L=LADDER[id],T=STARTERS[id],B=BEATS[id]||[],r=(NS12[id]||{}).r;let t=0;const at=k=>{const a=t;t+=CVM[k][1];return a+"–"+t+" min"},li=(k,x)=>'<h2>'+CVM[k][0]+' <small>('+at(k)+')</small></h2><p>'+x+'</p>';
+ return shHead(id,"Cover lesson, fifty minutes. The Classroom page runs it on the board: choose Cover lesson, then "+id+".")+li(0,'<b>'+esc(T.t)+'.</b> '+esc(T.d)+(T.L?' '+T.L.map(esc).join(" / "):"")+' <i>Answer: '+esc(T.a)+'</i>')+li(1,esc(PLAY[SCI[id]].sum)+(B.length?' Pupils draw '+numWord(B.length)+' boxes, one for each part: '+B.map(b=>esc(b[1])).join("; ")+'.':' Pupils draw it in four boxes.'))+
+ li(2,'Pupils read in parts: '+cvParts(id).map(p=>esc(p[0])+' ('+p[1]+')').join(", ")+'. Stop now and then, and ask what has just changed.')+li(3,'Pupils work alone, in full sentences, and get as far as they can.')+'<ol class="sh-b">'+L.map(q=>'<li>'+esc(q[0])+' <i>Hint: '+esc(q[1])+'</i></li>').join("")+'</ol>'+
+ li(4,'Read the first three together. Ask who disagrees with the last two.')+'<ol class="sh-b">'+L.map(q=>'<li>'+esc(q[2])+'</li>').join("")+'</ol>'+li(5,(r?'Pupils learn this line, cover it, write it and check it: <q>'+verse(r[0])+'</q> ('+esc(r[1])+'). ':"")+'Each pupil leaves one question about the scene for their teacher.')}
+CL_MODES.splice(CL_MODES.findIndex(m=>m[0]==="lesson")+1,0,["cover","Cover lesson"]);CLG.find(g=>g[0]==="Plan")[1].push("cover");
+{const _c=renderCL;renderCL=function(){const m=$("#cl-main");if(m&&CL.mode==="cover"){m.innerHTML=cvHTML();return}return _c.apply(this,arguments)}}
+document.addEventListener("change",ev=>{if(ev.target.id==="cv-sc"){cvStop();CVL.sc=ev.target.value;cvTo(0);renderCL();const s=$("#cv-sc");if(s)s.focus({preventScroll:true})}});
+document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-cv]");if(!t)return;ev.stopImmediatePropagation();const [a,v]=t.dataset.cv.split(":");let f='[data-cv="'+a+'"]';
+ if(a==="print"){shPrint(cvSheet(CVL.sc));return}
+ if(a==="run"){if(CVL.run)cvStop();else{if(CVL.left<=0)cvTo(0);CVL.run=true;CVL.end=Date.now()+CVL.left*1000;clearInterval(CVL.h);CVL.h=setInterval(cvTick,1000)}}
+ else if(a==="to"){cvTo(+v);f="#cv-m"}else if(a==="hint")CVL.hint=!CVL.hint;else{CVL.ans=true;f="#cv-m"}
+ const y=scrollY;renderCL();scrollTo(0,y);const e=document.querySelector("#cl-main "+f);if(e)e.focus({preventScroll:true})},true);
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.

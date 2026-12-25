@@ -92,6 +92,8 @@ src/styles/55-arcsmore.css
 src/styles/56-claims.css
 src/styles/57-gate.css
 src/styles/58-margin.css
+src/styles/59-ladder.css
+src/styles/60-cover.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -130,6 +132,7 @@ src/content/19-echo.js
 src/content/20-claims.js
 src/content/21-gate.js
 src/content/22-margin.js
+src/content/23-ladder.js
 src/core/09-whole-play.js
 src/core/10-organiser.js
 src/core/11-arcs-mine-events.js
@@ -189,6 +192,8 @@ src/features/arcsmore.js
 src/features/claims.js
 src/features/gate.js
 src/features/margin.js
+src/features/ladder.js
+src/features/cover.js
 #test src/features/three.js
 src/features/savedwork.js
 src/init.js

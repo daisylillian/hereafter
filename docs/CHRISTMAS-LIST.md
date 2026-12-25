@@ -21,7 +21,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 
 ## Round two
 **Learning and exam**
-- ☐ Try before the reveal: write a line, then see the model
+- ☑ Try before the reveal: write a line, then see the model
 - ☑ By heart: Memorise, on the Organiser, already takes a word away at a time
 - ☑ Mark an answer: three short answers to each of two questions, checked, matched to AQA's level words, and given a next step
 - ☑ A whole essay, planned and annotated, that opens a paragraph at a time
@@ -40,9 +40,9 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 
 **Teachers**
 - ☑ Five-minute starters, one for each scene
-- ☐ Lesson links: a scene, a board and a task in one address
-- ☐ Cover lesson: a self-running 50 minutes on one scene
-- ☐ Questions that go up in difficulty for each major scene
+- ☐ Lesson links: a scene, a board and a task in one address (waits until the site is on the school’s own address: a claude.ai link can’t be relied on to carry the part after #)
+- ☑ Cover lesson: a self-running 50 minutes on one scene
+- ☑ Questions that go up in difficulty for each major scene
 
 **Fun, seasons, repeat visits**
 - ☑ Twelfth Night, Candlemas, Beltane, St Bartholomew's Fair and All Hallows on the title page, in the same small way as Advent
@@ -99,5 +99,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 | Make a claim | `src/content/20-claims.js`, `src/features/claims.js`, `src/styles/56-claims.css` |
 | At Hell Gate | `src/content/21-gate.js`, `src/features/gate.js`, `src/styles/57-gate.css` |
 | Margin notes in the Play; reading tools folded on a phone | `src/content/22-margin.js`, `src/features/margin.js`, `src/styles/58-margin.css` |
+| Five questions up the wall (the Play and the Classroom) | `src/content/23-ladder.js`, `src/features/ladder.js`, `src/styles/59-ladder.css` |
+| Cover lesson | `src/features/cover.js`, `src/styles/60-cover.css` |
 | Days on the title page | `src/features/year.js` (`YR12`, `YR_ORDER`, `YR_WIN`, `YR_SOLO`), `src/styles/34-year.css` |
 | Pictures, movement and reviews in the games | `src/features/gamestage.js`, `src/styles/51-gamestage.css` |
