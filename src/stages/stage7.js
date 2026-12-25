@@ -293,7 +293,7 @@ const S7X=[
  q:"Starting with this extract, explore how Shakespeare presents Lady Macbeth’s guilt.",focus:"guilt",
  c:[{l:"26–29",r:[["DOCTOR","What is it she does now? Look how she rubs her hands."],["GENTLEWOMAN","It is an accustomed action with her, to seem thus washing her hands. I have known her continue in this a quarter of an hour."]],p:"What is she doing? Look, she is rubbing her hands. — She often does this, as if she is washing her hands. Sometimes she does it for fifteen minutes.",h:2,why:"Guilt has become a habit she cannot stop."},
   {l:"30–36",r:[["LADY MACBETH","Yet here’s a spot."],["DOCTOR","Hark, she speaks. I will set down what comes from her, to satisfy my remembrance the more strongly."],["LADY MACBETH","Out, damned spot: out, I say. One; two. Why then ’tis time to do’t. Hell is murky."]],p:"There is still a spot. (The doctor says he will write down what she says.) Go away, cursed spot! She seems to hear a clock strike two: the time of the murder. Hell is dark.",h:2,why:"She gives an order, but the stain will not obey. She is thinking about hell."},
-  {l:"36–40",r:[["","Fie, my lord, fie, a soldier and afeared? What need we fear? Who knows it when none can call our power to account? Yet who would have thought the old man to have had so much blood in him?"]],p:"She repeats what she said to Macbeth on the night of the murder: Shame on you! A soldier, and scared? Why be afraid, when no one can punish us? But who knew the old man would have so much blood in him?",h:2,why:"She relives the murder. The blood she ignored then now haunts her."},
+  {l:"36–40",r:[["","Fie, my lord, fie, a soldier and afeared? What need we fear? Who knows it when none can call our power to account? Yet who would have thought the old man to have had so much blood in him?"]],p:"She talks as if Macbeth were with her on the night of the murder: Shame on you! A soldier, and scared? Why be afraid, when no one can punish us? But who knew the old man would have so much blood in him?",h:2,why:"She relives the murder. The blood she ignored then now haunts her."},
   {l:"42–45",r:[["LADY MACBETH","The Thane of Fife had a wife. Where is she now? What, will these hands ne’er be clean? No more o’that, my lord, no more o’that. You mar all with this starting."]],p:"Macduff had a wife. Where is she now? (She has been murdered.) Will my hands never be clean? Stop that, my lord. You ruin everything with your jumping.",h:2,why:"She feels guilty for every murder, even ones she did not plan."},
   {l:"50–53",r:[["LADY MACBETH","Here’s the smell of the blood still. All the perfumes of Arabia will not sweeten this little hand. Oh, oh, oh."],["DOCTOR","What a sigh is there. The heart is sorely charged."]],p:"I can still smell the blood. All the perfumes of Arabia could not make this little hand smell sweet. — What a sigh. Her heart is carrying a heavy weight.",h:2,why:"Nothing can cover her guilt. Her hand, and she herself, now seem small."}],
  key:[{ph:"Out, damned spot",ci:1,ch:"A command",d:"She gives an order, but it does not work.",m:"She gave orders easily in Act 1. Now even her commands fail."},
@@ -332,11 +332,11 @@ const S7LADDERS=[
 const S7BUILD={
  who:["Macbeth","Lady Macbeth","guilt","ambition"],
  as:["dangerous","powerful at first","impossible to escape","full of fear"],
- bec:[{t:"she asks the spirits to ‘unsex’ her",ok:[["Lady Macbeth","powerful at first"]]},
+ bec:[{t:"she asks the spirits to ‘unsex’ her",ok:[["Lady Macbeth","powerful at first"],["Lady Macbeth","dangerous"]]},
   {t:"he admits he has only ‘vaulting ambition’",ok:[["ambition","dangerous"],["Macbeth","dangerous"]]},
   {t:"Macbeth hears a voice say he has ‘murdered sleep’",ok:[["guilt","impossible to escape"],["Macbeth","full of fear"]]},
-  {t:"he says his mind is ‘full of scorpions’",ok:[["Macbeth","full of fear"],["ambition","dangerous"]]},
-  {t:"she cannot wash out the ‘damned spot’",ok:[["guilt","impossible to escape"]]}]
+  {t:"he says his mind is ‘full of scorpions’",ok:[["Macbeth","full of fear"],["ambition","dangerous"],["guilt","impossible to escape"]]},
+  {t:"she cannot wash out the ‘damned spot’",ok:[["guilt","impossible to escape"],["Lady Macbeth","full of fear"]]}]
 };
 const S7PAIRS=[
  {a:"brave",b:"butcher",r:"change",n:"The same violence is first praised as bravery, then judged as butchery."},
@@ -436,7 +436,7 @@ const S7FIVE={
  unsex:"‘Unsex’ is a strange, shocking word. By making Lady Macbeth reject her own nature, Shakespeare suggests that the murder breaks the natural order even before it happens.",
  man:"Lady Macbeth wins the argument without answering any of Macbeth’s reasons. She changes the question from ‘Is it right?’ to ‘Are you a man?’, so Shakespeare shows how persuasion can replace thinking.",
  water:"‘Little’ shrinks the murder to a small mess. The line comes just after Macbeth says that all the oceans could not clean his hand, so the contrast shows how differently they face guilt at first, before their roles reverse in Act 5.",
- wicked:"In Act 1 the witches came to Macbeth. Now he goes to them, so Shakespeare shows that he is choosing evil, not just being tempted by it.",
+ wicked:"In Act 1 the witches came to Macbeth. Now he goes to them, so Shakespeare shows that he now chooses evil instead of being tempted by it.",
  butcher:"‘Butcher’ is the play’s final verdict on Macbeth. But the audience has heard his private thoughts, so the word may feel true and also incomplete: he knew what he was doing, and he suffered for it.",
  tomorrow:"Macbeth reacts to his wife’s death with weariness, not grief. His ambition has emptied out his feelings, so Shakespeare shows that the cost of power is losing everything that gave life meaning.",
  bleed:"Shakespeare turns Scotland into a wounded body, so Macbeth’s violence is no longer private. The whole country becomes his victim, which justifies the rebellion against him.",
@@ -464,10 +464,10 @@ const S7WHY=[
  [3,"Macbeth decides not to kill Duncan","He changes his mind","Lady Macbeth attacks his courage and his love until he gives in."],
  [5,"Duncan is murdered","Macbeth fears Banquo","Banquo heard the witches too, and they promised that his sons would be kings."],
  [6,"Fleance escapes","Macbeth goes back to the witches","He feels unsafe, and he wants to know what will happen."],
- [7,"An apparition warns him about Macduff","Macbeth has Macduff’s family killed","He now acts on his first thought, with no hesitation at all."],
+ [7,"Macbeth hears that Macduff has gone to England","Macbeth has Macduff’s family killed","He now acts on his first thought, with no hesitation at all."],
  [9,"Macduff’s family is murdered","Macduff kills Macbeth","Grief turns into revenge, and the prophecy does not protect Macbeth: Macduff was ‘untimely ripped’."]
 ];
-const S7CHK5={story:"I can explain why one scene leads to the next.",quotes:"I can explain one word in a quotation, not just the whole line.",extract:"I can explain why a detail matters at that point in the play.",write:"I can add a sentence that develops my explanation.",exam:"I can build one argument across my paragraphs, and keep it up for 50 minutes."};
+const S7CHK5={story:"I can explain why one scene leads to the next.",quotes:"I can explain one word in a quotation as well as the whole line.",extract:"I can explain why a detail matters at that point in the play.",write:"I can add a sentence that develops my explanation.",exam:"I can build one argument across my paragraphs, and keep it up for 50 minutes."};
 const S7AIM={
  4:{h:"Working towards a 4",d:"Get the basics secure, every time.",l:["Answer the exact question.","Understand the extract before you analyse it.","Use evidence that supports your point.","Explain it with ‘because’.","Write about the extract and the whole play."]},
  5:{h:"Working towards a 5",d:"Go deeper, and connect your ideas.",l:["Build one argument across your paragraphs.","Explain a specific word or image, not the whole line.","Say why a detail matters at that point in the play.","Link moments to show change, contrast or consequence.","Use context to explain the evidence."]}
@@ -594,7 +594,7 @@ S7R.story=()=>s7sec("m","people","Who is who?","Seven people to know. Read each 
  s7sec("m","order","Put the scenes in order","A game. Play it until you can do it without the pictures.",'<div class="s7game" id="s7ordbox">'+s7ordHTML()+'</div>')+
  s7sec("u","journey","How the Macbeths change","Read along each line, from left to right.",'<div class="s7jour">'+[["macbeth","Macbeth","swords"],["lady","Lady Macbeth","hands"]].map(([k,n,g])=>'<div class="s7jr"><div class="s7jrh">'+G(g)+'<h3>'+n+'</h3></div><ol>'+S7JOURNEY[k].map((s,i)=>'<li style="--i:'+i+'"><span class="mono">'+s[0]+'</span><b>'+s[1]+'</b></li>').join("")+'</ol></div>').join("")+'</div><p class="s7stem"><span class="mono">Say it</span> At the start, Macbeth is ___. By the end, he is ___.</p>')+
  s7sec("u","ideas","The big ideas","Exam questions are usually about one of these.",'<ul class="s7ideas">'+S7IDEAS.map(d=>'<li><h3>'+d[0]+'</h3><p>'+esc(d[1])+'</p><p class="s7idsc"><span class="mono">See scenes</span>'+d[2].map(k=>'<button type="button" class="s7chipb" data-s7spine="'+k+'" data-s7jump="spine">'+(k+1)+' · '+S7SPINE[k].t+'</button>').join("")+'</p></li>').join("")+'</ul>')+
- s7sec("x","why","Why does it happen?","Answers near a 5 explain how one moment leads to the next, not just what happens.",'<ol class="s7why">'+S7WHY.map((w,i)=>'<li style="--i:'+i+'"><div class="s7whyr"><span class="s7wa">'+esc(w[1])+'</span><span class="s7rel" aria-hidden="true">⇒</span><span class="s7wb">'+esc(w[2])+'</span></div><button type="button" class="s7small" data-s7show="s7why'+i+'" aria-expanded="false">Why?</button><p class="s7model" id="s7why'+i+'" hidden>'+esc(w[3])+'</p></li>').join("")+'</ol><p class="s7stem"><span class="mono">Start with</span> This happens because ___. This leads to ___.</p>')+
+ s7sec("x","why","Why does it happen?","Answers near a 5 explain how one moment leads to the next.",'<ol class="s7why">'+S7WHY.map((w,i)=>'<li style="--i:'+i+'"><div class="s7whyr"><span class="s7wa">'+esc(w[1])+'</span><span class="s7rel" aria-hidden="true">⇒</span><span class="s7wb">'+esc(w[2])+'</span></div><button type="button" class="s7small" data-s7show="s7why'+i+'" aria-expanded="false">Why?</button><p class="s7model" id="s7why'+i+'" hidden>'+esc(w[3])+'</p></li>').join("")+'</ol><p class="s7stem"><span class="mono">Start with</span> This happens because ___. This leads to ___.</p>')+
  s7sec("x","deeper","Go deeper","The full site has every scene, every line and every character.",'<div class="s7row"><button type="button" class="btn" data-view-go="timeline">The whole timeline</button><button type="button" class="btn" data-view-go="read">Read the whole play</button><button type="button" class="btn" data-view-go="people">The relationship map</button></div>');
 
 /* ---------- STEP 2 · QUOTES ---------- */
@@ -654,7 +654,7 @@ const S7GLFIX={
  reasons:{clear:"innocent; without fault",kinsman:"a relative",host:"the person who welcomes guests into their home","deep damnation":"being sent to hell for ever",intent:"plan; aim","vaulting":"leaping high"},
  courage:{valour:"courage",esteem:"opinion of yourself","esteem’st":"value; think of as"},
  sleep:{"amen":"‘so be it’: the word said at the end of a prayer","glamis":"one of Macbeth’s titles"},
- scorpions:{lave:"wash","flattering streams":"streams of flattery","nature’s copy’s not eterne":"their lease on life will not last for ever",assailable:"able to be attacked",jocund:"cheerful","cloistered flight":"flight around dark buildings","hecate":"the goddess of witchcraft","shard-born beetle":"a beetle born in dung","yawning peal":"a sleepy ringing, like a bedtime bell","dreadful note":"terrible fame",applaud:"praise; clap for"},
+ scorpions:{lave:"wash","flattering streams":"streams of flattery","nature’s copy’s not eterne":"their lease on life will not last for ever",assailable:"able to be attacked",jocund:"cheerful","cloistered flight":"flight around dark buildings","hecate":"the goddess of witchcraft","shard-born beetle":"a beetle carried on its wing cases, or born in dung","yawning peal":"a sleepy ringing, like a bedtime bell","dreadful note":"terrible fame",applaud:"praise; clap for"},
  spot:{fie:"shame on you",mar:"spoil"}};
 function s7glossText(text,gl,used){const ranges=[],low=text.toLowerCase();
  gl.forEach(([t,d])=>{if(used.has(t.toLowerCase()))return;const re=new RegExp("(^|[^a-z’'])("+t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?=$|[^a-z’'])");const m=re.exec(low);if(!m)return;const s=m.index+m[1].length,e=s+t.length;if(ranges.some(r=>s<r[1]&&e>r[0]))return;ranges.push([s,e,d]);used.add(t.toLowerCase())});

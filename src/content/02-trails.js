@@ -27,7 +27,7 @@ character:[
   {e:15,q:"Fly, good Fleance, fly, fly, fly",n:"He dies saving his son, and so his line."},
   {e:16,q:"never shake / Thy gory locks at me",n:"He returns as Macbeth’s guilt made visible."},
   {e:17,q:"the blood-boltered Banquo smiles upon me",n:"His descendants, the line of kings, win in the end."}]},
- {id:"witches",name:"The Witches",role:"The weïrd sisters",thesis:"Four short scenes that frame the whole play.",steps:[
+ {id:"witches",name:"The Witches",role:"The weïrd sisters",thesis:"Four scenes that set the whole play moving.",steps:[
   {e:1,q:"Fair is foul, and foul is fair",n:"They set up a world where nothing is what it seems."},
   {e:3,q:"All hail Macbeth, that shalt be king hereafter",n:"They predict. They never tell him to kill."},
   {e:17,q:"Double, double, toil and trouble",n:"Now Macbeth comes to them, demanding answers."},
@@ -204,7 +204,7 @@ motif:[
   {e:14,q:"After life’s fitful fever, he sleeps well",n:"Macbeth sees life itself as a fever; only the dead rest."},
   {e:19,q:"Let’s make us medicines of our great revenge, / To cure this deadly grief",n:"Revenge offered as medicine; England has a king who heals by touch."},
   {e:20,q:"More needs she the divine than the physician",n:"The Doctor judges her sickness to be of the soul, not the body."},
-  {e:21,q:"Canst thou not minister to a mind diseased",n:"He asks about his wife, but means himself."}]}
+  {e:21,q:"Canst thou not minister to a mind diseased",n:"He asks about his wife, but may mean himself as well."}]}
 ]};
 
 /* derive event themes & motifs from the trails */

@@ -73,7 +73,7 @@ const DIRECT={
  16:{q:"Should the audience see Banquo’s ghost?",o:[["Yes: an actor sits in Macbeth’s chair","We share Macbeth’s terror. The ghost seems real."],["No: the chair stays empty","We see what the lords see: a king shouting at nothing. Macbeth looks mad."]]},
  22:{q:"How should Macbeth take the news ‘The Queen, my lord, is dead’?",o:[["Cold indifference","He has ‘supped full with horrors’. Nothing can touch him now."],["Numb, crushing grief","Her death empties what is left of his life, and ‘Tomorrow’ becomes a lament."]]},
  23:{q:"How should Macbeth say ‘Lay on, Macduff’?",o:[["With courage recovered","He dies as the ‘brave Macbeth’ of 1.2. The audience may feel something like admiration."],["In despair","He knows he will die and fights only because he will not yield. Tragedy with no redemption."]]},
- 24:{q:"Should the ending feel settled?",o:[["Yes: Malcolm is crowned and the play ends","Order feels restored. The nightmare is over."],["No: add a final image of what might come next","Roman Polanski’s 1971 film ends with Donalbain going to find the witches. The cycle of ambition could begin again."]]}
+ 24:{q:"Should the ending feel settled?",o:[["Yes: Malcolm is hailed as king and the play ends","Order feels restored. The nightmare is over."],["No: add a final image of what might come next","Roman Polanski’s 1971 film ends with Donalbain going to find the witches. The cycle of ambition could begin again."]]}
 };
 
 const FLEX=new Set(["2","5","6","7","8","9","10","14","20","22"]);

@@ -128,11 +128,11 @@ let sistersDue=false;
 function checkAllEggs(){const f=eggsFound();if(!sistersDue&&!f.has("sisters")&&EGGS.every(e=>e[0]==="sisters"||f.has(e[0]))){sistersDue=true;setTimeout(()=>{egg("sisters","witches","The weïrd sisters","<p>Every secret found. You have unlocked <b>Witching hour</b>: a new colour scheme for the heath at night. Switch it on or off in the header.</p>");lsSet("lf-witch","1");syncWitch(true)},9500)}}
 function syncWitch(on){const b=$("#t-witch");if(lsGet("lf-witch")!=="1"&&!on){b.hidden=true;return}b.hidden=false;if(on)document.documentElement.dataset.witch="1";b.setAttribute("aria-pressed",document.documentElement.dataset.witch==="1")}
 function lightsOut(){const c=$("#lights");c.innerHTML='<p>Out, out, brief candle,<br>Life’s but a walking shadow…</p>';c.hidden=false;c.classList.remove("on");void c.offsetWidth;c.classList.add("on");setTimeout(()=>{c.hidden=true},calm()?2500:5200);
- egg("candle","snuff","Brief candle","<blockquote>Out, out, brief candle, / Life’s but a walking shadow</blockquote><p>Macbeth, 5.5. The candle Lady Macbeth could not sleep without has gone out, and so has she.</p>")}
+ egg("candle","snuff","Brief candle","<blockquote>Out, out, brief candle, / Life’s but a walking shadow</blockquote><p>Macbeth, 5.5. The candle that Lady Macbeth kept by her has gone out, and so has she.</p>")}
 function wicked(){spawn("peek",G("witches"),3,5200,k=>({left:(20+k*28)+"vw",animationDelay:(k*.25)+"s"}));
  egg("wicked","cauldron","Something wicked","<blockquote>By the pricking of my thumbs, / Something wicked this way comes.</blockquote><p>Second Witch, 4.1, as Macbeth arrives. The wicked thing is him.</p>")}
 function fairFoul(){const r=document.documentElement;r.classList.remove("foul");void r.offsetWidth;r.classList.add("foul");setTimeout(()=>r.classList.remove("foul"),calm()?1500:3200);
- egg("fair","witches","Fair is foul","<blockquote>Fair is foul, and foul is fair</blockquote><p>The Witches, 1.1. For a moment, light and dark swapped places. That is the play in a single line.</p>")}
+ egg("fair","witches","Fair is foul","<blockquote>Fair is foul, and foul is fair</blockquote><p>The Witches, 1.1. For a moment, light and dark swapped places.</p>")}
 const KONAMI=["arrowup","arrowup","arrowdown","arrowdown","arrowleft","arrowright","arrowleft","arrowright","b","a"];let kon=0,konT=0;
 function eggKeys2(ev){const k=ev.key.toLowerCase(),now=Date.now();
  if(!["shift","control","alt","meta","capslock"].includes(k)){if(now-konT>2500)kon=0;konT=now;kon=k===KONAMI[kon]?kon+1:(k===KONAMI[0]?1:0);if(kon===KONAMI.length){kon=0;wicked()}}

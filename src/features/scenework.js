@@ -92,7 +92,7 @@ const HG12={
  "5.1":{s:["The scene starts quietly: a Doctor and a Gentlewoman wait to see what she has told him about.","I have two nights watched with you, but can perceive no truth in your report."],
   t:[["Yet here’s a spot.","Her first words: the watchers see her trying to wash her hands, and listen."],
    ["The Thane of Fife had a wife. Where is she now?","Her words reach beyond Duncan, to Lady Macduff and her children, killed on Macbeth’s orders. Now the watchers know too much: ‘You have known what you should not.’"],
-   ["Here’s the smell of the blood still.","The guilt is in every sense now, not just sight. A strong moment, but the watchers already know her secret."]],b:1,
+   ["Here’s the smell of the blood still.","The guilt has spread from sight to smell. A strong moment, but the watchers already know her secret."]],b:1,
   e:["She goes back to bed. The Doctor, out of his depth, tells the Gentlewoman to keep watching her, and admits he dare not say what he thinks.","More needs she the divine than the physician."],
   q:"Lady Macbeth is breaking down, and Scotland is turning against her husband. Can anything cure either?"}};
 function sk12S(){return sk12S.s||(sk12S.s={pl:{i:0,sel:[],checked:false,shown:false,txt:"",by:{}},ps:{mv:[],turn:null,un:{},unShown:false,txt:""},hg:{}})}

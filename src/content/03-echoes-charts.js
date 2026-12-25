@@ -33,9 +33,9 @@ const EXPLODE={
   m:["What is she telling Macbeth to do?","To look harmless and welcoming while hiding a deadly purpose. ‘Look like’ and ‘be’ split appearance from reality."],
   i:["What do the two images make you picture?","A pretty flower with a snake coiled beneath it: danger hidden by beauty."],
   f:["What tone does she use?","Calm and instructive, almost like a teacher. She has already planned everything; he is being coached."],
-  a:["Why might Shakespeare choose a serpent?","It recalls the Devil tempting Eve in Eden, so the plan becomes a sin against God, not just a crime."],
+  a:["Why might Shakespeare choose a serpent?","It recalls the Devil tempting Eve in Eden, so the plan becomes a sin against God as well as a crime."],
   l:["Where else is appearance false?","‘There’s no art / To find the mind’s construction in the face’ (1.4); ‘False face must hide what the false heart doth know’ (1.7); Macbeth calls Banquo ‘the grown serpent’ (3.4)."]},
-  w:"Lady Macbeth’s instruction to ‘look like the innocent flower, / But be the serpent under’t’ divides appearance from reality in a single balanced sentence. The serpent recalls the tempter in Eden, so that the welcome awaiting Duncan becomes not merely a deception but a fall. Shakespeare sharpens this with dramatic irony, as Duncan arrives praising the castle’s ‘pleasant seat’."},
+  w:"Lady Macbeth’s instruction to ‘look like the innocent flower, / But be the serpent under’t’ divides appearance from reality in a single balanced sentence. The serpent recalls the tempter in Eden, so that the welcome awaiting Duncan becomes a fall as well as a deception. Shakespeare sharpens this with dramatic irony, as Duncan arrives praising the castle’s ‘pleasant seat’."},
  7:{q:"I have no spur / To prick the sides of my intent, but only / Vaulting ambition",s:"Macbeth · 1.7",L:{
   m:["What is Macbeth admitting?","He has no good reason to kill Duncan. His only motive is ambition, and he knows it is dangerous."],
   i:["Picture the horse and rider.","His intention is a horse he cannot urge on; ambition is a rider who leaps into the saddle so hard that he falls off the other side."],
