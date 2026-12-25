@@ -2277,6 +2277,19 @@ async function j42(page) {
 await run("J42 Choose eight (1520px)", { hash: "#quotes", viewport: { width: 1520, height: 700 } }, j42);
 await run("J42 Choose eight (390px)", { hash: "#quotes", viewport: { width: 390, height: 844 } }, j42);
 
+// ---------- J43: False witness ----------
+async function j43(page) {
+  await page.locator("button", { hasText: "False witness" }).first().click(); await page.waitForSelector(".fw-who button"); ok(await page.locator(".fw-who button").count() === 6, "six witnesses");
+  await page.click('[data-fw="w:0"]'); ok(/Three of these lines/.test(await text(page, ".fw-do")) && await page.locator(".fw-l button").count() === 8 && await page.locator('[data-fw="go"]').isDisabled(), "the Captain gives eight lines, three of them invented");
+  await page.click('[data-fw="d:2"]'); await page.click('[data-fw="d:3"]'); await page.click('[data-fw="go"]');
+  ok(/You doubt two lines\. One is invented, and one is in the play\. Two still to find/.test(await text(page, ".fw-do")), "the first check gives a count and not the answers: " + await text(page, ".fw-do"));
+  await page.click('[data-fw="d:3"]'); await page.click('[data-fw="d:4"]'); await page.click('[data-fw="d:6"]'); await page.click('[data-fw="go"]');
+  ok(/You caught all three/.test(await text(page, "#fw-h")) && await page.locator(".fw-no").count() === 3 && await page.locator(".fw-ev").count() === 8, "then every line has its evidence");
+  await page.click('[data-fw="new"]'); ok(/Heard/.test(await text(page, '[data-fw="w:0"]')), "another can be called, and the Captain has been heard");
+}
+await run("J43 False witness (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j43);
+await run("J43 False witness (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j43);
+
 // ---------- J29: Three for today ----------
 async function j29(page) {
   await page.waitForSelector("#hs-three"); await page.click('[data-th="open"]'); await page.waitForSelector(".th [data-tho]");

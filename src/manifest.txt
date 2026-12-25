@@ -97,6 +97,7 @@ src/styles/60-cover.css
 src/styles/61-birnam.css
 src/styles/62-print.css
 src/styles/63-eight.css
+src/styles/64-witness.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -138,6 +139,7 @@ src/content/21-gate.js
 src/content/22-margin.js
 src/content/23-ladder.js
 src/content/24-eight.js
+src/content/25-witness.js
 src/core/09-whole-play.js
 src/core/10-organiser.js
 src/core/11-arcs-mine-events.js
@@ -203,6 +205,7 @@ src/features/tabkeys.js
 src/features/birnam.js
 src/features/paper.js
 src/features/eight.js
+src/features/witness.js
 #test src/features/three.js
 src/features/savedwork.js
 src/init.js

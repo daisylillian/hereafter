@@ -5526,6 +5526,32 @@ html:not([data-calm]) .gi-w.go b{animation:giGo .5s var(--d) cubic-bezier(.2,.8,
  .e8-show{grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 8px 0;background:var(--leaf);gap:6px 8px}.e8-k{height:58px}.e8-x q{-webkit-line-clamp:2;font-size:.92rem}}
 .e8 q{quotes:"‘" "’"}
 @media (max-width:900px){.e8-bank{order:-1}.e8-say{position:sticky;top:44px;z-index:3;margin:10px -4px 0;padding:8px 4px;background:var(--paper);border-bottom:1px solid var(--rule);font-size:1.14rem}}
+/* False witness (25 Dec 2026) */
+.fw h3{font-family:var(--f-display);font-weight:400;font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1.1;margin:0 0 10px;outline-offset:4px}
+.fw-in{max-width:84ch;color:var(--ink-2);margin:0 0 18px}
+.fw-art{display:block;width:100%;height:auto;--k:#17120e;--c:#f1e7d3}
+.fw-art .bg,.fw-art .b,.fw-art .bx{fill:var(--k)}.fw-art .c{fill:var(--c)}.fw-art .r,.fw-art .bk{fill:#b3261e;transform:none}
+.fw-art .hh{stroke:var(--k);stroke-width:2.400}.fw-art .cl,.fw-art .sl{fill:var(--c);stroke:var(--k);stroke-width:3}.fw-art .k{fill:none;stroke:var(--k);stroke-width:2.4;stroke-linecap:round}.fw-art .ko{fill:none;stroke:var(--k);stroke-width:4}
+.fw-art .w,.fw-art .ry,.fw-art .kl{fill:none;stroke:var(--c);stroke-width:2}.fw-art .ry{opacity:.55}.fw-art .kl{stroke-width:1.600}
+.fw-art .fi{stroke:var(--c);stroke-width:7;stroke-linecap:round;fill:none}.fw-art .hd{transform-origin:168px 206px}
+.fw-who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.fw-who button{font:inherit;color:var(--ink);background:var(--leaf);border:1px solid var(--ink);padding:0 0 10px;width:100%;height:100%;text-align:left;cursor:pointer;display:block}
+.fw-who b,.fw-who span{display:block;padding:0 12px}.fw-who b{font-family:var(--f-display);font-weight:400;font-size:1.35rem;line-height:1.1;margin-top:10px}.fw-who span{color:var(--ink-2);font-size:.95rem;line-height:1.3;margin-top:3px}
+.fw-who button:hover b{color:var(--blood)}.fw-who button:disabled{opacity:.5;cursor:default}
+.fw-two{display:grid;gap:18px 40px;align-items:start}@media (min-width:860px){.fw-two{grid-template-columns:minmax(0,280px) minmax(0,1fr)}.fw-pic{position:sticky;top:84px}}
+.fw-pic p{margin:8px 0 0;color:var(--ink-2);line-height:1.3}.fw-pic b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1.1;color:var(--ink)}
+.fw-do{max-width:66ch;margin:0 0 12px}
+.fw-l{list-style:none;margin:0 0 18px;padding:0;border-top:3px double var(--ink);max-width:78ch}.fw-l li{border-bottom:1px solid var(--rule)}
+.fw-l button[data-fw]{font:inherit;font-family:var(--f-display);font-size:1.28rem;line-height:1.3;color:var(--ink);background:none;border:0;width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:9px 6px;align-items:start}
+.fw-l i{width:20px;height:20px;margin-top:4px;border:1.500px solid var(--ink);display:block;position:relative}
+.fw-l button[aria-pressed="true"] span{text-decoration:underline wavy var(--blood) 1.500px;text-underline-offset:5px}.fw-l button[aria-pressed="true"] i{background:var(--blood-fill);border-color:var(--blood-fill)}
+.fw-l button[aria-pressed="true"] i::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:500 15px/1 var(--f-lab)}
+.fw-l button[data-fw]:hover{background:var(--leaf)}
+.fw-l .done{padding:11px 0 12px}.fw-t{font-family:var(--f-display);font-size:1.28rem;line-height:1.3;margin:0}.fw-t s{text-decoration-color:var(--blood);text-decoration-thickness:2px}
+.fw-v{margin:3px 0 4px;color:var(--ink-2);max-width:68ch}.fw-no .fw-v{color:var(--ink)}.fw-ev{margin:0}.fw-ev q{quotes:none}
+.fw-q{border-top:3px double var(--ink);padding-top:10px;max-width:66ch;margin-bottom:14px}.fw-q h4{font-family:var(--f-lab);font-weight:500;color:var(--ink-2);margin:0 0 4px;font-size:1rem}.fw-q p{margin:0 0 6px}.fw-q p:first-of-type{font-family:var(--f-display);font-size:1.4rem;line-height:1.25}.fw-s{color:var(--ink-2)}
+@media (min-width:1100px){.fw-l.end{max-width:none}.fw-l .done{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:baseline}}
+@media (max-width:640px){.fw-who{grid-template-columns:1fr 1fr;gap:10px}.fw-pic{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:end}.fw-who b{font-size:1.2rem;padding:0 9px}.fw-who span{padding:0 9px}.fw-l button[data-fw],.fw-t{font-size:1.18rem}}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -8853,6 +8879,72 @@ const EIGHTQ=[
 ["app","What seems true and what is","1 6 x4 x7c 4 x11 8 x8 x22 x3c x14b"],
 ["man","What it means to be a man","5 5b 7b 16b 19 23 23b"],
 ["banq","Banquo","3b x3c 13 15 16 x8b x13"]];
+/* ================= FALSE WITNESS (25 Dec 2026) =================
+   Each witness tells a scene in our words. A line is [what they say, the line that proves it] when it is in the play,
+   and [what they say, the line that proves it wrong, what is wrong] when it isn't. q: why Shakespeare has it told this way. */
+const WITNESS=[
+{id:"captain",sc:"1.2",n:"The Captain",sp:"CAPTAIN",was:"The battle against the rebels",
+ l:[["For a long time nobody could say who was winning. We were like two tired swimmers dragging each other under.","As two spent swimmers, that do cling together"],
+  ["Macdonald had soldiers with him from the Western Isles.","from the Western Isles / Of kerns and galloglasses is supplied"],
+  ["Macbeth met him in the middle of it, and the two of them shook hands before they fought.","Which ne’er shook hands, nor bade farewell to him","There was no handshake. Macbeth cut his way through and killed him without a word."],
+  ["Then Macbeth ripped him open from the navel to the jaw.","Till he unseamed him from the nave to th’ chops"],
+  ["He was buried with honour, as an enemy should be.","And fixed his head upon our battlements","His head went up on the castle wall. Remember that in 5.9, when somebody else’s head is brought in."],
+  ["No sooner had we won than the Norwegians attacked with fresh men.","With furbished arms, and new supplies of men, / Began a fresh assault"],
+  ["Macbeth and Banquo lost heart when they saw that.","Yes, as sparrows, eagles, or the hare, the lion","Duncan asks whether they were dismayed. The Captain says yes, as much as a sparrow frightens an eagle. It is a joke, and it means no."],
+  ["I would have told the King more, but I was bleeding too badly.","My gashes cry for help"]],
+ q:"We hear about Macbeth’s courage before we ever see him. What does that make an audience expect, and how does his first scene upset it?",
+ s:"By letting the Captain describe Macbeth first, Shakespeare makes us expect …"},
+{id:"porter",sc:"2.3",n:"The Porter",sp:"PORTER",was:"The morning after the feast",
+ l:[["We’d been drinking until the cock crowed for the second time.","we were carousing till the second cock"],
+  ["There was such a knocking that I made believe I was the porter at the gate of hell.","if a man were porter of Hell Gate, he should have old turning the key"],
+  ["I pretended to let in a farmer, an equivocator and a witch.","Come in, tailor; here you may roast your goose","The third is a tailor. There are no witches at this gate: the sinners the Porter imagines are ordinary people."],
+  ["When I did open up, it was Macduff, and I asked him for a tip.","Anon, anon, I pray you, remember the porter"],
+  ["I told him that drink makes a man a better lover.","it provokes the desire, but it takes away the performance","He says the opposite: it gives you the wish and spoils the deed. He calls drink an equivocator, because it promises one thing and does another."],
+  ["He wanted to know whether my master was up.","Is thy master stirring?","","MACDUFF"],
+  ["He said that King Duncan had asked him to call early.","He did command me to call timely on him","","MACDUFF"]],
+ q:"The Porter jokes about hell with a murdered king upstairs. Does the comedy give the audience a rest, or make the murder worse?",
+ s:"The Porter’s jokes come straight after the murder, so the audience …"},
+{id:"lennox",sc:"3.4",n:"Lennox",sp:"LENNOX",was:"The banquet at Forres",
+ l:[["The King told us to sit down in order of rank.","You know your own degrees, sit down","","MACBETH"],
+  ["He took his place on the throne, and the Queen came down to sit among us.","Our hostess keeps her state","It was the other way round: Macbeth mingles with his guests and Lady Macbeth stays in her chair of state.","MACBETH"],
+  ["I showed him the seat we’d kept, and he said that the table was full.","The table’s full","","MACBETH"],
+  ["We all looked round and saw Banquo’s ghost sitting there.","When all’s done / You look but on a stool","Only Macbeth sees it. Lady Macbeth sees an empty stool, and the lords have to ask what he means.","LADY MACBETH"],
+  ["The Queen said that he had been like this since he was young.","my lord is often thus, / And hath been from his youth","","LADY MACBETH"],
+  ["He wouldn’t have Banquo’s name spoken at the table.","And to our dear friend Banquo, whom we miss","He names Banquo twice himself, and wishes that he were there. Both times the ghost is already in the room.","MACBETH"],
+  ["In the end she told us to go, and not to wait and leave in order.","Stand not upon the order of your going / But go at once","","LADY MACBETH"]],
+ q:"The scene opens with guests seated by rank and ends with everyone rushing out. What has happened to order in Scotland?",
+ s:"The guests arrive in order and leave in confusion, which suggests …"},
+{id:"ross",sc:"4.3",n:"Ross",sp:"ROSS",was:"Bringing the news to Macduff",
+ l:[["I said that in Scotland people hardly ask who the funeral bell is for.","The deadman’s knell / Is there scarce asked for who"],
+  ["Macduff asked about his family, and I told him the truth at once.","No, they were well at peace, when I did leave ’em","Ross puts it off. He says that they are ‘well’, and lets Macduff believe it, before he can bring himself to say it."],
+  ["In the end I told him: the castle taken, and his wife and children killed.","Your castle is surprised; your wife and babes / Savagely slaughtered"],
+  ["One of the boys got away and is on the road to England.","Wife, children, servants, all that could be found","Nobody escapes in Ross’s story. The boy who gets away in this play is Fleance."],
+  ["Macduff couldn’t take it in. He had to ask me again.","Did you say all?","","MACDUFF"],
+  ["Malcolm told him to fight it like a man, and he said that he had to feel it like a man as well.","But I must also feel it as a man","","MACDUFF"],
+  ["He swore that he’d never set eyes on Macbeth again.","Within my sword’s length set him","He asks heaven for the reverse: put Macbeth in front of him, within reach of his sword.","MACDUFF"]],
+ q:"Macbeth and Macduff are both told to act ‘like a man’. How are the two answers different?",
+ s:"When Macduff says he must ‘feel it as a man’, he shows that …"},
+{id:"doctor",sc:"5.1",n:"The Doctor",sp:"DOCTOR",was:"Two nights at the Queen’s door",
+ l:[["I had watched for two nights and seen nothing.","I have two nights watched with you, but can perceive no truth in your report"],
+  ["Then she came, walking in the dark without a light.","she has light by her continually; ’tis her command","She carries a candle, and has one beside her all the time. The woman who called for ‘thick night’ in 1.5 is now afraid of the dark.","GENTLEWOMAN"],
+  ["She was asleep, with her eyes wide open.","You see her eyes are open"],
+  ["She rubbed her hands as if she were washing them.","Look how she rubs her hands"],
+  ["She spoke of Duncan by name, and of all his blood.","Yet who would have thought the old man to have had so much blood in him?","She never says Duncan’s name. To her he is ‘the old man’, and in 2.2 it was ‘my father’ she saw in him.","LADY MACBETH"],
+  ["She said that the Thane of Fife once had a wife.","The Thane of Fife had a wife","","LADY MACBETH"],
+  ["I wrote down what she said.","I will set down what comes from her"],
+  ["I gave the Gentlewoman a medicine that would cure her.","More needs she the divine than the physician","He has no cure. He thinks that she needs a priest more than a doctor."]],
+ q:"Lady Macbeth’s guilt is watched and written down by two people with no power. Why might Shakespeare give this scene two witnesses?",
+ s:"The Doctor and the Gentlewoman overhear what nobody dared say, so …"},
+{id:"messenger",sc:"5.5",n:"The Messenger",sp:"MESSENGER",was:"What I saw from the hill",
+ l:[["I walked in and told the King straight out what I’d seen.","I should report that which I say I saw, / But know not how to do’t","He can hardly get it out. He says that he doesn’t know how to say it, and Macbeth has to push him: ‘Well, say, sir.’"],
+  ["I was on watch on the hill, looking towards Birnam, when the wood began to move.","I looked toward Birnam, and anon methought / The wood began to move"],
+  ["I could see that it was soldiers, holding branches in front of them.","I say, a moving grove","The Messenger sees a wood walking. We know about the branches because we heard Malcolm’s order in 5.4."],
+  ["The King thanked me for my sharp eyes.","Liar and slave","He calls him a liar. Bringing Macbeth the truth is a dangerous job by Act 5.","MACBETH"],
+  ["He said he’d hang me on the nearest tree if I was lying.","Upon the next tree shalt thou hang alive","","MACBETH"],
+  ["It was still a day’s march away.","Within this three mile may you see it coming","It is within three miles and still walking."],
+  ["He gave up waiting for a siege and called everyone out to fight.","Arm, arm, and out","","MACBETH"]],
+ q:"The audience knows how the wood is moving, and Macbeth doesn’t. What does that do to the way we watch him here?",
+ s:"Because we already know about the branches, we watch Macbeth …"}];
 const SCI={};PLAY.forEach((s,i)=>{SCI[s.id]=i});
 const SPK=[
  [/^(FIRST|SECOND|THIRD) WITCH|^HECATE/,"witches"],[/^LADY MACBETH/,"lady"],[/^LADY MACDUFF/,"ladymacduff"],[/^MACBETH, LENNOX/,"macbeth"],[/^MACBETH/,"macbeth"],
@@ -17008,6 +17100,57 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;le
  if((b=t.closest("[data-e8do]"))){if(b.dataset.e8do==="clear"){E8.pick=[];e8Draw();return}
   let n=0,bad=null;E8.pick.forEach(k=>{const q=e8By(k);if(isSaved5(q.q.t))return;const r=q5Ref(q.q.t,e8Sc(k).split("–")[0]),res=mineSave({t:q.q.t,sp:q.q.s,ref:r.ref,sc:r.sc,k});if(res==="full"||res==="fail")bad=res;else n++});sv5Count();
   b.textContent=bad==="full"?"My quotations is full: remove some first":bad?"This browser didn’t keep them":n?"Saved to My quotations":"Already in My quotations"}});
+/* ================= FALSE WITNESS (25 Dec 2026) =================
+   A game: a minor character gives evidence about one scene (WITNESS, src/content/25-witness.js), and some of it isn't in the play.
+   Doubt the lines you don't believe, cross-examine once for a count, then hear the line that proves each one. Nothing is saved. */
+const FW={w:null,no:new Set(),go:0,seen:new Set()};
+const fwSp=s=>s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase());
+const fwBad=l=>!!l[2],fwN=n=>numWord(n),fwUp=s=>s.replace(/^./,c=>c.toUpperCase());
+/* a figure in the witness box, cut in cream on black. The raised hand crosses its fingers once the evidence has been tested */
+const FWFACE={
+captain:'<g transform="translate(0 -9)"><path class="c" d="M66 74Q66 34 100 30Q134 34 134 74V86H66Z"/><path class="k" d="M68 72H132M100 32V72"/><path class="c" d="M94 68H106L103 104H97Z"/><path class="r" d="M66 56L134 64V73L66 65Z"/></g><path class="r" d="M70 72q3 12 0 20q-4 -8 0 -20"/><path class="b" d="M74 100Q72 134 100 138Q128 134 126 100Q114 112 100 110Q86 112 74 100Z"/><path class="w" d="M82 114l4 14M92 117l2 15M108 117l-2 15M118 114l-4 14"/>',
+porter:'<path class="r" d="M70 72Q74 34 104 34Q140 38 146 74L156 86a7 7 0 1 1 -9 5L132 66Z"/><path class="k" d="M84 50Q102 40 124 54"/><path class="r" d="M97 84Q92 100 96 102Q101 106 106 101Q108 96 103 84Z"/><path class="k" d="M76 96q4 3 8 1M116 97q4 2 8 -1"/><path class="k" d="M80 112l2 5M88 117l1 5M112 117l-1 5M120 112l-2 5M76 102l-1 5M124 102l1 5M97 121v4M104 121v4"/>',
+lennox:'<path class="b" d="M68 88Q64 52 84 46H118Q138 54 132 90L126 74Q104 78 90 68Q78 70 74 86Z"/><path class="b" d="M58 58Q74 40 102 40Q130 38 142 54Q120 62 100 60Q78 62 58 58Z"/><path class="w" d="M66 57Q100 52 136 54"/><path class="r" d="M124 48Q134 18 158 16Q158 40 132 52Z"/><path class="k" d="M128 48Q140 30 154 20"/>',
+ross:'<path class="c" d="M100 20Q58 30 56 96L52 142H70Q68 118 72 98Q74 62 100 58Q126 62 128 98Q132 118 130 142H148L144 96Q142 30 100 20Z"/><path class="k" d="M100 22Q98 40 100 56M80 32Q66 52 64 92M120 32Q134 52 136 92"/><path class="b" d="M84 104Q100 98 116 104Q114 126 100 130Q86 126 84 104Z"/><path class="w" d="M92 111Q100 108 108 111M92 118v6M100 119v7M108 118v6"/>',
+doctor:'<path class="b" d="M66 88Q60 44 100 40Q140 44 134 88L128 92V74Q100 62 72 74V92Z"/><path class="w" d="M70 64Q100 50 130 64"/><path class="c" d="M76 100Q72 150 100 172Q128 150 124 100Q112 110 100 108Q88 110 76 100Z"/><path class="k" d="M84 116Q84 142 97 162M94 116Q94 140 100 164M106 116Q106 140 102 162M116 116Q116 140 105 160"/>',
+messenger:'<g transform="translate(0 -12)"><path class="c" d="M64 76Q64 44 100 40Q136 44 136 76L146 80V86H54V80Z"/><path class="k" d="M58 80H142M100 42V78M80 46Q74 60 74 76M120 46Q126 60 126 76"/></g><path class="b" d="M70 76Q68 92 73 98L76 76ZM130 76Q132 92 127 98L124 76Z"/>'};
+const FWBODY={
+captain:'<path class="k" d="M52 158q10 -7 20 0t20 0t20 0t20 0t18 0M46 172q10 -7 20 0t20 0t20 0t20 0t20 0M44 186q10 -7 20 0t20 0t20 0t20 0t24 0"/><path class="r" d="M112 160l24 14l-6 8l-24 -13Z"/>',
+porter:'<path class="k" d="M100 146V206M76 152Q82 176 78 206M126 152Q120 176 124 206"/><circle class="ko" cx="66" cy="184" r="11"/><path class="k" stroke-width="5" d="M62 194V212M70 194V208"/>',
+lennox:'<path class="b" d="M82 142L100 170L118 142Z"/><path class="k" d="M100 170V206M70 152L92 206M130 152L108 206"/><circle class="r" cx="100" cy="176" r="5"/>',
+ross:'<path class="k" d="M100 142V206M72 146Q64 176 66 206M128 146Q138 176 136 206M84 146Q80 178 84 206M116 146Q120 178 116 206"/>',
+doctor:'<path class="b" d="M62 146L80 206H120L138 146L126 142L112 178H88L74 142Z"/><path class="k" d="M54 162L58 206M146 162L142 206"/>',
+messenger:'<path class="k" d="M66 148L134 206M134 148L66 206"/><path class="r" d="M84 142H116L108 158H92Z"/>'};
+function fwHand(x){const f=(a,b,c,d)=>'<path class="fi" d="M'+a+' '+b+'L'+c+' '+d+'"/>';
+ return '<g class="hd'+(x?" x":"")+'"><path class="sl" d="M150 206Q140 168 158 142L186 150Q188 186 178 206Z"/><path class="k" d="M157 150L184 158"/><path class="c" d="M159 116Q158 108 166 108H180Q188 108 187 117L183 142Q172 148 161 140Z"/>'+
+ (x?f(168,110,177,80)+f(177,110,166,82)+'<path class="k" d="M184 112q-7 3 -5 12M162 126q10 -6 18 2"/>':f(162,112,159,88)+f(169,110,168,80)+f(176,110,178,81)+f(183,114,187,90))+f(162,128,150,116)+'</g>'}
+function fwArt(id,x){let ray="";for(let i=0;i<15;i++){const a=(180+i*12.86)*Math.PI/180;ray+="M"+(100+70*Math.cos(a)).toFixed(1)+" "+(104+70*Math.sin(a)).toFixed(1)+"L"+(100+(i%2?96:112)*Math.cos(a)).toFixed(1)+" "+(104+(i%2?96:112)*Math.sin(a)).toFixed(1)}
+ let pl="";for(let i=1;i<6;i++)pl+="M"+(i*34-2)+" 220V262";
+ return '<svg class="fw-art" viewBox="0 0 200 262" aria-hidden="true" focusable="false"><rect class="bg" width="200" height="262"/><path class="ry" d="'+ray+'"/><g filter="url(#rough)"><path class="cl" d="M40 212Q38 152 78 142H122Q162 152 160 212Z"/><path class="c" d="M88 124H112V146Q100 154 88 146Z"/><path class="c" d="M70 82Q70 50 100 50Q130 50 130 82Q130 128 100 132Q70 128 70 82Z"/>'+
+  '<g class="ft"><circle class="b" cx="87" cy="86" r="3.200"/><circle class="b" cx="113" cy="86" r="3.200"/><path class="k" d="M80 77q7 -4 13 0M107 77q7 -4 13 0"/>'+(id==="porter"||id==="captain"?"":'<path class="k" d="M100 86L96 100H102"/>')+(id==="messenger"?'<ellipse class="b" cx="100" cy="113" rx="6" ry="8"/>':'<path class="k" d="M91 '+(id==="captain"?106:111)+'Q100 '+(x?107:115)+' 109 '+(id==="captain"?106:111)+'"/>')+'</g>'+FWFACE[id]+FWBODY[id]+fwHand(x)+
+  '<path class="bx" d="M-4 208H204V222H-4ZM-4 222H204V266H-4Z"/><path class="kl" d="'+pl+'M0 222H200M0 214H200"/><path class="bk" d="M48 194H98V208H48Z"/><path class="kl" d="M52 203H98"/><path class="k" d="M66 156Q58 170 64 184"/><path class="c hh" d="M54 196Q52 182 62 180L84 182Q94 184 94 190Q92 194 84 193H78L80 196Z"/><path class="k" d="M72 188H88M56 186L62 194"/></g></svg>'}
+function fwPick(){const more=frMore();return '<p class="fw-in">Six people from the play give evidence about a scene they were in. Some of what they say never happened. Your job is to catch them out, and then hear the line that proves it.</p><ul class="fw-who">'+WITNESS.map((w,i)=>{const no=more&&!scIn(w.sc);
+  return '<li><button type="button" data-fw="w:'+i+'"'+(no?' disabled':"")+'>'+fwArt(w.id,FW.seen.has(w.id))+'<b>'+esc(w.n)+'</b><span>'+(no?"After you have read "+w.sc:esc(w.was)+", "+w.sc)+(FW.seen.has(w.id)?". Heard":"")+'</span></button></li>'}).join("")+'</ul>'}
+function fwEv(w,l){return '<p class="fw-ev"><q class="cm-line">‘'+verse(l[1])+'’</q> <button type="button" class="linkish" data-g3read="'+esc(w.sc+"|"+l[1].split(" / ")[0])+'" title="Read it in the play">'+esc(fwSp(l[3]||w.sp))+', '+w.sc+'</button></p>'}
+function renderWitness(){const m=$("#qz-main");if(!m)return;
+ let h='<div class="qz-card fw">';if(FW.w===null){m.innerHTML=h+'<h3 id="fw-h" tabindex="-1">Who will you question?</h3>'+fwPick()+'</div>';return}
+ const w=WITNESS[FW.w],L=w.l,bad=L.filter(fwBad).length,hit=L.filter((l,i)=>fwBad(l)&&FW.no.has(i)).length,wrong=FW.no.size-hit,end=FW.go>1,S3=S.depth>2;
+ h+='<div class="fw-two"><div class="fw-pic">'+fwArt(w.id,end)+'<p><b>'+esc(w.n)+'</b> '+esc(w.was)+', '+w.sc+'</p></div><div><h3 id="fw-h" tabindex="-1">'+(end?hit===bad&&!wrong?"You caught "+(bad===2?"both":"all "+fwN(bad))+".":hit?"You caught "+fwN(hit)+" of "+fwN(bad)+".":"The witness got away with it.":"What did you see?")+'</h3>';
+ if(!end)h+='<p class="fw-do" role="status">'+(FW.go?(FW.no.size?"You doubt "+fwN(FW.no.size)+(FW.no.size===1?" line":" lines")+". ":"")+(hit?fwUp(fwN(hit))+(hit===1?" is":" are")+" invented"+(wrong?", and "+fwN(wrong)+(wrong===1?" is":" are")+" in the play":"")+". ":"None of them "+(FW.no.size===1?"is":"are")+" invented. ")+(hit<bad?S3?"There is more to find. ":fwUp(fwN(bad-hit))+" still to find. ":"")+"Change your mind if you want to, then hear the evidence.":(S3?"Some of this isn’t in the play. ":fwUp(fwN(bad))+" of these lines "+(bad===1?"is":"are")+" invented. ")+"Tap each line you don’t believe.")+'</p>';
+ h+='<ol class="fw-l'+(end?" end":"")+'">'+L.map((l,i)=>{const d=FW.no.has(i);if(!end)return '<li><button type="button" data-fw="d:'+i+'" aria-pressed="'+d+'"><i aria-hidden="true"></i><span>'+esc(l[0])+'</span></button></li>';
+  return '<li class="done '+(fwBad(l)?"fw-no":"fw-ok")+'"><div><p class="fw-t">'+(fwBad(l)?'<s>'+esc(l[0])+'</s>':esc(l[0]))+'</p><p class="fw-v">'+(fwBad(l)?d?"Invented, and you caught it.":"Invented. This one got past you.":d?"You doubted this, but it is in the play.":"In the play.")+(fwBad(l)?" "+esc(l[2]):"")+'</p></div>'+fwEv(w,l)+'</li>'}).join("")+'</ol>';
+ if(!end)h+='<div class="q-actions"><button type="button" class="btn red" data-fw="go"'+(FW.no.size?"":" disabled")+'>'+(FW.go?"Hear the evidence":"Cross-examine")+'</button><button type="button" class="btn" data-go="scene.'+w.sc+'">Read '+w.sc+' first</button></div>';
+ else h+='<section class="fw-q"><h4>One question more</h4><p>'+esc(w.q)+'</p>'+(S3?"":'<p class="fw-s">You could start: ‘'+esc(w.s)+'’</p>')+'</section><div class="q-actions"><button type="button" class="btn red" data-fw="new">Call another witness</button></div>';
+ m.innerHTML=h+'</div></div></div>'}
+{const _q=renderQZ;renderQZ=function(){return QZ.mode==="witness"?renderWitness():_q.apply(this,arguments)}}
+GAME_MODES.push(["witness","False witness"]);GBLURB.witness="Somebody saw it all, and some of it isn’t true. Which lines are invented?";GGLYPH.witness="eye";
+GGROUPS.find(g=>g[0]==="Recall")[2].push("witness");
+document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-fw]");if(!t)return;ev.stopImmediatePropagation();const [a,v]=t.dataset.fw.split(":");
+ if(a==="d"){const i=+v;FW.no.has(i)?FW.no.delete(i):FW.no.add(i);t.setAttribute("aria-pressed",FW.no.has(i));const g=$('[data-fw="go"]');if(g)g.disabled=!FW.no.size;return}
+ if(a==="w"){FW.w=+v;FW.no.clear();FW.go=0}else if(a==="new"){FW.w=null}
+ else if(a==="go"){const L=WITNESS[FW.w].l;FW.go++;if(FW.go===1&&L.every((l,i)=>fwBad(l)===FW.no.has(i)))FW.go=2;if(FW.go>1)FW.seen.add(WITNESS[FW.w].id)}
+ g3Re();const f=$(a==="go"&&FW.go===1?'[data-fw="go"]':"#fw-h");if(f)f.focus({preventScroll:a==="go"&&FW.go===1});
+ if(FW.go>1&&a==="go"){const e=document.querySelector(".fw-art .hd");if(e&&e.animate&&!calm())e.animate([{transform:"rotate(0)"},{transform:"rotate(-9deg)"},{transform:"rotate(6deg)"},{transform:"none"}],{duration:620})}},true);
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.
