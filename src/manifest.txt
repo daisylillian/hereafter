@@ -76,6 +76,7 @@ src/styles/40-lettering.css
 src/styles/41-steps.css
 src/styles/42-candles.css
 src/styles/43-knows.css
+src/styles/44-scale.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html

@@ -14,7 +14,7 @@
 .rd-th-art{display:block;width:100%;height:100%;overflow:hidden!important}
 .rd-th-art *{animation:none!important}   /* still in every mode, not only Calm */
 .rd-th i{position:absolute;left:0;bottom:0;height:4px;width:var(--h);background:var(--mc,var(--blood))}
-.rd-th-n{display:block;margin-top:3px;font-family:var(--f-num);font-size:.72rem;letter-spacing:.02em;color:var(--ink-2)}
+.rd-th-n{display:block;margin-top:3px;font-family:var(--f-num);font-size:max(12.5px,.72rem);letter-spacing:.02em;color:var(--ink-2)}
 .rd-th.on .rd-th-n{color:var(--blood)}
 /* the three night pictures, as .vig.night does for the real ones (03-stage3.css) */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rd-th.night .glyph rect:not([class]),:root:not([data-theme="light"]) .rd-th.night .glyph>g>path:first-child:not([class]),:root:not([data-theme="light"]) .rd-th.night .glyph .vg-ink{fill:#0b0907}:root:not([data-theme="light"]) .rd-th.night .glyph .p{fill:var(--ink-2)}}

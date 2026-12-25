@@ -5,11 +5,11 @@
 .vig-svg{overflow:hidden!important;width:100%;height:auto;aspect-ratio:480/150;border:1px solid var(--ink);background:var(--paper);display:block}
 .leaf .vig-svg{background:var(--leaf)}
 .vig figcaption{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-top:6px;font-size:.86rem;color:var(--ink-2)}
-.vig-sc{font-family:var(--f-num);font-size:.78rem;letter-spacing:.02em;color:var(--blood)}
+.vig-sc{font-family:var(--f-num);font-size:max(12.5px,.78rem);letter-spacing:.02em;color:var(--blood)}
 .vig-hint{font-style:italic;text-align:right;flex:1;min-width:180px}
-.vig-cnt{font-style:normal;font-family:var(--f-num);font-size:.78rem;letter-spacing:.02em;color:var(--ink-3);margin-left:6px;white-space:nowrap}
+.vig-cnt{font-style:normal;font-family:var(--f-num);font-size:max(12.5px,.78rem);letter-spacing:.02em;color:var(--ink-3);margin-left:6px;white-space:nowrap}
 .vig-leaf{margin:0 0 18px}.vig-leaf .vig-svg{max-height:none}
-.vig-leaf figcaption{font-size:.8rem}
+.vig-leaf figcaption{font-size:max(12.5px,.8rem)}
 .vig-extract{margin:22px 0 16px}
 .vig-read,.vig-extract{max-width:720px}
 .vig-lesson{margin-top:18px;max-width:640px}
@@ -78,7 +78,7 @@
 .pt-grid{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .pt{width:100%;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;gap:0 8px;align-items:center;text-align:left;padding:7px 8px;border:1.5px dashed var(--rule);border-radius:2px;min-height:52px}
 .pt .glyph{grid-row:1/3;width:34px;height:34px;opacity:.25}
-.pt-sc{font-family:var(--f-num);font-size:.62rem;letter-spacing:.02em;color:var(--ink-3)}
+.pt-sc{font-family:var(--f-num);font-size:max(12.5px,.62rem);letter-spacing:.02em;color:var(--ink-3)}
 .pt-n{font-family:var(--f-display);font-size:.92rem;line-height:1.15;color:var(--ink-3)}
 .pt.got{border-style:solid;border-color:var(--ink);background:var(--leaf)}
 .pt.got .glyph{opacity:1}.pt.got .pt-n{color:var(--ink)}.pt.got .pt-sc{color:var(--blood)}
@@ -126,7 +126,7 @@
 .trophies ul{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 18px}
 .trophies li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--rule);padding:3px 0}
 .trophies li b{font-weight:400;font-family:var(--f-display)}
-.trophies li span{font-family:var(--f-num);font-size:.72rem;color:var(--blood)}
+.trophies li span{font-family:var(--f-num);font-size:max(12.5px,.72rem);color:var(--blood)}
 .trophies p{margin-top:8px;color:var(--ink-2);font-style:italic}
 .g3-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;justify-content:space-between}
 .g3-top .qz-kind{margin:0;flex:1 1 260px}
@@ -150,7 +150,7 @@
 .eq-stake{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:2px;background:var(--paper);text-align:left}
 .eq-stake b{font-family:var(--f-display);font-weight:400;font-size:1.8rem;line-height:1;color:var(--gilt)}
 .eq-stake span{font-family:var(--f-display);font-size:1.1rem}
-.eq-stake small{font-family:var(--f-lab);font-size:.8rem;letter-spacing:.03em;text-transform:none;color:var(--ink-3)}
+.eq-stake small{font-family:var(--f-lab);font-size:max(12.5px,.8rem);letter-spacing:.03em;text-transform:none;color:var(--ink-3)}
 .eq-stake:not([disabled]):hover{background:var(--paper-2)}
 .eq-stake[disabled]{opacity:.4;cursor:not-allowed}
 .eq-back{margin-top:10px;font-size:.92rem}
@@ -166,7 +166,7 @@
 .pr-card:not(.up) .pr-face{display:none}
 .pr-card:not(.up):hover{background:var(--paper-3)}
 .pr-face{font-family:var(--f-display);font-size:1rem;line-height:1.25}
-.pr-face small{display:block;font-family:var(--f-num);font-size:.71rem;color:var(--ink-3);margin-top:4px}
+.pr-face small{display:block;font-family:var(--f-num);font-size:max(12.5px,.71rem);color:var(--ink-3);margin-top:4px}
 .pr-card.got{border-color:var(--verdigris);background:var(--leaf);opacity:1;animation:pop .45s ease-out}
 .pr-card.got .pr-face{color:var(--ink)}
 .pr-log{margin:14px 0 0;padding-left:1.3rem;display:grid;gap:4px;color:var(--ink-2);font-size:.95rem}

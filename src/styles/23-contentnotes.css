@@ -2,6 +2,6 @@
 .cn12-h{margin:0 0 6px;font-family:var(--f-lab);font-size:.9rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2)}
 .cn12-t{margin:0;font-family:var(--f-display);font-size:1.05rem;color:var(--ink)}
 .cn12 .q-actions{margin-top:10px}
-@media (max-width:640px){.cn12-h{font-size:.74rem}.cn12 .btn{flex:1 1 100%;justify-content:center}}
+@media (max-width:640px){.cn12-h{font-size:max(12.5px,.74rem)}.cn12 .btn{flex:1 1 100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.cn12{transition:none;animation:none}}
 @media print{.cn12{display:none!important}}

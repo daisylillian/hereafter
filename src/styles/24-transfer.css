@@ -7,7 +7,7 @@
 .tr12 textarea{display:block;width:100%;min-height:62px;resize:vertical;font:inherit;font-size:.95rem;background:var(--leaf);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
 .tr12-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
 .tr12-note{font-size:.84rem;color:var(--ink-2);font-style:italic}
-@media (max-width:640px){.tr12{padding:12px}.tr12 h4{font-size:.74rem}.tr12-row .btn{min-height:44px}}
+@media (max-width:640px){.tr12{padding:12px}.tr12 h4{font-size:max(12.5px,.74rem)}.tr12-row .btn{min-height:44px}}
 @media (prefers-reduced-motion:reduce){.tr12 *{transition:none;animation:none}}
 :root[data-calm="1"] .tr12 *{transition:none;animation:none}
 @media print{.tr12{display:none!important}}

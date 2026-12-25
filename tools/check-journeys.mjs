@@ -1914,6 +1914,38 @@ async function j25(page) {
   ok(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), "no sideways scroll");
 }
 
+// ---------- J26: Brief candles and Who knows what? ----------
+async function j26(page) {
+  await page.waitForSelector('[data-bc="open"]');
+  await page.click('[data-bc="open"]');
+  const lit = () => page.evaluate(() => document.querySelectorAll(".bc-f").length), clues = () => page.locator(".bc-cl > li").count();
+  ok(await lit() === 6 && await clues() === 1, "six candles burn over one clue");
+  await page.click('[data-bc="more"]');
+  ok(await lit() === 5 && await clues() === 2, "another clue puts one out");
+  const lab = await page.getAttribute(".bc-svg", "aria-label"); ok(lab === "five of six candles burning", "the picture says so: " + lab);
+  // the scene for a date is the same for everybody, and 29 days in a row use all 29 scenes: read it from the summary clue on a second go
+  const say = async id => { await page.click(`[data-bc="act:${id[0]}"]`); await page.click(`[data-bc="say:${id}"]`); };
+  const id = await page.evaluate(() => { const w = document.querySelector(".bc-cl .bc-v").textContent.replace(/[‘’]$|^[‘’]/g, "").toLowerCase(); return window.__x.PLAY.find(s => s.r.some(r => (r[0] === "v" || r[0] === "p") && r[1].toLowerCase().includes(w))).id; });
+  const wrong = id === "1.1" ? "5.8" : "1.1";
+  await say(wrong);
+  ok(await lit() === 4 && (await text(page, "#bc-say")).startsWith("Not " + wrong + ". Look " + (wrong === "1.1" ? "later" : "earlier")), "a wrong guess costs a candle and points the way: " + await text(page, "#bc-say"));
+  ok(await page.evaluate(() => document.activeElement.id === "bc-say"), "and the focus is on what it says");
+  await say(id);
+  ok((await text(page, "#bc-say")).includes("It is " + id) && await page.locator(".bc-pic .vig-svg").isVisible(), "the right scene ends it, with its picture: " + id);
+  await page.click('[data-bc="yest"]'); ok(await lit() === 6 && /24|yesterday|scene for/i.test(await text(page, ".bc-when")), "yesterday's scene is still open");
+  for (let i = 0; i < 6; i++) await page.click('[data-bc="more"]');
+  ok(/^Out, out\. It was /.test(await text(page, "#bc-say")) && await lit() === 0, "with every candle out it names the scene");
+  await page.click('[data-bc="free"]'); ok(await lit() === 6, "Another scene lights them again");
+  // Who knows what?
+  await page.evaluate(() => { location.hash = "#read-3.4"; }); await page.waitForSelector(".kn12", { state: "attached" });
+  await page.click('details[data-tk12="kn-3.4"] > summary');
+  await page.click('[data-kn="t:0-0"]'); ok(await page.getAttribute('[data-kn="t:0-0"]', "aria-pressed") === "true", "Who knows what: a person can be marked");
+  await page.click('[data-kn="check"]');
+  ok(/You placed \d+ of 16/.test(await text(page, ".kn-sum")) && await page.locator(".kn-n").count() === 4, "Check gives a note and a line for each fact");
+  await page.fill("#kn12-in", "We know."); await page.click('[data-kn="again"]'); ok(await page.locator('[data-kn="check"]').isVisible(), "Start again clears it");
+  ok(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), "no sideways scroll");
+}
+
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
@@ -1994,6 +2026,9 @@ await run("J24 Stage it, the exam half-title and the Menu woodcuts (390px)", { h
 
 await run("J25 Shorter pages (1280px)", { hash: "#read-3.4" }, j25);
 await run("J25 Shorter pages (390px)", { hash: "#read-3.4", viewport: { width: 390, height: 844 } }, j25);
+
+await run("J26 Brief candles and Who knows what? (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j26);
+await run("J26 Brief candles and Who knows what? (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j26);
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));

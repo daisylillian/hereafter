@@ -5,7 +5,7 @@
 main:focus{outline:none}
 .totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-direction:column;align-items:center;gap:1px;width:52px;padding:7px 0 6px;background:var(--leaf);border:1.5px solid var(--ink);border-radius:2px;box-shadow:3px 3px 0 var(--rule);transition:transform .2s}
 .totop .glyph{width:24px;height:24px}
-.totop .mono{font-size:.56rem}
+.totop .mono{font-size:max(12.5px,.56rem)}
 .totop:hover{transform:translateY(-3px)}
 .totop.lift{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .spark4{position:absolute;bottom:-8px;width:7px;height:7px;border-radius:50%;animation:spark4 2.4s cubic-bezier(.2,.7,.4,1) both;box-shadow:0 0 8px currentColor}
@@ -16,7 +16,7 @@ main:focus{outline:none}
 /* header: progress */
 .cx4-top{align-items:flex-end}
 .cx4-prog{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
-.cx4-prog p.mono{color:var(--ink-3);font-size:.66rem;max-width:none}
+.cx4-prog p.mono{color:var(--ink-3);font-size:max(12.5px,.66rem);max-width:none}
 .cx4-meter{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:260px}
 .cx4-dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink-3);background:var(--paper);transition:transform .15s}
 .cx4-dot.seen{border-color:var(--ink)}
@@ -31,7 +31,7 @@ main:focus{outline:none}
 .cx4-tab:last-child{border-right:0}
 .cx4-tab .glyph{width:34px;height:34px;flex:none;transition:transform .25s}
 .cx4-tab b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.2rem;line-height:1.1}
-.cx4-tab .mono{display:block;color:var(--ink-3);font-size:.6rem;margin-top:2px}
+.cx4-tab .mono{display:block;color:var(--ink-3);font-size:max(12.5px,.6rem);margin-top:2px}
 .cx4-tab:hover .glyph{transform:rotate(-5deg) scale(1.06)}
 .cx4-tab[aria-selected="true"]{background:var(--blood-wash)}
 .cx4-tab[aria-selected="true"] b{color:var(--blood)}
@@ -58,7 +58,7 @@ mark.cx4-hit{background:color-mix(in srgb,var(--gilt) 35%,transparent);color:inh
 .cx4-ri{display:grid;grid-template-columns:30px minmax(0,1fr) 10px;gap:0 10px;align-items:center;width:100%;text-align:left;padding:8px 6px 8px 4px;border-bottom:1px solid var(--rule);position:relative}
 .cx4-ri .glyph{grid-row:1/3;width:30px;height:30px}
 .cx4-rt{font-family:var(--f-display);font-size:1.02rem;line-height:1.15}
-.cx4-rd{grid-column:2;font-family:var(--f-lab);font-size:.77rem;letter-spacing:.03em;text-transform:none;color:var(--ink-3)}
+.cx4-rd{grid-column:2;font-family:var(--f-lab);font-size:max(12.5px,.77rem);letter-spacing:.03em;text-transform:none;color:var(--ink-3)}
 .cx4-rd i{font-style:normal;color:var(--blood)}
 .cx4-ri::after{content:"";grid-column:3;grid-row:1/3;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--rule)}
 .cx4-ri.k1::after{background:var(--blood-fill);border-color:var(--blood-fill)}
@@ -128,8 +128,8 @@ mark.cx4-hit{background:color-mix(in srgb,var(--gilt) 35%,transparent);color:inh
 .cx4-pin.play{background:var(--gilt);height:30px;top:44px;width:4px}
 .cx4-pin.now{background:var(--woad)}
 .cx4-tick{position:absolute;top:60px;height:6px;border-left:1px solid var(--ink-3)}
-.cx4-tick i{position:absolute;top:28px;left:0;transform:translateX(-50%);font-style:normal;font-family:var(--f-num);font-size:.65rem;color:var(--ink-3)}
-.cx4-bl{position:absolute;transform:translateX(-50%);font-family:var(--f-lab);font-size:.75rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2);text-align:center;line-height:1.25;white-space:nowrap}
+.cx4-tick i{position:absolute;top:28px;left:0;transform:translateX(-50%);font-style:normal;font-family:var(--f-num);font-size:max(12.5px,.65rem);color:var(--ink-3)}
+.cx4-bl{position:absolute;transform:translateX(-50%);font-family:var(--f-lab);font-size:max(12.5px,.75rem);letter-spacing:.03em;text-transform:none;color:var(--ink-2);text-align:center;line-height:1.25;white-space:nowrap}
 .cx4-bl b{font-weight:500;color:var(--ink)}
 .cx4-bl.hi{top:4px}
 .cx4-bl.lo{top:76px}
@@ -146,7 +146,7 @@ mark.cx4-hit{background:color-mix(in srgb,var(--gilt) 35%,transparent);color:inh
 .cx4-y{font-family:var(--f-display);font-size:1.3rem;line-height:1.1;text-align:right;color:var(--ink-2);font-variant-numeric:oldstyle-nums}
 .cx4-et{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .cx4-et p{line-height:1.4}
-.cx4-chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-lab);font-size:.83rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2);border:1.5px solid var(--rule);border-radius:2px;padding:3px 9px 3px 4px}
+.cx4-chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-lab);font-size:max(12.5px,.83rem);letter-spacing:.03em;text-transform:none;color:var(--ink-2);border:1.5px solid var(--rule);border-radius:2px;padding:3px 9px 3px 4px}
 .cx4-chip .glyph{width:20px;height:20px}
 .cx4-chip:hover{border-color:var(--ink);color:var(--ink)}
 .cx4-ev.here{background:var(--blood-wash);margin:6px 0;padding:14px 0}
@@ -223,7 +223,7 @@ mark.cx4-hit{background:color-mix(in srgb,var(--gilt) 35%,transparent);color:inh
  .cx4-ev.here::before{left:50px}
  .cx4-y{font-size:1.05rem}
  .cx4-era{padding-left:74px}
- .cx4-bl{font-size:.5rem}
+ .cx4-bl{font-size:max(12.5px,.5rem)}
  .cx4-tick i{display:none}
  .cx4-tick:nth-of-type(even) i{display:block}
  .cx4-tab{padding:10px 8px;gap:7px}
@@ -247,5 +247,5 @@ mark.cx4-hit{background:color-mix(in srgb,var(--gilt) 35%,transparent);color:inh
 }
 @media (prefers-reduced-motion:reduce){.cx4card.solo,.cx4-new{animation:none}}
 :root[data-calm="1"] .cx4card.solo,:root[data-calm="1"] .cx4-new{animation:none}
-@media (max-width:560px){.cx4-games{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cx4-gm{padding:9px 9px}.cx4-gm b{font-size:1rem;line-height:1.15}.cx4-gm>span:not(.mono){display:none}.cx4-gm .mono{font-size:.56rem}}
+@media (max-width:560px){.cx4-games{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cx4-gm{padding:9px 9px}.cx4-gm b{font-size:1rem;line-height:1.15}.cx4-gm>span:not(.mono){display:none}.cx4-gm .mono{font-size:max(12.5px,.56rem)}}
 @media (max-width:560px){.cx4-srch{max-width:none;flex-basis:100%}.cx4-tools .game-picks{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:thin}.cx4-tools .pick{white-space:nowrap}}

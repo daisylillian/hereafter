@@ -15,7 +15,7 @@
 .fr9-lr{font-family:var(--f-display);font-style:italic;color:var(--ink-3);padding:10px 14px}
 /* the panel */
 .fr9-atw{display:flex;flex-direction:column;gap:6px}
-.fr9-atw > span{font-family:var(--f-lab);font-size:.83rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2)}
+.fr9-atw > span{font-family:var(--f-lab);font-size:max(12.5px,.83rem);letter-spacing:.03em;text-transform:none;color:var(--ink-2)}
 .fr9-atw select{font:inherit;font-size:.95rem;padding:8px 10px;border:1.5px solid var(--ink);background:var(--leaf);color:var(--ink);border-radius:2px;min-height:40px}
 @media (pointer:coarse){.fr9-atw select{min-height:44px}}
 @media (prefers-reduced-motion:reduce){.fr9-cv,.fr9-jump{transition:none;animation:none}}

@@ -21,3 +21,6 @@ function plTabs(){const g=document.querySelector("#plan-out>.plan-grid");if(!g)r
  n.innerHTML=PLT.n.map((t,i)=>'<button type="button" data-pltab="'+i+'" aria-pressed="'+(i===PLT.i)+'">'+t+'</button>').join("");g.before(n)}
 {const _pt=renderPlanOut;renderPlanOut=function(){const v=_pt.apply(this,arguments);plTabs();return v}}
 document.addEventListener("click",ev=>{const b=ev.target instanceof Element&&ev.target.closest("[data-pltab]");if(!b)return;PLT.i=+b.dataset.pltab;document.querySelector("#plan-out>.plan-grid").dataset.pl=PLT.i;document.querySelectorAll("[data-pltab]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+/* The scene's heading and its picture share a line on a laptop (44-scale.css), so the first lines of the play come sooner */
+{const _rr=renderRead;renderRead=function(){const v=_rr.apply(this,arguments),t=document.querySelector("#read-body .rd-page>.rd-top"),f=t&&t.nextElementSibling;
+ if(f&&f.classList.contains("vig-read")){const h=document.createElement("div");h.className="rd-hd";t.before(h);h.append(t,f)}return v}}

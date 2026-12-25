@@ -21,13 +21,13 @@
 .sk12-red li,.sk12-notes li.sk12-best{border-left-color:var(--ink-2)}
 .sk12-qt{display:block;font-family:var(--f-display);font-style:italic;font-size:1.02rem;overflow-wrap:anywhere}
 .sk12-qt::before{content:"‘"}.sk12-qt::after{content:"’"}
-.sk12-sc{display:block;font-family:var(--f-num);font-size:.72rem;color:var(--ink-3);margin-top:2px}
+.sk12-sc{display:block;font-family:var(--f-num);font-size:max(12.5px,.72rem);color:var(--ink-3);margin-top:2px}
 .sk12-why{display:block;font-size:.9rem;color:var(--ink-2);margin-top:2px}
-.sk12-k{display:block;font-family:var(--f-num);font-size:.72rem;color:var(--ink-2);margin-top:2px}
+.sk12-k{display:block;font-family:var(--f-num);font-size:max(12.5px,.72rem);color:var(--ink-2);margin-top:2px}
 .sk12-k:empty{display:none}
 .sk12-best .sk12-k,.sk12-red .sk12-k{color:var(--blood)}
 .sk12-red .sk12-k{font-family:var(--f-display);font-size:1rem}
-.sk12-fbs{display:block;font-family:var(--f-num);font-size:.72rem;color:var(--blood);margin-top:2px}
+.sk12-fbs{display:block;font-family:var(--f-num);font-size:max(12.5px,.72rem);color:var(--blood);margin-top:2px}
 .sk12-opts{margin-top:8px}
 .sk12-opts li{margin:0 0 6px}
 .sk12-opt{display:block;width:100%;min-height:44px;text-align:left;padding:8px 10px;background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:2px;font:inherit;font-family:var(--f-display);cursor:pointer;overflow-wrap:anywhere}
@@ -48,7 +48,7 @@
 .sk12 textarea{display:block;width:100%;min-height:62px;resize:vertical;font:inherit;font-size:.95rem;background:var(--paper-2);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
 .sk12-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
 .sk12-note{margin:0;font-size:.84rem;color:var(--ink-2);font-style:italic}
-.sk12-count{font-family:var(--f-num);font-size:.83rem;color:var(--ink-3)}
+.sk12-count{font-family:var(--f-num);font-size:max(12.5px,.83rem);color:var(--ink-3)}
 @media (max-width:860px){.sk12-cols,.sk12-hinge{grid-template-columns:1fr}}
 @media (max-width:640px){.sk12{padding:12px}.sk12 .btn{min-height:44px}.sk12-card{padding:10px}.sk12-w{min-height:40px}}
 @media (prefers-reduced-motion:reduce){.sk12 *{transition:none;animation:none}}

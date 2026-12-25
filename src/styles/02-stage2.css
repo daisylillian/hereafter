@@ -1,5 +1,5 @@
 /* ===== STAGE 2 · teaching layers ===== */
-.aochip{font-family:var(--f-num);font-size:.62rem;letter-spacing:.02em;border:1.5px solid var(--ac,var(--ink-3));color:var(--ac,var(--ink-2));padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:2px;line-height:1.5;background:var(--paper)}
+.aochip{font-family:var(--f-num);font-size:max(12.5px,.62rem);letter-spacing:.02em;border:1.5px solid var(--ac,var(--ink-3));color:var(--ac,var(--ink-2));padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:2px;line-height:1.5;background:var(--paper)}
 .aochip:hover{background:var(--ac,var(--ink));color:var(--paper)}
 .lens-ao{margin-left:auto;display:flex;gap:2px}
 .lens-ao .aochip{margin-left:0}
@@ -37,7 +37,7 @@ p.xsteps .mono{color:var(--woad);margin-right:6px}
 .xhere .mono{color:var(--blood)!important}
 .xhere p:last-child{font-family:var(--f-display);font-size:1.02rem;line-height:1.3}
 .xlink{text-align:left;font-family:var(--f-display);font-size:1rem;line-height:1.3;padding:6px 9px;border:1px solid var(--rule);background:var(--paper);border-radius:2px}
-.xlink .mono{display:block;font-size:.6rem;color:var(--blood)}
+.xlink .mono{display:block;font-size:max(12.5px,.6rem);color:var(--blood)}
 .xlink:hover{border-color:var(--ink)}
 .xtip{margin-top:10px;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
 .xmore{display:flex;flex-wrap:wrap;gap:6px}
@@ -80,7 +80,7 @@ p.xsteps .mono{color:var(--woad);margin-right:6px}
 .aotab{text-align:left;padding:12px 14px;border:1.5px solid var(--rule);border-top:5px solid var(--ac);background:var(--paper);display:flex;flex-direction:column;gap:4px;border-radius:2px}
 .aotab .mono{color:var(--ac);font-weight:500}
 .aotab b{font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1}
-.aotab em{font-size:.8rem;color:var(--ink-3);font-style:normal}
+.aotab em{font-size:max(12.5px,.8rem);color:var(--ink-3);font-style:normal}
 .aotab[aria-selected="true"]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac);background:var(--leaf)}
 .aopct{display:block;height:6px;background:var(--paper-3);border-radius:3px;overflow:hidden;margin-top:4px}
 .aopct i{display:block;height:100%;background:var(--ac)}
@@ -119,11 +119,11 @@ p.xsteps .mono{color:var(--woad);margin-right:6px}
 .aolv p{font-size:.9rem;color:var(--ink-2)}
 .aobar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px;padding:10px 12px;border:1px dashed var(--ink-3);border-radius:2px}
 .aobar .mono{color:var(--ink-3);margin-right:4px}
-.aobar .aochip{margin-left:0;font-size:.66rem;padding:3px 8px}
+.aobar .aochip{margin-left:0;font-size:max(12.5px,.66rem);padding:3px 8px}
 /* organiser revision hub */
 .ko-rev{margin-top:22px;padding:clamp(16px,2.6vw,26px);border:1px solid var(--ink);background:var(--leaf)}
 .kr-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:end}
-.kr-sum{font-family:var(--f-lab);font-size:.83rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.kr-sum{font-family:var(--f-lab);font-size:max(12.5px,.83rem);letter-spacing:.03em;text-transform:none;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
 .kr-sum i{display:inline-block;width:9px;height:9px;margin-right:5px}
 .kr-sum .k1{background:var(--blood)}.kr-sum .k2{background:var(--gilt)}.kr-sum .k3{background:var(--verdigris)}.kr-sum .k0{background:var(--ink-3)}
 .kr-sum em{text-transform:none;letter-spacing:0;font-family:var(--f-display);font-size:.9rem}
@@ -140,7 +140,7 @@ p.xsteps .mono{color:var(--woad);margin-right:6px}
 #kr-main:not(:empty){margin-top:16px}
 #kr-main .qz-card{max-width:none}
 .kc{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
-.kc button{font-family:var(--f-lab);font-size:.75rem;letter-spacing:.03em;text-transform:none;padding:4px 7px;border-right:1px solid var(--rule);color:var(--ink-3)}
+.kc button{font-family:var(--f-lab);font-size:max(12.5px,.75rem);letter-spacing:.03em;text-transform:none;padding:4px 7px;border-right:1px solid var(--rule);color:var(--ink-3)}
 .kc button:last-child{border-right:0}
 .kc .kc1[aria-pressed="true"]{background:var(--blood-fill);color:var(--on-blood)}
 .kc .kc2[aria-pressed="true"]{background:var(--gilt);color:var(--paper)}
@@ -148,7 +148,7 @@ p.xsteps .mono{color:var(--woad);margin-right:6px}
 .kr-rate{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .kr-rate .mono{color:var(--ink-3)}
 .mem-st{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.mem-st li{font-family:var(--f-lab);font-size:.8rem;letter-spacing:.03em;text-transform:none;padding:4px 8px;border:1px solid var(--rule);color:var(--ink-3)}
+.mem-st li{font-family:var(--f-lab);font-size:max(12.5px,.8rem);letter-spacing:.03em;text-transform:none;padding:4px 8px;border:1px solid var(--rule);color:var(--ink-3)}
 .mem-st li.on{border-color:var(--blood);color:var(--blood)}
 .mem-st li.done{color:var(--verdigris);border-color:var(--verdigris)}
 .mem-q{margin:16px 0 0;font-family:var(--f-display);font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.25}

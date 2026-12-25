@@ -23,7 +23,7 @@ dialog.sw-dlg{width:min(760px,calc(100vw - 24px))}
 .sw-msg{margin-top:10px;font-size:.95rem;color:var(--verdigris)}
 .sw-msg.bad{color:var(--blood)}
 .sw-msg:empty{display:none}
-.sw-dlg textarea{display:block;width:100%;min-height:7.5em;resize:vertical;font-family:var(--f-mono);font-size:.78rem;line-height:1.45;background:var(--paper);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
+.sw-dlg textarea{display:block;width:100%;min-height:7.5em;resize:vertical;font-family:var(--f-mono);font-size:max(12.5px,.78rem);line-height:1.45;background:var(--paper);color:var(--ink);border:1px dashed var(--ink-3);border-radius:2px;padding:8px 10px}
 .sw-text{margin-top:12px}
 .sw-text label{display:block;margin-bottom:6px;font-family:var(--f-lab);font-size:.85rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2)}
 .sw-paste{margin-top:12px}

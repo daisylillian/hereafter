@@ -7,8 +7,9 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 ## Round one
 - ☑ Shorter pages: the extract beside its task, long scenes in beats, Step by step one job at a time, a person in four tabs, an index of words, folded tools on the AO guide, Quotes, Organiser and Plan, a shorter title page
 - ☑ Labels in Folio small capitals, not a typewriter face
-- ☐ **Brief candles**, a daily puzzle
-- ☐ **Who knows what?** at 1.6, 2.2, 3.4 and 5.1: what is said in public, what each person knows, what we know
+- ☑ Desktop scale (Daisy asked, 25 Dec): `src/styles/44-scale.css`
+- ☑ **Brief candles**, a daily puzzle
+- ☑ **Who knows what?** at 1.6, 2.3, 3.4, 4.3 and 5.1: what is said in public, what each person knows, what we know
 - ☐ A woodcut **Bestiary**: the play's creatures, the lines they come in, and what each might do there
 - ☐ The **Print shop**: a pupil makes a broadside from a line, a woodcut, a border and a reason
 - ☐ **Birnam Wood** walks towards Dunsinane as the 24 moments are opened
@@ -80,3 +81,6 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 | Word index | `src/stages/stage8.js` (`w8vGo`) |
 | Styles for all of these | `src/styles/41-steps.css` |
 | Labels (`--f-lab`, `--f-num`) | `src/styles/01-base.css`, `src/styles/40-lettering.css` |
+| Desktop scale and page width | `src/styles/44-scale.css` |
+| Brief candles | `src/content/10-candles.js`, `src/features/candles.js`, `src/styles/42-candles.css` |
+| Who knows what? | `src/content/11-knows.js`, `src/features/knows.js`, `src/styles/43-knows.css` |

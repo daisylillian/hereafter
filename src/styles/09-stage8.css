@@ -47,7 +47,7 @@
 .w8tray .w8chip{max-width:100%}
 .w8chip:hover{box-shadow:0 2px 0 var(--ink)}
 .w8chip:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
-.w8chip .w8k{font-family:var(--f-lab);font-size:.77rem;letter-spacing:.03em;text-transform:none;color:var(--kc)}
+.w8chip .w8k{font-family:var(--f-lab);font-size:max(12.5px,.77rem);letter-spacing:.03em;text-transform:none;color:var(--kc)}
 .w8chip.k-s{--kc:var(--murrey)}.w8chip.k-a{--kc:var(--woad)}.w8chip.k-q{--kc:var(--blood)}.w8chip.k-c{--kc:var(--verdigris)}.w8chip.k-l{--kc:var(--gilt)}
 .w8chip.k-q .w8t{font-family:var(--f-display);font-size:1.05rem}
 .w8mk{position:absolute;top:6px;right:8px;font-weight:700}
@@ -85,7 +85,7 @@
 .w8up li+li{margin-top:3px}
 .w8tab{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
 .w8tab th,.w8tab td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:left;font-weight:400}
-.w8tab thead th{font-family:var(--f-lab);font-size:.83rem;letter-spacing:.03em;text-transform:none;color:var(--ink-3)}
+.w8tab thead th{font-family:var(--f-lab);font-size:max(12.5px,.83rem);letter-spacing:.03em;text-transform:none;color:var(--ink-3)}
 .w8tab td{font-family:var(--f-num);font-size:.92rem;white-space:nowrap}
 .w8sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--hc);margin-right:8px}
 .w8bar{display:inline-block;height:9px;width:calc(var(--n) * 12px);max-width:90px;background:var(--hc);border-radius:1px;margin-right:6px;vertical-align:middle}
@@ -103,7 +103,7 @@
 .w8s.found{background:color-mix(in srgb,var(--verdigris) 18%,transparent);border-bottom:2px solid var(--verdigris)}
 .w8s.missed{background:color-mix(in srgb,var(--blood) 14%,transparent);border-bottom:2px dashed var(--blood)}
 .w8s.wrongflag{background:none;border-bottom:2px dotted var(--ink-3);text-decoration:line-through;text-decoration-color:var(--ink-3)}
-.w8tag{display:inline-block;margin-left:6px;font-family:var(--f-lab);font-size:.75rem;letter-spacing:.03em;text-transform:none;padding:1px 5px;border:1px solid currentColor;border-radius:2px;color:var(--gilt);vertical-align:2px}
+.w8tag{display:inline-block;margin-left:6px;font-family:var(--f-lab);font-size:max(12.5px,.75rem);letter-spacing:.03em;text-transform:none;padding:1px 5px;border:1px solid currentColor;border-radius:2px;color:var(--gilt);vertical-align:2px}
 .w8pick{margin-top:12px;padding:12px 14px;border:1.5px solid var(--blood);background:var(--leaf);max-width:56rem}
 .w8picked{font-style:italic;color:var(--ink-2);margin:4px 0 8px}
 .w8unflag{border-style:dashed!important}
@@ -132,24 +132,24 @@
 .w8v.lit{border-color:var(--blood)}
 .w8v header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .w8v h3{font-family:var(--f-display);font-size:1.4rem;line-height:1.05}
-.w8tier{order:3;margin-left:auto;font-family:var(--f-lab);font-size:.77rem;letter-spacing:.03em;text-transform:none;color:var(--ink-3)}
+.w8tier{order:3;margin-left:auto;font-family:var(--f-lab);font-size:max(12.5px,.77rem);letter-spacing:.03em;text-transform:none;color:var(--ink-3)}
 .w8pos{font-style:italic;color:var(--ink-3);font-size:.88rem}
 .w8vrev{font-family:var(--f-lab);font-size:.9rem;letter-spacing:.03em;text-transform:none;padding:6px 10px;border:1.5px dashed var(--blood);color:var(--blood);border-radius:2px}
 .w8def{font-size:.98rem;line-height:1.4}
 .w8roots{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .w8roots>span:not(.w8plus){display:inline-flex;flex-direction:column;padding:4px 8px;border:1px solid var(--ink-3);border-radius:2px;background:var(--paper)}
 .w8roots b{font-family:var(--f-num);font-size:.92rem;font-weight:500}
-.w8roots i{font-size:.74rem;color:var(--ink-2)}
+.w8roots i{font-size:max(12.5px,.74rem);color:var(--ink-2)}
 .w8plus{color:var(--ink-3);font-family:var(--f-num)}
 .w8orig{font-size:.84rem;font-style:italic;color:var(--ink-2)}
 .w8fam{display:flex;flex-wrap:wrap;gap:4px;align-items:baseline;font-size:.86rem}
-.w8fam .mono{width:100%;color:var(--ink-3);font-size:.6rem}
+.w8fam .mono{width:100%;color:var(--ink-3);font-size:max(12.5px,.6rem)}
 .w8fam span:not(.mono){padding:1px 7px;border-radius:9px;background:var(--paper-2)}
 .w8ex{margin:0;padding:7px 0;border-top:1px solid var(--rule);font-size:.92rem;line-height:1.4}
 .w8ex.play{font-family:var(--f-display);font-size:1rem}
 .w8ex.model{border-color:var(--gilt);color:var(--ink-2)}
-.w8ex .mono{display:block;font-family:var(--f-num);font-size:.68rem;color:var(--ink-3);margin-bottom:2px}
-.w8say{align-self:flex-start;font-family:var(--f-lab);font-size:.8rem;letter-spacing:.03em;text-transform:none;color:var(--ink-3)}
+.w8ex .mono{display:block;font-family:var(--f-num);font-size:max(12.5px,.68rem);color:var(--ink-3);margin-bottom:2px}
+.w8say{align-self:flex-start;font-family:var(--f-lab);font-size:max(12.5px,.8rem);letter-spacing:.03em;text-transform:none;color:var(--ink-3)}
 .w8say:hover{color:var(--blood)}
 
 /* hidden fours */
@@ -222,7 +222,7 @@
 .w8gwlog summary{cursor:pointer;font-family:var(--f-lab);font-size:.88rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2)}
 .w8gwlog ol{margin:6px 0 0;padding-left:20px}
 .w8gwlog b{font-family:var(--f-lab);font-size:.88rem;text-transform:none}
-@media (max-width:520px){.w8gwboard{gap:5px}.w8gwc b{font-size:.78rem}}
+@media (max-width:520px){.w8gwboard{gap:5px}.w8gwc b{font-size:max(12.5px,.78rem)}}
 
 /* inside Step by step: a little calmer */
 :root[data-sbs] .w8q{font-family:var(--f-body)}

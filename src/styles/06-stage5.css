@@ -66,7 +66,7 @@ details.ht5-g .howto{margin:0 0 16px}
 .sis5-w{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 6px 12px;border:1.5px solid var(--rule);border-radius:2px;background:var(--paper)}
 .sis5-w .glyph{width:70px;height:70px;transition:transform .25s}
 .sis5-w b{font-family:var(--f-display);font-weight:400;font-size:1.1rem;line-height:1.1;margin-top:4px}
-.sis5-w span{font-size:.8rem;color:var(--ink-2);line-height:1.25}
+.sis5-w span{font-size:max(12.5px,.8rem);color:var(--ink-2);line-height:1.25}
 .sis5-w:hover{border-color:var(--ink)}
 .sis5-w:hover .glyph{transform:translateY(-3px) rotate(-3deg)}
 .sis5-w[aria-pressed="true"]{border-color:var(--blood);background:var(--blood-wash)}
@@ -127,7 +127,7 @@ details.ht5-g .howto{margin:0 0 16px}
 .sv5.pop{animation:pop5 .45s ease}
 @keyframes pop5{0%{transform:none}40%{transform:scale(1.12)}100%{transform:none}}
 .sv5-wrap{margin-top:12px}
-.sv5-n{display:inline-block;min-width:1.6em;padding:0 5px;margin-left:4px;font-family:var(--f-num);font-size:.83rem;border-radius:9px;background:var(--ink);color:var(--paper);text-align:center;line-height:1.5}
+.sv5-n{display:inline-block;min-width:1.6em;padding:0 5px;margin-left:4px;font-family:var(--f-num);font-size:max(12.5px,.83rem);border-radius:9px;background:var(--ink);color:var(--paper);text-align:center;line-height:1.5}
 .pick[aria-pressed="true"] .sv5-n{background:var(--on-blood);color:var(--blood-fill)}
 .mine5-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin:18px 0 6px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
 .mine5-bar .mono{color:var(--ink-3)}

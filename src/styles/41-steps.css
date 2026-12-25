@@ -32,7 +32,7 @@
 .xs-bar li+li{border-left:1px solid var(--rule)}
 .xs-bar button{display:flex;gap:9px;align-items:center;width:100%;height:100%;padding:9px 10px;text-align:left;min-height:48px}
 .xs-bar b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.08rem;line-height:1.1}
-.xs-s{font-size:.8rem;color:var(--ink-3);line-height:1.2;display:block}
+.xs-s{font-size:max(12.5px,.8rem);color:var(--ink-3);line-height:1.2;display:block}
 .xs-n{font-family:var(--f-display);font-size:1.5rem;color:var(--blood);line-height:1}
 .xs-bar button:hover{background:var(--paper-2)}
 .xs-bar [aria-current]{background:var(--blood-fill);color:var(--on-blood)}
