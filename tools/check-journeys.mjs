@@ -2116,6 +2116,23 @@ async function j31(page) {
 await run("J31 Pictures (1520px)", { hash: "#trace", viewport: { width: 1520, height: 700 } }, j31);
 await run("J31 Pictures (390px)", { hash: "#trace", viewport: { width: 390, height: 844 } }, j31);
 
+// ---------- J32: a whole essay, and marking an answer ----------
+async function j32(page) {
+  ok(await page.locator('.w8tool[aria-selected="true"]').getAttribute("data-w8tool") === "essay", "the address opens the essay");
+  ok(await page.locator(".es-p").count() === 2 && await page.locator(".es-p.shut").count() === 1 && !await page.locator("#es-sw").count(), "one paragraph open, the next one asked about first");
+  await page.click('[data-es="open"]'); ok(await page.evaluate(() => document.activeElement === document.querySelector("#es-1 h4")) && await page.locator("#es-1 .es-m").count() === 2, "opening the next paragraph moves to it, with its notes");
+  await page.click('[data-es="all"]'); ok(await page.locator(".es-p").count() === 7 && !await page.locator(".es-p.shut").count() && !/\[\[|\]\]/.test(await text(page, ".es-l")), "the whole essay opens, with no markup showing");
+  await page.click('[data-es="sw:2"]'); ok(/what she sees in him/.test(await text(page, "#es-sw ul")) && await page.locator("#es-sw li").count() === 7, "a new question says what to keep, change and drop");
+  await page.click('[data-w8tool="mark"]'); await page.waitForSelector(".mk"); ok(await page.locator('[data-mk="go"]').isDisabled() && /#workshop-mark$/.test(page.url()), "no comparison until a level is chosen");
+  for (const k of ["t:0", "t:2", "l:4", "go"]) await page.click(`[data-mk="${k}"]`);
+  const em = await page.locator(".mk-v em").allInnerTexts(); ok(em.join("|") === "you agree|you missed this|not yet, we thought|you agree|you agree" && /^One level apart. We said Level 3/.test(await text(page, ".mk-why")), "the two markings are compared: " + em.join(", "));
+  await page.click('[data-mk="n:0"]'); ok(await page.locator(".mk-nx .right").count() === 1 && await page.locator(".mk-nx .wrong").count() === 1, "the best next step is shown");
+  await page.click('[data-mk="next"]'); ok(await page.locator('[data-mk="a:1"][aria-pressed="true"]').count() === 1 && !await page.locator(".mk-why").count(), "the next answer starts clean");
+  await page.click('[data-mk="q:1"]'); ok(/Lady Macbeth/.test(await text(page, ".mk-l .es-qt")), "the other question opens");
+}
+await run("J32 Exam answers (1520px)", { hash: "#workshop-essay", viewport: { width: 1520, height: 700 } }, j32);
+await run("J32 Exam answers (390px)", { hash: "#workshop-essay", viewport: { width: 390, height: 844 } }, j32);
+
 // ---------- J29: Three for today ----------
 async function j29(page) {
   await page.waitForSelector("#hs-three"); await page.click('[data-th="open"]'); await page.waitForSelector(".th [data-tho]");
