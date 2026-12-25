@@ -10,6 +10,7 @@ const CLG=[["Plan",["teach","lesson"]],["Start",["starter","donow","class"]],["T
 
 /* ---- a candle that burns down: f is what is left, from 1 to 0 ---- */
 function burnCandle(f){const h=Math.max(0,Math.min(1,f));return '<svg class="bcd'+(h<=0?" out":h<.2?" low":"")+'" style="--h:'+(.06+h*.94).toFixed(4)+';--y:'+((1-h)*103).toFixed(1)+'px" viewBox="0 0 80 176" aria-hidden="true" focusable="false"><g filter="url(#rough)"><g class="bcd-w"><path d="M26 158V52Q30 47 38 50Q48 46 54 52V158Z"/><path class="sp" stroke-width="2" d="M32 66V104M46 80V98M38 120V140"/></g><g class="bcd-f"><path d="M38.500 52V40H41.500V52Z"/><g class="bcd-l"><path class="g" d="M40 45Q27 34 40 10Q53 34 40 45Z"/><path class="r" d="M40 44Q35 38 40 29Q45 38 40 44Z"/></g><path class="bcd-s s" stroke-width="2.500" d="M40 36q-7 -8 0 -15t0 -15"/></g><path d="M12 156H68L62 168H18Z"/><path d="M66 158Q80 154 78 164Q74 172 62 166L64 162Q72 166 73 162Q72 159 66 161Z"/></g></svg>'}
+function burnTo(c,f){const h=Math.max(0,Math.min(1,f));c.style.setProperty("--h",(.06+h*.94).toFixed(4));c.style.setProperty("--y",((1-h)*103).toFixed(1)+"px");c.classList.toggle("out",h<=0);c.classList.toggle("low",h>0&&h<.2)}
 const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 
 /* ---- starters ---- */

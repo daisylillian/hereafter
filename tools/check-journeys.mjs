@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,CL_MODES,TM,NT,SAIDAGAIN,GAPALT,gapWord,PLATES,qPlate,RP,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
+html = html.replace(MARK, "window.__x={setDepth,G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,CL_MODES,TM,NT,SAIDAGAIN,GAPALT,gapWord,PLATES,qPlate,RP,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
 const HAS3 = html.includes("function thOpen(");   // Three for today is on the test link only until it goes live (see "#test" in src/manifest.txt)
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
@@ -2289,6 +2289,19 @@ async function j43(page) {
 }
 await run("J43 False witness (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j43);
 await run("J43 False witness (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j43);
+
+// ---------- J44: In the playhouse ----------
+async function j44(page) {
+  ok(await page.locator(".ph-act").count() === 1 && await page.getAttribute("#read-body", "data-sky") === "n", "2.1 opens Act 2, at night");
+  await page.click("[data-tc]"); ok(await page.locator(".vig-read.go").count() === 1 && /I have thee not/.test(await text(page, ".tc-l")), "reaching for the dagger brings its line");
+  await page.locator('.rl[data-r]', { hasText: "I have thee not" }).first().locator(".rn").click({ force: true }); await page.waitForSelector('[data-rb="speech"]');
+  await page.click('[data-rb="speech"]'); const sp = await page.evaluate(() => [...new Set([...document.querySelectorAll(".rl.sel")].map(e => e.dataset.sp))].join()); ok(sp === "macbeth" && await page.locator(".rl.sel").count() > 25 && await page.locator('[data-rb="speech"]').count() === 0, "the whole speech can be taken at once: " + await page.locator(".rl.sel").count() + " lines");
+  await page.evaluate(() => { location.hash = "#read-2.2"; }); await page.waitForFunction(() => /2\.2/.test(document.querySelector(".vig-read").dataset.sc)); ok(await page.locator(".ph-act").count() === 0, "2.2 has no act heading");
+  await page.evaluate(() => { location.hash = "#quiz"; }); await page.evaluate(() => window.__x.setDepth(2)); await page.locator("button", { hasText: "Finish the line" }).first().click(); await page.waitForSelector(".qz-quote");
+  ok(await page.locator(".qz-opt").count() === 0, "at Study, say it first: no choices yet"); await page.click("[data-wg-said]"); ok(await page.locator(".qz-opt").count() === 4, "then four choices");
+}
+await run("J44 In the playhouse (1520px)", { hash: "#read-2.1", viewport: { width: 1520, height: 700 } }, j44);
+await run("J44 In the playhouse (390px)", { hash: "#read-2.1", viewport: { width: 390, height: 844 } }, j44);
 
 // ---------- J29: Three for today ----------
 async function j29(page) {

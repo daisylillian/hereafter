@@ -98,6 +98,7 @@ src/styles/61-birnam.css
 src/styles/62-print.css
 src/styles/63-eight.css
 src/styles/64-witness.css
+src/styles/65-playhouse.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -206,6 +207,7 @@ src/features/birnam.js
 src/features/paper.js
 src/features/eight.js
 src/features/witness.js
+src/features/playhouse.js
 #test src/features/three.js
 src/features/savedwork.js
 src/init.js

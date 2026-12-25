@@ -35,7 +35,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☑ Improve the games already there (Daisy, 25 Dec): feedback that teaches, woodcuts, clearer starts and ends
 - ☑ A two-team game for the board
 - ☑ Order the night: put 2.1 to 2.3 back in order, with the bell, the knocking and the owl
-- ☐ Finish the line, spoken: say it, then see it
+- ☑ Finish the line, spoken: say it, then see it
 - ☑ Read the picture: a woodcut, and which line or moment it shows
 
 **Teachers**
@@ -47,24 +47,24 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 **Fun, seasons, repeat visits**
 - ☑ Twelfth Night, Candlemas, Beltane, St Bartholomew's Fair and All Hallows on the title page, in the same small way as Advent
 - ☑ The Porter opens more doors: who else would he let in, and why
-- ☐ A candle that burns down beside a timed answer
-- ☐ Weather that follows the play: the page's edge darkens a little at night scenes
+- ☑ A candle that burns down beside a timed answer
+- ☑ Weather that follows the play: the page's edge darkens a little at night scenes
 - ☐ More secrets, each with a line to learn inside it
 - ☑ Insults and compliments: build one only from words in the play
 
 **Look, art, motion** (Daisy, 25 Dec: keep pushing pictures, movement and layout in every batch)
-- ☐ A drop cap woodcut for each act
+- ☑ A woodcut heading for each act, numbered as the First Folio does it
 - ☑ Motif pictures that change across the play: 62 woodcuts, one for each step of ten motifs; 45 more, so every bank quotation has one
 - ☑ Decorated end-pieces between sections, in place of plain rules
 - ☑ A look over every drawing at full size, mending the weakest
-- ☐ Scene pictures that answer to one touch where the scene turns on a gesture
+- ☑ Scene pictures that answer to one touch where the scene turns on a gesture
 
 **Finding your way, phones, reach**
 - ☑ On a phone, Menu beside the title so that the page starts sooner
 - ☑ One or two lines of introduction on a phone, not four
 - ☑ A long phrase with a gloss wraps like ordinary text on a phone (3.4, ‘Tis better thee without’)
 - ☑ Arrow keys on every row of tabs
-- ☐ Hear a whole speech, with the line marked as it is read
+- ☑ Hear a whole speech, with the line marked as it is read
 
 **Under the bonnet**
 - ☐ Fold stage patches into the functions they patch, one stage at a time
