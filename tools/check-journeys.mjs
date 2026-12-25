@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
+html = html.replace(MARK, "window.__x={G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,PLATES,qPlate,RP,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
 const HAS3 = html.includes("function thOpen(");   // Three for today is on the test link only until it goes live (see "#test" in src/manifest.txt)
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
@@ -2097,6 +2097,24 @@ async function j30(page) {
 }
 await run("J30 The games, staged (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j30);
 await run("J30 The games, staged (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j30);
+
+// ---------- J31: a picture for every step and every quotation ----------
+async function j31(page) {
+  const w = page.viewportSize().width;
+  const gaps = await page.evaluate(() => { const X = window.__x; return [X.TR.motif.filter(m => (X.PLATES[m.id] || []).length !== m.steps.length).map(m => m.id), X.QB.filter(q => !X.qPlate(q.q.t)).map(q => q.q.t)]; });
+  ok(!gaps[0].length && !gaps[1].length, "every step of a motif and every bank quotation has a picture " + JSON.stringify(gaps));
+  await page.click('[data-trace="motif:sleep"]');
+  if (w > 1000) { await page.click('[data-tp="3"]'); ok(/^3\.4/.test(await text(page, "#tp-cap")) && await page.locator(".step.now .sc-no").innerText().then(t => t.startsWith("3.4")), "choosing a small picture shows it and marks its step");
+    await page.click('[data-trace="character:banquo"]'); ok(await page.locator("#tp-pic .vig-svg").count() === 1 && await page.locator("[data-tp]").count() === 0, "a character's thread shows the scene instead"); await page.click('[data-trace="motif:sleep"]'); await page.click("[data-tpgame]"); }
+  else { ok(await page.locator(".step .tp-in:visible").count() === 5, "on a phone each step carries its picture"); await page.evaluate(() => { location.hash = "#quiz"; }); if (await page.locator(".gg-fold:not([open]) > summary").count()) await page.click(".gg-fold > summary"); await page.click('[data-qz-mode="plates"]'); }
+  const right = r => page.evaluate(r => { const R = window.__x.RP, q = R.q[R.i]; return q.o.findIndex(o => (o === q.x) === r); }, r);
+  for (let i = 0; i < 8; i++) { await page.click(`[data-rp="pick:${await right(i !== 2)}"]`); await page.click('[data-rp="next"]'); }
+  ok(await text(page, "#rp-h") === "7 of 8" && await page.locator(".rp-miss li").count() === 1, "Read the picture: seven of eight, and the missed one comes back");
+  await page.evaluate(() => { location.hash = "#quotes"; }); await page.waitForSelector("#qb-results .qp svg"); await page.click('#quotes-body .qv [data-qv="flash"]'); await page.click("[data-qpic]"); ok(await page.locator(".fc-front .qp svg").count() === 1, "a flashcard gives its picture as a clue");
+  await page.evaluate(() => { location.hash = "#know"; }); await page.waitForSelector(".ko-cr li"); ok(await page.locator(".ko-cr li").count() === 5, "the Organiser shows the crown in five acts");
+}
+await run("J31 Pictures (1520px)", { hash: "#trace", viewport: { width: 1520, height: 700 } }, j31);
+await run("J31 Pictures (390px)", { hash: "#trace", viewport: { width: 390, height: 844 } }, j31);
 
 // ---------- J29: Three for today ----------
 async function j29(page) {

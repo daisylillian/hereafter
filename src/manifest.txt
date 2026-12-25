@@ -85,6 +85,7 @@ src/styles/48-classquiz.css
 src/styles/49-teach.css
 #test src/styles/50-three.css
 src/styles/51-gamestage.css
+src/styles/52-plates.css
 > </style>
 src/markup/02-header.html
 src/markup/03-views.html
@@ -115,6 +116,8 @@ src/content/11-knows.js
 src/content/12-beasts-art.js
 src/content/13-beasts.js
 src/content/14-teach.js
+src/content/15-plates.js
+src/content/16-plates-quotes.js
 src/core/09-whole-play.js
 src/core/10-organiser.js
 src/core/11-arcs-mine-events.js
@@ -166,6 +169,7 @@ src/features/wood.js
 src/features/classquiz.js
 src/features/teach.js
 src/features/gamestage.js
+src/features/plates.js
 #test src/features/three.js
 src/features/savedwork.js
 src/init.js
