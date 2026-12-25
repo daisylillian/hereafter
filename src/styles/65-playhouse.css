@@ -29,3 +29,10 @@
 /* the exam clock's candle */
 .t-can{width:34px;display:block}.t-can .bcd{width:100%;height:auto}
 .wg-say{max-width:56ch}
+/* five more secrets */
+.sieve65,.sea65{position:fixed;z-index:88;pointer-events:none}
+.sieve65{width:110px;bottom:8vh;left:-130px;animation:sieve65 7.4s linear forwards}.sieve65 svg{animation:vgbob 1.6s ease-in-out infinite;display:block}
+@keyframes sieve65{to{transform:translateX(calc(100vw + 280px))}}
+.sea65{left:0;right:0;bottom:0;height:46vh;animation:sea65 6.4s ease-in-out forwards}.sea65 svg{display:block;width:118%;margin-left:-9%;height:100%}.sea65 path{fill:var(--blood-fill)}.sea65 g path{fill:none;stroke:#f3ead9;stroke-width:3;opacity:.55}
+@keyframes sea65{0%,100%{transform:translate(0,101%)}40%,62%{transform:translate(-5%,0)}}
+.bw-svg{cursor:default}

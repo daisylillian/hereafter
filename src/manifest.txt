@@ -208,6 +208,7 @@ src/features/paper.js
 src/features/eight.js
 src/features/witness.js
 src/features/playhouse.js
+src/features/secretsmore.js
 #test src/features/three.js
 src/features/savedwork.js
 src/init.js

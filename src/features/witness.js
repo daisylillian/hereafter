@@ -1,7 +1,7 @@
 /* ================= FALSE WITNESS (25 Dec 2026) =================
    A game: a minor character gives evidence about one scene (WITNESS, src/content/25-witness.js), and some of it isn't in the play.
    Doubt the lines you don't believe, cross-examine once for a count, then hear the line that proves each one. Nothing is saved. */
-const FW={w:null,no:new Set(),go:0,seen:new Set()};
+const FW={w:null,no:new Set(),go:0,seen:new Set(),oath:new Set()};
 const fwSp=s=>s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase());
 const fwBad=l=>!!l[2],fwN=n=>numWord(n),fwUp=s=>s.replace(/^./,c=>c.toUpperCase());
 /* a figure in the witness box, cut in cream on black. The raised hand crosses its fingers once the evidence has been tested */
@@ -46,6 +46,6 @@ GGROUPS.find(g=>g[0]==="Recall")[2].push("witness");
 document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-fw]");if(!t)return;ev.stopImmediatePropagation();const [a,v]=t.dataset.fw.split(":");
  if(a==="d"){const i=+v;FW.no.has(i)?FW.no.delete(i):FW.no.add(i);t.setAttribute("aria-pressed",FW.no.has(i));const g=$('[data-fw="go"]');if(g)g.disabled=!FW.no.size;return}
  if(a==="w"){FW.w=+v;FW.no.clear();FW.go=0}else if(a==="new"){FW.w=null}
- else if(a==="go"){const L=WITNESS[FW.w].l;FW.go++;if(FW.go===1&&L.every((l,i)=>fwBad(l)===FW.no.has(i)))FW.go=2;if(FW.go>1)FW.seen.add(WITNESS[FW.w].id)}
+ else if(a==="go"){const L=WITNESS[FW.w].l;FW.go++;if(FW.go===1&&L.every((l,i)=>fwBad(l)===FW.no.has(i))){FW.go=2;FW.oath.add(FW.w);if(FW.oath.size===WITNESS.length)oathEgg()}if(FW.go>1)FW.seen.add(WITNESS[FW.w].id)}
  g3Re();const f=$(a==="go"&&FW.go===1?'[data-fw="go"]':"#fw-h");if(f)f.focus({preventScroll:a==="go"&&FW.go===1});
  if(FW.go>1&&a==="go"){const e=document.querySelector(".fw-art .hd");if(e&&e.animate&&!calm())e.animate([{transform:"rotate(0)"},{transform:"rotate(-9deg)"},{transform:"rotate(6deg)"},{transform:"none"}],{duration:620})}},true);

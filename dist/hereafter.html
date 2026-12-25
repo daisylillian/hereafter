@@ -5583,6 +5583,13 @@ html:not([data-calm]) .gi-w.go b{animation:giGo .5s var(--d) cubic-bezier(.2,.8,
 /* the exam clock's candle */
 .t-can{width:34px;display:block}.t-can .bcd{width:100%;height:auto}
 .wg-say{max-width:56ch}
+/* five more secrets */
+.sieve65,.sea65{position:fixed;z-index:88;pointer-events:none}
+.sieve65{width:110px;bottom:8vh;left:-130px;animation:sieve65 7.4s linear forwards}.sieve65 svg{animation:vgbob 1.6s ease-in-out infinite;display:block}
+@keyframes sieve65{to{transform:translateX(calc(100vw + 280px))}}
+.sea65{left:0;right:0;bottom:0;height:46vh;animation:sea65 6.4s ease-in-out forwards}.sea65 svg{display:block;width:118%;margin-left:-9%;height:100%}.sea65 path{fill:var(--blood-fill)}.sea65 g path{fill:none;stroke:#f3ead9;stroke-width:3;opacity:.55}
+@keyframes sea65{0%,100%{transform:translate(0,101%)}40%,62%{transform:translate(-5%,0)}}
+.bw-svg{cursor:default}
 </style>
 <header class="bar">
   <div class="bar-in">
@@ -7265,7 +7272,7 @@ function egg(id,glyph,title,html){
 /* First reading: a secret tied to a scene not read yet (EGGS, 4th field) keeps its name and note under a cover */
 function eggFr(id,h){const e=EGGS.find(e=>e[0]===id);return e&&!frTagOk(e[3])?frCover(h,"This secret belongs to "+e[3]+", which you have not read yet.","egg:"+id):h}
 function spawn(cls,html,n,life,style){if(calm())return;for(let k=0;k<n;k++){const d=document.createElement("div");d.className=cls;d.innerHTML=html;d.setAttribute("aria-hidden","true");const st=style(k);Object.assign(d.style,st);$("#fx").appendChild(d);setTimeout(()=>d.remove(),life)}}
-function porterList(){const f=eggsFound();return '<div class="porter"><p class="lab">The Porter’s list</p><h3>'+f.size+' of '+EGGS.length+' secrets found</h3><p class="porter-intro">‘Knock, knock. Who’s there?’ '+EGGS.length+' secrets are hidden in these pages. Each riddle points to one.</p><ol>'+EGGS.map(e=>'<li class="'+(f.has(e[0])?"got":"")+'"><span class="pl-t">'+(f.has(e[0])?(frEggOk(e,false)?"✓ "+esc(e[1]):"✓ Found (from a scene you have not read yet)"):"?")+'</span><span class="pl-r">'+(frEggOk(e,false)?verse(e[2]):"Not read yet")+'</span></li>').join("")+'</ol></div>'}
+function porterList(){const f=eggsFound();return '<div class="porter"><p class="lab">The Porter’s list</p><h3>'+f.size+' of '+EGGS.length+' secrets found</h3><p class="porter-intro">‘Knock, knock. Who’s there?’ '+EGGS.length+' secrets are hidden in these pages. Each riddle points to one. On a phone, type the typed ones into Search.</p><ol>'+EGGS.map(e=>'<li class="'+(f.has(e[0])?"got":"")+'"><span class="pl-t">'+(f.has(e[0])?(frEggOk(e,false)?"✓ "+esc(e[1]):"✓ Found (from a scene you have not read yet)"):"?")+'</span><span class="pl-r">'+(frEggOk(e,false)?verse(e[2]):"Not read yet")+'</span></li>').join("")+'</ol></div>'}
 
 /* the curse: typing the name */
 function curse(){
@@ -17140,7 +17147,7 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;le
 /* ================= FALSE WITNESS (25 Dec 2026) =================
    A game: a minor character gives evidence about one scene (WITNESS, src/content/25-witness.js), and some of it isn't in the play.
    Doubt the lines you don't believe, cross-examine once for a count, then hear the line that proves each one. Nothing is saved. */
-const FW={w:null,no:new Set(),go:0,seen:new Set()};
+const FW={w:null,no:new Set(),go:0,seen:new Set(),oath:new Set()};
 const fwSp=s=>s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase());
 const fwBad=l=>!!l[2],fwN=n=>numWord(n),fwUp=s=>s.replace(/^./,c=>c.toUpperCase());
 /* a figure in the witness box, cut in cream on black. The raised hand crosses its fingers once the evidence has been tested */
@@ -17185,7 +17192,7 @@ GGROUPS.find(g=>g[0]==="Recall")[2].push("witness");
 document.addEventListener("click",ev=>{const t=ev.target instanceof Element&&ev.target.closest("[data-fw]");if(!t)return;ev.stopImmediatePropagation();const [a,v]=t.dataset.fw.split(":");
  if(a==="d"){const i=+v;FW.no.has(i)?FW.no.delete(i):FW.no.add(i);t.setAttribute("aria-pressed",FW.no.has(i));const g=$('[data-fw="go"]');if(g)g.disabled=!FW.no.size;return}
  if(a==="w"){FW.w=+v;FW.no.clear();FW.go=0}else if(a==="new"){FW.w=null}
- else if(a==="go"){const L=WITNESS[FW.w].l;FW.go++;if(FW.go===1&&L.every((l,i)=>fwBad(l)===FW.no.has(i)))FW.go=2;if(FW.go>1)FW.seen.add(WITNESS[FW.w].id)}
+ else if(a==="go"){const L=WITNESS[FW.w].l;FW.go++;if(FW.go===1&&L.every((l,i)=>fwBad(l)===FW.no.has(i))){FW.go=2;FW.oath.add(FW.w);if(FW.oath.size===WITNESS.length)oathEgg()}if(FW.go>1)FW.seen.add(WITNESS[FW.w].id)}
  g3Re();const f=$(a==="go"&&FW.go===1?'[data-fw="go"]':"#fw-h");if(f)f.focus({preventScroll:a==="go"&&FW.go===1});
  if(FW.go>1&&a==="go"){const e=document.querySelector(".fw-art .hd");if(e&&e.animate&&!calm())e.animate([{transform:"rotate(0)"},{transform:"rotate(-9deg)"},{transform:"rotate(6deg)"},{transform:"none"}],{duration:620})}},true);
 /* ================= IN THE PLAYHOUSE (25 Dec 2026) =================
@@ -17214,6 +17221,37 @@ function phHead(a){const g=PHART[a];
 {const _rr=renderRead;renderRead=function(){const v=_rr.apply(this,arguments),s=PLAY[R.si],pg=document.querySelector("#read-body .rd-page"),k=(LIGHT.find(x=>x[0]===s.id)||[])[1];
  if(pg&&s.s===1)pg.insertAdjacentHTML("afterbegin",phHead(s.a));
  const w=$("#read-body");if(w)w.dataset.sky=k==="n"?"n":k==="m"||k==="e"?"m":"d";tcMount();return v}}
+/* ================= FIVE MORE SECRETS (25 Dec 2026) =================
+   Each has a line to learn in it. Three are typed, one is the castle at the foot of the page, one is for six perfect hearings in False witness.
+   A typed secret also works from the Search box, because a phone has nowhere else to type. */
+EGGS.push(
+ ["castle","Safe as Dunsinane","At the foot of the page a tyrant’s wall: / knock three times, and hear him call.","5.3"],
+ ["hurly","The hurly-burly","Type the noise that battles make, / and hold on tight, for the page will shake."],
+ ["aroynt","A sieve at sea","Type what the sailor’s wife cried out / to send a witch with chestnuts about.","1.3"],
+ ["seas","The multitudinous seas","Type the word, thirteen letters long, / for the seas that cannot wash off a wrong.","2.2"],
+ ["oath","The whole truth","Six witnesses swear. Catch every lie, / on your first guess, and no harm done by."]);
+const SEAS="multitudinous";
+function hurlyEgg(){const m=$("#main")||$("main");if(m&&!calm()&&m.animate)m.animate([0,-.5,.45,-.35,.3,-.15,0].map(r=>({transform:"rotate("+r+"deg)"})),{duration:1700,easing:"ease-in-out"});
+ egg("hurly","swords","The hurly-burly","<blockquote>When the hurly-burly’s done, / When the battle’s lost, and won.</blockquote><p>Second Witch, 1.1. A battle is always lost and won: it depends on whose side you are standing on. That makes this the play’s first riddle, and it is true.</p>")}
+function aroyntEgg(){spawn("sieve65",'<svg class="glyph" viewBox="416 40 60 62"><g>'+vWitch(445,88,40,"")+'<path d="M428 88h34q-2 12 -17 12q-15 0 -17 -12Z"/><path class="g" d="M426 86h38v3.400h-38Z"/></g></svg>',1,7600,()=>({}));
+ egg("aroynt","witches","A sieve at sea","<blockquote>But in a sieve I’ll thither sail</blockquote><p>First Witch, 1.3. A sailor’s wife wouldn’t share her chestnuts, so the witch goes after the husband. In the trials that King James took part in, in 1590 and 1591, women were accused of going to sea in sieves to raise storms.</p>")}
+function seasEgg(){spawn("sea65",'<svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 30q50 -30 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0V300H0Z"/><g><path d="M30 74q40 -18 80 0M210 96q40 -18 80 0M420 70q40 -18 80 0M640 100q40 -18 80 0M860 74q40 -18 80 0M1050 98q40 -18 80 0M120 150q40 -18 80 0M330 170q40 -18 80 0M560 148q40 -18 80 0M770 172q40 -18 80 0M980 150q40 -18 80 0"/></g></svg>',1,6600,()=>({}));
+ egg("seas","hands","The multitudinous seas","<blockquote>The multitudinous seas incarnadine, / Making the green, one red.</blockquote><p>Macbeth, 2.2, looking at his hands. Two enormous words, and then a line of short ones that says the same thing. He sounds grand, and then he sounds frightened.</p>")}
+let buf65="";document.addEventListener("keydown",ev=>{if(ev.key.length!==1||ev.metaKey||ev.ctrlKey||ev.altKey)return;buf65=(buf65+ev.key.toLowerCase()).slice(-40);const s=buf65.replace(/[^a-z]/g,"");
+ const f=/hurlyburly$/.test(s)?hurlyEgg:/aro[iy]nt$/.test(s)?aroyntEgg:s.endsWith(SEAS)?seasEgg:null;if(f){buf65="";f()}});
+/* the castle on the strip at the foot of the page */
+let cas65=[0,0];document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element)||!t.closest(".bw-svg"))return;const r=t.closest(".bw-svg").getBoundingClientRect();if(ev.clientX<r.right-r.height*2.2)return;
+ const n=Date.now();cas65=[n-cas65[1]<2500?cas65[0]+1:1,n];if(cas65[0]<3)return;cas65=[0,0];
+ egg("castle","trees","Safe as Dunsinane","<blockquote>I will not be afraid of death and bane / Till Birnam forest come to Dunsinane.</blockquote><p>Macbeth, 5.3. It rhymes like a spell, as if saying it could make it so. Look to the left: "+(BIRN.at>=BIRN.n?"the wood has arrived.":BIRN.at?"the wood has already started.":"the wood is still where it should be. Keep turning pages.")+"</p>")});
+/* False witness: every invented line caught, and nothing true doubted, at the first cross-examination, for all six */
+const oathEgg=()=>setTimeout(()=>egg("oath","eye","The whole truth","<blockquote>There’s daggers in men’s smiles</blockquote><p>Donalbain, 2.3. His father has just been found dead, and he already suspects the people who look most sorry. He could have used somebody who listens as closely as you do.</p>"),700);
+/* typing into Search on a phone sends no key presses, so the letters are passed on */
+let key65=false,was65="";
+document.addEventListener("keydown",ev=>{if(ev.isTrusted&&ev.key.length===1&&ev.target.id==="srch")key65=true},true);
+document.addEventListener("input",ev=>{const i=ev.target;if(!i||i.id!=="srch")return;const v=i.value,k=key65;key65=false;const o=was65;was65=v;if(k)return;
+ let n=0;while(n<o.length&&o[n]===v[n])n++;for(const c of v.slice(n))i.dispatchEvent(new KeyboardEvent("keydown",{key:c,bubbles:true}))},true);
+/* a secret found while Search is open has to show in front of it */
+{const _e=egg;egg=function(){const r=_e.apply(this,arguments),d=$("#dlg-search"),b=$("#egg");if(d&&b){if(d.open&&b.parentNode!==d){const home=b.parentNode;d.append(b);d.addEventListener("close",()=>{home.append(b);b.hidden=true},{once:true})}}return r}}
 /* ================= SAVED WORK · MY WORK ================= */
 /* "Save or move my work": every lf-, lf3- … lf9- key saved to one file (or copied as text), brought back in with a
    preview of what will change, and the last import undone. Its own piece, not a stage patch.

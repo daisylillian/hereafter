@@ -2303,6 +2303,22 @@ async function j44(page) {
 await run("J44 In the playhouse (1520px)", { hash: "#read-2.1", viewport: { width: 1520, height: 700 } }, j44);
 await run("J44 In the playhouse (390px)", { hash: "#read-2.1", viewport: { width: 390, height: 844 } }, j44);
 
+// ---------- J45: five more secrets ----------
+async function j45(page) {
+  const got = async id => page.evaluate(i => JSON.parse(localStorage.getItem("lf-eggs") || "[]").includes(i), id);
+  await page.keyboard.type("hurly-burly"); ok(await got("hurly"), "the hurly-burly is typed"); await page.keyboard.type("aroynt"); ok(await got("aroynt"), "so is the sailor’s wife’s answer");
+  await page.locator(".bw-svg").scrollIntoViewIfNeeded(); const b = await page.locator(".bw-svg").boundingBox(); for (let i = 0; i < 3; i++) await page.mouse.click(b.x + b.width - 40, b.y + b.height - 20); ok(await got("castle"), "three knocks on the castle at the foot of the page");
+  await page.evaluate(() => document.querySelector("#dlg-search").showModal()); await page.evaluate(() => { const i = document.querySelector("#srch"); for (const v of ["multi", "multitud", "multitudinous"]) { i.value = v; i.dispatchEvent(new InputEvent("input", { bubbles: true })); } });
+  ok(await got("seas") && await page.evaluate(() => !!document.querySelector("#dlg-search #egg:not([hidden])")), "a phone’s keyboard finds one through Search, and it shows in front");
+  await page.evaluate(() => document.querySelector("#dlg-search").close()); await page.waitForTimeout(50); ok(await page.evaluate(() => document.querySelector("#egg").parentNode === document.body || !document.querySelector("#dlg-search #egg")), "and goes back when Search closes");
+  await page.evaluate(() => { location.hash = "#quiz"; }); await page.locator("button", { hasText: "False witness" }).first().click();
+  const bad = [[2, 4, 6], [2, 4], [1, 3, 5], [1, 3, 6], [1, 4, 7], [0, 2, 3, 5]];
+  for (let w = 0; w < 6; w++) { await page.click('[data-fw="w:' + w + '"]'); for (const i of bad[w]) await page.click('[data-fw="d:' + i + '"]'); await page.click('[data-fw="go"]'); await page.click('[data-fw="new"]'); }
+  await page.waitForTimeout(900); ok(await got("oath"), "six perfect hearings");
+}
+await run("J45 Five more secrets (1520px)", { hash: "#people", viewport: { width: 1520, height: 700 } }, j45);
+await run("J45 Five more secrets (390px)", { hash: "#people", viewport: { width: 390, height: 844 } }, j45);
+
 // ---------- J29: Three for today ----------
 async function j29(page) {
   await page.waitForSelector("#hs-three"); await page.click('[data-th="open"]'); await page.waitForSelector(".th [data-tho]");
