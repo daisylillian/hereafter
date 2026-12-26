@@ -130,3 +130,4 @@ Each published version is a commit. Add a row here whenever the live artifact is
 | 122 | 25 Dec 2026 | live 1798215907-d068 | Word help: at Story and Study a hard word in the guide’s own sentences has a dotted line, and pressing it gives a plain meaning. |
 | 123 | 25 Dec 2026 | live 1798216516-3c3f | The drum, a new game: find the beat in a line and it becomes a castle wall. Printing: nothing prints half-built, cover lessons fit one side, the scene at a glance uses two sides, Step 4 is 13 pages shorter. |
 | 124 | 25 Dec 2026 | live 1798288245-f6bb | Three for today: three lines from memory each day, and a seed bed that grows with them. It saves one new thing (`lf9-three`), which Export and Import carry. Daisy's yes, 26 Dec. |
+| 125 | 25 Dec 2026 | live 1798289800-da3f | The same inky edge on every picture, small ones and Birnam Wood included. Horses redrawn in the bestiary, 2.4 and 3.1, and Macbeth's hair now stands on end like hair. |
