@@ -12,7 +12,7 @@ const SRC = process.argv[2] ? new URL("file://" + (process.argv[2].startsWith("/
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,SG12:SG12.map(m=>({sc:m.sc,t:m.t,o:m.o})),PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
+html = html.replace(MARK, "window.__t={EV,TR,QB,PLAY,KOQ,S7Q,W8PB,NS12,CN12,SPNAME,EXPLODE,EXTRACTS,CQRES,CQ5,RR12,EV12A,EV12B,CL12,SG12:SG12.map(m=>({sc:m.sc,t:m.t,o:m.o})),PL12,PS12,HG12,XW12,CB12,RQ12,FF12,SQ12,GR12,WI12,UT12,YR12,LIGHT,BEATS,CANDLES,KN12,BEASTS,READERS,EARSHOT,DRUM,TEACH,INSW,ESSAY,MARKME,STARTERS,NIGHT,DEATHS,SAIDAGAIN,CLAIMS,GATE,WITNESS,TCH,MARGIN,LADDER,EIGHTQ,RV12T:RV12T.map(x=>x.slice(0,5))};window.__tmot=(id,si)=>{const i=MOT.findIndex(m=>m.id===id);return i>=0&&(motMap()[i]||[])[si]>0};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-"));
 const page_ = join(dir, "test.html");
 writeFileSync(page_, "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
@@ -89,6 +89,56 @@ const fail = (m) => { failures++; console.log("  ✗ " + m); };
   for (const [k, d] of Object.entries(T.YR12 || {})) { items.push(["Through the year " + k, d.q, d.sc]); qw("Through the year " + k, null, d.n); }
   // Draft, revise, compare (src/features/revise.js): any ‘quoted’ words in the example moves
   (T.RV12T || []).forEach(x => { for (const m of String(x[3]).matchAll(/‘([^’]+)’/g)) items.push(["Revision task " + x[0] + " (example)", m[1], null]); });
+  // The scene in beats (src/content/09-beats.js): real scenes, rows in order and inside the scene, starting with the first; ‘quoted’ words exact
+  for (const [sc, L] of Object.entries(T.BEATS || {})) {
+    const s = T.PLAY.find(x => x.id === sc); if (!s) { fail("Beats: no scene " + sc); continue; }
+    if (L[0][0] !== 0 || L.some((b, i) => !(b[0] < s.r.length) || (i && b[0] <= L[i - 1][0]))) fail("Beats " + sc + ": the rows must start at 0, go up and stay inside the scene");
+    L.forEach((b, i) => { qw("Beat " + sc + " #" + (i + 1), sc, b[1]); qw("Beat " + sc + " #" + (i + 1), sc, b[2]); });
+  }
+  // Brief candles (src/content/10-candles.js): every scene once; its word in that scene and no other; its line and its stage direction word for word
+  {
+    const ids = T.PLAY.map(s => s.id), C = T.CANDLES || {}, low = x => x.toLowerCase();
+    if (ids.some(id => !C[id]) || Object.keys(C).length !== ids.length) fail("Brief candles: one entry a scene is needed");
+    const rows = (s, d) => s.r.filter(r => d ? r[0] === "d" : r[0] === "v" || r[0] === "p").map(r => r[1]).join(" / ");
+    for (const [sc, c] of Object.entries(C)) {
+      const has = T.PLAY.filter(s => new RegExp("(^|[^a-zïè])" + low(c.w) + "([^a-zïè]|$)").test(low(rows(s, 0)))).map(s => s.id);
+      if (has.join() !== sc) fail("Brief candles " + sc + ": ‘" + c.w + "’ is in " + (has.join(", ") || "no scene"));
+      const s = T.PLAY.find(x => x.id === sc);
+      if (!s.r.some(r => r[0] === "d" && r[1].includes(c.d))) fail("Brief candles " + sc + ": no stage direction with ‘" + c.d + "’");
+      if (!rows(s, 0).includes(c.l)) fail("Brief candles " + sc + ": the line is not word for word — “" + c.l + "”");
+    }
+  }
+  // Who knows what? (src/content/11-knows.js)
+  for (const [sc, d] of Object.entries(T.KN12 || {})) {
+    d.f.forEach((f, i) => { items.push(["Who knows what " + sc + " #" + (i + 1), f[3], f[4]]); qw("Who knows what " + sc + " #" + (i + 1), null, f[2]); if (f[1].length !== d.p.length + 1 || /[^yng]/.test(f[1])) fail("Who knows what " + sc + " #" + (i + 1) + ": one letter a person, then us"); });
+    items.push(["Who knows what " + sc + " line", d.s[0], sc]);
+  }
+  // Teach a scene (src/content/14-teach.js): the lines to dwell on, in their scenes
+  Object.entries(T.TEACH || {}).forEach(([sc, t]) => t.d.forEach((d, i) => items.push(["Teach " + sc + " #" + (i + 1), d[0].replace(/ \/ /g, " … "), sc])));
+  // The whole essay and the answers to mark (src/content/17-essay.js): every quotation inside them, wherever it comes in the play
+  const inQ = (nm, t) => { for (const m of String(t).replace(/\[\[(.+?)\|\d\|.+?\]\]/g, "$1").matchAll(/‘((?:[^‘’]|’(?=\p{L}))+)’/gu)) items.push([nm, m[1].replace(/ \/ /g, " … "), null]); };
+  if (T.ESSAY) { T.ESSAY.p.forEach((p, i) => inQ("Essay paragraph " + (i + 1), p.t)); T.ESSAY.plan.forEach(x => inQ("Essay plan", x)); T.ESSAY.sw.forEach(s => s[1].forEach(r => inQ("Essay, " + s[0], r[2]))); }
+  Object.entries(T.TCH || {}).forEach(([sc, t]) => { items.push(["Scene picture " + sc, t[1], sc]); inQ("Scene picture " + sc, t[3]); });
+  (T.WITNESS || []).forEach(w => { w.l.forEach((l, i) => { const nm = "False witness, " + w.n + " #" + (i + 1); items.push([nm, l[1].replace(/ \/ /g, " … "), w.sc]); if (l[2]) inQ(nm, l[2]); }); inQ("False witness, " + w.n, w.q + " " + w.s); });
+  (T.GATE || []).forEach(c => [["line", c.q], ["let in", c.in], ["sent away", c.out]].forEach(([k, q]) => { items.push(["At Hell Gate, " + c.n + ", " + k, q[1], q[0]]); inQ("At Hell Gate, " + c.n, q[2]); }));
+  if (T.MARGIN) T.PLAY.forEach(s => { const m = T.MARGIN[s.id]; if (!m || m.length !== 3) return fail("Margin notes, " + s.id + ": there should be three"); m.forEach(([w, n, t]) => { items.push(["Margin note, " + s.id + ", " + n, w, s.id]); inQ("Margin note, " + s.id, t); if (!s.r.some(r => (r[0] === "v" || r[0] === "p") && r[1].includes(w))) fail("Margin note, " + s.id + ": ‘" + w + "’ is not in one line"); }); });
+  { const K = new Set(T.QB.map(q => q.key)); for (const q of T.EIGHTQ) q[2].split(" ").forEach(k => { if (!K.has(k)) fail("Choose eight, " + q[0] + ": no line " + k + " in the quotation bank"); }); }
+  for (const [sc, L] of Object.entries(T.LADDER || {})) { if (L.length !== 5 || L.some(r => r.length !== 3)) fail("Five questions, " + sc + ": there should be five, each with a hint and an answer"); L.forEach((r, i) => r.forEach(t => inQ("Five questions, " + sc + " " + (i + 1), t.replace("‘someone’", "")))); }
+  (T.DRUM || []).forEach(d => { items.push(["The drum, " + d.sc, d.s.map(s => s[0]).join(" ").replace(/- /g, ""), d.sc]); inQ("The drum, " + d.sc, d.w); });
+  (T.EARSHOT || []).forEach((e, i) => { items.push(["Within earshot " + (i + 1), e.l, e.sc]); inQ("Within earshot " + (i + 1), e.w + " " + e.x); if (e.h.some(k => !e.on[k])) fail("Within earshot " + (i + 1) + ": a hearer isn't on the stage"); });
+  (T.READERS || []).forEach(a => a.r.forEach(r => { inQ("Two readers, " + r.n, r.l.map(l => l[3]).join(" ")); }));
+  (T.READERS || []).forEach(a => { if (a.r.length !== 2 || a.s.length !== 2) fail("Two readers, " + a.n + ": a part is missing"); a.r.forEach(r => { r.l.forEach((l, i) => items.push(["Two readers, " + r.n + " " + (i + 1), l[1], l[0]])); if (r.l.length !== 3 || r.l.filter(l => l[2]).length !== 2) fail("Two readers, " + r.n + ": two lines of three should help"); }); });
+  (T.CLAIMS || []).forEach(c => { c.d.forEach((d, i) => { items.push(["Make a claim, " + c.n + " " + (i + 1), d[2][1], d[2][0]]); inQ("Make a claim, " + c.n, d[3]); }); if (c.d.length !== 4 || c.ask.length !== 3 || !(c.b >= 0 && c.b < 3)) fail("Make a claim, " + c.n + ": a part is missing"); });
+  (T.MARKME || []).forEach((q, i) => q.a.forEach((a, k) => { inQ("Answer to mark " + (i + 1) + "ABC"[k], a.t); if (a.b >= a.nx.length || a.d.length !== 5) fail("Answer to mark " + (i + 1) + "ABC"[k] + ": its marking is incomplete"); }));
+  // The starters and the night (src/content/18-starters.js)
+  Object.entries(T.STARTERS || {}).forEach(([sc, s]) => [s.d, s.a, s.n, ...(s.L || [])].forEach(x => inQ("Starter " + sc, x)));
+  (T.NIGHT || []).forEach(n => items.push(["The night, " + n[0], n[2].replace(/ \/ /g, " … "), n[0]]));
+  // Arcs: deaths, and words said again (src/content/19-echo.js)
+  (T.DEATHS || []).forEach(d => { items.push(["Death of " + d.n, d.q[1].replace(/ \/ /g, " … "), d.q[0]]); inQ("Death of " + d.n, d.t); });
+  (T.SAIDAGAIN || []).forEach(x => { x.L.forEach(l => { items.push(["Said again, " + x.k, l[2].replace(/ \/ /g, " … "), l[0]]); l[3].forEach(w => { if (!l[2].includes(w)) fail("Said again, " + x.k + ": ‘" + w + "’ is not in the line"); }); }); inQ("Said again, " + x.k, x.n.replace(/‘hereafter’/g, "")); });
+  // The Bestiary (src/content/13-beasts.js): its lines in their scenes
+  (T.INSW || []).flat().forEach(w => items.push(["Insult machine " + w[0], w[3] || w[0], w[1]]));
+  (T.BEASTS || []).forEach(b => b.l.forEach((l, i) => items.push(["Bestiary " + b.id + " #" + (i + 1), l[0].replace(/ \/ /g, " … "), l[1]])));
   let bad = 0, wrongScene = 0, noScene = 0;
   console.log("Quotations: checking " + items.length);
   for (const [where, q, sc] of items) {

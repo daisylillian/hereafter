@@ -5,7 +5,7 @@ const PNX={
  timeline:[["read","Read the play","Every scene, with the hard words explained."],["trace","Trace a theme or character","Follow one thread from scene to scene."]],
  people:[["trace","Trace a character","Their journey, moment by moment."],["arcs","See how they change","Characters and themes as charts."],["quotes","Find their quotations","The bank, sorted by speaker and theme."]],
  know:[["quiz","Test what you know","Short games on the plot, people and quotations."],["quotes","Learn the quotations","Flashcards and the full bank."]],
- context:[["quotes","Find a line it explains","Context earns its place beside a quotation."],["workshop","Use it in a paragraph","Build one, then check it."],["read","Read the play","See it at work in a scene."]],
+ context:[["quotes","Find a line it explains","Put context beside a quotation."],["workshop","Use it in a paragraph","Build one, then check it."],["read","Read the play","See it at work in a scene."]],
  quotes:[["quiz","Test yourself on them","Finish the line, name the speaker."],["workshop","Write about one","Turn a quotation into a paragraph."],["read","Find them in the play","Every scene, line by line."]],
  trace:[["plan","Plan an essay on it","Turn the thread into an argument."],["arcs","See it as a chart","How characters rise and fall."],["quotes","Learn the quotations","Flashcards and the full bank."]],
  arcs:[["trace","Trace one character","The moments behind the lines on the chart."],["plan","Plan an essay on change","Pick two moments and argue."],["people","Meet the characters","Who they are, and how they are linked."]],

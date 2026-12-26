@@ -1,0 +1,7 @@
+/* Word help (25 Dec 2026) */
+.wh{border-bottom:2px dotted var(--blood);cursor:help;text-decoration:none}
+.wh:hover,.wh[aria-expanded="true"]{background:var(--blood-wash)}
+#whp{position:absolute;z-index:60;width:max-content;max-width:min(320px,calc(100vw - 20px));background:var(--leaf);color:var(--ink);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;padding:12px 16px 10px;line-height:1.45}
+#whp::before{content:"";position:absolute;left:var(--at);top:-10px;width:11px;height:11px;background:var(--leaf);border:1px solid var(--ink);border-width:1px 0 0 1px;transform:translateX(-50%) rotate(45deg)}#whp.up::before{top:auto;bottom:-10px;transform:translateX(-50%) rotate(225deg)}
+#whp p{margin:0 0 6px}#whp b{font-family:var(--f-display);font-weight:400;font-size:1.25rem;color:var(--blood);margin-right:4px}#whp div{display:flex;gap:18px}
+@media print{.wh{border:0}#whp{display:none}}

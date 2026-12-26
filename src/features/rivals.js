@@ -16,7 +16,7 @@ const RR12={
   a:["Heroic","Macbeth is a loyal, fearless soldier. Everyone who speaks of him praises him, so we admire him before his fall."],
   b:["Troubling","What is praised is savage, bloody violence. Even now Macbeth seems to relish killing, which hints at what he could become."],
   ev:[["For brave Macbeth (well he deserves that name)","a","The Captain stops to insist the word ‘brave’ is earned: the praise is a shared judgement, not flattery."],
-   ["Till he unseamed him from the nave to th’ chops","b","Ripping a man open from navel to jaw is shocking detail. The killing is brutal, not just brave."],
+   ["Till he unseamed him from the nave to th’ chops","b","Ripping a man open from navel to jaw is shocking detail. The killing is brutal as well as brave."],
    ["Except they meant to bathe in reeking wounds","b","‘Bathe’ suggests wallowing in blood, as if the fighting goes beyond duty into something like pleasure."],
    ["O valiant cousin, worthy gentleman.","a","The King himself calls Macbeth ‘valiant’ and ‘worthy’, and claims him as family."]]},
  "1.5":{q:"Is Lady Macbeth full of authority, or full of insecurity?",
@@ -29,13 +29,13 @@ const RR12={
  "3.1":{q:"Is Macbeth driven by power here, or by fear?",
   a:["Power","Macbeth now acts like a king who uses his power coldly: he manipulates the murderers and treats Banquo’s death as state business."],
   b:["Fear","The crown has not made him feel safe. What he does here comes from fear of Banquo, and of the promise that Banquo’s sons will be kings."],
-  ev:[["To be thus is nothing, but to be safely thus","b","Being king means ‘nothing’ to him unless he is safe: the crown has brought worry, not peace."],
+  ev:[["To be thus is nothing, but to be safely thus","b","Being king means ‘nothing’ to him unless he is safe, and the crown has only made him worry."],
    ["Ay, in the catalogue ye go for men","a","He sorts the murderers like dogs in a list and shames them into obeying. This is a king using his power to control people."],
    ["Our fears in Banquo stick deep","b","‘Stick deep’ makes fear a wound he cannot pull out, and he names Banquo as its cause."],
-   ["With bare-faced power sweep him from my sight","a","He says he could kill Banquo openly, as king. Choosing secrecy is a choice, not a lack of power."]]},
+   ["With bare-faced power sweep him from my sight","a","He says he could kill Banquo openly, as king. He could act openly, and he chooses not to."]]},
  "5.5":{q:"Is ‘Tomorrow, and tomorrow’ the voice of nihilism (the belief that life has no meaning), or of exhaustion?",
-  a:["Nihilism","Macbeth now believes life itself is empty. The speech is a judgement on all human life, not just his own."],
-  b:["Exhaustion","Macbeth is worn out and numb after everything he has done. The speech is the tiredness of a man who has lost everything, not a belief about life."],
+  a:["Nihilism","Macbeth now believes life itself is empty. The speech passes judgement on every human life, his own included."],
+  b:["Exhaustion","Macbeth is worn out and numb after everything he has done. The speech comes from a man who has lost everything and is tired out. It needn’t be what he has always believed."],
   ev:[["I have supped full with horrors","b","He has had his fill of horror, like a meal. He is too numb to feel fear, or grief."],
    ["Life’s but a walking shadow, a poor player","a","Life is unreal: a shadow, an actor who pretends. Notice he says ‘Life’, not ‘my life’."],
    ["I ’gin to be aweary of the sun","b","‘Aweary’ is tiredness: he is sick of living, worn down rather than reasoning."],
@@ -61,7 +61,7 @@ function rr12HTML(id){const d=RR12[id];if(!d)return"";const t=rr12St(id),done=rr
    '<label class="rr12-try-h" for="rr12-in">Which reading do you find more convincing? Say why in one sentence, using a line.</label>'+
    '<textarea id="rr12-in" data-rr12-in rows="2" placeholder="I find the ___ reading more convincing because…">'+esc(t.txt)+'</textarea>'+
    '<p class="rr12-tip">You can also argue both: one reading on the surface, the other underneath.</p>'+
-   '<div class="rr12-row"><button type="button" class="btn" data-rr12="copy">Copy</button><button type="button" class="btn" data-rr12="again">Start again</button><span class="rr12-note">Optional. Nothing is saved or marked.</span></div></div>':'')+
+   '<div class="rr12-row"><button type="button" class="btn" data-rr12="copy">Copy</button><button type="button" class="btn" data-rr12="again">Start again</button><span class="rr12-note">Not saved. Copy it to keep it.</span></div></div>':'')+
  '</section>'}
 function rr12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;if(!RR12[id])return;const d=RR12[id];
  const pg=document.querySelector("#read-body .rd-page");if(!pg)return;const old=pg.querySelector(".rr12");if(old)(old.closest(".tk12")||old).remove();

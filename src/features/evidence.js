@@ -54,7 +54,7 @@ const EV12B=[
   l:[["Of this dead butcher, and his fiend-like queen","5.9"],["Each new morn / New widows howl, new orphans cry","4.3"],["Those he commands move only in command, / Nothing in love.","5.2"]],
   r:[2,1,0],
   w:["A label from his enemy, after his death. It shows how the winners judge him, not how he ruled.",
-   "Shows what his rule does to ordinary people every day, though it is Macduff’s account, not ours.",
+   "Shows what his rule does to ordinary people every day, though this is only his enemy’s account.",
    "Says exactly how he rules: men obey because they must, not out of love. Closest to ‘through fear’."]}];
 function ev12S(){return ev12S.s||(ev12S.s={a:{i:0,pick:null,shown:false,txt:""},b:{i:0,pick:null,shown:false,txt:""}})}
 /* the items on offer: all of them, or in First reading only those whose lines are all in scenes reached */
@@ -74,7 +74,7 @@ function ev12A(){const it=ev12Item("a");if(!it)return"";const d=it.d,s=ev12S().a
    '<p class="ev12-fair"><span class="ev12-tag">A fairer claim (one way to put it)</span>'+esc(d.f)+'</p>'+
    '<label class="ev12-try" for="ev12-ina">Now rewrite the claim in your own words so that it fits all three lines.</label>'+
    '<textarea id="ev12-ina" data-ev12-in="a" rows="2" placeholder="At first … , but …">'+esc(s.txt)+'</textarea>'+
-   '<div class="ev12-row"><button type="button" class="btn" data-ev12="copy" data-ev12-t="a">Copy</button>'+(it.of>1?'<button type="button" class="btn" data-ev12="next" data-ev12-t="a">Another claim</button>':'')+'<span class="ev12-note">Optional. Nothing is saved or marked.</span></div>'}
+   '<div class="ev12-row"><button type="button" class="btn" data-ev12="copy" data-ev12-t="a">Copy</button>'+(it.of>1?'<button type="button" class="btn" data-ev12="next" data-ev12-t="a">Another claim</button>':'')+'<span class="ev12-note">Not saved. Copy it to keep it.</span></div>'}
  return h+'<p class="ev12-count">Claim '+it.n+' of '+it.of+'</p></div>'}
 function ev12B(){const it=ev12Item("b");if(!it)return"";const d=it.d,s=ev12S().b,best=d.r[0];
  let h='<div class="ev12-task" data-ev12-box="b"><h5 class="ev12-h" id="ev12-hb">Best evidence of three</h5>'+
@@ -83,7 +83,7 @@ function ev12B(){const it=ev12Item("b");if(!it)return"";const d=it.d,s=ev12S().b
    d.l.map((x,i)=>'<li><button type="button" class="ev12-opt" data-ev12="pick" data-ev12-t="b" data-ev12-i="'+i+'" aria-pressed="'+(s.pick===i)+'">'+ev12Q(x[0],x[1])+'</button></li>').join("")+'</ul>'+
    (s.pick!=null?'<label class="ev12-try" for="ev12-inb">Why is it the strongest? Say it in one sentence.</label>'+
     '<textarea id="ev12-inb" data-ev12-in="b" rows="2" placeholder="This line is the strongest because …">'+esc(s.txt)+'</textarea>'+
-    '<div class="ev12-row"><button type="button" class="btn" data-ev12="copy" data-ev12-t="b">Copy</button><button type="button" class="btn" data-ev12="rank" data-ev12-t="b">Show the suggested ranking</button><span class="ev12-note">Optional. Nothing is saved or marked.</span></div>'
+    '<div class="ev12-row"><button type="button" class="btn" data-ev12="copy" data-ev12-t="b">Copy</button><button type="button" class="btn" data-ev12="rank" data-ev12-t="b">Show the suggested ranking</button><span class="ev12-note">Not saved. Copy it to keep it.</span></div>'
     :'<div class="ev12-row"><button type="button" class="btn" data-ev12="rank" data-ev12-t="b">Just show me</button></div>')}
  else{h+=(s.pick!=null?'<p class="ev12-fb'+(s.pick===best?' ok':'')+'">'+(s.pick===best?'You chose the line most readers would put first.':'You chose a different line: see where it comes below, and whether your reason still convinces you.')+'</p>':'')+
    '<p class="ev12-lab">A suggested ranking (a reading: other orders can be argued)</p><ol class="ev12-notes ev12-rank">'+d.r.map(i=>'<li><span class="ev12-k">'+(i===d.r[0]?'Strongest':i===d.r[2]?'Weakest for this claim':'Next')+(i===s.pick?' · your choice':'')+'</span>'+ev12Q(d.l[i][0],d.l[i][1])+'<span class="ev12-why">'+esc(d.w[i])+'</span></li>').join("")+'</ol>'+

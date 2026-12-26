@@ -44,7 +44,7 @@ const RS6=[
    {id:"nt18",src:"National Theatre",t:"Macbeth",lv:"a",prod:1,url:"https://www.dramaonlinelibrary.com/video?docid=do-9781350932906&tocid=do-9781350932906_6263819128001",dir:"Rufus Norris",cast:"Rory Kinnear & Anne-Marie Duff",yr:"2018",fmt:"Video",len:"2 hrs 15 mins",sub:1,acc:"do"},
    {id:"nt17",src:"National Theatre",t:"Macbeth",lv:"a",prod:1,url:"https://www.dramaonlinelibrary.com/video?docid=do-9781350935143&tocid=do-9781350935143_6083701777001",dir:"Justin Audibert",yr:"2017",fmt:"Video",len:"1 hr 23 mins",sub:1,acc:"do",note:"A shorter version: under an hour and a half."},
    {id:"bbc4",src:"BBC Four",t:"Macbeth",lv:"a",prod:1,url:"https://era.org.uk/shakespeare-resource/macbeth/",dir:"Rupert Goold",cast:"Patrick Stewart & Kate Fleetwood",yr:"2010",fmt:"Video",len:"2 hrs 31 mins",sub:1,acc:"era"}]]]},
- {id:"further",g:"candle",lab:"Go further",h:"For the top grades",d:"Scholars, libraries and archives. Read one of these and you will have something to say that nobody else in the exam hall has.",grp:[
+ {id:"further",g:"candle",lab:"Go further",h:"For the top grades",d:"Scholars, libraries and archives. Read one of these for an idea that goes beyond the usual revision notes.",grp:[
   ["The British Library · Discovering Literature",[
    {id:"bl-context",src:"The British Library",t:"Macbeth in context",lv:"x",url:"https://padlet.com/discovering_literature/macbeth-in-context-pnu5evzzfm9ar7wn",d:"Witchcraft, kingship and the Gunpowder Plot, with documents from the time."},
    {id:"bl-tragedy",src:"The British Library",t:"An introduction to Shakespearean tragedy",lv:"x",url:"https://padlet.com/discovering_literature/an-introduction-to-shakespearean-tragedy-x7q33q3mj6etw96l",d:"What makes a tragedy, and how Macbeth fits."},
@@ -58,7 +58,7 @@ const RS6=[
 const RS6START=[
  ["New to the play?","Get the story straight first.",[["nofear","No Fear Shakespeare","Read"],["crash","Crash Course: Macbeth","Video"],["draper","A Frankly Silly Beginner’s Guide","Video"]]],
  ["Revising for the exam?","Quick wins for GCSE.",[["bb-flash","Bitesize quotation flashcards","Test"],["dystopia","DystopiaJunkie’s revision videos","Playlist"],["sounds-mac","The Bitesize Macbeth podcast","Listen"]]],
- ["Aiming for the top grades?","Something nobody else in the hall will say.",[["bl-context","Macbeth in context","Read"],["iot","In Our Time: Macbeth","Listen"],["smith","Emma Smith’s Oxford lecture","Listen"]]]];
+ ["Aiming for the top grades?","Ideas beyond the usual revision notes.",[["bl-context","Macbeth in context","Read"],["iot","In Our Time: Macbeth","Listen"],["smith","Emma Smith’s Oxford lecture","Listen"]]]];
 const RS6LV={a:"Everyone",s:"Story",x:"Stretch"};
 const RS6DO={user:"OAKEL",pass:"DENGZW"};
 const RS6ALL=[];RS6.forEach(s=>s.grp.forEach(g=>g[1].forEach(it=>{it.sec=s.id;RS6ALL.push(it)})));
@@ -87,12 +87,16 @@ function rs6Group(s,g,seen){const items=g[1].filter(rs6Show);if(!items.length)re
  else if(s.id==="stage")body='<div class="rs6-bills">'+items.map(it=>rs6Bill(it,seen)).join("")+'</div>';
  else body='<ol class="rs6-rows">'+items.map((it,i)=>rs6Row(it,seen,s.id==="revise"&&/Bitesize/.test(g[0])?i+1:null)).join("")+'</ol>';
  return '<div class="rs6-grp">'+(g[0]?'<h3 class="rs6-gh">'+esc(g[0])+'<span class="mono">'+items.length+'</span></h3>':"")+body+'</div>'}
+/* a shelf for the head of the page: the books, and a few things from the play among them */
+function rs6Shelf(){const B=[[8,20,74,0],[30,15,60,1],[47,24,82,2],[73,17,68,0],[92,13,78,3],[176,22,80,1],[200,16,64,2],[218,19,72,3],[239,14,84,0],[330,18,70,2],[350,24,80,0],[376,14,62,3],[392,20,76,1]];
+ let s="";B.forEach(([x,w,h,k])=>{const y=98-h;s+='<path'+(k===3?' class="r"':'')+' d="M'+x+' '+y+'h'+w+'V98H'+x+'Z"/>'+'<path class="sp" stroke-width="1.6" d="M'+(x+3)+' '+(y+9)+'h'+(w-6)+'M'+(x+3)+' '+(y+13)+'h'+(w-6)+'M'+(x+3)+' 88h'+(w-6)+(k===2?'M'+(x+w/2)+' '+(y+22)+'V78':k===1?'M'+(x+w/2-3)+' '+(y+26)+'l3 -5l3 5l-3 5Z':'')+'"/>'});
+ return '<svg class="glyph rs6-art" viewBox="0 0 424 124" aria-hidden="true" focusable="false"><g filter="url(#rough)">'+s+'<g transform="rotate(-11 118 98)"><path d="M118 31h15V98H118Z"/><path class="sp" stroke-width="1.6" d="M121 40h9M121 44h9M121 88h9"/></g>'+mpP("crown",154,82,.34)+mpP("candle",292,68,.62)+mpP("owl",266,79,.4)+'<path d="M0 98H424V106H0Z"/><path class="sp" stroke-width="1.200" d="M12 102h70M110 102h40M190 102h96M320 102h80"/><path d="M36 106h14l-10 16h-4ZM374 106h14v16h-4Z"/></g></svg>'}
 function renderRes6(){const b=$("#res-body");if(!b)return;const seen=rs6Seen();
  const lvN=k=>RS6ALL.filter(i=>k==="all"||i.lv==="a"||i.lv===k).length;
  const secs=RS6.map(s=>{const n=s.grp.reduce((t,g)=>t+g[1].filter(rs6Show).length,0);return {s,n}}).filter(x=>x.n);
  const opened=RS6ALL.filter(i=>seen.has(i.id)).length;
- b.innerHTML='<header class="rs6-head"><div><h2>Resources</h2><p class="rs6-lede">The best of everything else: videos, revision guides, podcasts and whole productions of the play, chosen by your teacher. You don’t need all of it. Start with one.</p></div>'+
- '<dl class="tp-stats rs6-stats"><div><dt>'+RS6ALL.filter(i=>i.sec==="watch").length+'</dt><dd>videos to watch</dd></div><div><dt>'+RS6.find(s=>s.id==="stage").grp[0][1].length+'</dt><dd>full productions</dd></div><div><dt>'+opened+'</dt><dd>opened by you</dd></div></dl></header>'+
+ b.innerHTML='<header class="rs6-head"><div><h2>Resources</h2><p class="rs6-lede">The best of everything else: videos, revision guides, podcasts and whole productions of the play, chosen by your teacher. You don’t need all of it. Start with one.'+(opened?' You have opened '+opened+' so far.':'')+'</p></div>'+
+ rs6Shelf()+'</header>'+
  '<section class="rs6-start" aria-label="Start here"><p class="mono rs6-sh">Start here</p><div class="rs6-sgrid">'+RS6START.map(([h,sub,ids],k)=>'<div class="rs6-sc"><span class="ht5-n">'+(k+1)+'</span><h3>'+esc(h)+'</h3><p>'+esc(sub)+'</p><ul>'+ids.map(([id,l,k])=>'<li><button type="button" class="linkish" data-rs6jump="'+id+'">'+esc(l)+'</button><span class="mono">'+k+'</span></li>').join("")+'</ul></div>').join("")+'</div></section>'+
  '<nav class="otp5 rs6-nav" aria-label="Resources"><span class="mono">Shelves</span><div class="otp5-l">'+secs.map(x=>'<button type="button" data-rs6sec="'+x.s.id+'">'+esc(x.s.lab)+' <span class="mono">'+x.n+'</span></button>').join("")+'</div>'+
  '<span class="rs6-lv" role="group" aria-label="Show resources for"><span class="seg-lab">For</span><span class="seg">'+[["all","All"],["s","Story"],["x","Stretch"]].map(([k,l])=>'<button type="button" data-rs6lv="'+k+'" aria-pressed="'+(RS6ST.lv===k)+'" title="'+lvN(k)+' resources">'+l+'</button>').join("")+'</span></span>'+
@@ -100,7 +104,7 @@ function renderRes6(){const b=$("#res-body");if(!b)return;const seen=rs6Seen();
  '<p class="rs6-key"><span>Unmarked: for everyone</span><span><span class="rs6-b rs6-s">Story</span> extra help with what happens</span><span><span class="rs6-b rs6-x">Stretch</span> for going further</span><span><span class="rs6-b rs6-g">GCSE</span> made for the AQA exam</span></p>'+
  secs.map(({s,n})=>'<section class="home-sec rs6-sec" id="rs6s-'+s.id+'"><details class="hs5" data-rs6d="'+s.id+'"'+(rs6Open(s.id)?" open":"")+'><summary class="hs5-sum"><span class="rs6-si">'+G(s.g)+'</span><span class="hs5-t"><span class="lab">'+esc(s.lab)+'</span><h2>'+esc(s.h)+'</h2></span><span class="mono hs5-hint">'+n+' '+(n===1?"resource":"resources")+'</span><span class="hs5-tw mono" aria-hidden="true"><span class="o">Open</span><span class="c">Close</span></span></summary><div class="hs5-body"><p class="home-intro">'+esc(s.d)+'</p>'+s.grp.map(g=>rs6Group(s,g,seen)).join("")+'</div></details></section>').join("")+
  (secs.length?"":'<p class="empty">Nothing on this shelf. Try <button type="button" class="linkish" data-rs6lv="all">All</button>.</p>')+
- '<p class="rs6-fine mono">Links open in a new tab. Outside sites are not part of Hereafter; tell your teacher if one has moved.</p>';
+ '<p class="rs6-fine mono">Links open in a new tab. Outside sites are not part of this guide; tell your teacher if one has moved.</p>';
  b.querySelectorAll("details[data-rs6d]").forEach(d=>d.addEventListener("toggle",()=>{const o=lj5("lf6-rs",{});o[d.dataset.rs6d]=d.open;sj5("lf6-rs",o)}));
  if(RS6ST.jump){const j=RS6ST.jump;RS6ST.jump=null;requestAnimationFrame(()=>rs6Jump(j))}}
 function rs6Jump(id){let target,sec;const it=rs6It(id);
@@ -119,7 +123,7 @@ PRO5[0].push(
  ["Fear not the words, though old and strange: / read them side by side, and watch them change.","res:item:nofear"],
  ["A poor player struts and frets his hour: / press play, and feel the poet’s power.","res:watch","","5.5"]);
 PRO5[1].push(
- ["Ten thousand lines? Thou needest few: / the Bitesize cards shall see thee through.","res:item:bb-flash","g"],
+ ["Two thousand lines? Thou needest few: / the Bitesize cards shall see thee through.","res:item:bb-flash","g"],
  ["Lend thine ear, and hear us speak: / the podcasts wait for those who seek.","res:listen"]);
 PRO5[2].push(
  ["The scholars’ shelves are open wide: / go further, with the library for guide.","res:further"],

@@ -39,13 +39,13 @@ const PS12={
   ["Art thou afeared / To be the same in thine own act and valour, / As thou art in desire?","Calls him a coward","She sets what he wants against what he dares: to want the crown and not act would make him ‘a coward in thine own esteem’."],
   ["When you durst do it, then you were a man;","Questions his manhood","She turns his own word, ‘man’, against him: daring the murder is what made him a man."],
   ["And dashed the brains out, had I so sworn / As you have done to this.","Holds him to his promise","The most shocking image in the scene: she would kill her own baby rather than break a promise like his."],
-  ["But screw your courage to the sticking place, / And we’ll not fail.","Waves away failure","His ‘If we should fail?’ gets a command, not an argument: courage, she says, is all it takes."],
+  ["But screw your courage to the sticking place, / And we’ll not fail.","Waves away failure","His ‘If we should fail?’ gets a command for an answer: courage, she says, is all it takes."],
   ["his two chamberlains / Will I with wine and wassail so convince,","Gives him a plan","She makes the murder practical: make the guards drunk, then blame them."],
   ["Who dares receive it other,","Promises no one will doubt them","When he asks if the guards will be blamed, she promises grief so loud that no one will dare to think otherwise."]],
  t:[["We will proceed no further in this business:","His decision when she arrives. The resolve has not turned yet."],
   ["Prithee, peace. / I dare do all that may become a man,","He still resists: he argues back about what it means to be a man."],
   ["If we should fail?","The question has changed. He no longer asks whether they should kill Duncan, only whether it could go wrong."],
-  ["Bring forth men-children only;","He admires her. By now he is following her, not resisting."],
+  ["Bring forth men-children only;","He admires her. By now he has stopped resisting."],
   ["I am settled,","Where he says he has decided. Many readers think the change came earlier, and this line confirms it."]],
  b:2,
  u:[["He hath honoured me of late,",0,"She talks about his courage and his love, never about the honours Duncan has just given him."],
@@ -92,7 +92,7 @@ const HG12={
  "5.1":{s:["The scene starts quietly: a Doctor and a Gentlewoman wait to see what she has told him about.","I have two nights watched with you, but can perceive no truth in your report."],
   t:[["Yet here’s a spot.","Her first words: the watchers see her trying to wash her hands, and listen."],
    ["The Thane of Fife had a wife. Where is she now?","Her words reach beyond Duncan, to Lady Macduff and her children, killed on Macbeth’s orders. Now the watchers know too much: ‘You have known what you should not.’"],
-   ["Here’s the smell of the blood still.","The guilt is in every sense now, not just sight. A strong moment, but the watchers already know her secret."]],b:1,
+   ["Here’s the smell of the blood still.","The guilt has spread from sight to smell. A strong moment, but the watchers already know her secret."]],b:1,
   e:["She goes back to bed. The Doctor, out of his depth, tells the Gentlewoman to keep watching her, and admits he dare not say what he thinks.","More needs she the divine than the physician."],
   q:"Lady Macbeth is breaking down, and Scotland is turning against her husband. Can anything cure either?"}};
 function sk12S(){return sk12S.s||(sk12S.s={pl:{i:0,sel:[],checked:false,shown:false,txt:"",by:{}},ps:{mv:[],turn:null,un:{},unShown:false,txt:""},hg:{}})}
@@ -115,7 +115,7 @@ function pl12HTML(){const s=sk12S().pl,d=PL12[s.i],T=cl12Toks(d.f),nOver=T.filte
  if(!s.shown)h+='<div class="sk12-row"><button type="button" class="btn" data-pl12="careful">Compare with a careful version</button></div></div>';
  else h+='<div class="sk12-cols"><div><p class="sk12-lab">Fluent</p><p class="sk12-para">'+marked()+'</p></div><div><p class="sk12-lab sk12-lab-a">Careful</p><p class="sk12-para" id="pl12-c">'+esc(d.c)+'</p></div></div>'+
   '<p class="sk12-lab">What keeps it careful</p><ul class="sk12-moves">'+d.m.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
-  '<div class="sk12-row"><button type="button" class="btn" data-pl12="copy">Copy mine</button><span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div>';
+  '<div class="sk12-row"><button type="button" class="btn" data-pl12="copy">Copy mine</button><span class="sk12-note">Not saved. Copy it to keep it.</span></div></div>';
  return h+pl12Foot(s)}
 const pl12Foot=s=>(PL12.length>1?'<div class="sk12-row"><button type="button" class="btn" data-pl12="next">Another passage</button><span class="sk12-count">Passage '+(s.i+1)+' of '+PL12.length+'</span></div>':'')+'</section>';
 /* ---------- Persuasion in 1.7 ---------- */
@@ -148,7 +148,7 @@ function ps12HTML(){const s=sk12S().ps,M=PS12.m,n=s.mv.length;
   '<div class="sk12-row"><button type="button" class="btn" data-ps12="unshow">Just show me</button></div>';
  if(done)h+='<p class="sk12-sum"><span class="sk12-tag">A reading</span>'+esc(PS12.w)+'</p><label class="sk12-try" for="ps12-in">In one sentence, using a line: how does she win?</label>'+
   '<textarea id="ps12-in" data-ps12-in rows="2" placeholder="She wins by…">'+esc(s.txt)+'</textarea>'+
-  '<div class="sk12-row"><button type="button" class="btn" data-ps12="copy">Copy</button><button type="button" class="btn" data-ps12="again">Start again</button><span class="sk12-note">Optional. Nothing is saved or marked.</span></div>';
+  '<div class="sk12-row"><button type="button" class="btn" data-ps12="copy">Copy</button><button type="button" class="btn" data-ps12="again">Start again</button><span class="sk12-note">Not saved. Copy it to keep it.</span></div>';
  return h+'</div></section>'}
 /* ---------- Scene hinges ---------- */
 function hg12St(id){const s=sk12S().hg;return s[id]||(s[id]={turn:null,shown:false,t:{s:"",e:"",q:""}})}
@@ -165,7 +165,7 @@ function hg12HTML(id){const d=HG12[id];if(!d)return"";const s=hg12St(id),sh=s.sh
  h+='</div><div class="sk12-card"><p class="sk12-step">3 · How does it end?</p>'+box("e","Who is left, what has changed, the last words.","It ends with…")+sug(d.e[0],d.e[1])+'</div>'+
   '<div class="sk12-card"><p class="sk12-step">4 · What question does it leave?</p>'+box("q","What does the next scene need to answer?","We want to know…")+sug(d.q)+'</div></div>'+
   '<div class="sk12-row">'+(sh?'<button type="button" class="btn" data-hg12="copy">Copy my account</button><button type="button" class="btn" data-hg12="again">Start again</button>':'<button type="button" class="btn" data-hg12="show">Show a suggested account</button>')+
-  '<span class="sk12-note">Optional. Nothing is saved or marked.</span></div></section>';
+  '<span class="sk12-note">Not saved. Copy it to keep it.</span></div></section>';
  return h}
 /* ---------- mount and events ---------- */
 function sk12Block(id){return(id==="1.3"?pl12HTML():"")+(id==="1.7"?ps12HTML():"")+(HG12[id]?hg12HTML(id):"")}

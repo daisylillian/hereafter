@@ -1,0 +1,51 @@
+/* Motif pictures on Trace (25 Dec 2026) */
+.mp{--bst-in:var(--paper);--nb:var(--ink);--nf:var(--paper);--nr:#cf3a33;display:block;width:100%;height:auto;overflow:hidden}
+.mp .r,.mp .sr{mix-blend-mode:normal;transform:none}
+.mp .nb{fill:var(--nb)}.mp .n{color:var(--nf);fill:var(--nf)}
+.glyph.mp .n .p{fill:var(--nb)}.glyph.mp .n .ps{fill:var(--nf);stroke:var(--nb)}.glyph.mp .n .sp{stroke:var(--nb)}.glyph.mp .n .r{fill:var(--nr)}.glyph.mp .n .sr{stroke:var(--nr)}.glyph.mp .n .g{fill:var(--mp-g,#c79a3c)}.glyph.mp .n .sg{stroke:var(--mp-g,#c79a3c)}
+.mp .np{color:var(--paper);fill:var(--paper)}.glyph.mp .np .p{fill:var(--ink)}.glyph.mp .np .sp{stroke:var(--ink)}
+.mp .mp-dash path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-dasharray:4 3}
+:root[data-theme="dark"] .mp{--nb:#0b0907;--nf:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mp{--nb:#0b0907;--nf:var(--ink)}}
+.tp{display:none}.tp-in{width:112px;float:right;margin:2px 0 6px 14px;border:2px solid var(--ink)}
+.trail-head .thesis{max-width:60ch;text-wrap:balance}
+@media (min-width:1000px){
+ .tp-in{display:none}
+ .tp-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,36%);gap:44px;align-items:start}
+ .tp{display:block;position:sticky;top:128px;margin-top:26px}
+ .tp-wrap .step{grid-template-columns:68px minmax(0,1fr);transition:background .25s}.tp-wrap .step .open{grid-column:2;justify-self:start;align-self:start;padding:5px 11px;min-height:0;font-size:max(12.5px,.8rem)}
+ .tp-wrap .step.now .sc-no{background:var(--blood);color:var(--paper)}.tp-wrap .step.now .sc-no small{color:var(--paper)}
+}
+.tp figure{margin:0}.tp-pic{width:min(100%,calc(46vh*4/3));border:3px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;overflow:hidden;aspect-ratio:4/3}
+.tp-pic:has(.vig){aspect-ratio:auto;width:100%}.tp-pic .vig{margin:0}.tp-pic .vig-svg{display:block;width:100%}
+.tp-pic.in>*{animation:tpIn .45s ease-out}@keyframes tpIn{from{opacity:0;transform:scale(1.035)}}
+[data-calm="1"] .tp-pic.in>*{animation:none}@media (prefers-reduced-motion:reduce){.tp-pic.in>*,.rp-pic.new .mp{animation:none!important}}
+.tp figcaption{margin-top:12px;font-family:var(--f-display);font-size:1.16rem;line-height:1.35;min-height:2.7em}.tp figcaption b{color:var(--blood);font-weight:400;margin-right:.3em}
+.tp-strip{display:flex;gap:6px;margin-top:10px}.tp-strip button{flex:1 1 0;min-width:0;padding:0;background:none;border:0;font-family:var(--f-num);font-size:max(12.5px,.8rem);color:var(--ink-2);cursor:pointer}
+.tp-strip .mp{border:1.5px solid var(--ink-3)}.tp-strip span{display:block;padding:3px 0;border-bottom:2px solid transparent}.tp-strip [aria-pressed="true"] .mp{border-color:var(--blood)}.tp-strip [aria-pressed="true"] span{color:var(--blood);border-color:var(--blood)}
+.tp-ask{margin:8px 0 10px;color:var(--ink-2)}
+/* Read the picture */
+.rp-two{display:grid;gap:18px}.rp-pic{border:3px solid var(--ink);overflow:hidden;align-self:start}.rp-pic.new .mp{animation:tpIn .5s ease-out}[data-calm="1"] .rp-pic.new .mp{animation:none}
+@media (min-width:860px){.rp-two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:34px}}
+.rp .qz-opts{grid-template-columns:1fr}.rp-miss{list-style:none;margin:14px 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.rp-miss li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:start}.rp-miss .mp{border:2px solid var(--ink)}.rp-miss q{font-family:var(--f-display);font-style:italic;font-size:1.12rem;color:var(--blood)}.rp-miss p{margin:3px 0}
+.rp h3{font-family:var(--f-display);font-size:1.45rem;margin-bottom:8px}.rp q{quotes:"‘" "’"}
+/* a picture beside a quotation */
+.qcard .qp{float:none;position:absolute;right:0;top:18px;width:92px}.qcard:has(.qp) blockquote{padding-right:106px;min-height:72px}.qcard:has(.qp) .star{top:92px;right:0;line-height:1}
+.qp .mp{border:2px solid var(--ink)}.fc-back .qp p{margin:6px 0 0;font-size:.95rem;color:var(--ink-2)}
+.fc:has(.qp){max-width:1000px}.fc .qp .mp{width:150px}
+@media (max-width:699px){.fc:has(.fc-front .qp) .fc-inner,.fc.flipped .fc-inner{min-height:380px}}
+@media (min-width:700px){.fc-inner{min-height:310px}.fc-face:has(.qp){padding-left:350px}.fc-face .qp{position:absolute;left:30px;top:50%;transform:translateY(-50%);width:290px}.fc .qp .mp{width:100%}}
+.explode .ex-q .qp{width:min(260px,80%);margin:0 auto 12px}
+/* Plan and the Organiser */
+#pl-pic{margin:0}#pl-pic .vig{margin:0;border:3px solid var(--ink)}#pl-pic .vig-svg{display:block;width:100%}#pl-pic figcaption{margin-top:7px;font-family:var(--f-display);font-size:1.08rem}#pl-pic figcaption b{font-weight:400;color:var(--blood);margin-right:.25em}
+@media (max-width:1100px){#pl-pic{display:none}}
+@media (min-width:1101px){#plan-body{position:relative}#pl-pic{position:absolute;right:0;top:6px;width:440px}#plan-body .arc-top,#plan-body .plan-controls{padding-right:480px}.plan-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}}
+.ko-cr{list-style:none;margin:10px 0 0;padding:0;display:flex;gap:10px}.ko-cr li{flex:1 1 0;min-width:0}.ko-cr .mp{border:2px solid var(--ink)}.ko-cr p{margin:5px 0 0;font-family:var(--f-display);font-size:1.02rem;line-height:1.2}.ko-cr span{color:var(--blood);display:block}
+@media (max-width:640px){.ko-cr{gap:6px}.ko-cr p{font-size:max(12.5px,.8rem)}.ko-cr .mp{border-width:1.5px}}
+@media (min-width:1101px){.ko-big:has(.ko-cr){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:40px;align-items:center}.ko-big .mono{align-self:end}.ko-big .ko-bq{align-self:start;grid-column:1}.ko-cr{grid-column:2;grid-row:1/3;margin:0;gap:14px}}
+/* phones: Menu sits on the title's own line, so the page starts sooner */
+@media (max-width:640px){.bar-in{flex-wrap:wrap}.bar .mark{flex:0 1 auto;min-width:0;min-height:28px}.bar .mark #logo{display:none}.s9-mb{flex:0 0 auto;margin:0 30px 0 auto;padding:4px 10px}.s9-mb .s9-mbc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (max-width:380px){.s9-mb .s9-mbt{display:none}}
+@media (max-width:350px){.bar .mark .h1{letter-spacing:.1em}}
+/* drawn small, a picture needs a coarser cut to look as inky as a big one (26 Dec 2026) */
+:is(.qcard .qp,.ko-cr,.tp-strip,.tp-in,.es-pic,.mg-p,.rp-miss) .mp>g[filter],.glyph.bst:not(.bs-big)>g[filter]{filter:url(#rough-s)}

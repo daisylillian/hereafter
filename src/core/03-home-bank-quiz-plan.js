@@ -24,7 +24,7 @@ function renderHome(){
   ["door","Practise an extract","A key extract, an exam question, a clock","view:extract"],
   ["cauldron","Surprise me","Open a random moment","rand"],
   ["book","Resources","Videos, podcasts, guides and whole productions","view:resources"],
-  ["pencil","Workshop","Build a paragraph, compare grades 4, 6 and 8, find and fix mistakes, own the words","view:workshop"],
+  ["pencil","Workshop","Build a paragraph, compare grades 4, 6 and 8, find and fix mistakes, own the words, print a poster","view:workshop"],
   ["steps","Step by step","A calmer route for grades 4 and 5: five steps, more help","s7:start"]
  ].filter(w=>!(YR.get()===9&&(w[3]==="view:plan"||w[3]==="view:extract")));
  const rank=a=>{const i=WAYORDER.indexOf(a!=="go:0"&&/^go:/.test(a)?"go:*":a);return i<0?99:i};
@@ -40,7 +40,7 @@ function renderHome(){
  sistersHTML()+'<section class="home-sec h5-pair" id="hs-fun" data-hs="fun"><div id="h5-day">'+dayHTML()+'</div><div id="h5-cq">'+cqHTML()+'</div></section>'+
  '<section class="home-sec"><p class="lab">The whole play</p><h2>Five acts, five sentences.</h2><ol class="five">'+ACTS.map((a,k)=>'<li><button type="button" data-home="go:'+EV.findIndex(e=>e.act===a.n)+'"><span class="rn">'+a.r+'</span><span class="an">'+esc(frActLab(a))+'</span><p>'+esc(frActDone(a.n)?ACT_SUM[k]:"Read on to find out.")+'</p></button></li>').join("")+'</ol></section>'+
  '<section class="home-sec"><p class="lab">Dramatis personae</p><h2>Who’s who.</h2><div class="cast">'+frPersonae().map(g=>'<div class="cast-group"><h3>'+esc(g[0])+'</h3><dl>'+g[1].map(p=>'<dt>'+(p[0]?'<button type="button" data-mapsel="'+p[0]+'" title="Open the page for '+esc(p[1])+'">'+esc(p[1])+' <span aria-hidden="true">→</span></button>':esc(p[1]))+'</dt><dd>'+esc(p[2])+'</dd>').join("")+'</dl></div>').join("")+'</div></section>'+
- '<section class="home-sec"><p class="lab">Context · AO3</p><h2>The play and its first audiences.</h2><p class="home-intro">Use context to explain an idea in the play, not as a bolt-on sentence. Open a card to see what it changes and how to weave it in.</p><div class="ctx">'+CTX.map(c=>'<div><h3>'+esc(c.t)+'</h3><p>'+esc(c.one)+'</p><div class="sclinks"><button type="button" data-ctxgo="'+c.id+'">Open the card →</button>'+c.ev.slice(0,2).map(id=>'<button type="button" data-openev="'+id+'">'+byId(id).sc+' '+esc(frEvTitle(byId(id)))+'</button>').join("")+'</div></div>').join("")+'</div></section>'+
+ '<section class="home-sec"><p class="lab">Context · AO3</p><h2>The play and its first audiences.</h2><p class="home-intro">Use context to explain an idea in the play, not as a bolt-on sentence. Open a card to see what it changes and how to use it in a sentence.</p><div class="ctx">'+CTX.map(c=>'<div><h3>'+esc(c.t)+'</h3><p>'+esc(c.one)+'</p><div class="sclinks"><button type="button" data-ctxgo="'+c.id+'">Open the card →</button>'+c.ev.slice(0,2).map(id=>'<button type="button" data-openev="'+id+'">'+byId(id).sc+' '+esc(frEvTitle(byId(id)))+'</button>').join("")+'</div></div>').join("")+'</div></section>'+
  '<section class="home-sec">'+porterList()+'</section>'+
  '<section class="home-sec">'+propsTableHTML()+'</section>'+
  '<section class="home-sec"><p class="lab">How to use it</p><h2>Find your way around.</h2>'+howtoHTML()+'</section>';
@@ -62,7 +62,7 @@ function renderBank(){
  const sp=[["all","Everyone"],["macbeth","Macbeth"],["lady","Lady Macbeth"],["witches","Witches & apparitions"],["banquo","Banquo"],["macduff","Macduff"],["malcolm","Malcolm"],["others","Others"]];
  const pick=(k,v,l,on)=>'<button type="button" class="pick" data-qf="'+k+':'+v+'" aria-pressed="'+on+'">'+esc(l)+'</button>';
  $("#quotes-body").innerHTML=
- '<div class="arc-top"><div><h2>Quotations to learn.</h2><p>Every key quotation in the play, with who says it and where. Learn a few flexible ones well: the starred quotations work for many different questions.</p></div><label class="qb-searchlab" for="qb-search"><span class="mono">Search words, speakers, scenes</span><input id="qb-search" class="qb-search" type="search" placeholder="e.g. blood, hereafter, 3.4" value="'+esc(QF.s)+'"></label></div>'+
+ '<div class="arc-top"><div><h2>Quotations to learn.</h2><p>The key quotations, with who says each and where. Learn a few well: the starred ones suit many questions.</p></div><label class="qb-searchlab" for="qb-search"><span class="mono">Search words, speakers, scenes</span><input id="qb-search" class="qb-search" type="search" placeholder="e.g. blood, hereafter, 3.4" value="'+esc(QF.s)+'"></label></div>'+
  '<div class="picker qb-filters">'+
   '<div class="pick-row"><span class="mono">Who says it</span><div class="opts">'+sp.map(([v,l])=>pick("sp",v,l,QF.sp===v)).join("")+'</div></div>'+
   '<div class="pick-row"><span class="mono">Theme</span><div class="opts">'+pick("th","all","Any theme",QF.th==="all")+TR.theme.map(t=>pick("th",t.id,t.name,QF.th===t.id)).join("")+'</div></div>'+
@@ -98,11 +98,11 @@ const GEN={
   return {kind:"Who said it?",quote:'‘'+verse(it.q.t)+'’',ask:"Who says this?",opts:shuffle([ans,...d]),ans,fb:ans+" says this in "+e.sc+", ‘"+e.title+"’.",ev:e.id}},
  gap(){const es=EV.filter(e=>e.q.gap&&e.id<=LIM());const e=es[rnd(es.length)],ans=gapWord(e.q.gap);
   const uniq=l=>{const seen=new Set([ans.toLowerCase()]);return l.filter(x=>x!==e).map(x=>gapWord(x.q.gap)).filter(w=>{const k=w.toLowerCase();if(seen.has(k))return false;seen.add(k);return true})};let pool=uniq(es);if(pool.length<3)pool=uniq(EV.filter(x=>x.q.gap));
-  return {kind:"Finish the quotation",quote:blanked(e.q),ask:"Which word or words are missing?",opts:shuffle([ans,...sample(pool,3)]),ans,fb:"‘"+e.q.t.replace(/ \/ /g," / ")+"’ ("+e.q.s+", "+e.sc+")",ev:e.id}},
+  return {kind:"Finish the quotation",quote:blanked(e.q),ask:"Which word or words are missing?",opts:shuffle([ans,...(GAPALT[e.id]||sample(pool,3))]),ans,fb:"‘"+e.q.t.replace(/ \/ /g," / ")+"’ ("+e.q.s+", "+e.sc+")",ev:e.id}},
  first(){const fp=EV.filter(e=>e.id<=Math.max(2,LIM()));let a,b,n=0;do{[a,b]=sample(fp,2)}while(a.sc===b.sc&&++n<20);const ans=(a.id<b.id?a:b).title;const later=(a.id<b.id?b:a);
   return {kind:"Which comes first?",quote:"",ask:"Which of these happens first?",opts:shuffle([a.title,b.title]),ans,fb:"‘"+ans+"’ ("+(a.id<b.id?a:b).sc+") comes before ‘"+later.title+"’ ("+later.sc+").",ev:(a.id<b.id?a:b).id}},
  next(){const L=Math.max(3,LIM()),pool=EV.filter(e=>e.then.to&&e.then.to<=L),e=pool[rnd(pool.length)],tg=byId(e.then.to),ans=tg.title;
-  return {kind:"What happens next?",quote:"",ask:"After ‘"+e.title+"’ ("+e.sc+"), what happens next?",opts:shuffle([ans,...sample(EV.filter(x=>x.id!==e.id&&x.id!==tg.id&&x.id<=Math.max(L,6)),3).map(x=>x.title)]),ans,fb:e.then.t,ev:tg.id}},
+  return {kind:"What happens next?",quote:"",ask:"After ‘"+e.title+"’ ("+e.sc+"), what happens next?",opts:shuffle([ans,...sample(EV.filter(x=>(x.id<e.id||x.id>tg.id)&&x.id<=Math.max(L,6)),3).map(x=>x.title)]),ans,fb:e.then.t,ev:tg.id}},
  act(){const aq=QB.filter(x=>x.e<=LIM()),it=aq[rnd(aq.length)],e=byId(it.e),ans="Act "+ACTS[e.act-1].r;
   return {kind:"Which act?",quote:'‘'+verse(it.q.t)+'’',ask:"Which act is this from?",opts:shuffle([ans,...sample(ACTS.filter(a=>a.n!==e.act),3).map(a=>"Act "+a.r)]),ans,fb:it.q.s+", "+e.sc+", ‘"+e.title+"’.",ev:e.id}}
 };
@@ -110,11 +110,11 @@ const QZ={mode:"round",qs:[],k:0,res:[],picked:null,ord:null,dn:null,shown:false
 function newRound(){QZ.hailed=false;const kinds=shuffle(["who","who","gap","gap","first","next","next","act","whoami","whoami"]);QZ.qs=kinds.map(k=>GEN[k]());QZ.k=0;QZ.res=[];QZ.picked=null}
 function newOrder(){const set=sample(EV.map((e,i)=>i),5).sort((a,b)=>a-b);QZ.ord={set,shown:shuffle(set),picked:[]}}
 function newDoNow(){QZ.dn=shuffle(["who","gap","next","whoami","first"]).map(k=>GEN[k]());QZ.shown=false}
-function verdict(n){if(n===10)return["‘Thou hast it now, King, Cawdor, Glamis, all.’","Banquo, 3.1"];if(n>=7)return["‘I have bought / Golden opinions from all sorts of people.’","Macbeth, 1.7"];if(n>=4)return["‘Screw your courage to the sticking place, / And we’ll not fail.’","Lady Macbeth, 1.7"];return["‘What’s done cannot be undone.’ But a new round can.","after Lady Macbeth, 5.1"]}
+function verdict(n){if(n===10)return["‘Thou hast it now, King, Cawdor, Glamis, all.’","Banquo, 3.1"];if(n>=7)return["‘I have bought / Golden opinions from all sorts of people.’","Macbeth, 1.7"];if(n>=4)return["‘Screw your courage to the sticking place, / And we’ll not fail.’","Lady Macbeth, 1.7"];return["‘What’s done, cannot be undone.’ But a new round can.","after Lady Macbeth, 5.1"]}
 function renderQuiz(){
  const qm='<div id="qz-main" class="qz-main"></div>';
  /* First reading: the games draw on the whole play, so the game area sits under a cover until the play is read */
- $("#quiz-body").innerHTML=gameHead()+(frMore()?frCover(qm,"The games draw on the whole play, to the last scene.","games",frReadOn()):qm);
+ $("#quiz-body").innerHTML=gameHead()+(frMore()&&QZ.mode!=="class"?frCover(qm,"The games draw on the whole play, to the last scene.","games",frReadOn()):qm);
  if(QZ.mode==="round"&&!QZ.qs.length)newRound();
  if(QZ.mode==="order"&&!QZ.ord)newOrder();
  if(QZ.mode==="donow"&&!QZ.dn)newDoNow();
@@ -180,7 +180,7 @@ function renderPlanOut(){
  $("#plan-out").innerHTML='<p class="plan-q"><span class="mono">The question</span>'+esc(question)+'</p>'+
  '<div class="plan-grid">'+
   '<div class="plan-box"><p class="mono">Microscope · the extract</p><h3>'+ev.sc+' · '+esc(ev.title)+'</h3>'+(on?'<div class="pmom on"><p class="mono">On the '+esc(t.name)+' thread</p><blockquote>‘'+verse(on.q)+'’</blockquote><p>'+esc(on.n)+'</p></div>':'<p class="plan-warn">This scene is not on the '+esc(t.name)+' thread. That can still work: ask how the extract sets up, delays or contrasts with the moments on the right.</p>')+'<div class="pmom"><p class="mono">Key quotation</p><blockquote>‘'+verse(ev.q.t)+'’</blockquote><p>Method: '+esc(ev.method)+'</p></div>'+(EXPLODE[ev.id]?'<button type="button" class="btn red" data-explode="'+ev.id+'" style="align-self:flex-start">Explode this quotation</button>':"")+'</div>'+
-  '<div class="plan-box"><p class="mono">Telescope · the whole play</p><h3>Before and after</h3>'+(pickB.length?'<p class="lab">Before the extract</p>'+pickB.map(mom).join(""):'<p class="plan-warn">Nothing on this thread comes before the extract. Your argument can begin here.</p>')+(pickA.length?'<p class="lab">After the extract</p>'+pickA.map(mom).join(""):'<p class="plan-warn">Nothing on this thread comes after the extract. Ask what the ending has done to it.</p>')+'<button type="button" class="btn" data-trace="'+P.f+'" data-goview="trace" style="align-self:flex-start">See the whole thread →</button></div>'+
+  '<div class="plan-box"><p class="mono">Telescope · the whole play</p><h3>Before and after</h3>'+(pickB.length?'<p class="lab">Before the extract</p>'+pickB.map(mom).join(""):'<p class="plan-warn">Nothing on this thread comes before the extract. Your argument can begin here.</p>')+(pickA.length?'<p class="lab">After the extract</p>'+pickA.map(mom).join(""):'<p class="plan-warn">Nothing on this thread comes after the extract. Say where this idea stands at the end.</p>')+'<button type="button" class="btn" data-trace="'+P.f+'" data-goview="trace" style="align-self:flex-start">See the whole thread →</button></div>'+
   '<div class="plan-box"><p class="mono">Context that explains · AO3</p><h3>Only if it helps</h3>'+(ctxs.length?ctxs.map(c=>'<div class="pmom"><p class="mono">'+esc(c.t)+'</p><p>'+esc(c.x)+'</p><p class="good"><b>✓ Woven in</b> '+esc(c.good)+'</p><button type="button" class="linkish" data-ctxgo="'+c.id+'">Open the card →</button></div>').join(""):'<p class="plan-warn">No card fits closely. Context is only 6 of the 30 marks: explain an idea in the play rather than adding a fact.</p>')+'</div>'+
   '<div class="plan-box plan-mine"><p class="mono">My argument</p><h3>Answer the question first</h3><div class="pm-l"><p class="lab">Sentence starters</p><ul class="frames">'+frames.map(f=>'<li>'+esc(f)+'</li>').join("")+'</ul><label class="sr-only" for="plan-thesis">My argument</label><textarea id="plan-thesis" data-plan-note="'+key+'" placeholder="One or two sentences that answer the question…">'+esc(lsGet(key)||"")+'</textarea>'+swHereNote()+'</div><div class="pm-r"><p class="lab">Final check</p><div class="checks">'+checks.map((c,k)=>'<label><input type="checkbox" id="pc-'+k+'"> '+esc(c)+'</label>').join("")+'</div></div></div>'+
  '</div>'+aoStrip("Before you write: check the AOs");

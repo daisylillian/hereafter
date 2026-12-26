@@ -1,0 +1,19 @@
+/* Printing any page with the browser's own Print: the words and pictures, without the controls. The sheets have their own rules. */
+@media print{
+ body{background:#fff}
+ .view *,.view *::before,.view *::after{animation:none!important;transition:none!important}
+ .view .small-btn,.view .tog,.view .seg,.view .q-actions,.view .picker,.view .person-picks,.view .rd-index,.view .rd-pics,.view .rd-tools,.view .rt-fold,.view .rd-turn,.view .qb-searchlab,.view .cx4-nav,.view .cx4-prog,.view .cx4-tools,.view .tc button,.view .aostrip,.view .aochip,.view .vig-hint,.view input[type="search"],.trail,.rd-side,.bw,#top,.toast{display:none!important}
+ .rd-wrap{display:block!important}.rd-page{border:0;outline:0;padding:0;background:none}
+ .vig-svg,.qz-card,.paper,figure,table,.qcard{break-inside:avoid}h2,h3,h4{break-after:avoid}
+ /* Step by step: a long section runs on to the next page, and the words worth owning go two abreast */
+ #view-steps .s7sec{break-inside:auto!important}.s7sec>p,.s7job,.s7jobs4>li,.s7ctx>li,.s7bcol,.w8list>li,.w8v{break-inside:avoid}
+ #view-steps .btn,.w8say,.s7small,.s7hear,.s7demo button,.w8ex{display:none!important}
+ .w8vgrid{display:block!important;columns:2;column-gap:7mm}.w8vgrid .w8v{display:block!important;min-height:0!important;padding:8px 0!important;margin:0!important;border:0!important;border-top:1px solid var(--rule)!important;outline:0!important}.w8v h3{font-size:1.25rem!important}.w8v p,.w8v .w8roots{margin:3px 0!important}
+ .leaf,.paper,.view section,.view article{box-shadow:none}
+}
+/* Windows high contrast throws away the fills that show which button is pressed and which answer was right */
+@media (forced-colors:active){
+ :is([aria-pressed="true"],[aria-selected="true"],[aria-current="true"],[aria-current="page"],.on):is(button,a){outline:3px solid Highlight;outline-offset:-3px}
+ .right:is(button,li,span,p),.qz-opt.right{outline:3px double CanvasText;outline-offset:-3px}.qz-opt.wrong{text-decoration:line-through}
+ .glyph{forced-color-adjust:auto}button,.btn,.pick{border:1px solid ButtonText}
+}

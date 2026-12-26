@@ -1,0 +1,21 @@
+/* The Print shop */
+.ps{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:start}
+.ps-in{max-width:66ch;font-size:1.08rem;margin-bottom:6px;text-wrap:pretty}
+.ps-f{margin-top:16px;min-width:0}.ps-f .lab{display:block;margin-bottom:6px;color:var(--ink-2)}
+.ps select,.ps input,.ps textarea{display:block;width:100%;font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:0;padding:8px 10px;min-height:40px}
+.ps textarea{border:1px dashed var(--ink-3);resize:vertical}
+.ps-g{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.ps-w{font-family:var(--f-display);font-size:1.4rem;line-height:1.5}.ps-v{display:block}
+.ps-w button{padding:0 3px;min-height:26px;min-width:24px;border-bottom:1px dotted var(--ink-3)}.ps-w button:hover{color:var(--blood)}
+.ps-w [aria-pressed="true"]{background:var(--blood-fill);color:var(--on-blood);border-color:transparent}
+.ps-cuts{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.ps-cuts button{border:1px solid var(--rule);padding:3px;display:grid;place-items:center;aspect-ratio:1;overflow:hidden}.ps-cuts button:hover{border-color:var(--ink)}
+.ps-cuts .glyph{width:100%;height:auto;max-height:100%}.ps-cuts [aria-pressed="true"]{border-color:var(--blood);outline:2px solid var(--blood);outline-offset:-1px}
+.ps-r{position:sticky;top:104px}.ps-r canvas{display:block;width:min(100%,calc((100vh - 210px)*.707));min-width:min(100%,300px);height:auto;margin:0 auto;border:1px solid var(--rule)}
+.ps-r .q-actions{justify-content:center;margin-top:12px}.ps-m{text-align:center;font-size:.95rem;color:var(--ink-2);margin-top:8px}
+.ps-print{display:none}
+@media (max-width:860px){.ps{grid-template-columns:minmax(0,1fr);gap:20px}.ps-r{position:static}.ps-r canvas{width:100%}.ps-cuts{grid-template-columns:repeat(8,minmax(0,1fr))}.ps-g{grid-template-columns:minmax(0,1fr)}}
+@media print{.print-ps body{padding:0;margin:0;background:#fff}.print-ps body>*{display:none!important}.print-ps body::after,.print-ps body::before{display:none!important}.print-ps body>.ps-print{display:block!important;width:100%;max-height:100vh;object-fit:contain}}
+.ps-fin{margin-top:18px;border-top:1px solid var(--rule);padding-top:10px}.ps-fin summary{font-family:var(--f-display);font-size:1.2rem;cursor:pointer;min-height:32px}
+/* five small buttons to a quotation, in one row */
+@media (min-width:1101px){.qcard .acts{gap:5px}.qcard .acts .small-btn{padding-inline:6px;letter-spacing:.02em}}

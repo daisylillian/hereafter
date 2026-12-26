@@ -1,0 +1,38 @@
+/* Desktop scale (Daisy, 25 Dec 2026): on a computer the page looked zoomed in at 100%. From 1101px the type is about an eighth smaller and the
+   frame around it tighter, and the page stays as wide as it was (1320px, growing to 1520px on a wide screen), so there is more on a screen.
+   Phones, Present and the reader's own text size keep their own steps. */
+@media (min-width:1101px){
+ :root{--fs:15px}
+ :root[data-read="clear"]{--fs:17px}
+ :root[data-size="s"]:not([data-present]){--fs:13.5px}:root[data-size="l"]:not([data-present]){--fs:17px}:root[data-size="xl"]:not([data-present]){--fs:19.5px}
+ .wrap,.bar-in,.tools,.rb-in{max-width:clamp(1320px,84vw,1520px)}
+ .bar-in{gap:4px 24px;padding-block:8px 4px}
+ .bar .tools{padding-block:18px 7px;gap:6px 11px}
+ /* a page's heading and its introduction share a line */
+ .view .arc-top>div:first-child:has(>h2){flex:1 1 34rem;display:flex;flex-wrap:wrap;align-items:end;align-items:last baseline;gap:0 30px}
+ #arcs-body .arc-top>div:first-child:has(>h2){flex:0 0 auto;width:100%}
+ .view .arc-top>div:first-child>.lab{flex:1 0 100%}
+ .view .arc-top>div:first-child>h2{flex:0 1 auto;font-size:2.9rem}
+ .view .arc-top>div:first-child>h2+p{flex:1 1 24rem;margin:0;font-size:1.14rem;line-height:1.35}
+ .xs-top .arc-top{flex:1 1 auto}
+ .rd-ix{position:relative}.rd-index .rd-picbtn{position:absolute;right:0;bottom:calc(100% + 8px)}
+}
+@media (min-width:1240px){
+ .rd-hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;align-items:end}.rd-hd .vig-read{margin-block:0;max-width:none}.rd-hd .rd-top{align-self:center}
+ .rd-hd .rd-top .glyph{width:56px;height:56px}
+}
+@media (min-width:1101px){
+ .rs6-head h2{font-size:2.9rem}.rs6-head .rs6-lede{max-width:52rem;margin-top:8px}
+ #view-prophecies h2{font-size:2.9rem}
+ /* the play and long reading stay a comfortable size */
+ #rd-text,#x-paper .xtext,.paper .xtext{font-size:1.08em}
+}
+:root[data-present]{--fs:22px}
+@media (min-width:1101px) and (max-width:1239px){.bar .tools{column-gap:5px}.bar .tools button{padding-inline:8px}}
+/* Context: what to do with a fact sits beside the fact */
+@media (min-width:1300px){
+ .cx4card.solo{max-width:none;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:36px;align-items:start}
+ .cx4card.solo>*{grid-column:1/-1;min-width:0}
+ .cx4card.solo>:is(.cx-fact,.cx-why,.cx4-dyk,.xst){grid-column:1}
+ .cx4card.solo>.cx-weave{grid-column:2;grid-row:3/span 4;margin-top:0}
+}
