@@ -47,3 +47,5 @@
 @media (max-width:640px){.bar-in{flex-wrap:wrap}.bar .mark{flex:0 1 auto;min-width:0;min-height:28px}.bar .mark #logo{display:none}.s9-mb{flex:0 0 auto;margin:0 30px 0 auto;padding:4px 10px}.s9-mb .s9-mbc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (max-width:380px){.s9-mb .s9-mbt{display:none}}
 @media (max-width:350px){.bar .mark .h1{letter-spacing:.1em}}
+/* drawn small, a picture needs a coarser cut to look as inky as a big one (26 Dec 2026) */
+:is(.qcard .qp,.ko-cr,.tp-strip,.tp-in,.es-pic,.mg-p,.rp-miss) .mp>g[filter],.glyph.bst:not(.bs-big)>g[filter]{filter:url(#rough-s)}

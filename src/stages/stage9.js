@@ -28,7 +28,7 @@ A9.sisters=()=>{
  s+='<path d="M160 240h80v7h-80z"/><path d="M166 247 L234 247 L231 252 Q237 274 218 278 L182 278 Q163 274 169 252Z"/>';
  return s};
 /* drawn outside the rough filter, so the moving parts stay cheap to animate */
-A9.live=()=>'<path class="sr t9" pathLength="1" stroke-width="4.6" d="M200 166 C228 128 284 128 284 166 C284 204 228 204 200 166 C172 128 116 128 116 166 C116 204 172 204 200 166 C205 190 194 210 200 232"/>'+
+A9.live=()=>'<g filter="url(#rough)"><path class="sr t9" pathLength="1" stroke-width="4.6" d="M200 166 C228 128 284 128 284 166 C284 204 228 204 200 166 C172 128 116 128 116 166 C116 204 172 204 200 166 C205 190 194 210 200 232"/></g>'+
  '<defs><clipPath id="s9eyeclip"><path d="M178 262 Q200 248 222 262 Q200 276 178 262Z"/></clipPath></defs>'+
  '<g class="s9-eye" role="button" tabindex="0" aria-label="The cauldron’s eye"><circle class="s9-hit" cx="200" cy="262" r="26" fill="transparent"/><g class="s9-blink"><g class="s9-eyei"><path class="p" d="M178 262 Q200 248 222 262 Q200 276 178 262Z"/><g clip-path="url(#s9eyeclip)"><g class="s9-look"><circle class="r" cx="200" cy="262" r="6.5"/><circle cx="200" cy="262" r="2.6"/></g></g></g></g></g>'+
  '<circle class="r s9-pot" cx="200" cy="237" r="3.5"/>';
