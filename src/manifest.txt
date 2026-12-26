@@ -83,7 +83,7 @@ src/styles/46-printshop.css
 src/styles/47-wood.css
 src/styles/48-classquiz.css
 src/styles/49-teach.css
-#test src/styles/50-three.css
+src/styles/50-three.css
 src/styles/51-gamestage.css
 src/styles/52-plates.css
 src/styles/53-essay.css
@@ -221,7 +221,7 @@ src/features/drum.js
 src/features/playhouse.js
 src/features/secretsmore.js
 src/features/wordhelp.js
-#test src/features/three.js
+src/features/three.js
 src/features/savedwork.js
 src/init.js
 > </script>

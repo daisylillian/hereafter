@@ -14,7 +14,6 @@ let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
 html = html.replace(MARK, "window.__x={setDepth,TB,DRUM,ER,EARSHOT,G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,CL_MODES,TM,NT,SAIDAGAIN,GAPALT,gapWord,PLATES,qPlate,RP,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
-const HAS3 = html.includes("function thOpen(");   // Three for today is on the test link only until it goes live (see "#test" in src/manifest.txt)
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
 const FILE = join(dir, "test.html");
@@ -2392,8 +2391,8 @@ async function j29(page) {
   await page.click('[data-th="show"]'); await page.click('[data-th="m:2"]'); S = Object.values(await saved()); ok(S.some(a => a[0] === 4 && a[1] === a[2] + 16), "I had it: a tree, back in sixteen days");
   ok(/tree/.test(await page.getAttribute(".th .th-bed", "aria-label")), "the bed says what is in it: " + await page.getAttribute(".th .th-bed", "aria-label"));
 }
-if (HAS3) await run("J29 Three for today (1520px)", { hash: "#home", viewport: { width: 1520, height: 700 } }, j29);
-if (HAS3) await run("J29 Three for today (390px)", { hash: "#home", viewport: { width: 390, height: 844 } }, j29);
+await run("J29 Three for today (1520px)", { hash: "#home", viewport: { width: 1520, height: 700 } }, j29);
+await run("J29 Three for today (390px)", { hash: "#home", viewport: { width: 390, height: 844 } }, j29);
 
 await run("J26 Brief candles and Who knows what? (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j26);
 await run("J26 Brief candles and Who knows what? (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j26);

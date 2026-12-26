@@ -16,7 +16,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☑ **Teach a scene** (Classroom): a page for each of sixteen scenes
 - ☑ Printable sheets: the teaching page, a scene at a glance, a rehearsal script by beat
 - ☑ **Class quiz**: three pictures on the board give every pupil the same ten questions
-- ◐ **Three for today** (saved work): built, on the test link until Daisy says yes. Its pieces are marked `#test` in `src/manifest.txt`; `node tools/test-build.mjs` makes the page. To put it live, take the marks off and drop the two “until it goes live” conditions in the checks
+- ☑ **Three for today** (saved work): three lines from memory a day, and a seed bed that grows. Live in 124, with Daisy’s yes on 26 Dec
 - ☑ A literary accuracy review: 38 corrections. The rest (stages 5, 6, 9, 10 and 11, `stageit.js`, core 06, 10 and 11) read on Christmas Day: one more correction
 
 ## Round two
@@ -90,7 +90,7 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 | Birnam Wood | `src/features/wood.js`, `src/styles/47-wood.css` |
 | Class quiz | `src/features/classquiz.js`, `src/styles/48-classquiz.css` |
 | Teach a scene and its sheets | `src/content/14-teach.js`, `src/features/teach.js`, `src/styles/49-teach.css` |
-| Three for today (test link) | `src/features/three.js`, `src/styles/50-three.css`, rules in `src/features/savedwork.js` |
+| Three for today | `src/features/three.js`, `src/styles/50-three.css`, rules in `src/features/savedwork.js` |
 | Woodcuts for motifs and quotations, Read the picture, the crown on the Organiser | `src/content/15-plates.js`, `src/content/16-plates-quotes.js`, `src/features/plates.js`, `src/styles/52-plates.css` |
 | Mark an answer, A whole essay | `src/content/17-essay.js`, `src/features/essay.js`, `src/styles/53-essay.css` |
 | Classroom groups, starters, two teams | `src/content/18-starters.js`, `src/features/board.js`, `src/styles/54-board.css` |
@@ -117,4 +117,4 @@ Daisy asked for as much improvement as possible, on every front, in one long ses
 - ☑ **Word help**: plain meanings for hard words in our own sentences
 - ☑ **The drum**: the witches’ beat and Macbeth’s, as castle walls
 - ☑ **Printing**: every sheet printed and looked at; blank boxes, half-empty pages and stray last lines gone
-- ◐ The test link: Three for today (test version 1798215909-c9dd, 25 Dec) waits for Daisy’s yes. Saved-work checks run against a build with it in: all passed
+- ☑ The test link: Three for today, tried there from 25 Dec; Daisy’s yes 26 Dec; live in 124

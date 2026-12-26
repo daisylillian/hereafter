@@ -284,13 +284,11 @@ console.log("11c2. Three for today: its one key");
   ok(JSON.stringify(m) === JSON.stringify({ 1: [0, 366, 365], 2: [1, 300, 299], 5: [2, 361, 358] }), "the more recent answer wins, line by line, and new lines are added: " + JSON.stringify(m));
   m = await M({ 1: [1, 370, 360] }, { 1: [2, 363, 360] }); ok(m[1][0] === 2, "answered on the same day in both places: the taller plant is kept");
   m = await M({ 1: [1, 370, 360] }, { 1: "x", 2: [9, 1, 1], 3: [1, 2], 4: [1, 2.5, 3] }); ok(JSON.stringify(m) === JSON.stringify({ 1: [1, 370, 360] }), "entries of the wrong shape are left out");
-  if (await page.$("#hs-three")) {   // the page part is on the test link only until it goes live; the rules above are always checked
   await seed(page, { "lf9-three": JSON.stringify({ 1: [2, 1, 1], 999: [1, 1, 1], 2: [7, 1, 1] }) }); await page.reload(); await page.waitForTimeout(400);
   ok((await page.getAttribute("#hs-three .th-bed", "aria-label")) === "Your seed bed: 1 seedling", "a saved line that no longer exists, or a stage out of range, is passed over without an error");
   await openSW(page); await pasteImport(page, mkDoc({ "lf9-three": JSON.stringify({ 1: [3, 50, 40], 3: [0, 41, 40] }) }));
   await Promise.all([page.waitForEvent("load"), page.click('[data-sw="apply"]')]); await page.waitForTimeout(800);
   ok((await page.getAttribute("#hs-three .th-bed", "aria-label")) === "Your seed bed: 1 seed, 1 sapling", "after an import both devices' plants are in one bed");
-  }
   await ctx.close(); }
 
 console.log("11d. Content notes: its one key");
