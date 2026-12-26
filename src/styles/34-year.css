@@ -82,3 +82,5 @@
 .yr-b.today::after{left:6px}
 /* on 24 December today's light is the last on the string and hung over the trail's Clear button: the trail starts below the lights */
 @media (min-width:641px){:root:has(.yr .yr-b.today) #main .tr11{margin-top:44px}}
+.yr-solo .yr-str{height:4px}.yr-solo svg{width:27px}.yr-solo{animation:yr-sway 7s ease-in-out infinite}.yr-lit svg{width:20px}
+[data-calm="1"] .yr-solo{animation:none}@media (prefers-reduced-motion:reduce){.yr-solo{animation:none}}

@@ -1,0 +1,30 @@
+/* Choose eight: the show of kings (eight.js) */
+.e8{margin-top:18px}
+.e8-show{list-style:none;margin:0;padding:18px 14px 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 10px;border:1px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) 0 96px/100% 3px no-repeat,var(--leaf)}
+.e8-show li{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding-bottom:10px}
+.e8-k{height:80px;width:auto;opacity:.16;color:var(--ink)}.e8-k.on{opacity:1}
+.e8-show li.new .e8-k{animation:e8in .8s cubic-bezier(.3,.8,.4,1)}@keyframes e8in{from{transform:translateX(60px);opacity:0}}
+.e8-show.all .e8-k .g{filter:drop-shadow(0 0 3px var(--gilt))}
+.e8-e{margin-top:10px;font-family:var(--f-num);color:var(--ink-3)}
+.e8-x{margin-top:9px;padding:2px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:44px;width:100%}.e8-x q{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-family:var(--f-display);font-style:italic;font-size:.98rem;line-height:1.2}
+.e8-x span{display:block;margin-top:4px;font-size:max(12.5px,.78rem);color:var(--blood);text-decoration:underline;text-underline-offset:3px}
+.e8-say{margin:14px 0 0;font-family:var(--f-display);font-size:1.3rem;line-height:1.25}
+.e8-doom{margin:6px 0 0;color:var(--ink-2)}.e8-doom q{font-family:var(--f-display);font-style:italic;color:var(--blood);font-size:1.12rem}
+.e8 .q-actions{margin-top:12px}
+.e8-two{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.5fr);gap:40px;margin-top:26px;align-items:start}
+.e8-two h3{font-family:var(--f-display);font-weight:400;font-size:1.45rem;line-height:1.15;margin:0}.e8-qs>p{margin:6px 0 10px;color:var(--ink-2)}
+.e8-qs ul,.e8-ls{list-style:none;margin:0;padding:0}
+.e8-qs li button{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;min-height:40px;padding:6px 4px;border:0;border-top:1px solid var(--rule);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.e8-qs li button:hover b,.e8-qs [aria-pressed="true"] b{color:var(--blood)}.e8-qs [aria-pressed="true"]{background:var(--paper-2)}
+.e8-qs b{font-weight:500;line-height:1.25}.e8-qs span{font-size:max(12.5px,.82rem);color:var(--ink-3);text-align:right}
+.e8-qs i{width:15px;height:15px;border:1.5px solid var(--ink);border-radius:50%;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%) 0 0/0 100% no-repeat}.e8-qs .half i{background-size:100% 100%}.e8-qs .lit i{background:var(--blood);border-color:var(--blood)}.e8-qs .lit span{color:var(--blood)}
+.e8-hd{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}.e8-hd .game-picks{margin:0}
+.e8-tip{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--rule);color:var(--ink-2)}
+.e8-ls{margin-top:12px;columns:2;column-gap:28px}.e8-ls li{break-inside:avoid;border-top:1px solid var(--rule)}
+.e8-l{display:block;width:100%;padding:9px 4px 10px 30px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative}
+.e8-l::before{content:"";position:absolute;left:4px;top:13px;width:14px;height:14px;border:1.5px solid var(--ink)}.e8-l[aria-pressed="true"]::before{background:var(--blood);border-color:var(--blood);box-shadow:inset 0 0 0 2px var(--paper)}
+.e8-l q{display:block;font-family:var(--f-display);font-style:italic;font-size:1.12rem;line-height:1.25}.e8-l:hover q{color:var(--blood)}.e8-l span{font-size:max(12.5px,.82rem);color:var(--ink-3)}
+@media (max-width:900px){.e8-two{grid-template-columns:minmax(0,1fr);gap:26px}.e8-ls{columns:1}
+ .e8-show{grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 8px 0;background:var(--leaf);gap:6px 8px}.e8-k{height:58px}.e8-x q{-webkit-line-clamp:2;font-size:.92rem}}
+.e8 q{quotes:"‘" "’"}
+@media (max-width:900px){.e8-bank{order:-1}.e8-say{position:sticky;top:44px;z-index:3;margin:10px -4px 0;padding:8px 4px;background:var(--paper);border-bottom:1px solid var(--rule);font-size:1.14rem}}

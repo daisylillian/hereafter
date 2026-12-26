@@ -12,7 +12,7 @@ const LIGHT=[
  ["1.7","n","his day’s hard journey","Torches again, and supper is nearly over. Duncan is tired and will sleep soundly."],
  ["2.1","n","The moon is down; I have not heard the clock","No moon and no stars: Banquo jokes that heaven has put its candles out."],
  ["2.2","n","It was the owl that shrieked","Duncan is killed in the dark, and we only hear about it."],
- ["2.3","e","Good morrow, noble sir","Morning comes with a knock at the gate. Macbeth kills the grooms before he can be questioned."],
+ ["2.3","e","Good morrow, noble sir","Morning comes with a knock at the gate. Macbeth kills the grooms before they can be questioned."],
  ["2.4","m","By th’ clock ’tis day, / And yet dark night strangles the travelling lamp","It should be light. Ross says the sun itself is being strangled."],
  ["3.1","d","Tonight we hold a solemn supper, sir","Plain daylight. Macbeth uses it to find out exactly when Banquo will be riding in the dark."],
  ["3.2","e","Light thickens","Macbeth watches night fall, and welcomes it."],

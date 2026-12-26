@@ -16,3 +16,7 @@
 summary{min-height:24px}
 .aochip,.s7ao{min-height:25px;display:inline-flex;align-items:center}
 .rs6-yt{display:inline-block;line-height:24px;border-bottom:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#pk-b{display:none}
+@media (max-width:640px){#pk-b{display:block;width:100%;margin:4px 0 18px}#picker:not(.pk-on){display:none}
+ /* Arcs: a row for each person, two to a line */
+ #view-arcs .people{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}#view-arcs .person{padding:14px 0}#view-arcs .person .fromto,#view-arcs .person .role{display:none}#view-arcs .person h3{font-size:1.35rem}#view-arcs .person .th{font-size:1rem;line-height:1.25;flex:1}#view-arcs .person .btn{padding:7px 8px;font-size:.8rem;white-space:nowrap;letter-spacing:.02em}}

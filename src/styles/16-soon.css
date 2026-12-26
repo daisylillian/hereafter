@@ -1,7 +1,7 @@
 /* Test soon: a fifteen-minute session in the Organiser (src/features/testsoon.js) */
 #kr-main,.s9-sh{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--barh,120px) + 12px)}
 .s9-soon .cl-title{margin:6px 0 0;font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1.2}
-.s9-soon .cl-title small{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-left:6px}
+.s9-soon .cl-title small{font-family:var(--f-lab);font-size:.88rem;letter-spacing:.03em;text-transform:none;color:var(--ink-3);margin-left:6px}
 .s9-soon .cl-title:focus-visible{outline:2px solid var(--blood);outline-offset:3px}
 .s9-soon .conf-note{display:none}
 .s9-soon .conf{margin-top:10px}

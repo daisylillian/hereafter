@@ -12,11 +12,11 @@ const RQ12=[
  {n:2,q:"How does Shakespeare present the way power depends on secrecy?",w:["hide your fires","Let not light see"],
   why:"A reading: Macbeth speaks this as an aside, so only the audience hears it. ‘hide your fires’ and ‘Let not light see’ are both commands about concealment, so the words that matter for a question about secrecy and power are the ones that ask for darkness, not the ones about his desires."},
  {n:7,q:"How does Shakespeare present the danger of trusting what other people appear to be?",w:["no art","mind’s construction in the face"],
-  why:"A reading: Duncan says it about the traitor he has just lost, and then Macbeth walks in. ‘no art’ admits that faces cannot be read, and ‘mind’s construction in the face’ names the very thing he gets wrong, so these words carry a question about trust."},
+  why:"A reading: Duncan says it about the traitor he has just lost, and then Macbeth walks in. ‘no art’ admits that faces cannot be read, and ‘mind’s construction in the face’ names the very thing he gets wrong, so these words fit a question about trust."},
  {n:10,q:"How does Shakespeare show the difference between Macbeth and Lady Macbeth straight after the murder?",w:["A little water","this deed"],
-  why:"A reading: ‘A little water’ makes the consequences sound small, and ‘this deed’ avoids saying murder. Set against Macbeth’s fear in the same scene, those two choices of word show her calm, so they answer a question about difference between the two."},
+  why:"A reading: ‘A little water’ makes the consequences sound small, and ‘this deed’ avoids saying murder. Set against Macbeth’s fear in the same scene, those two choices of word show her calm, so they fit a question about how the two differ."},
  {n:12,q:"How does Shakespeare make the audience uneasy at the very start of the play?",w:["Fair is foul","foul is fair"],
-  why:"A reading: the line turns every value upside down, and says so twice in a single balanced sentence. The whole line works for this question, but the two halves, ‘Fair is foul’ and ‘foul is fair’, are the words where the unease sits."},
+  why:"A reading: the line turns every value upside down, and says so twice in a single balanced sentence. The whole line works for this question, but the two halves, ‘Fair is foul’ and ‘foul is fair’, are its most unsettling words."},
  {n:15,q:"How does Shakespeare present Banquo as a man who thinks before he acts?",w:["The instruments of darkness"],
   why:"A reading: where Macbeth wants to believe the Witches, Banquo gives them a name that is a warning. ‘The instruments of darkness’ shows him weighing what he has heard before he accepts it, which is the part of the line that answers a question about caution."},
  {n:17,q:"How does Shakespeare use the human body to talk about Scotland?",w:["Bleed, bleed","poor country"],
@@ -43,11 +43,11 @@ function rq12HTML(){if(YR.get()===9)return"";const L=rq12List();if(!L.length)ret
  else h+='<div class="rq12-sug" id="rq12-sug" role="region" aria-label="A suggested selection"><p class="sk12-lab sk12-lab-a">A suggested selection (not the only one)</p><ul class="sk12-notes sk12-red">'+
   d.w.map(p=>'<li><q class="sk12-qt">'+esc(p)+'</q></li>').join("")+'</ul><p class="sk12-why">'+esc(d.why)+'</p>'+
   '<p class="sk12-note">The words marked in the line are the suggestion, shown by an underline as well as a colour. Another selection can be defended if you can say how the words answer the question.</p>'+
-  '<p class="sk12-note"><b>Before you write:</b> start from the question, not from an explanation you learned for another essay. Say what these words do for this question, then link back to it.</p></div>';
+  '<p class="sk12-note"><b>Before you write:</b> say what these words do for this question, then link back to it.</p></div>';
  h+='<label class="sk12-try" for="rq12-in">Optional: one sentence that uses your chosen words to answer the question.</label>'+
   '<textarea id="rq12-in" data-rq12-in rows="3" placeholder="Write one sentence…">'+esc(st.txt)+'</textarea>'+
   '<div class="sk12-row"><button type="button" class="btn" data-rq12="copy">Copy mine</button>'+(L.length>1?'<button type="button" class="btn" data-rq12="next">Another line</button><span class="sk12-count">'+(L.indexOf(s.i)+1)+' of '+L.length+'</span>':'')+
-  '<span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div></section>';
+  '<span class="sk12-note">Not saved. Copy it to keep it.</span></div></div></section>';
  return h}
 function rq12Mount(){if(typeof S==="undefined"||S.view!=="know")return;const kb=$("#know-body");if(!kb)return;const old=kb.querySelector(":scope > .rq12");if(old)old.remove();
  const h=rq12HTML();if(!h)return;const cb=kb.querySelector(":scope > .cb12"),note=kb.querySelector(":scope > .ko-note");

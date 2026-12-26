@@ -1,6 +1,6 @@
 /* Rival readings: two readings side by side at 1.2, 1.5, 3.1 and 5.5 (src/features/rivals.js) */
 .rr12{margin:30px 0 0;padding:16px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2)}
-.rr12 h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.rr12 h4{margin:0 0 6px;font-family:var(--f-lab);font-size:.93rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2)}
 .rr12 h4:focus{outline:none}
 .rr12-pil{color:var(--blood);margin-right:6px;font-family:var(--f-display);font-size:1.1rem;letter-spacing:0}
 .rr12-lead{margin:0 0 8px;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
@@ -8,17 +8,17 @@
 .rr12-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .rr12-col{min-width:0;padding:12px 14px;background:var(--leaf);border:1px solid var(--rule);border-top:2px solid var(--ink)}
 .rr12-col+.rr12-col{border-top-color:var(--blood)}
-.rr12-tag{margin:0;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.rr12-tag{margin:0;font-family:var(--f-lab);font-size:.88rem;letter-spacing:.03em;text-transform:none;color:var(--ink-3)}
 .rr12-col h5{margin:2px 0 6px;font-family:var(--f-display);font-size:1.2rem;font-weight:600;color:var(--ink)}
 .rr12-col+.rr12-col h5{color:var(--blood)}
 .rr12-claim{margin:0;font-size:.95rem;overflow-wrap:anywhere}
-.rr12-ev-lab{margin:12px 0 4px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.rr12-ev-lab{margin:12px 0 4px;font-family:var(--f-lab);font-size:.88rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2)}
 .rr12-ev,.rr12-pool{list-style:none;margin:0;padding:0}
-.rr12-ev li{margin:0 0 10px;padding-left:10px;border-left:2px solid var(--rule)}
+.rr12-ev li{margin:0 0 10px;padding-top:8px;border-top:1px solid var(--rule)}
 .rr12-qt{display:block;font-family:var(--f-display);font-style:italic;font-size:1.02rem;overflow-wrap:anywhere}
 .rr12-qt::before{content:"‘"}.rr12-qt::after{content:"’"}
 .rr12-why{display:block;font-size:.9rem;color:var(--ink-2);margin-top:2px}
-.rr12-fb{display:block;font-family:var(--f-mono);font-size:.74rem;color:var(--blood);margin-top:2px}
+.rr12-fb{display:block;font-family:var(--f-num);font-size:.87rem;color:var(--blood);margin-top:2px}
 .rr12-fb.ok{color:var(--ink-2)}
 .rr12-try{margin-top:14px}
 .rr12-try-h{display:block;margin:0 0 8px;font-weight:600}

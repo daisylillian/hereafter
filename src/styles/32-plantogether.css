@@ -4,7 +4,7 @@
 .pt12 h3:focus,.pt12 [tabindex="-1"]:focus{outline:none}
 .pt12-pil{color:var(--blood);margin-right:8px}
 .pt12-lead{margin:0 0 10px;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
-.pt12-tag{display:block;margin:10px 0 4px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.pt12-tag{display:block;margin:10px 0 4px;font-family:var(--f-lab);font-size:.88rem;letter-spacing:.03em;text-transform:none;color:var(--ink-3)}
 .pt12-th{margin:0 0 8px;padding:8px 10px;background:var(--leaf);border:1px solid var(--rule);overflow-wrap:anywhere}
 .pt12-list{list-style:decimal;margin:0;padding:0 0 0 22px}
 .pt12-item{margin:0 0 10px;padding-left:4px}

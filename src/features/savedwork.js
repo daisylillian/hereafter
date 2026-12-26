@@ -17,7 +17,7 @@ const SW_EXACT={
  "lf-best":["scores","hi"],"lf-bz":["scores","hi"],"lf3-equiv-best":["scores","hi"],"lf3-moreless-best":["scores","hi"],
  "lf3-layon-best":["scores","lo"],"lf8-gw-best":["scores","lo"],"lf4-cxbest":["scores","objmax"],
  "lf-eggs":["secrets","set"],"lf9-yr":["secrets","set"],"lf-props":["secrets","set"],"lf3-fam":["secrets","set"],"lf-witch":["secrets","flag"],"lf5-cq":["secrets","text"],
- "lf9-soon":["notes","text"],"lf9-reach":["ticks","hi"],"lf3-clf":["class","text"],"lf3-clim":["class","text"],"lf3-dnt":["class","text"],"lf3-names":["class","text"]};
+ "lf9-soon":["notes","text"],"lf9-three":["ticks","three"],"lf9-reach":["ticks","hi"],"lf3-clf":["class","text"],"lf3-clim":["class","text"],"lf3-dnt":["class","text"],"lf3-names":["class","text"]};
 const SW_SETTINGS=new Set(["lf-size","lf-calm","lf-candle","lf-ov","lf-ov-a","lf-spacing","lf-contrast","lf-big","lf-theme","lf-clear","lf-ruler","lf-witch-on","lf-depth","lf-year","lf-rgl","lf-rcol","lf-kfocus","lf-last","lf-read","lf5-hs","lf6-rs","lf6-lv","lf9-ko","lf9-ribbon","lf9-first","lf9-cn","lf4-cxsub","lf4-cxmode","lf4-cxcur","lf4-cxgame","lf8-tool","lf7-on","lf7-last","lf7-aim","lf7-tier","lf7-help","lf7-x","lf7-focus","lf7-round","lf7-plan"]);
 const SW_PAT=[
  [/^lf-x-.*-ck\d+$/,"ticks","flag"],[/^lf-aock-/,"ticks","flag"],[/^lf8-pb-/,"ticks","flag"],
@@ -33,6 +33,7 @@ const SW_DEFAULTS={"lf-size":"m","lf-calm":"0","lf-candle":"0","lf-ov":"off","lf
 const swIsO=v=>!!v&&typeof v==="object"&&!Array.isArray(v),swS=x=>typeof x==="string",swN=x=>typeof x==="number"&&isFinite(x),swB=x=>typeof x==="boolean",swHas=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const SW_SHAPE={
  set:["a",x=>swS(x)||swN(x)],days:["a",swN],obj:["o",swN],objmax:["o",swN],chk:["o",a=>Array.isArray(a)&&a.every(x=>x==null||swB(x))],
+ three:["o",a=>Array.isArray(a)&&a.length===3&&a.every(Number.isInteger)&&a[0]>=0&&a[0]<=5],   /* Three for today: [stage, day it is due, day it was last asked] */
  mine:["a",o=>swIsO(o)&&swS(o.t)&&swS(o.sp)&&swS(o.ref)&&swS(o.sc)],
  myx:["a",m=>Array.isArray(m)&&(m.length===3||m.length===4)&&swS(m[0])&&SCI[m[0]]!=null&&Number.isInteger(m[1])&&Number.isInteger(m[2])&&m[1]>=0&&m[1]<=m[2]&&m[2]<PLAY[SCI[m[0]]].r.length&&(m.length<4||swN(m[3]))],
  frac:["s",v=>/^\d{1,3}\/\d{1,3}$/.test(v)&&+v.split("/")[0]<=+v.split("/")[1]],
@@ -63,9 +64,10 @@ function swMerge(kind,h,f,pick){
  if(kind==="myx"){const A=swArr(h),B=swArr(f);if(!A||!B)return null;const ids=new Set(A.map(m=>Array.isArray(m)?String(m[3]):"")),lines=new Set(A.map(m=>Array.isArray(m)?m.slice(0,3).join(","):"")),r=A.slice();
   B.forEach(m=>{if(!SW_SHAPE.myx[1](m)||m.length<4)return;const L=m.slice(0,3).join(",");if(ids.has(String(m[3]))||lines.has(L))return;ids.add(String(m[3]));lines.add(L);r.push(m)});
   return r.length>SW_MAXMYX?null:JSON.stringify(r)}   /* over the page's cap: the pupil chooses, rather than the page dropping some */
- if(kind==="obj"||kind==="objmax"||kind==="chk"){const A=swObj(h),B=swObj(f);if(!A||!B)return null;const ok=SW_SHAPE[kind][1],r=Object.assign({},A);
+ if(kind==="obj"||kind==="objmax"||kind==="chk"||kind==="three"){const A=swObj(h),B=swObj(f);if(!A||!B)return null;const ok=SW_SHAPE[kind][1],r=Object.assign({},A);
   for(const k of Object.keys(B)){const a=r[k],b=B[k];if(k==="__proto__"||!ok(b))continue;if(!swHas(r,k)){r[k]=b;continue}if(JSON.stringify(a)===JSON.stringify(b))continue;
-   if(kind==="objmax"){if(typeof b==="number"&&(typeof a!=="number"||b>a))r[k]=b}
+   if(kind==="three"){if(!ok(a)||b[2]>a[2]||(b[2]===a[2]&&b[0]>a[0]))r[k]=b}   /* the more recent answer wins */
+   else if(kind==="objmax"){if(typeof b==="number"&&(typeof a!=="number"||b>a))r[k]=b}
    else if(kind==="chk"&&Array.isArray(a)&&Array.isArray(b)){r[k]=Array.from({length:Math.max(a.length,b.length)},(_,i)=>!!(a[i]||b[i]))}
    else if(pick==="file")r[k]=b}
   return JSON.stringify(r)}
@@ -73,7 +75,7 @@ function swMerge(kind,h,f,pick){
 /* how many things a value holds, for the counts a pupil sees */
 function swCount(k,v){if(v==null||v===""||k==="lf5-days"||SW_DEFAULTS[k]===v)return 0;const kind=swRule(k)[1];
  if(kind==="set"||kind==="days"||kind==="mine"||kind==="myx"){const a=swArr(v);return a?a.length:1}
- if(kind==="obj"||kind==="objmax"||kind==="chk"){const o=swObj(v);return o?Object.keys(o).length:1}
+ if(kind==="obj"||kind==="objmax"||kind==="chk"||kind==="three"){const o=swObj(v);return o?Object.keys(o).length:1}
  return 1}
 function swProbe(){try{const L=localStorage;L.setItem("lf-sw-probe","1");L.removeItem("lf-sw-probe");return "ok"}catch(e){return e&&e.name==="QuotaExceededError"?"full":"blocked"}}
 function swCollect(){const o={};try{const L=localStorage;for(let i=0;i<L.length;i++){const k=L.key(i);if(swAllowed(k)){const v=L.getItem(k);if(v!=null)o[k]=v}}}catch(e){}return o}
@@ -182,7 +184,7 @@ function swReload(m,n,o){try{localStorage.setItem("lf-sw-return",JSON.stringify(
 
 /* ---------- the dialogue ---------- */
 const SW_LENS={m:"Meaning",i:"Imagery",f:"Feeling",a:"Writer’s aims",l:"Link",solo:"On your own"};
-const SW_NAMES={"lf-size":"Text size","lf-calm":"Calmer motion","lf-candle":"Candlelight","lf-ov":"Colour overlay","lf-ov-a":"Overlay strength","lf-spacing":"Line and letter spacing","lf-contrast":"High contrast","lf-big":"Bigger buttons","lf-theme":"Lighting","lf-clear":"Clear reading","lf-ruler":"Reading ruler","lf-witch-on":"Witching hour","lf-depth":"Read at","lf-year":"Class (Year 9 or GCSE)","lf-rgl":"Play: how glosses show","lf-rcol":"Play: speaker colours","lf-kfocus":"Organiser: test focus","lf-last":"Last timeline moment","lf-read":"Last scene read","lf9-ribbon":"Your ribbon","lf9-ko":"Organiser: open sections","lf5-hs":"Title page: open sections","lf6-rs":"Resources: open shelves","lf6-lv":"Resources: level","lf4-cxsub":"Context: part","lf4-cxmode":"Context: one card or all","lf4-cxcur":"Context: card","lf4-cxgame":"Context: game","lf8-tool":"Workshop: tool","lf7-on":"Step by step: on or off","lf7-last":"Step by step: where you were","lf7-aim":"Step by step: your target grade","lf7-tier":"Step by step: Show","lf7-help":"Step by step: help","lf7-x":"Step by step: extract","lf7-focus":"Step by step: paragraph focus","lf7-round":"Step by step: round","lf7-plan":"Step by step: plan","lf5-cq":"Which character art thou?","lf3-names":"Classroom: class list","lf9-soon":"Test soon: your note for next time","lf9-first":"First reading (no spoilers)","lf9-cn":"Content notes before scenes","lf9-reach":"First reading: read up to","lf3-clf":"Classroom: filters","lf3-clim":"Classroom: read up to","lf3-dnt":"Classroom: Do Now type"};
+const SW_NAMES={"lf-size":"Text size","lf-calm":"Calmer motion","lf-candle":"Candlelight","lf-ov":"Colour overlay","lf-ov-a":"Overlay strength","lf-spacing":"Line and letter spacing","lf-contrast":"High contrast","lf-big":"Bigger buttons","lf-theme":"Lighting","lf-clear":"Clear reading","lf-ruler":"Reading ruler","lf-witch-on":"Witching hour","lf-depth":"Read at","lf-year":"Class (Year 9 or GCSE)","lf-rgl":"Play: how glosses show","lf-rcol":"Play: speaker colours","lf-kfocus":"Organiser: test focus","lf-last":"Last timeline moment","lf-read":"Last scene read","lf9-ribbon":"Your ribbon","lf9-ko":"Organiser: open sections","lf5-hs":"Title page: open sections","lf6-rs":"Resources: open shelves","lf6-lv":"Resources: level","lf4-cxsub":"Context: part","lf4-cxmode":"Context: one card or all","lf4-cxcur":"Context: card","lf4-cxgame":"Context: game","lf8-tool":"Workshop: tool","lf7-on":"Step by step: on or off","lf7-last":"Step by step: where you were","lf7-aim":"Step by step: your target grade","lf7-tier":"Step by step: Show","lf7-help":"Step by step: help","lf7-x":"Step by step: extract","lf7-focus":"Step by step: paragraph focus","lf7-round":"Step by step: round","lf7-plan":"Step by step: plan","lf5-cq":"Which character art thou?","lf3-names":"Classroom: class list","lf9-three":"Three for today: your seeds","lf9-soon":"Test soon: your note for next time","lf9-first":"First reading (no spoilers)","lf9-cn":"Content notes before scenes","lf9-reach":"First reading: read up to","lf3-clf":"Classroom: filters","lf3-clim":"Classroom: read up to","lf3-dnt":"Classroom: Do Now type"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k){if(SW_NAMES[k])return SW_NAMES[k];let m;
  if((m=k.match(/^lf-x-(\d+)-/))){const x=EXTRACTS.find(e=>String(e.id)===m[1]);const f=/-essay$/.test(k)?"your essay":/-thesis$/.test(k)?"your argument":/-q\d+$/.test(k)?"quotation note":"lens note";return "Extract practice · "+(x?swShort(x.t,40):"extract "+m[1])+" · "+f}

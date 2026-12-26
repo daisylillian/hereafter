@@ -1,8 +1,8 @@
 /* bigger labels and tap targets on phones; loads last, after the scene index. The all-width rules come first so the phone sizes below win at equal specificity. */
 .lrow .links button,#clear-trace,.linkish{min-height:24px}
-.rs6-b,.rs6-kind,.rs6-acc .mono,.step .sc-no small{font-size:.64rem}
+.rs6-b,.rs6-kind,.rs6-acc .mono,.step .sc-no small{font-size:max(12.5px,.64rem)}
 @media (max-width:640px){
- .small-btn,.sclinks button,.lrow .links button,.who3,.lab,.arc-top p.lab,.cast-group h3,.pt-sc,.rs6-src,.rs6-meta,.rs6-b,.rs6-kind,.rs6-acc .mono,.lrow .ml,.person .fromto b,.edge-key,.w8chip .w8k,.lrow .who2 .mono,.aochip,.aobar .aochip,.step .sc-no small,.chip,.s9-kob .hs5-tw,.cx4-rd,.xl .xn{font-size:.72rem}
+ .small-btn,.sclinks button,.lrow .links button,.who3,.lab,.arc-top p.lab,.cast-group h3,.pt-sc,.rs6-src,.rs6-meta,.rs6-b,.rs6-kind,.rs6-acc .mono,.lrow .ml,.person .fromto b,.edge-key,.w8chip .w8k,.lrow .who2 .mono,.aochip,.aobar .aochip,.step .sc-no small,.chip,.s9-kob .hs5-tw,.cx4-rd,.xl .xn{font-size:max(12.5px,.72rem)}
  .seg button,.tog,.btn,.pick,.otp5-l>button,.s9-kob{min-height:44px}
  .small-btn,.sclinks button,.lrow .links button,.aobar .aochip,button.chip,button.tag,.w8chips button{min-height:40px}
  .bar .tools .tog,.bar .seg button{min-height:40px}
@@ -31,7 +31,7 @@
  .act-lab{padding-bottom:16px}
  .rd-sc{width:44px;height:44px}
  .pres-act{flex-wrap:wrap;min-width:0}
- .pres-act .cell{width:44px;height:44px;font-size:.72rem}
+ .pres-act .cell{width:44px;height:44px;font-size:max(12.5px,.72rem)}
  .cx4-meter{gap:0;max-width:264px;margin:-14px}
  .cx4-meter .cx4-dot{width:44px;height:44px;border:0;border-radius:0;background:none;display:grid;place-items:center}
  .cx4-meter .cx4-dot::before{content:"";box-sizing:border-box;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink-3);background:var(--paper)}

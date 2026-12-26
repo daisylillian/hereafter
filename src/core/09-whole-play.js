@@ -58,7 +58,10 @@ function glossSpans(s){ /* returns map rowIndex -> [[start,end,gi]] */
    if(k>=0){const arr=out[ri]=out[ri]||[];if(!arr.some(x=>k<x[1]&&k+f.length>x[0])){arr.push([k,k+f.length,gi]);return}}}
  });return out}
 let GSC=null,GSI=-1;
-function rowHTML(t,spans){let o="",i=0;(spans||[]).slice().sort((a,b)=>a[0]-b[0]).forEach(([a,b,gi])=>{o+=inl(t.slice(i,a))+'<button type="button" class="gw" data-gw="'+gi+'">'+inl(t.slice(a,b))+'</button>';i=b});return o+inl(t.slice(i))}
+function rowHTML(t,spans){let o="",i=0;(spans||[]).slice().sort((a,b)=>a[0]-b[0]).forEach(([a,b,gi])=>{
+ if(a>i&&t[a-1]==="’"&&(a===1||t[a-2]===" "))a--; /* ’Tis keeps its apostrophe */
+ const w=inl(t.slice(a,b)),ph=/ /.test(t.slice(a,b)); /* a phrase is a span, because a button can’t wrap from one line to the next */
+ o+=inl(t.slice(i,a))+(ph?'<span role="button" tabindex="0" class="gw" data-gw="'+gi+'">'+w+'</span>':'<button type="button" class="gw" data-gw="'+gi+'">'+w+'</button>');i=b});return o+inl(t.slice(i))}
 function inl(t){return esc(t).replace(/\[([^\]]*)\]/g,'<i class="sd">[$1]</i>').replace(/ \/ /g,"<br>")}
 
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)}
@@ -68,9 +71,12 @@ function numShow(s){const show=new Set();let last=-1,lastBlock=-1;s.r.forEach((r
  if(ln%5===0||b!==lastBlock)lastBlock=b;last=ln});return show}
 function sceneStats(si){const L=LBS[si];const words=L.reduce((a,x)=>a+x.w,0);const vs=L.filter(x=>!x.pr).length,pw=L.filter(x=>x.pr).reduce((a,x)=>a+x.w,0);
  const by={};L.forEach(x=>{if(x.sp==="all")return;by[x.sp]=(by[x.sp]||0)+x.w});return {words,verse:vs,proseW:pw,by:Object.entries(by).sort((a,b)=>b[1]-a[1])}}
-function readHead(){return '<div class="arc-top"><div><h2>Every line, glossed.</h2><p>All '+PLAY.length+' scenes with glosses. Tap an underlined word for its meaning. Tap a line to copy it, hear it, explode it or turn it into an exam extract.</p></div></div>'}
+function readHead(){return '<div class="arc-top"><div><h2>Every line, glossed.</h2><p>All '+PLAY.length+' scenes. Tap an underlined word for its meaning, or a line to hear it, explode it or practise with it.</p></div></div>'}
 function sceneIndex(){const mm=R.motif?motMap()[MOT.findIndex(m=>m.id===R.motif)]:null,mx=mm?Math.max(1,...mm):1;
- return '<div class="rd-ix" id="rd-ix"><nav class="rd-index" aria-label="Scenes">'+ACTS.map(a=>'<div class="rd-act"><span class="rd-actn">'+a.r+'</span><div class="rd-scs">'+PLAY.map((s,si)=>s.a!==a.n?"":'<button type="button" class="rd-sc'+(si===R.si?" on":"")+'" data-rsc="'+si+'" title="'+esc(s.id+" · "+(frSiOk(si)||si===R.si?s.t:"Not read yet"))+'"'+(si===R.si?' aria-current="true"':"")+'>'+s.s+(mm?'<i style="--h:'+(mm[si]/mx*100).toFixed(0)+'%" aria-hidden="true"></i>':"")+'</button>').join("")+'</div></div>').join("")+rdPicsBtn()+'</nav>'+rdPicsHTML(mm,mx)+'</div>'}
+ return '<div class="rd-ix" id="rd-ix"><nav class="rd-index" aria-label="Scenes"><div class="rd-acts" role="group" aria-label="Acts">'+ACTS.map(a=>'<button type="button" class="rd-ab" data-ract="'+a.n+'" aria-pressed="'+(a.n===PLAY[R.si].a)+'" aria-label="Act '+a.n+'">'+a.r+'</button>').join("")+'</div>'+ACTS.map(a=>'<div class="rd-act'+(a.n===PLAY[R.si].a?" open":"")+'" data-act-n="'+a.n+'"><span class="rd-actn">'+a.r+'</span><div class="rd-scs">'+PLAY.map((s,si)=>s.a!==a.n?"":'<button type="button" class="rd-sc'+(si===R.si?" on":"")+'" data-rsc="'+si+'" title="'+esc(s.id+" · "+(frSiOk(si)||si===R.si?s.t:"Not read yet"))+'"'+(si===R.si?' aria-current="true"':"")+'>'+s.s+(mm?'<i style="--h:'+(mm[si]/mx*100).toFixed(0)+'%" aria-hidden="true"></i>':"")+'</button>').join("")+'</div></div>').join("")+rdPicsBtn()+'</nav>'+rdPicsHTML(mm,mx)+'</div>'}
+/* on a phone the index shows one act at a time: the numerals choose which */
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ract]");if(!b)return;const n=b.closest(".rd-index");
+ n.querySelectorAll("[data-ract]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));n.querySelectorAll(".rd-act").forEach(x=>x.classList.toggle("open",x.dataset.actN===b.dataset.ract))});
 function readTools(s){const sps=[...new Set(LBS[R.si].filter(x=>x.sp!=="all").map(x=>x.sp))];
  const tts="speechSynthesis" in window;
  return '<div class="rd-tools" role="group" aria-label="Reading tools">'+
@@ -90,7 +96,7 @@ function renderRead(){
  const selA=R.sel?Math.min(R.sel.a,R.sel.b):-1,selB=R.sel?Math.max(R.sel.a,R.sel.b):-1;
  s.r.forEach((r,ri)=>{
   if(r[0]==="s"){sp=spKey(r[1],s.id);const lab=r[1].replace(/\s*([\[(].*)$/,"");const extra=(r[1].match(/[\[(].*$/)||[""])[0];html+='<p class="rs" data-sp="'+sp+'"'+(sp==="porter"?' data-remember role="button" tabindex="0"':sp==="seyton"?' data-seyton role="button" tabindex="0"':"")+'>'+esc(lab)+(extra?' <em>'+esc(extra)+'</em>':"")+'</p>';return}
-  if(r[0]==="d"){html+='<p class="rd-d">['+rowHTML(r[1],GSC[ri])+']</p>';return}
+  if(r[0]==="d"){html+='<p class="rd-d">['+rowHTML(r[1],GSC[ri]).replace(/\b([A-Z])([A-Z]{2,})\b/g,(_,a,b)=>a+b.toLowerCase())+']</p>';return}
   const isP=r[0]==="p",num=show.has(ri)?r[2]:"",cont=!isP&&r[3];
   const cls=["rl",isP?"rp":"",cont?"cont":"",isP&&r[3]?"letter":"",cueRows.has(ri)&&!R.cueShown.has(ri)?"cue-hide":"",cueCues.has(ri)?"cue-cue":"",R.cue&&!cueRows.has(ri)&&!cueCues.has(ri)?"cue-dim":"",ri>=selA&&ri<=selB?"sel":""].filter(Boolean).join(" ");
   html+='<div class="'+cls+'" data-r="'+ri+'" data-sp="'+sp+'" tabindex="0"><span class="rn" aria-hidden="'+(num?"false":"true")+'">'+(num||"")+'</span><span class="rt">'+rowHTML(r[1],R.gloss==="off"?null:GSC[ri])+'</span></div>';
@@ -163,14 +169,17 @@ function selRows(){if(!R.sel)return [];const s=PLAY[R.si],a=Math.min(R.sel.a,R.s
 function selInfo(){const s=PLAY[R.si],rows=selRows().filter(([ri,r])=>r[0]==="v"||r[0]==="p");if(!rows.length)return null;
  let sp="",sps=new Set();for(let i=0;i<=rows[rows.length-1][0];i++){const r=s.r[i];if(r[0]==="s")sp=r[1].replace(/\s*[\[(].*$/,"");if(i>=rows[0][0]&&(r[0]==="v"||r[0]==="p"))sps.add(sp)}
  const lns=rows.map(([,r])=>r[2]).filter(Boolean);const ref=s.id+(lns.length?"."+lns[0]+(lns.length>1&&lns[lns.length-1]!==lns[0]?"–"+lns[lns.length-1]:""):"");
- return {rows,ref,sps:[...sps],text:rows.map(([,r])=>plain(r[1])).join(" / "),n:rows.length}}
+ return {rows,ref,sps:[...sps],text:rows.map(([,r])=>plain(r[1])).join(" / "),n:rows.length,whole:sps.size>1||selSpeech(rows[0][0]).join()===[rows[0][0],rows[rows.length-1][0]].join()}}
+/* the first and last rows of the speech that row ri belongs to. The text prints a name again when a speaker carries on after a pause, and that is still one speech */
+function selSpeech(ri){const r=PLAY[R.si].r,ln=i=>r[i][0]==="v"||r[i][0]==="p";let n="",who=r.map(x=>x[0]==="s"?(n=x[1].replace(/\s*[\[(].*$/,"").trim()):n),a=ri,b=ri;
+ for(let i=ri;i>=0&&who[i]===who[ri];i--)if(ln(i))a=i;for(let i=ri;i<r.length&&who[i]===who[ri];i++)if(ln(i))b=i;return [a,b]}
 /* a copied quotation: the words, the speaker and the scene (no line numbers), as on the quotation bank cards */
 function refCopy(t,sp,sc){return "‘"+t+"’ ("+(sp?sp+", ":"")+sc+")"}
 function selBar(){let bar=$("#rd-bar");if(!bar){bar=document.createElement("div");bar.id="rd-bar";bar.className="rd-bar";bar.setAttribute("role","region");bar.setAttribute("aria-label","Selected lines");document.body.appendChild(bar)}
  const I=S.view==="read"?selInfo():null;if(!I){bar.hidden=true;document.documentElement.classList.remove("has-sel");return}
  document.documentElement.classList.add("has-sel");bar.hidden=false;
  bar.innerHTML='<div class="rb-in"><p><b>'+esc(I.ref)+'</b> · '+I.n+' line'+(I.n===1?"":"s")+' · '+esc(I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", "))+'<span class="rb-hint">Tap another line to extend.</span></p><div class="rb-acts">'+
- '<button type="button" class="small-btn" data-rb="copy">Copy with reference</button>'+
+ '<button type="button" class="small-btn" data-rb="copy">Copy with reference</button>'+(I.whole?"":'<button type="button" class="small-btn" data-rb="speech">Take the whole speech</button>')+
  (R.gloss!=="off"&&document.querySelector("#rd-text .rl.sel .gw")?'<button type="button" class="small-btn" data-rb="gloss">Gloss</button>':'')+
  ("speechSynthesis" in window?'<button type="button" class="small-btn" data-rb="listen">Listen</button>':'')+
  (I.n<=6?'<button type="button" class="small-btn" data-rb="explode">Explode it</button>':'')+
@@ -180,6 +189,7 @@ function selBar(){let bar=$("#rd-bar");if(!bar){bar=document.createElement("div"
 function rbAction(a,btn){const I=selInfo();if(!I)return;const s=PLAY[R.si];
  if(a==="gloss"){const ws=[...document.querySelectorAll("#rd-text .rl.sel .gw")];if(!ws.length)return;const i=(+btn.dataset.gi||0)%ws.length;btn.dataset.gi=i+1;ws[i].scrollIntoView({block:"center",behavior:"auto"});showGloss(ws[i]);return}
  if(a==="clear"){R.sel=null;renderRead();return}
+ if(a==="speech"){const [x,y]=selSpeech(I.rows[0][0]);R.sel={a:x,b:y};document.querySelectorAll("#rd-text .rl").forEach(e=>e.classList.toggle("sel",+e.dataset.r>=x&&+e.dataset.r<=y));selBar();const f=document.querySelector('#rd-bar [data-rb="listen"],#rd-bar [data-rb="copy"]');if(f)f.focus();return}
  if(a==="copy"){copyText(refCopy(I.text,I.sps.map(x=>x.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(", "),s.id),btn);return}
  if(a==="listen"){startListen(Math.min(R.sel.a,R.sel.b),Math.max(R.sel.a,R.sel.b));return}
  if(a==="save"){mineSaid(mineSave({t:I.text,sp:I.sps.join(", "),ref:I.ref,sc:s.id}),btn,"Save to my quotations");return}

@@ -78,7 +78,7 @@ const NS12={
  r:["And you all know, security / Is mortals’ chiefest enemy.","Hecate"]},
 "3.6":{go:["ex","x3_6"],l:"Explode ‘Some holy angel’",w:"Lennox’s prayer for Scotland. What does it show about how people now see their king?",f:["tr","theme:power"],
  u:["Where has Macduff gone, and why?","To the English court, where Malcolm is living, to ask the English king for help: to rouse ‘Northumberland, and warlike Siward’ against Macbeth."],
- k:"‘Things have been strangely borne’. Lennox never says plainly what he thinks. Why might people in Scotland now speak like this?",
+ k:"‘Things have been strangely borne’. Lennox hints for most of the scene before he says ‘tyrant’. Why might people in Scotland now speak like this?",
  r:["Some holy angel / Fly to the court of England and unfold / His message ere he come","Lennox"]},
 "4.1":{go:["ex","17"],l:"Explode ‘none of woman born’",w:"Look closely at exactly what the Second Apparition promises, word by word.",f:["pr"],
  u:["What are the three apparitions, and what does each tell Macbeth?","An armed head: ‘Beware Macduff’. A bloody child: no one ‘of woman born’ will harm him. A child crowned, with a tree in his hand: he will not be beaten until ‘Great Birnam Wood to high Dunsinane Hill’ comes against him."],

@@ -1,0 +1,35 @@
+/* Context: Readers (25 Dec 2026) */
+@media (min-width:981px){.cx4-nav:has(>:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}}
+.vr-pick{margin-bottom:16px}
+.vr-q{font-family:var(--f-display);font-weight:400;font-size:2.1rem;line-height:1.12;margin:0 0 14px;text-align:center;outline-offset:4px}
+.vr-stage{--vrm:0px;--vr0:-46px;--vr1:46px;display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:0 18px;align-items:start}
+.vr-who{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 26px;align-items:start}
+.vr-who:last-child{grid-template-columns:minmax(0,1fr) 200px}.vr-who:last-child .vr-pic{order:2}
+.vr-shade,.vr-table{display:block;width:100%;height:auto}
+.vr-shade .b,.vr-table .b{fill:var(--ink)}.vr-shade .c,.vr-table .c{fill:var(--leaf);stroke:var(--ink);stroke-width:2}.vr-shade .r,.vr-table .r{fill:var(--blood-fill);transform:none}
+.vr-shade .w,.vr-table .w{fill:none;stroke:var(--leaf);stroke-width:2.2;stroke-linecap:round}.vr-table .w2{fill:none;stroke:var(--ink);stroke-width:1.6}
+.vr-shade .fr{fill:var(--ink)}.vr-shade .pp,.vr-table .pp{fill:var(--leaf);transition:fill .5s}.vr-shade .fl{fill:none;stroke:var(--leaf);stroke-width:1.6}
+.vr-table .gl{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.vr-who.on .fr{fill:var(--blood-fill)}.vr-who.off .vr-shade .pp{fill:var(--ink-3)}.vr-who.off .vr-t{color:var(--ink-2)}
+.vr-cd{transition:none}.vr-stage.s0 .vr-cd{transform:translateX(var(--vr0))}.vr-stage.s1 .vr-cd{transform:translateX(var(--vr1))}
+.vr-t h4{font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1.15;margin:2px 0 4px}.vr-t h4 span{font-family:var(--f-num);color:var(--blood);font-size:1.15rem;margin-left:4px}
+.vr-w{margin:0;color:var(--ink-2);font-size:.98rem;line-height:1.4}
+.vr-t blockquote{margin:12px 0 10px;font-family:var(--f-display);font-style:italic;font-size:1.3rem;line-height:1.3;text-wrap:balance}
+.vr-p{margin:0 0 14px;line-height:1.5}
+.vr-ev,.vr-use{margin-top:22px;border-top:3px double var(--ink);padding-top:16px}
+.vr-ev h4,.vr-use h4{font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0 0 12px;outline-offset:4px}
+.vr-ev ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+.vr-ev li{display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:10px}
+.vr-ev li>button{font:inherit;font-family:var(--f-display);font-size:1.22rem;line-height:1.35;text-align:left;color:var(--ink);background:var(--leaf);border:1px solid var(--ink);padding:14px 16px;min-height:84px;cursor:pointer}
+.vr-ev li>button q{quotes:none}.vr-ev li>button:not([aria-disabled]):hover{outline:2px solid var(--ink);outline-offset:-1px}
+.vr-ev li.yes>button{border:2px solid var(--ink);padding:13px 15px;background:var(--paper);cursor:default}.vr-ev li.yes>button q{color:var(--blood)}
+.vr-ev li.no>button{border-style:dashed;color:var(--ink-2);background:none;cursor:default}
+.vr-ev li p{margin:0;line-height:1.5}
+.vr-u2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 44px;margin-bottom:14px}.vr-u2 p{margin:0 0 10px;max-width:64ch;line-height:1.5}
+.vr-f{font-family:var(--f-display);font-size:1.2rem;border-bottom:1px dashed var(--ink);padding-bottom:6px}.vr-f i{color:var(--blood)}.vr-n{color:var(--ink-2)}
+@media (max-width:1240px){.vr-who,.vr-who:last-child{grid-template-columns:1fr}.vr-who:last-child .vr-pic{order:0}.vr-pic{width:170px;margin:0 auto 10px}.vr-t{text-align:center}.vr-stage{grid-template-columns:minmax(0,1fr) 180px minmax(0,1fr)}}
+@media (max-width:760px){.vr-q{font-size:1.6rem}.vr-stage{grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);gap:0}.vr-table{height:150px;align-self:start}.vr-pic{width:118px}.vr-stage>.vr-who{display:contents}
+ .vr-stage .vr-pic{grid-row:1;margin:0 auto 12px}.vr-stage>.vr-who:first-child .vr-pic{grid-column:1}.vr-table{grid-row:1;grid-column:2;width:84px}.vr-stage>.vr-who:last-child .vr-pic{grid-column:3}
+ .vr-stage .vr-t{grid-column:1/-1;text-align:left;border-top:1px solid var(--rule);padding:12px 0 16px}.vr-ev ul,.vr-u2{grid-template-columns:1fr}.vr-ev li>button{min-height:0}.vr-ev ul{gap:14px}.vr-ev li{grid-row:auto;grid-template-rows:auto auto}
+ .vr-pick{display:grid;grid-template-columns:repeat(2,1fr)}.vr-pick button:nth-child(n+3){border-top:1px solid var(--ink)}}
+@media (max-width:980px){.cx4-tab:nth-child(even){border-right:0}.cx4-tab:nth-child(-n+4){border-bottom:1px solid var(--rule)}}

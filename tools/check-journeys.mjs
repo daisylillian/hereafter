@@ -13,7 +13,7 @@ const SRC = process.argv[2] ? resolve(process.argv[2]) : new URL("../dist/hereaf
 let html = readFileSync(SRC, "utf8");
 const MARK = "/* ================= INIT ================= */";
 if (!html.includes(MARK)) throw new Error("INIT marker not found");
-html = html.replace(MARK, "window.__x={CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5};\n" + MARK);
+html = html.replace(MARK, "window.__x={setDepth,TB,DRUM,ER,EARSHOT,G3,CTX,S,R,QZ,S7,PLAY,SCI,LINES,LBS,KR,KOQ,TQ,EV,evForScene,YR,QB,TR,PROPH,QV,TR11,NS12,CN12,CQ5,CL_MODES,TM,NT,SAIDAGAIN,GAPALT,gapWord,PLATES,qPlate,RP,TH:typeof TH==='undefined'?null:TH};\n" + MARK);
 const dir = mkdtempSync(join(tmpdir(), "hereafter-jy-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));   // also on failure and process.exit
 const FILE = join(dir, "test.html");
@@ -28,6 +28,8 @@ let fixed = false;  // a known issue that no longer reproduces
 const T0 = Date.now();
 
 // Smooth scrolling fires scroll events, and the gloss popover closes once its word is out of view or behind the toolbar: wait until the page stops moving.
+/* on a phone the Play's reading tools are folded: open them first, as a pupil would */
+const readTools = async p => { const f = p.locator(".rt-fold:not([open]) > summary"); if (await f.count()) await f.click(); };
 const settle = p => p.evaluate(() => new Promise(r => { let l = -1, s = 0, n = 0; const t = () => { if (scrollY === l) { if (++s >= 3) return r(); } else { s = 0; l = scrollY; } if (++n > 120) return r(); requestAnimationFrame(t); }; t(); }));
 const hashIs = async (page, h) => { try { await page.waitForFunction(h => location.hash === h, h, { timeout: 3000 }); return true; } catch { return false; } };
 const until = async (page, fn, arg) => { try { await page.waitForFunction(fn, arg, { timeout: 3000 }); return true; } catch { return false; } };
@@ -73,6 +75,8 @@ async function run(name, opts, fn) {
   console.log(`\n${name}`);
   const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1280, height: 900 }, reducedMotion: opts.rm || "no-preference", colorScheme: opts.colorScheme || "light", permissions: opts.permissions || [] });
   ctx.setDefaultTimeout(5000);   // fail quickly: a missing element should not hold the run for 30 s
+  // the after-dark secret stays away, so a run at midnight sees what a run at noon sees (not by writing to sessionStorage here: that can lose the tab's trail on a reload)
+  await ctx.addInitScript(() => { const h = Date.prototype.getHours; Date.prototype.getHours = function () { const n = h.call(this); return n >= 23 || n < 5 ? 12 : n; }; });
   if (opts.init) await ctx.addInitScript(opts.init);
   const page = await ctx.newPage(); const errors = [];
   page.on("pageerror", e => errors.push(e.message));
@@ -83,7 +87,7 @@ async function run(name, opts, fn) {
     if (opts.clock) await page.clock.install();   // the page's timers can then be moved by hand (page.clock.runFor, pauseAt)
     await page.goto(URL_ + (opts.hash || "")); await page.waitForSelector("#t-help", { state: "attached" });
     await fn(page, ctx);
-  } catch (e) { ok(false, "stopped early: " + String(e.message).split("\n")[0]); }
+  } catch (e) { ok(false, "stopped early: " + String(e.message).split("\n").filter((l, i) => !i || /waiting for locator|intercepts|not (visible|stable|enabled)/.test(l)).slice(0, 3).map(l => l.trim().slice(0, 220)).join(" | ")); }   // and what was in the way
   ok(!errors.length, "no page or console errors" + (errors.length ? ": " + [...new Set(errors)].join(" | ") : ""));
   await ctx.close();
   if (failures === before) passed++;
@@ -181,9 +185,18 @@ async function j2(page, pick) {
 }
 
 // ---------- J3: save and restore a paragraph ----------
+// Step by step shows one job at a time: press the real job buttons until the one holding `sel` is open
+async function openJob(page, sel) {
+  for (let i = 0, n = await page.locator(".oj-bar [data-oj]").count(); i < n; i++) {
+    if (await page.locator(sel).first().isVisible()) return true;
+    await page.click(`.oj-bar [data-oj="${i}"]`);
+  }
+  return page.locator(sel).first().isVisible();
+}
 async function j3(page) {
   const S = ["Shakespeare presents Macbeth as ambitious.", "He calls it his ‘vaulting ambition’.", "This shows desire outrunning judgement.", "It links to his fall."];
   const keys = ["a", "e", "x", "c"].map(s => "pb-ambition-" + s);
+  ok(await openJob(page, '#s7pb .s7rounds [data-s7round="4"]'), "the paragraph builder's job opens");
   await page.click('#s7pb .s7rounds [data-s7round="4"]');
   const vis = await page.$$eval("#s7pb textarea[data-s7n]", t => t.filter(x => x.offsetParent).map(x => x.dataset.s7n));
   ok(JSON.stringify(vis) === JSON.stringify(keys), "round 4 shows four boxes: " + vis.join(", "));
@@ -191,10 +204,11 @@ async function j3(page) {
   const got = await page.evaluate(k => k.map(x => localStorage.getItem("lf7-n-" + x)), keys);
   ok(JSON.stringify(got) === JSON.stringify(S), "each box is saved as lf7-n-…");
   ok(await store(page, "lf7-round") === "4", "lf7-round is 4");
-  await page.reload(); await page.waitForSelector("#s7pb textarea[data-s7n]");
+  await page.reload(); await page.waitForSelector(".oj-bar"); await openJob(page, "#s7pb");
   ok(await page.evaluate(() => location.hash) === "#steps-write", "reload keeps #steps-write");
   const back = []; for (const k of keys) back.push(await page.inputValue(`#s7pb textarea[data-s7n="${k}"]`));
   ok(JSON.stringify(back) === JSON.stringify(S), "every box restored after reload");
+  await openJob(page, "#s7pb");
   await page.locator(`#s7pb textarea[data-s7n="${keys[0]}"]`).press("End"); await page.keyboard.type(" More.");
   ok(await store(page, "lf7-n-" + keys[0]) === S[0] + " More.", "typing updates storage");
   await page.click('[data-s7copy="pb-ambition"]');
@@ -206,7 +220,7 @@ async function j3(page) {
 // ---------- J4: reload and return ----------
 async function j4(page) {
   await page.evaluate(() => { location.hash = "#read-2.2"; }); await page.reload(); await page.waitForSelector("#rd-title");   // a hash-only goto would not reload
-  await page.click('[data-rgl="margin"]'); await page.reload(); await page.waitForSelector("#rd-title");
+  await readTools(page); await page.click('[data-rgl="margin"]'); await page.reload(); await page.waitForSelector("#rd-title");
   ok(await page.evaluate(() => location.hash) === "#read-2.2", "reload keeps #read-2.2");
   const t22 = await page.evaluate(() => window.__x.PLAY[window.__x.SCI["2.2"]].t);
   ok(await text(page, "#rd-title") === t22, "and shows the 2.2 scene: " + t22);
@@ -298,6 +312,7 @@ async function j5(page) {
   // card then back
   await page.evaluate(() => { location.hash = "#steps-quotes"; }); await until(page, () => document.querySelector("#s7-body .s7page")?.dataset.page === "quotes");
   const first = await page.getAttribute("[data-s7q]", "data-s7q");
+  await openJob(page, "[data-s7q]");
   await page.click("[data-s7q]");
   ok(await hashIs(page, "#steps-quotes-" + first), "first card (" + first + ") opens #steps-quotes-" + first);
   await page.goBack(); ok(await hashIs(page, "#steps-quotes"), "back returns to #steps-quotes");
@@ -305,6 +320,7 @@ async function j5(page) {
   await page.evaluate(() => { location.hash = "#steps-extract-sleep"; }); await until(page, () => document.querySelector("#s7-body .s7page")?.dataset.page === "extract");
   ok(await page.evaluate(() => document.getElementById("s7pill").hidden && !document.querySelector('#s7-body [data-view-go="extract"]').offsetParent), "at tier 1 the pill and the full-site link are hidden");
   await page.keyboard.press("3");
+  await openJob(page, '#s7-body [data-view-go="extract"]');
   const go = page.locator('#s7-body [data-view-go="extract"]'); await go.scrollIntoViewIfNeeded(); await go.click();
   ok(await hashIs(page, "#extract"), "“open in the full site” goes to #extract");
   ok(await until(page, () => !document.getElementById("s7pill").hidden), "pill shown at tier 3");
@@ -384,7 +400,7 @@ async function j7(page) {
   await page.mouse.wheel(0, 2000); await settle(page); r = await g();
   ok(r.hidden, "scrolling the word off screen closes it");
   // margin mode on a phone: the glossary sits below the play, so a tap must not jump the page there
-  await page.click('[data-rgl="margin"]'); await settle(page);
+  await readTools(page); await page.click('[data-rgl="margin"]'); await settle(page);
   const m = page.locator('#rd-text .gw[data-gw="6"]'); await m.scrollIntoViewIfNeeded(); await settle(page);
   const y0 = await page.evaluate(() => scrollY); await m.click(); await settle(page);
   ok(await page.evaluate(y => Math.abs(scrollY - y) < 4 && !document.getElementById("gpop").hidden, y0), "margin mode at 390px: the page stays put and the popover shows");
@@ -551,13 +567,13 @@ async function j9(page, calm) {
   ok(narrow ? m.tVis === "none" : m.tVis !== "none", narrow ? "the scene title is dropped on a phone" : "the scene title is shown");
   ok(!m.hs && Number(m.z) < 40, "no sideways scroll, and it stays below the toolbar (z-index " + m.z + ")");
   // learn lines as Macbeth: the marker never shows hidden line text
-  await page.selectOption("#rd-cue", "macbeth"); await settle(page);
+  await readTools(page); await page.selectOption("#rd-cue", "macbeth"); await settle(page);
   await to('#rd-text .rl:nth-of-type(40)'); await to('#rd-text .rl:nth-of-type(80)'); m = await mk();
   const hidden = await page.evaluate(() => [...document.querySelectorAll("#rd-text .rl.cue-hide .rt")].map(e => e.textContent.trim()).filter(t => t.length > 3));
   ok(hidden.length > 0, "learn-lines mode hides some lines");
   ok(m.on && m.txt.includes("Act I · Scene 3") && m.w === m.want, "with Learn lines on, the marker still updates: " + m.txt);
   ok(hidden.every(t => !m.txt.includes(t)), "and shows none of the hidden line text");
-  await page.selectOption("#rd-cue", ""); await settle(page);
+  await readTools(page); await page.selectOption("#rd-cue", ""); await settle(page);
   // the next scene
   await to('#rd-text .rl:nth-of-type(20)'); await to(".rd-turn", 10);
   // the marker gives way to whichever comes first: the Next step block (.ns12) or the Next scene buttons
@@ -681,13 +697,13 @@ async function j10(page, calm) {
   ok(clipW === "‘Stars, hide’ (Macbeth, 1.4)", "a drag from inside “Stars” to inside “hide” copies whole words: " + clipW);
   await collapse();
   // 1c. Learn lines: no toolbar when the selection touches a hidden row
-  await page.selectOption("#rd-cue", "macbeth"); await settle(page);
+  await readTools(page); await page.selectOption("#rd-cue", "macbeth"); await settle(page);
   const hid = await page.evaluate(() => { const h = document.querySelector("#rd-text .rl.cue-hide"); if (!h) return false; const rows = [...document.querySelectorAll("#rd-text .rl")], i = rows.indexOf(h), a = rows.slice(0, i).reverse().find(x => !x.classList.contains("cue-hide") && x.querySelector(".rt") && x.querySelector(".rt").textContent.trim().length > 4) || h;
     h.scrollIntoView({ block: "center", behavior: "instant" }); const r = document.createRange(); r.setStart(a.querySelector(".rt"), 0); r.setEnd(h.querySelector(".rt"), h.querySelector(".rt").childNodes.length); const g = getSelection(); g.removeAllRanges(); g.addRange(r); return a !== h ? "across" : "inside"; });
   ok(!!hid, "Learn lines as Macbeth hides some of his lines in 1.4, and a Range touches one (" + hid + ")");
   await page.waitForTimeout(400);
   ok(!(await pickState()).shown, "with Learn lines on, a selection that touches a hidden line shows no toolbar");
-  await collapse(); await page.selectOption("#rd-cue", ""); await settle(page);
+  await readTools(page); await collapse(); await page.selectOption("#rd-cue", ""); await settle(page);
   // 2. one word: Find
   ok(await selectWords("fires"), "a Range over the word “fires”"); await page.waitForTimeout(300);
   p = await pickState();
@@ -1103,6 +1119,7 @@ async function j14(page, o) {
   ok(await until(page, () => document.getElementById("rd-title")?.textContent.trim() === "The Porter and the discovery") && await reach() === "2.3", "Next opens 2.3 and moves the reach to 2.3");
   ok((await inner(".rd-turn .red")).trim() === "Next: 2.4 →", "and Next now reads Next: 2.4");
   // a jump ahead asks first
+  const act4 = page.locator('[data-ract="4"]'); if (await act4.isVisible()) await act4.click();   // on a phone the index shows one act at a time
   await page.evaluate(() => { const b = document.querySelector('.rd-sc[data-rsc="' + window.__x.SCI["4.1"] + '"]'); b.scrollIntoView({ block: "center" }); });
   await page.click('.rd-sc[data-rsc="' + await page.evaluate(() => window.__x.SCI["4.1"]) + '"]');
   ok(await page.isVisible(".fr9-jump") && /jumped ahead to 4\.1\. You had read up to 2\.3/.test(await inner(".fr9-jump")), "jumping to 4.1 shows the bar: " + (await inner(".fr9-jump")).replace(/\s+/g, " ").slice(0, 80));
@@ -1496,7 +1513,7 @@ async function j17(page, o) {
     await page.focus('.rd-th[data-rpic="0"]'); await page.keyboard.press("Escape");
     ok(await page.evaluate(() => document.getElementById("rd-pics").hidden) && await page.evaluate(() => document.activeElement.matches("[data-rpics]")), "Escape closes the panel and focus returns to Choose by picture");
     // 6. Highlight bars
-    await page.selectOption("#rd-mot", await page.evaluate(() => document.querySelector("#rd-mot option:not([value=''])").value));
+    await readTools(page); await page.selectOption("#rd-mot", await page.evaluate(() => document.querySelector("#rd-mot option:not([value=''])").value));
     await page.focus("[data-rpics]"); await page.keyboard.press("Enter");
     ok(await page.evaluate(() => { const b = [...document.querySelectorAll("#rd-pics .rd-th i")]; return b.length === 29 && b.every(i => /--h/.test(i.getAttribute("style"))); }), "Highlight on: each picture has a bar with --h");
   } else {
@@ -1850,6 +1867,88 @@ async function j20b(page, settingsToggle, goScene, note) {
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll at the end");
 }
 
+// ---------- J25: a scene in beats, the extract beside its task, one job at a time, the People tabs, the word index, folded tools ----------
+async function j25(page) {
+  const go = async h => { await page.evaluate(h => { location.hash = h; }, h); };
+  // beats
+  await page.waitForSelector(".bt-bar");
+  const phone = await page.evaluate(() => innerWidth < 700);
+  const n = await page.locator("#rd-text .bt-h").count();
+  ok(n > 3, `3.4 has ${n} beats, each with its heading in the text`);
+  const total = await page.locator("#rd-text .rl").count();
+  await page.click('.bt-bar [data-btone="1"]');
+  const shown = await page.locator("#rd-text .rl:visible").count();
+  ok(shown > 5 && shown < total / 2, `one beat at a time shows ${shown} of ${total} lines`);
+  await page.click(".bt-turn .btn.red");
+  ok(/^Beat 2 of/.test(await text(page, ".bt-c")), "Next opens beat 2");
+  ok(await page.evaluate(() => document.activeElement.closest(".bt-h")?.dataset.bth === "1"), "and the focus goes to its heading");
+  await page.click('.bt-bar [data-btone="0"]');
+  ok(await page.locator("#rd-text .rl:visible").count() === total, "Whole scene brings every line back");
+  // extract
+  await go("#extract"); await page.waitForSelector(".xs-bar");
+  ok(await page.locator(".xstep:visible").count() === 1, "the extract page shows one step");
+  await page.click('.xs-bar [data-xgo="4"]');
+  ok(await page.locator(".xstep:visible").count() === 1 && await page.locator(".xsteps > .xstep").nth(3).isVisible(), "step 4 opens on its own");
+  if (!phone) ok(await page.evaluate(() => { const r = document.getElementById("x-paper").getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), "with the extract still in view");
+  else { await page.click(".xs-jump"); ok(await until(page, () => /Step 4/.test(document.querySelector(".xs-jump").textContent)), "on a phone the button goes to the extract and offers the way back"); }
+  await page.click('.xs-foot [data-xgo="0"]');
+  ok(await page.locator(".xstep:visible").count() === 4, "Show all four shows all four");
+  // Step by step
+  await go("#steps-write"); await page.waitForSelector(".oj-bar");
+  ok(await page.locator(".s7body > .s7sec[data-t]:visible").count() === 1, "Step by step shows one job");
+  await page.click(".oj-foot .btn.red");
+  ok(await page.locator('.oj-bar [data-oj="1"][aria-current="step"]').count() === 1, "Next job moves on by one");
+  await page.click("[data-ojall]");
+  ok(await page.locator("#s7-check").isVisible() && await page.locator(".s7body > .s7sec[data-t]").first().isVisible(), "Show the whole page shows the rest");
+  await page.evaluate(() => { location.hash = "#home"; });
+  // people
+  await page.evaluate(() => { document.documentElement.dataset.sbs = "0"; location.hash = "#people-macbeth"; }); await page.waitForSelector("[data-pptab]");
+  const tabs = await page.locator("[data-pptab]").count();
+  for (let i = 0; i < tabs; i++) { await page.locator("[data-pptab]").nth(i).click(); ok(await page.locator("[data-pppan]:visible").count() === 1, "People tab " + (i + 1) + " shows one part"); }
+  // word explorer
+  await go("#workshop-words"); await page.waitForSelector("[data-w8vgo]");
+  const w = page.locator("[data-w8vi]").nth(4); const word = (await w.textContent()).trim(); await w.click();
+  ok(await page.evaluate(w => [...document.querySelectorAll("#view-workshop h3,#view-workshop h2,#view-workshop h4")].some(h => h.offsetParent && h.textContent.toLowerCase().includes(w.toLowerCase())), word), "the word index opens " + word);
+  // folded tools
+  await go("#aos"); await page.waitForSelector(".fd-b");
+  const f = page.locator("#aos-body .fd-b").first();
+  ok(await f.getAttribute("aria-expanded") === "false", "the AO guide's tools start folded");
+  await f.click(); ok(await f.getAttribute("aria-expanded") === "true" && await page.locator("#aos-body .ao-model > *:not(.fd-b):visible").count() > 0, "and open");
+  ok(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), "no sideways scroll");
+}
+
+// ---------- J26: Brief candles and Who knows what? ----------
+async function j26(page) {
+  await page.waitForSelector('[data-bc="open"]');
+  await page.click('[data-bc="open"]');
+  const lit = () => page.evaluate(() => document.querySelectorAll(".bc-f").length), clues = () => page.locator(".bc-cl > li").count();
+  ok(await lit() === 6 && await clues() === 1, "six candles burn over one clue");
+  await page.click('[data-bc="more"]');
+  ok(await lit() === 5 && await clues() === 2, "another clue puts one out");
+  const lab = await page.getAttribute(".bc-svg", "aria-label"); ok(lab === "five of six candles burning", "the picture says so: " + lab);
+  // the scene for a date is the same for everybody, and 29 days in a row use all 29 scenes: read it from the summary clue on a second go
+  const say = async id => { await page.click(`[data-bc="act:${id[0]}"]`); await page.click(`[data-bc="say:${id}"]`); };
+  const id = await page.evaluate(() => { const w = document.querySelector(".bc-cl .bc-v").textContent.replace(/[‘’]$|^[‘’]/g, "").toLowerCase(); return window.__x.PLAY.find(s => s.r.some(r => (r[0] === "v" || r[0] === "p") && r[1].toLowerCase().includes(w))).id; });
+  const wrong = id === "1.1" ? "5.8" : "1.1";
+  await say(wrong);
+  ok(await lit() === 4 && (await text(page, "#bc-say")).startsWith("Not " + wrong + ". Look " + (wrong === "1.1" ? "later" : "earlier")), "a wrong guess costs a candle and points the way: " + await text(page, "#bc-say"));
+  ok(await page.evaluate(() => document.activeElement.id === "bc-say"), "and the focus is on what it says");
+  await say(id);
+  ok((await text(page, "#bc-say")).includes("It is " + id) && await page.locator(".bc-pic .vig-svg").isVisible(), "the right scene ends it, with its picture: " + id);
+  await page.click('[data-bc="yest"]'); ok(await lit() === 6 && /24|yesterday|scene for/i.test(await text(page, ".bc-when")), "yesterday's scene is still open");
+  for (let i = 0; i < 6; i++) await page.click('[data-bc="more"]');
+  ok(/^Out, out\. It was /.test(await text(page, "#bc-say")) && await lit() === 0, "with every candle out it names the scene");
+  await page.click('[data-bc="free"]'); ok(await lit() === 6, "Another scene lights them again");
+  // Who knows what?
+  await page.evaluate(() => { location.hash = "#read-3.4"; }); await page.waitForSelector(".kn12", { state: "attached" });
+  await page.click('details[data-tk12="kn-3.4"] > summary');
+  await page.click('[data-kn="t:0-0"]'); ok(await page.getAttribute('[data-kn="t:0-0"]', "aria-pressed") === "true", "Who knows what: a person can be marked");
+  await page.click('[data-kn="check"]');
+  ok(/You placed \d+ of 16/.test(await text(page, ".kn-sum")) && await page.locator(".kn-n").count() === 4, "Check gives a note and a line for each fact");
+  await page.fill("#kn12-in", "We know."); await page.click('[data-kn="again"]'); ok(await page.locator('[data-kn="check"]').isVisible(), "Start again clears it");
+  ok(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), "no sideways scroll");
+}
+
 await run("J1 scene, gloss, quotation, trace, back (1280px)", {}, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (390px)", { viewport: { width: 390, height: 844 } }, p => j1(p, false));
 await run("J1 scene, gloss, quotation, trace, back (1280px, reduced motion and Calm)", { rm: "reduce" }, p => j1(p, true));
@@ -1927,6 +2026,376 @@ await run("J23 Always in reach (390px)", { hash: "#quotes", viewport: { width: 3
 
 await run("J24 Stage it, the exam half-title and the Menu woodcuts (1280px)", { hash: "#read-2.1" }, j24);
 await run("J24 Stage it, the exam half-title and the Menu woodcuts (390px)", { hash: "#read-2.1", viewport: { width: 390, height: 844 } }, j24);
+
+await run("J25 Shorter pages (1280px)", { hash: "#read-3.4" }, j25);
+await run("J25 Shorter pages (390px)", { hash: "#read-3.4", viewport: { width: 390, height: 844 } }, j25);
+
+// ---------- J27: Creatures, the Print shop and Birnam Wood ----------
+async function j27(page) {
+  await page.waitForSelector("#bs-page");
+  ok(await page.locator(".bs-ix [data-bs]").count() === 16, "sixteen creatures");
+  await page.click('.bs-ix [data-bs="6"]');
+  ok((await text(page, "#bs-h")) === "Of the Owle." && await page.evaluate(() => document.activeElement.id === "bs-page"), "one click opens the owl, and the focus follows");
+  await page.click('#bs-page [data-ps="beast"]'); await page.waitForSelector("#ps-cv");
+  ok(/it was the owl that shrieked/.test(await page.getAttribute("#ps-cv", "aria-label")) && await page.getAttribute('[data-ps="c:owl"]', "aria-pressed") === "true", "Make a poster takes the line and the woodcut to the Print shop");
+  const pic = () => page.evaluate(() => new Promise(r => setTimeout(() => r(document.querySelector("#ps-cv").toDataURL().length), 300)));
+  const p0 = await pic(); await page.click('[data-ps="w:4"]'); const p1 = await pic(); ok(p1 !== p0, "a large word changes the poster");
+  await page.fill("#ps-why", "Because nobody answers it."); ok(await pic() !== p1 && /Because nobody answers it/.test(await page.getAttribute("#ps-cv", "aria-label")), "the reason is printed on it");
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.click('[data-ps="save"]')]); ok(/^macbeth-[a-z-]+\.png$/.test(dl.suggestedFilename()), "Save gives a picture: " + dl.suggestedFilename());
+  await page.click('[data-ps="deal"]'); ok(/^The .+, with a line from \d\.\d/.test(await text(page, "#ps-m")), "Deal me a pair: " + await text(page, "#ps-m"));
+  await page.evaluate(() => { location.hash = "#read-3.4"; }); await page.waitForSelector(".bs-side", { state: "attached" });
+  await page.click('.bs-side [data-bsgo]'); await page.waitForSelector("#bs-page"); ok(/^Of the /.test(await text(page, "#bs-h")), "a scene's creature opens its page: " + await text(page, "#bs-h"));
+  await page.evaluate(() => { location.hash = "#home"; }); await page.waitForSelector(".wd");
+  const n = await page.evaluate(() => [document.querySelectorAll(".wd .wm > g").length, document.querySelectorAll(".wd .wo").length]); ok(n[0] + n[1] === 24 && n[0] > 0, "Birnam Wood: " + n[0] + " marching, " + n[1] + " still standing");
+}
+await run("J27 Creatures, Print shop, Birnam Wood (1520px)", { hash: "#context-creatures", viewport: { width: 1520, height: 700 } }, j27);
+await run("J27 Creatures, Print shop, Birnam Wood (390px)", { hash: "#context-creatures", viewport: { width: 390, height: 844 } }, j27);
+
+// ---------- J28: Class quiz, Teach a scene and its sheets ----------
+async function j28(page) {
+  await page.waitForSelector('[data-cl-mode="class"]'); await page.click('[data-cl-mode="class"]');
+  const w = await page.evaluate(() => [...document.querySelectorAll(".clq-big b")].map(b => b.textContent)); ok(w.length === 3, "the board shows three pictures: " + w.join(", "));
+  await page.click('[data-kq="bshow"]'); const key = await page.evaluate(() => [...document.querySelectorAll(".clq-key li > b")].map(b => b.textContent)); ok(key.length === 10, "ten answers for the teacher");
+  await page.evaluate(() => { location.hash = "#class"; }); await page.waitForSelector(".clq-grid"); ok(await page.isDisabled('[data-kq="start"]'), "Start waits for three");
+  for (const x of w) await page.click(`.clq-grid button:has(b:text-is("${x}"))`);
+  await page.click('[data-kq="start"]'); const got = [];
+  for (let i = 0; i < 10; i++) {   // answer the first one wrongly, the rest from the teacher's key
+    const o = await page.evaluate(() => [...document.querySelectorAll("[data-kqo]")].map(b => b.lastChild.nodeType === 3 ? b.lastChild.textContent : b.childNodes[1].textContent)); const r = o.indexOf(key[i]); got.push(r);
+    await page.click(`[data-kqo="${i ? r : (r + 1) % o.length}"]`); await page.click('[data-kq="next"]');
+  }
+  ok(got.every(r => r >= 0), "the pupil's ten questions are the teacher's ten"); ok(/^9/.test(await text(page, "#clq-end")) && await page.locator(".clq-bad li").count() === 1, "nine out of ten, and the one missed is shown");
+  await page.evaluate(() => { location.hash = "#classroom"; window.print = () => { window.__printed = (window.__printed || 0) + 1; }; }); await page.waitForSelector('[data-cl-mode="teach"]'); await page.click('[data-cl-mode="teach"]');
+  ok(await page.locator("#ts-sc option").count() === 16, "sixteen scenes to teach"); await page.selectOption("#ts-sc", "3.4"); ok(/^3\.4\./.test(await text(page, ".ts .cl-title")), "choose one: " + await text(page, ".ts .cl-title"));
+  for (const [k, sel] of [["page", ".sheet .sh-aim"], ["glance", ".sheet .sh-b li"], ["script", ".sheet .sh-tx .s"]]) { await page.click(`[data-ts="${k}"]`); ok(await page.locator(sel).count() > 0, "sheet to print: " + k); await page.waitForFunction(() => window.__printed); await page.evaluate(() => { window.__printed = 0; window.dispatchEvent(new Event("afterprint")); }); }
+  ok(await page.locator(".sheet").count() === 0, "the sheet goes when the printing is done");
+  await page.click('[data-ts="stage"]'); await page.waitForSelector(".sg12"); ok(await page.locator('.sg12 [aria-pressed="true"]').first().isVisible(), "Stage it opens at the scene's moment");
+}
+await run("J28 Class quiz and Teach a scene (1520px)", { hash: "#classroom", viewport: { width: 1520, height: 700 } }, j28);
+await run("J28 Class quiz and Teach a scene (390px)", { hash: "#classroom", viewport: { width: 390, height: 844 } }, j28);
+
+// ---------- J30: the games, staged ----------
+async function j30(page) {
+  const game = async m => { if (await page.locator(".gg-fold:not([open]) > summary").count()) await page.click(".gg-fold > summary"); await page.click(`[data-qz-mode="${m}"]`); };
+  // ten questions, two of them wrong: they come back first in the next round
+  await game("round");
+  for (let i = 0; i < 10; i++) { const k = await page.evaluate(w => { const Q = window.__x.QZ, q = Q.qs[Q.k]; return q.opts.findIndex(o => (o === q.ans) !== w); }, i === 2 || i === 5); await page.click(`[data-qz-opt="${k}"]`); await page.click("[data-qz-next]"); }
+  ok(await page.locator(".gs-miss li").count() === 2, "the end of a round lists the two that went wrong");
+  const miss = await page.evaluate(() => window.__x.QZ.qs.filter((q, i) => window.__x.QZ.res[i] === false).map(q => q.ask + q.quote));
+  await page.click('[data-gs="again"]');
+  ok(await page.evaluate(m => { const Q = window.__x.QZ; return Q.qs.length === 10 && Q.k === 0 && m.every((x, i) => Q.qs[i].ask + Q.qs[i].quote === x); }, miss), "and a new round of ten begins with them");
+  // the duel
+  await game("layon"); await page.click('[data-g3="lo-tier:3"]'); const a = await page.evaluate(() => window.__x.G3.lo.q.a);
+  await page.click(`[data-g3="lo-ans:${a}"]`); ok(await page.locator(".gs-duel.hit").count() === 1 && await page.locator(".gs-duel .dt").count() > 0, "a right answer lands a blow and moves the wood");
+  // the balance
+  await game("moreless"); await page.click('[data-g3="ml-pick:0"]'); const t = await page.evaluate(() => [window.__x.G3.ml.q.x > window.__x.G3.ml.q.y, +document.querySelector(".gs-bal").style.getPropertyValue("--t")]);
+  ok(t[0] ? t[1] < 0 : t[1] > 0, "the balance tips to the side with more: " + t.join());
+  // the insult machine
+  await game("insult"); const words = () => page.$$eval(".gi-w b", L => L.map(b => b.textContent)); const w0 = await words();
+  await page.click('[data-gs="hold:1"]'); await page.click('[data-gs="crank"]'); const w1 = await words(); ok(w0[1] === w1[1] && w0[0] !== w1[0] && w0[2] !== w1[2], "the handle turns two reels and keeps the one that is held: " + w0.join(" ") + " / " + w1.join(" "));
+  // be Macbeth
+  await game("be"); ok(await page.locator(".gs-pic svg").count() === 1, "Be Macbeth shows the scene"); await page.click('[data-be="0"]'); await page.click("[data-be-next]"); ok(/1\.3, as Shakespeare/.test(await page.getAttribute(".gs-trail", "aria-label")), "and the trail says what was chosen");
+  // where the line falls
+  await game("where"); await page.click('[data-wg="0"]'); ok(/^The line is in \d\.\d/.test(await page.getAttribute(".gs-map", "aria-label")), "the four line games show where the line falls");
+}
+await run("J30 The games, staged (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j30);
+await run("J30 The games, staged (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j30);
+
+// ---------- J31: a picture for every step and every quotation ----------
+async function j31(page) {
+  const w = page.viewportSize().width;
+  const gaps = await page.evaluate(() => { const X = window.__x; return [X.TR.motif.filter(m => (X.PLATES[m.id] || []).length !== m.steps.length).map(m => m.id), X.QB.filter(q => !X.qPlate(q.q.t)).map(q => q.q.t)]; });
+  ok(!gaps[0].length && !gaps[1].length, "every step of a motif and every bank quotation has a picture " + JSON.stringify(gaps));
+  const pk = async () => { const b = page.locator('#pk-b[aria-expanded="false"]:visible'); if (await b.count()) await b.click(); }; await pk();
+  await page.click('[data-trace="motif:sleep"]'); await pk();
+  if (w > 1000) { await page.click('[data-tp="3"]'); ok(/^3\.4/.test(await text(page, "#tp-cap")) && await page.locator(".step.now .sc-no").innerText().then(t => t.startsWith("3.4")), "choosing a small picture shows it and marks its step");
+    await pk(); await page.click('[data-trace="character:banquo"]'); ok(await page.locator("#tp-pic .vig-svg").count() === 1 && await page.locator("[data-tp]").count() === 0, "a character's thread shows the scene instead"); await page.click('[data-trace="motif:sleep"]'); await page.click("[data-tpgame]"); }
+  else { ok(await page.locator(".step .tp-in:visible").count() === 5, "on a phone each step carries its picture"); await page.evaluate(() => { location.hash = "#quiz"; }); if (await page.locator(".gg-fold:not([open]) > summary").count()) await page.click(".gg-fold > summary"); await page.click('[data-qz-mode="plates"]'); }
+  const right = r => page.evaluate(r => { const R = window.__x.RP, q = R.q[R.i]; return q.o.findIndex(o => (o === q.x) === r); }, r);
+  for (let i = 0; i < 8; i++) { await page.click(`[data-rp="pick:${await right(i !== 2)}"]`); await page.click('[data-rp="next"]'); }
+  ok(await text(page, "#rp-h") === "7 of 8" && await page.locator(".rp-miss li").count() === 1, "Read the picture: seven of eight, and the missed one comes back");
+  await page.evaluate(() => { location.hash = "#quotes"; }); await page.waitForSelector("#qb-results .qp svg"); await page.click('#quotes-body .qv [data-qv="flash"]'); await page.click("[data-qpic]"); ok(await page.locator(".fc-front .qp svg").count() === 1, "a flashcard gives its picture as a clue");
+  await page.evaluate(() => { location.hash = "#know"; }); await page.waitForSelector(".ko-cr li"); ok(await page.locator(".ko-cr li").count() === 5, "the Organiser shows the crown in five acts");
+}
+await run("J31 Pictures (1520px)", { hash: "#trace", viewport: { width: 1520, height: 700 } }, j31);
+await run("J31 Pictures (390px)", { hash: "#trace", viewport: { width: 390, height: 844 } }, j31);
+
+// ---------- J32: a whole essay, and marking an answer ----------
+async function j32(page) {
+  ok(await page.locator('.w8tool[aria-selected="true"]').getAttribute("data-w8tool") === "essay", "the address opens the essay");
+  ok(await page.locator(".es-p").count() === 2 && await page.locator(".es-p.shut").count() === 1 && !await page.locator("#es-sw").count(), "one paragraph open, the next one asked about first");
+  await page.click('[data-es="open"]'); ok(await page.evaluate(() => document.activeElement === document.querySelector("#es-1 h4")) && await page.locator("#es-1 .es-m").count() === 2, "opening the next paragraph moves to it, with its notes");
+  await page.click('[data-es="all"]'); ok(await page.locator(".es-p").count() === 7 && !await page.locator(".es-p.shut").count() && !/\[\[|\]\]/.test(await text(page, ".es-l")), "the whole essay opens, with no markup showing");
+  await page.click('[data-es="sw:2"]'); ok(/what she sees in him/.test(await text(page, "#es-sw ul")) && await page.locator("#es-sw li").count() === 7, "a new question says what to keep, change and drop");
+  await page.click('[data-w8tool="mark"]'); await page.waitForSelector(".mk"); ok(await page.locator('[data-mk="go"]').isDisabled() && /#workshop-mark$/.test(page.url()), "no comparison until a level is chosen");
+  for (const k of ["t:0", "t:2", "l:4", "go"]) await page.click(`[data-mk="${k}"]`);
+  const em = await page.locator(".mk-v em").allInnerTexts(); ok(em.join("|") === "you agree|you missed this|not yet, we thought|you agree|you agree" && /^One level apart. We said Level 3/.test(await text(page, ".mk-why")), "the two markings are compared: " + em.join(", "));
+  await page.click('[data-mk="n:0"]'); ok(await page.locator(".mk-nx .right").count() === 1 && await page.locator(".mk-nx .wrong").count() === 1, "the best next step is shown");
+  await page.click('[data-mk="next"]'); ok(await page.locator('[data-mk="a:1"][aria-pressed="true"]').count() === 1 && !await page.locator(".mk-why").count(), "the next answer starts clean");
+  await page.click('[data-mk="q:1"]'); ok(/Lady Macbeth/.test(await text(page, ".mk-l .es-qt")), "the other question opens");
+}
+await run("J32 Exam answers (1520px)", { hash: "#workshop-essay", viewport: { width: 1520, height: 700 } }, j32);
+await run("J32 Exam answers (390px)", { hash: "#workshop-essay", viewport: { width: 390, height: 844 } }, j32);
+
+// ---------- J33: classroom tools by purpose, starters, two teams; Order the night ----------
+async function j33(page) {
+  ok(await page.locator(".clg-g").count() === 5 && await page.locator(".clg-g [data-cl-mode]").count() === await page.evaluate(() => window.__x.CL_MODES.length), "every classroom tool stands in one of five groups");
+  await page.click('[data-cl-mode="starter"]'); ok(await page.locator("#st5-sc option").count() === 29, "a starter for every scene");
+  await page.selectOption("#st5-sc", "5.1"); await page.click('[data-st5="show"]'); ok(/The bell before Duncan/.test(await text(page, ".st5-a")), "the answer shows when asked for");
+  await page.click('[data-st5="t"]'); ok(await until(page, () => /^4:5/.test(document.getElementById("st5-t").textContent)), "the candle burns and the time runs"); await page.click('[data-st5="t"]');
+  await page.selectOption("#cl-lim", "5"); await page.waitForSelector("#st5-sc"); ok(await page.locator('#st5-sc option[value="5.1"]').count() === 0 && await page.locator("#st5-sc").inputValue() === "1.5", "a class part way through sees no later starter");
+  await page.click('[data-cl-mode="teams"]'); const pos = () => page.evaluate(() => window.__x.TM.pos);
+  await page.click('[data-tm="s:2"]'); ok(!await page.locator(".tm-q .hg-opts").count(), "two steps: no choices given"); await page.click('[data-tm="show"]'); await page.click('[data-tm="w:0"]'); ok(await pos() === -2, "the first team moves the crown two steps");
+  await page.click('[data-tm="s:1"]'); ok(await page.locator(".tm-q .hg-opts li").count() > 2, "one step: choices given"); await page.click('[data-tm="show"]'); await page.click('[data-tm="w:0"]'); ok(await pos() === -3, "a steal is worth one step");
+  await page.click('[data-tm="s:2"]'); await page.click('[data-tm="show"]'); await page.click('[data-tm="w:0"]'); ok(/Dunsinane takes the crown/.test(await text(page, "#tm-h")), "four steps win it");
+  ok(await page.evaluate(() => { const X = window.__x; return X.QB.filter(q => q.q.gap && !(X.GAPALT[q.key] && X.GAPALT[q.key].length === 3 && !X.GAPALT[q.key].some(w => w.toLowerCase() === X.gapWord(q.q.gap).toLowerCase()))).map(q => q.key).join(); }) === "", "every missing word has three wrong answers that would fit");
+  await page.evaluate(() => { location.hash = "#quiz"; }); if (await page.locator(".gg-fold:not([open]) > summary").count()) await page.click(".gg-fold > summary"); await page.click('[data-qz-mode="night"]');
+  const later = await page.evaluate(() => window.__x.NT.o.find(k => k !== 0)); await page.click(`[data-nt="p:${later}"]`); ok(await page.locator(".nt-o .no").count() === 1, "an event that comes later is refused, and says so");
+  for (let i = 0; i < 11; i++) await page.click(`[data-nt="p:${i}"]`);
+  ok(/one slip/.test(await text(page, "#nt-h")) && await page.locator(".nt-row .in").count() === 12, "the night ends with twelve pictures and one slip"); await page.click(".nt-list summary"); ok(await page.locator(".nt-list li.slip").count() === 1, "the slip is marked in the list");
+}
+await run("J33 Boards and the night (1520px)", { hash: "#classroom", viewport: { width: 1520, height: 700 } }, j33);
+await run("J33 Boards and the night (390px)", { hash: "#classroom", viewport: { width: 390, height: 844 } }, j33);
+
+// ---------- J34: Arcs: how each death reaches us, and words said again ----------
+async function j34(page) {
+  await page.click('[data-chart="bodies"]'); ok((await page.locator(".dt-r .dt-c").evaluateAll(L => L.slice(0, 3).map(l => l.querySelectorAll("button").length))).join() === "4,3,3", "ten deaths: four seen, three heard, three told");
+  await page.click('[data-dt="7"]'); ok(/The Queen, my lord, is dead/.test(await text(page, "#dt-d")) && await page.evaluate(() => document.activeElement.dataset.dt === "7"), "choosing a figure tells its story and keeps the place");
+  await page.click('[data-chart="said"]'); const n = await page.locator('.sa-k [data-sa]').count(); ok(n === 10, "ten words to follow");
+  for (let i = 0; i < n; i++) { await page.click(`[data-sa="k:${i}"]`); const who = await page.evaluate(i => window.__x.SAIDAGAIN[i].L[1][1], i), names = await page.locator(".sa-o button span:last-child").allInnerTexts(); if (names.filter(x => x === who).length !== 1 || new Set(names).size !== 4) ok(false, "word " + i + " offers four people, one of them right: " + names); await page.locator(".sa-o button").nth(names.indexOf(who)).click(); if (!(await text(page, ".sa-n .lab")).startsWith("Yes") || !await page.locator(".sa-l.in mark").count()) ok(false, "word " + i + " is answered"); }
+  ok(true, "each word can be answered, and its later lines are marked");
+}
+await run("J34 Deaths and words said again (1520px)", { hash: "#arcs", viewport: { width: 1520, height: 700 } }, j34);
+await run("J34 Deaths and words said again (390px)", { hash: "#arcs", viewport: { width: 390, height: 844 } }, j34);
+
+// ---------- J35: Workshop: from an exam question to a claim ----------
+async function j35(page) {
+  ok(await page.locator('.w8tool[aria-selected="true"]').getAttribute("data-w8tool") === "claim" && await page.locator(".w8tool").count() === 8 && !await page.locator(".cm-dial").count(), "the address opens the tool, and the dial waits for the question");
+  await page.click('[data-cm="a:1"]'); ok(/^Not this one/.test(await text(page, ".cm .qz-fb")) && !await page.locator(".cm-dial").count(), "a question of fact is explained, and the pupil can choose again");
+  await page.click('[data-cm="a:0"]'); ok(await page.evaluate(() => document.activeElement.id) === "cm-h" && /might/.test(await text(page, ".cm-claim em")), "the question to argue opens the dial at might");
+  await page.click('.cm-stops [data-cm="d:1"]'); await page.click('.cm-stops [data-cm="d:2"]'); ok(/shows/.test(await text(page, ".cm-claim em")) && /One more to try/.test(await text(page, ".cm-left")) && !await page.locator(".cm-3").count(), "each stop changes the claim, and the page counts what is left");
+  await page.locator(".cm-seg.s3 path").first().click(); ok(await page.locator(".cm-claim.far").count() === 1 && /breaks it/.test(await text(page, ".cm-r")) && /We would go for ‘shows’/.test(await text(page, ".cm-best")), "the dial itself turns: proves goes too far, and the best stop is named");
+  ok(await page.locator(".cm-frame").count() === 1, "then the pupil writes their own");
+  await page.click('[data-cm="next"]'); ok(/Lady Macbeth/.test(await text(page, "#cm-q")) && !await page.locator(".cm-dial").count(), "the next question starts clean");
+}
+await run("J35 Make a claim (1520px)", { hash: "#workshop-claim", viewport: { width: 1520, height: 700 } }, j35);
+await run("J35 Make a claim (390px)", { hash: "#workshop-claim", viewport: { width: 390, height: 844 } }, j35);
+
+// ---------- J36: At Hell Gate ----------
+async function j36(page) {
+  await page.locator("button", { hasText: "At Hell Gate" }).first().click(); await page.waitForSelector(".gt");
+  ok(await page.locator(".gt-names button").count() === 10 && await page.locator(".gt-cl li").count() === 1, "one riddle, ten names");
+  await page.click('[data-gt="k"]'); await page.click('[data-gt="k"]'); ok(await page.locator(".gt-cl li").count() === 3 && !await page.locator('[data-gt="k"]').count(), "each knock brings another clue, three at most");
+  let open = 0, evid = 0;
+  for (let i = 0; i < 5; i++) {
+    for (let n = 0; n < 10 && await page.locator(".gt-names").count(); n++) await page.locator(".gt-names button:not([disabled])").first().click();
+    open += await page.locator(".gt-art.open").count(); await page.click(`[data-gt="v:${i % 2 ? "out" : "in"}"]`); evid += await page.locator(".gt-ev section").count();
+    await page.click('[data-gt="next"]');
+  }
+  ok(open === 5 && evid === 10, "naming the caller opens the gate, and either choice shows a line on both sides");
+  ok(await page.locator(".gt-list section:first-child li").count() === 3 && await page.locator(".gt-list section:last-child li").count() === 2, "the list at the end keeps who was let in and who was sent away");
+}
+await run("J36 At Hell Gate (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j36);
+await run("J36 At Hell Gate (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j36);
+
+// ---------- J37: the Play: methods in the margin; phrases that wrap; tools folded on a phone ----------
+async function j37(page, phone) {
+  await page.waitForSelector(".mg"); ok(await page.locator(".mg").count() === 3 && await page.locator(".mg[open]").count() === (phone ? 0 : 3), "three notes, " + (phone ? "folded under their lines" : "open beside their lines"));
+  if (phone) { await page.locator(".mg summary").first().click(); ok(/hard sound three times/.test(await text(page, ".mg[open] .mg-b")), "a tap opens one"); }
+  else { const r = await page.evaluate(() => { const m = document.querySelector(".mg"), l = m.nextElementSibling, a = m.getBoundingClientRect(), b = l.querySelector(".rt").getBoundingClientRect(); return { side: a.left >= b.right - 1, level: Math.abs(a.top - b.top) < 12, line: l.textContent }; }); ok(r.side && r.level && /cabined, cribbed, confined/.test(r.line), "the first stands level with its line: " + JSON.stringify(r)); }
+  const g = page.locator("#rd-text span.gw", { hasText: "Tis better thee without" }); await g.scrollIntoViewIfNeeded(); await g.focus(); await page.keyboard.press("Enter"); await settle(page);
+  ok(/^’Tis/.test(await g.textContent()) && await page.locator("#gpop").isVisible(), "a glossed phrase keeps its apostrophe, and Enter opens it"); await page.keyboard.press("Escape");
+  if (phone) { ok(!await page.locator("[data-mg]").isVisible(), "the reading tools are folded"); await page.click(".rt-fold summary"); }
+  await page.click("[data-mg]"); ok(!await page.locator(".mg").count() && await page.locator("[data-mg]").getAttribute("aria-pressed") === "false" && await page.locator("[data-mg]").isVisible(), "the notes can be put away");
+}
+await run("J37 Margin notes (1520px)", { hash: "#read-3.4", viewport: { width: 1520, height: 700 } }, p => j37(p, false));
+await run("J37 Margin notes (390px)", { hash: "#read-3.4", viewport: { width: 390, height: 844 } }, p => j37(p, true));
+
+// ---------- J38: five questions, each harder than the last, in the Play and on the board ----------
+async function j38(page) {
+  const box = page.locator('[data-tk12="ld"]'); await box.locator("summary").first().click(); ok(await box.locator(".ld-n button").count() === 5 && !await box.locator(".ld-a").count(), "five questions, with no answer showing");
+  await box.locator("textarea").fill("the daggers"); await box.locator('[data-ld="hint"]').click(); ok(await box.locator("textarea").inputValue() === "the daggers" && /notices before he does/.test(await box.locator(".ld-h").textContent()), "a hint leaves what was typed alone");
+  await box.locator('[data-ld="show"]').click(); ok(/The daggers/.test(await box.locator(".ld-a").textContent()) && await page.evaluate(() => document.activeElement.dataset.ld) === "g:1", "the answer, then the next question ready");
+  await box.locator('.q-actions [data-ld="g:1"]').click(); ok(await box.locator("textarea").inputValue() === "" && await box.locator('.ld-n [aria-current="step"]').textContent() === "2Say what it means", "the next question has its own empty box");
+  await box.locator('.ld-n [data-ld="g:0"]').click(); ok(await box.locator("textarea").inputValue() === "the daggers", "going back finds what was typed");
+  await page.goto(page.url().replace(/#.*/, "#classroom")); await page.waitForSelector("#cl-main"); await page.locator("[data-cl-mode=ladder]").click(); await page.selectOption("#ld-sc", "5.1");
+  for (let k = 0; k < 5; k++) { await page.click(`.ld.board .ld-n [data-ld="g:${k}"]`); await page.click('.ld.board [data-ld="show"]'); }
+  ok(await page.locator(".ld-art.done").count() === 1 && !await page.locator(".ld.board textarea").count(), "on the board, five answers raise the flag");
+}
+await run("J38 Five questions (1520px)", { hash: "#read-2.2", viewport: { width: 1520, height: 700 } }, j38);
+await run("J38 Five questions (390px)", { hash: "#read-2.2", viewport: { width: 390, height: 844 } }, j38);
+
+// ---------- J39: a cover lesson that moves itself on ----------
+async function j39(page) {
+  await page.click("[data-cl-mode=cover]"); await page.selectOption("#cv-sc", "3.4"); ok(await page.locator(".cv-s li").count() === 6 && /5:00/.test(await text(page, "#cv-t")) && /Start the lesson/.test(await text(page, '[data-cv="run"]')), "six stages, five minutes on the first");
+  await page.evaluate(() => { const r = Date.now; window.__skip = 0; Date.now = () => r() + window.__skip; });
+  await page.click('[data-cv="run"]'); await page.evaluate(() => { window.__skip = 301000; }); await page.waitForFunction(() => /What happens in 3.4/.test(document.querySelector("#cv-m").textContent), null, { timeout: 4000 });
+  ok(await page.locator('.cv-s [aria-current="step"]').getAttribute("data-cv") === "to:1" && await page.locator(".cv-b li").count() === 8, "when the time is up it moves on by itself");
+  await page.click('[data-cv="run"]'); const a = await text(page, "#cv-t"); await page.evaluate(() => { window.__skip += 60000; }); await page.waitForTimeout(1200); ok(await text(page, "#cv-t") === a && /Carry on|Start the clock/.test(await text(page, '[data-cv="run"]')), "the clock can be held");
+  await page.click('.cv-s [data-cv="to:3"]'); await page.click('[data-cv="hint"]'); ok(await page.locator(".cv-q li em").count() === 5, "five questions, with hints when they are wanted");
+  await page.evaluate(() => { window.print = () => { window.__printed = document.querySelector(".sheet").innerText; }; }); await page.click('[data-cv="print"]'); await page.waitForFunction(() => window.__printed); ok(/Cover lesson, fifty minutes/.test(await page.evaluate(() => document.querySelector(".sheet").textContent)) && await page.locator(".sheet li").count() === 10, "the plan prints with its questions and answers");
+}
+await run("J39 Cover lesson (1520px)", { hash: "#classroom", viewport: { width: 1520, height: 700 } }, j39);
+await run("J39 Cover lesson (390px)", { hash: "#classroom", viewport: { width: 390, height: 844 } }, j39);
+
+// ---------- J40: arrow keys on tabs, and the act numerals on a phone ----------
+async function j40(page) {
+  await page.focus('.w8tool[aria-selected="true"]'); const n = await page.locator(".w8tool").count(), at = () => page.evaluate(() => [...document.querySelectorAll(".w8tool")].indexOf(document.activeElement));
+  const i = await at(); await page.keyboard.press("ArrowRight"); ok(await at() === (i + 1) % n && await page.evaluate(() => document.activeElement.getAttribute("aria-selected")) === "true", "the right arrow opens the next Workshop tool and keeps the focus");
+  await page.keyboard.press("End"); ok(await at() === n - 1, "End goes to the last tool");
+  await nav(page, "read"); ok(await page.locator(".rd-act:visible").count() === 1 && await page.locator("[data-ract]:visible").count() === 5, "on a phone the Play shows one act's scenes at a time");
+  await page.click('[data-ract="5"]'); ok(await page.locator(".rd-sc[data-rsc]:visible").count() === 9, "a numeral opens its act"); await page.locator(".rd-sc[data-rsc]:visible").nth(4).click(); await settle(page);
+  ok(/Birnam/.test(await text(page, "#rd-title")) && await page.getAttribute('[data-ract="5"]', "aria-pressed") === "true", "and a number opens the scene");
+}
+await run("J40 Tabs and acts (390px)", { hash: "#workshop", viewport: { width: 390, height: 844 } }, j40);
+
+// ---------- J41: the keyboard's place, printing any page, and Birnam Wood ----------
+async function j41(page) {
+  const at = () => page.evaluate(() => { const e = document.activeElement; return e === document.body ? "body" : [...e.attributes].filter(a => a.name.startsWith("data-")).map(a => a.name + "=" + a.value).join() || e.tagName; });
+  const press = async sel => { await page.locator(sel + ":visible").first().focus(); const a = await at(); await page.keyboard.press("Enter"); await page.waitForTimeout(120); return [a, await at()]; };
+  let [a, b] = await press('[data-qf^="th:"]'); ok(a === b, "a filter keeps the focus after the page is drawn again");
+  await nav(page, "workshop"); [a, b] = await press("[data-w8tool=models]"); ok(a === b, "a Workshop tool keeps it too");
+  await nav(page, "people"); [a, b] = await press("[data-openev]"); ok(b !== "body", "a button that opens another page leaves the focus there, not at the top");
+  await page.emulateMedia({ colorScheme: "dark" }); ok(await page.evaluate(() => { dispatchEvent(new Event("beforeprint")); const t = document.documentElement.getAttribute("data-theme"); dispatchEvent(new Event("afterprint")); return t; }) === "light" && await page.evaluate(() => document.documentElement.getAttribute("data-theme")) !== "light", "a page prints light, then goes back");
+  await nav(page, "quotes"); const far = () => page.evaluate(() => +getComputedStyle(document.querySelector(".bw")).getPropertyValue("--p"));
+  await page.locator(".bw").scrollIntoViewIfNeeded(); await page.waitForTimeout(700); const p1 = await far(); await nav(page, "trace"); await nav(page, "arcs"); await page.locator(".bw").scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
+  ok(await far() > p1 && await page.locator(".bw-q q").count() === 1, "each new page brings the wood nearer, with a line from the play"); await nav(page, "timeline"); ok(await page.locator(".bw").isHidden(), "the title page keeps its own wood");
+}
+await run("J41 Keyboard, print, wood (1280px)", { hash: "#quotes", viewport: { width: 1280, height: 800 } }, j41);
+
+// ---------- J42: Choose eight ----------
+async function j42(page) {
+  await page.click('[data-qv="eight"]'); ok(await page.locator(".e8-show li").count() === 8 && await page.locator(".e8-qs li").count() === 12 && await page.locator(".e8-show .on").count() === 0, "eight places in the line and twelve topics");
+  const pick = async (act, k) => { await page.click('[data-e8act="' + act + '"]'); await page.click('.e8-l[data-e8="' + k + '"]'); };
+  await pick(1, "5"); ok(/Seven more/.test(await text(page, ".e8-say")) && await page.locator(".e8-qs .half").count() === 5 && await page.locator(".e8-qs .lit").count() === 0, "one line gives five topics a start");
+  await pick(2, "10b"); ok(await page.locator(".e8-qs .lit").count() === 2, "a second line from another act covers two");
+  for (const [a, k] of [[1, "x3c"], [3, "13"], [3, "x14b"], [3, "16"], [4, "19b"], [5, "23b"]]) await pick(a, k);
+  ok(await page.locator(".e8-qs .lit").count() === 12 && await page.locator(".e8-doom").isVisible(), "eight lines can cover all twelve");
+  await page.click('[data-e8act="1"]'); await page.click('.e8-l[aria-pressed="false"]'); ok(await page.locator(".e8-show .on").count() >= 8 && await page.locator(".e8-qs .lit").count() === 12, "a ninth is turned away");
+  const n = await page.evaluate(() => JSON.parse(localStorage.getItem("lf-mine") || "[]").length); await page.click('[data-e8do="save"]'); ok(await page.evaluate(() => JSON.parse(localStorage.getItem("lf-mine")).length) === n + 8, "they can be saved to My quotations");
+  await page.locator(".e8-x").first().click(); ok(await page.locator(".e8-show li.on").count() === 7, "and one can be taken out");
+}
+await run("J42 Choose eight (1520px)", { hash: "#quotes", viewport: { width: 1520, height: 700 } }, j42);
+await run("J42 Choose eight (390px)", { hash: "#quotes", viewport: { width: 390, height: 844 } }, j42);
+
+// ---------- J43: False witness ----------
+async function j43(page) {
+  await page.locator("button", { hasText: "False witness" }).first().click(); await page.waitForSelector(".fw-who button"); ok(await page.locator(".fw-who button").count() === 6, "six witnesses");
+  await page.click('[data-fw="w:0"]'); ok(/Three of these lines/.test(await text(page, ".fw-do")) && await page.locator(".fw-l button").count() === 8 && await page.locator('[data-fw="go"]').isDisabled(), "the Captain gives eight lines, three of them invented");
+  await page.click('[data-fw="d:2"]'); await page.click('[data-fw="d:3"]'); await page.click('[data-fw="go"]');
+  ok(/You doubt two lines\. One is invented, and one is in the play\. Two still to find/.test(await text(page, ".fw-do")), "the first check gives a count and not the answers: " + await text(page, ".fw-do"));
+  await page.click('[data-fw="d:3"]'); await page.click('[data-fw="d:4"]'); await page.click('[data-fw="d:6"]'); await page.click('[data-fw="go"]');
+  ok(/You caught all three/.test(await text(page, "#fw-h")) && await page.locator(".fw-no").count() === 3 && await page.locator(".fw-ev").count() === 8, "then every line has its evidence");
+  await page.click('[data-fw="new"]'); ok(/Heard/.test(await text(page, '[data-fw="w:0"]')), "another can be called, and the Captain has been heard");
+}
+await run("J43 False witness (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j43);
+await run("J43 False witness (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j43);
+
+// ---------- J44: In the playhouse ----------
+async function j44(page) {
+  ok(await page.locator(".ph-act").count() === 1 && await page.getAttribute("#read-body", "data-sky") === "n", "2.1 opens Act 2, at night");
+  await page.click("[data-tc]"); ok(await page.locator(".vig-read.go").count() === 1 && /I have thee not/.test(await text(page, ".tc-l")), "reaching for the dagger brings its line");
+  await page.locator('.rl[data-r]', { hasText: "I have thee not" }).first().locator(".rn").click({ force: true }); await page.waitForSelector('[data-rb="speech"]');
+  await page.click('[data-rb="speech"]'); const sp = await page.evaluate(() => [...new Set([...document.querySelectorAll(".rl.sel")].map(e => e.dataset.sp))].join()); ok(sp === "macbeth" && await page.locator(".rl.sel").count() > 25 && await page.locator('[data-rb="speech"]').count() === 0, "the whole speech can be taken at once: " + await page.locator(".rl.sel").count() + " lines");
+  await page.evaluate(() => { location.hash = "#read-2.2"; }); await page.waitForFunction(() => /2\.2/.test(document.querySelector(".vig-read").dataset.sc)); ok(await page.locator(".ph-act").count() === 0, "2.2 has no act heading");
+  await page.evaluate(() => { location.hash = "#quiz"; }); await page.evaluate(() => window.__x.setDepth(2)); await page.locator("button", { hasText: "Finish the line" }).first().click(); await page.waitForSelector(".qz-quote");
+  ok(await page.locator(".qz-opt").count() === 0, "at Study, say it first: no choices yet"); await page.click("[data-wg-said]"); ok(await page.locator(".qz-opt").count() === 4, "then four choices");
+}
+await run("J44 In the playhouse (1520px)", { hash: "#read-2.1", viewport: { width: 1520, height: 700 } }, j44);
+await run("J44 In the playhouse (390px)", { hash: "#read-2.1", viewport: { width: 390, height: 844 } }, j44);
+
+// ---------- J45: five more secrets ----------
+async function j45(page) {
+  const got = async id => page.evaluate(i => JSON.parse(localStorage.getItem("lf-eggs") || "[]").includes(i), id);
+  await page.keyboard.type("hurly-burly"); ok(await got("hurly"), "the hurly-burly is typed"); await page.keyboard.type("aroynt"); ok(await got("aroynt"), "so is the sailor’s wife’s answer");
+  await page.locator(".bw-svg").scrollIntoViewIfNeeded(); const b = await page.locator(".bw-svg").boundingBox(); for (let i = 0; i < 3; i++) await page.mouse.click(b.x + b.width - 40, b.y + b.height - 20); ok(await got("castle"), "three knocks on the castle at the foot of the page");
+  await page.evaluate(() => document.querySelector("#dlg-search").showModal()); await page.evaluate(() => { const i = document.querySelector("#srch"); for (const v of ["multi", "multitud", "multitudinous"]) { i.value = v; i.dispatchEvent(new InputEvent("input", { bubbles: true })); } });
+  ok(await got("seas") && await page.evaluate(() => !!document.querySelector("#dlg-search #egg:not([hidden])")), "a phone’s keyboard finds one through Search, and it shows in front");
+  await page.evaluate(() => document.querySelector("#dlg-search").close()); await page.waitForTimeout(50); ok(await page.evaluate(() => document.querySelector("#egg").parentNode === document.body || !document.querySelector("#dlg-search #egg")), "and goes back when Search closes");
+  await page.evaluate(() => { location.hash = "#quiz"; }); await page.locator("button", { hasText: "False witness" }).first().click();
+  const bad = [[2, 4, 6], [2, 4], [1, 3, 5], [1, 3, 6], [1, 4, 7], [0, 2, 3, 5]];
+  for (let w = 0; w < 6; w++) { await page.click('[data-fw="w:' + w + '"]'); for (const i of bad[w]) await page.click('[data-fw="d:' + i + '"]'); await page.click('[data-fw="go"]'); await page.click('[data-fw="new"]'); }
+  await page.waitForTimeout(900); ok(await got("oath"), "six perfect hearings");
+}
+await run("J45 Five more secrets (1520px)", { hash: "#people", viewport: { width: 1520, height: 700 } }, j45);
+await run("J45 Five more secrets (390px)", { hash: "#people", viewport: { width: 390, height: 844 } }, j45);
+
+// ---------- J46: two readers ----------
+async function j46(page) {
+  const c = s => page.click('[data-vr="' + s + '"]'), GOOD = [[[0, 2], [0, 2]], [[0, 1], [0, 2]], [[0, 1], [0, 1]], [[0, 2], [0, 1]]];
+  await page.waitForSelector(".vr-stage"); ok(await page.locator(".vr-pick button").count() === 4 && await page.locator(".vr-ev").count() === 0, "four arguments, and nobody’s side taken yet");
+  for (let q = 0; q < 4; q++) { if (q) await c("q:" + q);
+    for (let s = 0; s < 2; s++) { await c("s:" + s); ok(await page.locator(".vr-stage.s" + s + " .vr-who.on").count() === 1, "the candle moves to a side");
+      const g = GOOD[q][s], no = [0, 1, 2].find(i => !g.includes(i)); await c("l:" + no); ok(await page.locator(".vr-ev li.no").count() === 1 && /helps/.test(await text(page, ".vr-ev li.no")) && await page.locator(".vr-use").count() === 0, "a line for the other side says so");
+      await c("l:" + g[0]); await c("l:" + g[1]); ok(await page.locator(".vr-ev li.yes").count() === 2 && await page.locator(".vr-use").count() === 1, "two good lines, and the argument is ready to use"); } }
+  await page.locator('.vr-use [data-vr="q:0"]').click(); ok(/witches/.test(await text(page, "#vr-q")) && await page.evaluate(() => document.activeElement && document.activeElement.id === "vr-q"), "the next argument starts at its question");
+}
+await run("J46 Two readers (1520px)", { hash: "#context-readers", viewport: { width: 1520, height: 700 } }, j46);
+await run("J46 Two readers (390px)", { hash: "#context-readers", viewport: { width: 390, height: 844 } }, j46);
+
+// ---------- J47: within earshot ----------
+async function j47(page) {
+  await page.waitForSelector(".gg-b"); await page.evaluate(() => { document.querySelectorAll(".gg-fold").forEach(d => { d.open = true; }); }); await page.click('[data-qz-mode="earshot"]'); await page.waitForSelector(".er-st"); ok(await page.locator('[data-er="say"]').isDisabled(), "nothing is said until somebody is chosen");
+  for (let n = 0; n < 6; n++) {
+    const e = await page.evaluate(() => { const x = window.__x, i = x.ER.set[x.ER.i]; return { ...x.EARSHOT[i] }; });
+    if (n === 1) { if (e.h.length) await page.click('[data-er="us"]'); else if (e.on.length) await page.click('[data-er="p:0"]'); else await page.click('[data-er="us"]'); }
+    else if (e.h.length) for (const h of e.h) await page.click('[data-er="p:' + h + '"]'); else await page.click('[data-er="us"]');
+    await page.click('[data-er="say"]'); const good = n !== 1 || (!e.h.length && !e.on.length); ok((good ? /^Yes/ : /^Not quite/).test(await text(page, ".er-v")), "the stage answers: " + (await text(page, ".er-v")).slice(0, 60));
+    ok(await page.locator(".er-row .hr").count() === e.h.length && await page.locator(".er-k button").count() === 3, "the hearers are lit, and there are three names to choose from");
+    if (n === 2) { const w = await page.evaluate(k => [...document.querySelectorAll(".er-k button")].map(b => b.dataset.er).find(d => d !== "k:" + k), e.k); await page.click('[data-er="' + w + '"]'); ok(await page.locator(".er-k .no").count() === 1 && await page.locator(".er-why").count() === 0, "a wrong name is explained, and can be tried again"); }
+    await page.click('[data-er="k:' + e.k + '"]'); ok(await page.locator(".er-why").count() === 1, "then why it matters"); await page.click('[data-er="next"]'); }
+  ok(await page.locator(".er-log li").count() === 6 && /Lewis chessmen/.test(await text(page, ".er")), "all six are listed at the end: " + await text(page, "#er-h"));
+}
+await run("J47 Within earshot (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j47);
+await run("J47 Within earshot (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j47);
+
+// ---------- J48: word help ----------
+async function j48(page) {
+  await page.waitForSelector(".wh:visible"); const n = await page.locator(".wh:visible").count(), all = await page.evaluate(() => document.querySelector("#view-people").textContent.length);
+  ok(n > 0 && n <= 12, n + " hard words marked"); ok(await page.evaluate(() => ![...document.querySelectorAll(".wh")].some(s => s.parentElement.closest("q,blockquote,button,h1,h2,h3,h4"))), "none of them in a quotation, a button or a heading");
+  const w = page.locator(".wh:visible").first(); await w.click(); ok(await page.locator("#whp").count() === 1 && await page.evaluate(() => { const r = document.querySelector("#whp").getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }), "a plain meaning, inside the window: " + await text(page, "#whp p"));
+  await page.keyboard.press("Escape"); ok(await page.locator("#whp").count() === 0 && await page.evaluate(() => document.activeElement.classList.contains("wh")), "Escape closes it and goes back to the word");
+  await page.keyboard.press("Enter"); ok(await page.locator("#whp").count() === 1, "Enter opens it"); await page.click("[data-whx]");
+  await page.evaluate(() => window.__x.setDepth(3)); await page.waitForTimeout(500); ok(await page.locator(".wh").count() === 0, "none at Stretch");
+  await page.evaluate(() => window.__x.setDepth(1)); await page.waitForTimeout(500); ok(await page.evaluate(() => document.querySelector("#view-people").textContent.length) === all && await page.locator(".wh:visible").count() === n, "the page’s words are the same as before");
+}
+await run("J48 Word help (1520px)", { hash: "#people", viewport: { width: 1520, height: 700 } }, j48);
+await run("J48 Word help (390px)", { hash: "#people", viewport: { width: 390, height: 844 } }, j48);
+
+// ---------- J49: the drum ----------
+async function j49(page) {
+  await page.waitForSelector(".gg-b"); await page.evaluate(() => { document.querySelectorAll(".gg-fold").forEach(d => { d.open = true; }); }); await page.click('[data-qz-mode="drum"]'); await page.waitForSelector(".tb-w"); ok(await page.locator('[data-tb="go"]').isDisabled(), "nothing to check yet");
+  for (let n = 0; n < 6; n++) { const d = await page.evaluate(() => window.__x.DRUM[window.__x.TB.i]);
+    if (n === 1) { await page.click('[data-tb="s:0"]'); await page.click('[data-tb="go"]'); ok(await page.locator(".tb-w .bad").count() === 0 && /syllable/.test(await text(page, ".tb-v")), "a first try gives only a count: " + (await text(page, ".tb-v")).slice(0, 24)); await page.click('[data-tb="go"]'); ok(await page.locator(".tb-w .bad").count() > 0, "a second marks them"); await page.click('[data-tb="s:0"]'); }
+    for (let i = 0; i < d.s.length; i++) if (d.s[i][1]) await page.click('[data-tb="s:' + i + '"]');
+    await page.click('[data-tb="go"]'); ok(await page.locator(".tb-w .up").count() === d.s.filter(s => s[1]).length && await page.locator(".tb .er-k button").count() === 3, "the wall is built for " + d.sc);
+    if (n === 0) { await page.click('[data-tb="play"]'); await page.waitForTimeout(500); ok(await page.locator(".tb-w .now").count() === 1, "the drum follows the line"); await page.click('[data-tb="k:ia"]'); ok(await page.locator("#tb-why").count() === 0, "a wrong pattern can be tried again"); }
+    await page.click('[data-tb="k:' + d.k + '"]'); await page.click('[data-tb="next"]'); }
+  ok(await page.locator(".tb-two .tb-w").count() === 2, "two walls side by side at the end: " + await text(page, "#tb-h"));
+}
+await run("J49 The drum (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j49);
+await run("J49 The drum (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j49);
+
+// ---------- J29: Three for today ----------
+async function j29(page) {
+  await page.waitForSelector("#hs-three"); await page.click('[data-th="open"]'); await page.waitForSelector(".th [data-tho]");
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem("lf9-three") || "{}"));
+  const answer = right => page.evaluate(r => { const T = window.__x.TH; document.querySelectorAll("[data-tho]")[T.opts.opts.findIndex(o => (o === T.opts.ans) === r)].click(); }, right);
+  await answer(true); let S = Object.values(await saved()); ok(S.length === 1 && S[0][0] === 1 && S[0][1] === S[0][2] + 1, "a right answer grows a shoot, due tomorrow: " + S[0]);
+  await page.click('[data-th="next"]'); await answer(false); S = Object.values(await saved()); ok(S.length === 2 && S.some(a => a[0] === 0), "a wrong one is planted again");
+  await page.click('[data-th="next"]'); await answer(true); await page.click('[data-th="next"]');
+  ok(/^Two of the three grew/.test(await text(page, "#th-end")) && await page.locator(".th-r li").count() === 3, "the end says what grew: " + await text(page, "#th-end"));
+  await page.evaluate(() => { location.hash = "#home"; }); await page.waitForSelector("#hs-three"); ok(/Today’s three are done/.test(await text(page, "#hs-three")), "the title page knows that today is done");
+  // a fortnight later: a sapling is asked for from its scene and speaker, and grows into a tree
+  await page.evaluate(() => { const o = JSON.parse(localStorage.getItem("lf9-three")), k = Object.keys(o)[0], t = o[k][2]; localStorage.setItem("lf9-three", JSON.stringify({ [k]: [3, t - 1, t - 15] })); location.hash = "#three"; });
+  await page.evaluate(() => { window.__x.TH.ids = null; location.hash = "#home"; }); await page.waitForSelector("#hs-three"); await page.click('[data-th="open"]'); await page.waitForSelector("#th-in"); ok(/Say it from a cue · sapling/i.test(await text(page, ".th")), "a sapling is asked from a cue");
+  await page.click('[data-th="show"]'); await page.click('[data-th="m:2"]'); S = Object.values(await saved()); ok(S.some(a => a[0] === 4 && a[1] === a[2] + 16), "I had it: a tree, back in sixteen days");
+  ok(/tree/.test(await page.getAttribute(".th .th-bed", "aria-label")), "the bed says what is in it: " + await page.getAttribute(".th .th-bed", "aria-label"));
+}
+await run("J29 Three for today (1520px)", { hash: "#home", viewport: { width: 1520, height: 700 } }, j29);
+await run("J29 Three for today (390px)", { hash: "#home", viewport: { width: 390, height: 844 } }, j29);
+
+await run("J26 Brief candles and Who knows what? (1520px)", { hash: "#quiz", viewport: { width: 1520, height: 700 } }, j26);
+await run("J26 Brief candles and Who knows what? (390px)", { hash: "#quiz", viewport: { width: 390, height: 844 } }, j26);
 
 await browser.close();
 console.log(`\nJourneys: ${passed} of ${runs} passed (${checks} checks, ${((Date.now() - T0) / 1000).toFixed(1)} s)` + (KNOWN.length ? `, ${KNOWN.length} known issue${KNOWN.length > 1 ? "s" : ""} not counted` : "") + (fixed ? ". A known issue no longer reproduces: remove it from the KNOWN array" : ""));

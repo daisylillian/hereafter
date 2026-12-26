@@ -35,7 +35,7 @@ function renderLight(){
  '<ul class="lt-key">'+["n","e","m","d","u"].map(k=>'<li><svg viewBox="0 0 34 104" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">'+ltSky(k==="n"?"3.4":k==="e"?"3.2":"1.1",k)+'</svg><span><b>'+LT_NAME[k]+'</b>'+LIGHT.filter(x=>x[1]===k).length+' scenes</span></li>').join("")+'</ul>'+
  '<div class="readit"><div><p class="mono">What it shows</p><p>From 1.7 to 3.5 only one scene, 3.1, is in plain daylight. Duncan and Banquo are both killed when the light has gone, after the Macbeths have asked for darkness.</p></div>'+
  '<div><p class="mono">Why it matters</p><p>Plays at the Globe began in the afternoon, in daylight. The audience could see perfectly well, so the actors’ words, torches and candles had to make the night. That is worth saying in an answer about stagecraft or context.</p></div>'+
- '<div><p class="mono">Argue it</p><p>Macbeth is killed by day, in the open. Is light returning because order is, or has he stopped trying to hide? The text leaves eight scenes unlit: how would you light 4.2?</p></div></div>'+
+ '<div><p class="mono">Argue it</p><p>Macbeth is killed by day, in the open. Is the light a sign of order returning, or has he stopped trying to hide? The text leaves eight scenes unlit: how would you light 4.2?</p></div></div>'+
  '<p class="lt-more"><button type="button" class="btn" data-trace="motif:dark" data-goview="trace">Trace darkness and light →</button></p>';
  const sc=$("#arcs-body .lt-scroll"),b=sc&&sc.querySelector('[aria-pressed="true"]');
  if(sc)sc.scrollLeft=sx!=null?sx:b?b.offsetLeft-sc.clientWidth/2:0;

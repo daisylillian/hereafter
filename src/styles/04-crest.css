@@ -4,7 +4,7 @@
 .colophon{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);color:var(--ink-3);text-align:left}
 .colophon .col-crest .crest-img{height:46px}
 .colophon .sc{display:block;font-size:1.05rem;color:var(--ink-2)}
-.colophon .mono{display:block;font-size:.62rem;letter-spacing:.18em;margin-top:2px}
+.colophon .mono{display:block;font-size:max(12.5px,.62rem);letter-spacing:.18em;margin-top:2px}
 .colophon .sc,.colophon .mono{transition:color .2s}.col-crest:is(:hover,:focus-visible)+p .sc,.col-crest:is(:hover,:focus-visible)+p .mono{color:var(--murrey)}
 @media (max-width:560px){.crest .crest-img{height:34px}.crest{margin-right:-18px}.crest+.mark{padding-left:12px;flex:1 1 0}}
 @media print{.colophon{margin-top:24px}}

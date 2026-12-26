@@ -2,7 +2,7 @@
 .disp-panel .rp9-g{grid-column:1/-1;gap:8px}
 .disp-panel .rp9-g + .rp9-g,.disp-panel .rp9-h5{border-top:1px solid var(--rule);padding-top:10px}
 .disp-panel > .rp9-top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-16px;z-index:1;margin:-16px -16px 0;padding:12px 16px 8px;background:var(--leaf)}
-.rp9-top .mono{font-size:.8rem}
+.rp9-top .mono{font-size:max(12.5px,.8rem)}
 .rp9-top .small-btn{min-height:32px}
 .disp-row > .rp9-h{color:var(--ink)}
 .rp9-presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}

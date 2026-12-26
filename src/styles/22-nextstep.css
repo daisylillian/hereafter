@@ -1,21 +1,21 @@
 /* Next step at the end of each scene (src/features/nextstep.js) */
 .ns12{margin:30px 0 0;padding:16px 0 0;border-top:1px solid var(--rule)}
-.ns12 h4{margin:0 0 10px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.ns12 h4{margin:0 0 10px;font-family:var(--f-lab);font-size:.93rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2)}
 .ns12-pil{color:var(--blood);margin-right:6px;font-family:var(--f-display);font-size:1.1rem;letter-spacing:0}
 .ns12-go{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.ns12-btn{text-transform:none;letter-spacing:.02em;font-size:.78rem;max-width:100%;text-align:left}
+.ns12-btn{text-transform:none;letter-spacing:.02em;font-size:max(12.5px,.78rem);max-width:100%;text-align:left}
 .ns12-why{margin:0;font-family:var(--f-display);font-style:italic;color:var(--ink-2)}
 .ns12-more{margin-top:14px}
-.ns12-more > summary,.ns12-ans > summary{cursor:pointer;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);padding:8px 0;min-height:24px}
+.ns12-more > summary,.ns12-ans > summary{cursor:pointer;font-family:var(--f-lab);font-size:.9rem;letter-spacing:.03em;text-transform:none;color:var(--ink-2);padding:8px 0;min-height:24px}
 .ns12-p{border-top:1px solid var(--rule);padding:8px 0 0;margin:12px 0}
-.ns12-p h5{margin:0 0 4px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blood)}
+.ns12-p h5{margin:0 0 4px;font-family:var(--f-lab);font-size:.88rem;letter-spacing:.03em;text-transform:none;color:var(--blood)}
 .ns12-p p{margin:0 0 6px}
 .ns12-note{font-size:.88rem;color:var(--ink-2);font-style:italic}
 .ns12-q{font-family:var(--f-display);font-size:1.12rem;overflow-wrap:anywhere}
 .ns12-cov{font-style:italic;color:var(--ink-2);border:1.5px dashed var(--ink-3);background:var(--paper-2);padding:8px 10px}
-.ns12-who{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;color:var(--ink-2)}
+.ns12-who{font-family:var(--f-num);font-size:max(12.5px,.8rem);letter-spacing:.02em;color:var(--ink-2)}
 .ns12-ko{margin-left:6px;padding:1px 6px;border:1px solid var(--blood);color:var(--blood);white-space:nowrap}
-@media (max-width:640px){.ns12 h4,.ns12-more > summary,.ns12-ans > summary,.ns12-p h5,.ns12-who{font-size:.74rem}.ns12-more > summary,.ns12-ans > summary{min-height:44px;display:flex;align-items:center}.ns12-btn{width:100%}}
+@media (max-width:640px){.ns12 h4,.ns12-more > summary,.ns12-ans > summary,.ns12-p h5,.ns12-who{font-size:max(12.5px,.74rem)}.ns12-more > summary,.ns12-ans > summary{min-height:44px;display:flex;align-items:center}.ns12-btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.ns12 *{transition:none;animation:none}}
 :root[data-calm="1"] .ns12 *{transition:none;animation:none}
 @media print{.ns12{display:none!important}}

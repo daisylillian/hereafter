@@ -28,7 +28,7 @@ A9.sisters=()=>{
  s+='<path d="M160 240h80v7h-80z"/><path d="M166 247 L234 247 L231 252 Q237 274 218 278 L182 278 Q163 274 169 252Z"/>';
  return s};
 /* drawn outside the rough filter, so the moving parts stay cheap to animate */
-A9.live=()=>'<path class="sr t9" pathLength="1" stroke-width="4.6" d="M200 166 C228 128 284 128 284 166 C284 204 228 204 200 166 C172 128 116 128 116 166 C116 204 172 204 200 166 C205 190 194 210 200 232"/>'+
+A9.live=()=>'<g filter="url(#rough)"><path class="sr t9" pathLength="1" stroke-width="4.6" d="M200 166 C228 128 284 128 284 166 C284 204 228 204 200 166 C172 128 116 128 116 166 C116 204 172 204 200 166 C205 190 194 210 200 232"/></g>'+
  '<defs><clipPath id="s9eyeclip"><path d="M178 262 Q200 248 222 262 Q200 276 178 262Z"/></clipPath></defs>'+
  '<g class="s9-eye" role="button" tabindex="0" aria-label="The cauldron’s eye"><circle class="s9-hit" cx="200" cy="262" r="26" fill="transparent"/><g class="s9-blink"><g class="s9-eyei"><path class="p" d="M178 262 Q200 248 222 262 Q200 276 178 262Z"/><g clip-path="url(#s9eyeclip)"><g class="s9-look"><circle class="r" cx="200" cy="262" r="6.5"/><circle cx="200" cy="262" r="2.6"/></g></g></g></g></g>'+
  '<circle class="r s9-pot" cx="200" cy="237" r="3.5"/>';
@@ -232,7 +232,7 @@ let eye9=0,eye9t=0;
 function eye9Click(){const l=$(".s9-live");if(l&&!calm()){l.classList.remove("boil");void l.getBoundingClientRect();l.classList.add("boil")}
  const now=Date.now();if(now-eye9t>2500)eye9=0;eye9t=now;
  if(++eye9<3)return;eye9=0;
- egg("eye","cauldron","Eye of newt","<blockquote>Eye of newt and toe of frog</blockquote><p>4.1. The witches chant in lines of four beats that start on the stress: <i>EYE of NEWT and TOE of FROG</i>. Macbeth and Duncan speak in five beats that start off the stress (da-DUM). The rhythm alone tells you who is not human.</p>")}
+ egg("eye","cauldron","Eye of newt","<blockquote>Eye of newt and toe of frog</blockquote><p>4.1. The witches chant in lines of four beats that start on the stress: <i>EYE of NEWT and TOE of FROG</i>. Macbeth and Duncan speak in five beats that start off the stress (da-DUM). The change of rhythm sets them apart.</p>")}
 document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Element))return;
  if(t.closest("#s9-mb")){const m=$("#s9-menu");menuOpen9(!!m&&m.hidden);return}
  const mh=t.closest("#s9-menu .s9-mh");if(mh){grp9(mh.parentElement,mh.getAttribute("aria-expanded")!=="true");return}
@@ -247,7 +247,7 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!(t instanceof Eleme
  const fn=t.closest("[data-s9fn]");if(fn){const n=$("#s9-note");if(n){n.hidden=!n.hidden;fn.setAttribute("aria-expanded",!n.hidden)}return}
  if(t.closest(".s9-eye")){eye9Click();return}
  const dv=t.closest("[data-s9dev]");if(dv){if(!calm()){dv.classList.remove("undo");void dv.offsetWidth;dv.classList.add("undo")}
-  egg("undone","hands","Undone","<blockquote>what’s done, is done.</blockquote><p>Lady Macbeth, 3.2: forget it, it is finished.</p><blockquote>What’s done, cannot be undone.</blockquote><p>Lady Macbeth, 5.1, asleep: the same words, but now they are a sentence she cannot escape, not a comfort.</p>")}});
+  egg("undone","hands","Undone","<blockquote>what’s done, is done.</blockquote><p>Lady Macbeth, 3.2: forget it, it is finished.</p><blockquote>What’s done, cannot be undone.</blockquote><p>Lady Macbeth, 5.1, asleep: almost the same words, but the comfort has gone.</p>")}});
 /* a click outside the Menu closes it. Capture phase on window, so it also runs before the handlers that stop the click (reading ruler, gloss words, covers, organiser modes) */
 window.addEventListener("click",ev=>{const t=ev.target,m=$("#s9-menu");if(!(t instanceof Element)||!m||m.hidden||MENU9T)return;if(!t.closest("#s9-menu")&&!t.closest("#s9-mb"))menuOpen9(false)},true);
 window.addEventListener("keydown",ev=>{const m=$("#s9-menu");if(ev.key==="Escape"&&m&&!m.hidden&&!document.querySelector("dialog[open]")){const inside=m.contains(document.activeElement);menuOpen9(false);if(inside)$("#s9-mb").focus()}},true);

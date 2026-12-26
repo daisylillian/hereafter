@@ -1,0 +1,14 @@
+/* Who knows what? */
+.kn-l{list-style:none;margin:0;padding:0}
+.kn-f{padding:12px 0;border-top:1px solid var(--rule)}
+.kn-t{margin:0 0 8px;font-family:var(--f-display);font-size:1.26rem;line-height:1.2}
+.kn-p{display:flex;flex-wrap:wrap;gap:8px}
+.kn-b{display:inline-flex;align-items:center;gap:.35em;min-height:40px;padding:6px 14px;border:1px solid var(--ink);background:var(--leaf);font-size:1rem}
+button.kn-b:hover{border-color:var(--blood)}button.kn-b[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+span.kn-b{border-color:var(--rule);background:none;min-height:34px;padding:4px 10px;color:var(--ink-2)}span.kn-b b{font-weight:500}
+span.kn-b.y{background:var(--ink);border-color:var(--ink);color:var(--paper)}span.kn-b.g{border:1px solid var(--ink);color:var(--ink);font-style:italic}
+span.kn-b.miss{outline:2px dotted var(--blood);outline-offset:2px}
+.kn-n{margin:10px 0 0;max-width:68ch}.kn-n q,.kn-s q{font-family:var(--f-display);font-style:italic;color:var(--blood)}.kn-sc{font-family:var(--f-num);color:var(--ink-3);font-size:.9rem}
+.kn-sum{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--ink)}.kn-s{font-size:1.1rem}.kn-by{font-family:var(--f-lab);color:var(--ink-2)}
+.kn-w{margin:0 0 8px;font-style:italic;color:var(--ink-2)}
+@media print{.kn12{display:none!important}}

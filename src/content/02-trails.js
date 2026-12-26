@@ -9,7 +9,7 @@ character:[
   {e:13,q:"To be thus is nothing, but to be safely thus",n:"King, but not secure: he plans Banquo’s murder alone."},
   {e:16,q:"I am in blood / Stepped in so far",n:"Going back would be as hard as going on, so he goes on."},
   {e:18,q:"The very firstlings of my heart shall be / The firstlings of my hand",n:"No hesitation left: he orders children killed."},
-  {e:22,q:"Signifying nothing",n:"He has everything he wanted, and feels nothing."},
+  {e:22,q:"Signifying nothing",n:"The crown is his, but life now seems empty."},
   {e:23,q:"Lay on, Macduff",n:"He dies fighting: a warrior again, but now a tyrant."}]},
  {id:"lady",name:"Lady Macbeth",role:"Macbeth’s wife, later Queen",thesis:"From commanding the spirits to scrubbing at her hands.",steps:[
   {e:5,q:"unsex me here",n:"She asks to be emptied of pity so that she can act."},
@@ -27,7 +27,7 @@ character:[
   {e:15,q:"Fly, good Fleance, fly, fly, fly",n:"He dies saving his son, and so his line."},
   {e:16,q:"never shake / Thy gory locks at me",n:"He returns as Macbeth’s guilt made visible."},
   {e:17,q:"the blood-boltered Banquo smiles upon me",n:"His descendants, the line of kings, win in the end."}]},
- {id:"witches",name:"The Witches",role:"The weïrd sisters",thesis:"Four short scenes that frame the whole play.",steps:[
+ {id:"witches",name:"The Witches",role:"The weïrd sisters",thesis:"Four scenes that set the whole play moving.",steps:[
   {e:1,q:"Fair is foul, and foul is fair",n:"They set up a world where nothing is what it seems."},
   {e:3,q:"All hail Macbeth, that shalt be king hereafter",n:"They predict. They never tell him to kill."},
   {e:17,q:"Double, double, toil and trouble",n:"Now Macbeth comes to them, demanding answers."},
@@ -140,7 +140,7 @@ motif:[
   {e:16,q:"It will have blood they say: blood will have blood",n:"Blood breeds blood: one killing demands the next."},
   {e:20,q:"Out, damned spot",n:"The stain returns in her mind, where no water can reach."},
   {e:23,q:"my soul is too much charged / With blood of thine already",n:"Facing Macduff, Macbeth feels the weight of what he has done."}]},
- {id:"sleep",name:"Sleep",gloss:"Promised, murdered, lost.",thesis:"Promised, murdered, lost: sleep measures a clear conscience.",steps:[
+ {id:"sleep",name:"Sleep",gloss:"Promised, murdered, lost.",thesis:"Promised, murdered, lost: the guilty cannot sleep in this play.",steps:[
   {e:8,q:"A heavy summons lies like lead upon me, / And yet I would not sleep",n:"Banquo is afraid of what he might dream."},
   {e:9,q:"Macbeth does murder sleep",n:"Killing a sleeping king kills sleep itself."},
   {e:14,q:"these terrible dreams / That shake us nightly",n:"The new king and queen cannot rest; he envies Duncan, who ‘sleeps well’."},
@@ -163,13 +163,13 @@ motif:[
   {e:15,q:"Who did strike out the light?",n:"The light goes out, and Fleance escapes."},
   {e:20,q:"she has light by her continually; ’tis her command",n:"She who called for darkness now cannot bear it."},
   {e:22,q:"Out, out, brief candle",n:"Life itself becomes a candle about to go out."}]},
- {id:"clothing",name:"Clothing",gloss:"Titles are worn, not owned.",thesis:"Titles are worn, not owned: ask each time whether the garment fits.",steps:[
+ {id:"clothing",name:"Clothing",gloss:"Titles as borrowed clothes.",thesis:"A title can be put on like a coat: ask each time whether the garment fits.",steps:[
   {e:3,q:"why do you dress me / In borrowed robes?",n:"A title that belongs to someone else, worn like his clothes."},
   {e:7,q:"Was the hope drunk / Wherein you dressed yourself?",n:"Lady Macbeth mocks his ambition as clothing he has taken off."},
   {e:10,q:"Get on your nightgown",n:"Clothes as disguise: they must look as if they have been asleep."},
   {e:12,q:"Lest our old robes sit easier than our new",n:"Macduff fears the new reign will fit badly."},
   {e:21,q:"like a giant’s robe / Upon a dwarfish thief",n:"The stolen title swamps him."}]},
- {id:"children",name:"Children & lineage",gloss:"Heirs, babes and the future.",thesis:"Power is measured by what survives its holder.",steps:[
+ {id:"children",name:"Children & lineage",gloss:"Heirs, babes and the future.",thesis:"Macbeth can take a crown, but he cannot pass it on.",steps:[
   {e:3,q:"Thou shalt get kings, though thou be none",n:"Banquo’s children are promised the crown."},
   {e:7,q:"pity, like a naked new-born babe",n:"The babe stands for pity, and Lady Macbeth imagines destroying one."},
   {e:13,q:"Upon my head they placed a fruitless crown",n:"Macbeth has no heir: his crown has no future."},
@@ -203,8 +203,8 @@ motif:[
  {id:"disease",name:"Disease & cure",gloss:"A sick country, a sick mind.",thesis:"Scotland is sick: watch who claims they can cure it.",steps:[
   {e:14,q:"After life’s fitful fever, he sleeps well",n:"Macbeth sees life itself as a fever; only the dead rest."},
   {e:19,q:"Let’s make us medicines of our great revenge, / To cure this deadly grief",n:"Revenge offered as medicine; England has a king who heals by touch."},
-  {e:20,q:"More needs she the divine than the physician",n:"The Doctor judges her sickness to be of the soul, not the body."},
-  {e:21,q:"Canst thou not minister to a mind diseased",n:"He asks about his wife, but means himself."}]}
+  {e:20,q:"More needs she the divine than the physician",n:"The Doctor judges that her soul is sick, and that medicine can’t help."},
+  {e:21,q:"Canst thou not minister to a mind diseased",n:"He asks about his wife, but may mean himself as well."}]}
 ]};
 
 /* derive event themes & motifs from the trails */

@@ -32,7 +32,23 @@
       "steps-extract",
       "steps-write",
       "steps-exam",
-      "context-explore"
+      "context-explore",
+      "context-timeline",
+      "context-creatures",
+      "context-readers",
+      "context-method",
+      "context-practise",
+      "workshop-claim",
+      "workshop-build",
+      "workshop-mark",
+      "workshop-essay",
+      "workshop-models",
+      "workshop-fix",
+      "workshop-words",
+      "workshop-poster",
+      "scene-1.3",
+      "scene-2.2",
+      "scene-4.1"
     ],
     "small": [
       {

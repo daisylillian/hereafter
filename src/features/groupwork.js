@@ -66,7 +66,7 @@ function ff12HTML(id){const L=FF12[id];if(!L)return"";
     '<p class="sk12-why"><b>Here it most likely means:</b> '+esc(d.o[d.a])+'.</p><p class="sk12-why">'+esc(d.n)+'</p>'+
     '<p class="sk12-why"><b>The glossary says:</b> '+esc(d.g)+' = '+esc(ff12Gl(id,d.g))+'. Switch Glosses to Tap or Margin in the reading controls to see it on the line.</p></div>'}
   h+='</div>'});
- return h+'<p class="sk12-note">Optional. Nothing is saved or marked. Senses are the usual ones in context, so check them against the line.</p></section>'}
+ return h+'<p class="sk12-note">These are the usual senses in context, so check them against the line.</p></section>'}
 
 /* ---------- Set the question ---------- */
 /* SQ12[scene]: x: the extract (exact lines, [speaker, line]), f: words for ideas the extract invites (a light hint only),
@@ -120,8 +120,8 @@ function sq12HTML(id){const d=SQ12[id];if(!d)return"";const st=sq12St(id);
   h+='<div class="sk12-card sq12-sug" id="sq12-sug" role="region" aria-label="One defensible choice"><p class="sk12-lab sk12-lab-a">One defensible choice (not the only one)</p><p class="sk12-step">'+esc(d.q)+'</p>'+
    '<ul class="sk12-notes sk12-red">'+m.map(i=>'<li><q class="sk12-qt">'+esc(d.p[i][0])+'</q><span class="sk12-sc">'+d.p[i][1]+'</span></li>').join("")+'</ul><p class="sk12-why">'+esc(d.why)+'</p>'+
    '<p class="sk12-note">'+(st.pick.length===2?'You chose '+hit+' of the same 2 moments. A different pair can be just as good if you can say how each one helps answer your question.':'Choose two moments of your own to compare them with this pair.')+
-   ' This is practice at shaping a question. It is not a real exam question, and nothing here is marked.</p></div>';
-  h+='<div class="sk12-row"><button type="button" class="btn" data-sq12="copy">Copy mine</button><button type="button" class="btn" data-sq12="again">Start again</button><span class="sk12-note">Optional. Nothing is saved or marked.</span></div>'}
+   ' This is practice at shaping a question. It is not a real exam question.</p></div>';
+  h+='<div class="sk12-row"><button type="button" class="btn" data-sq12="copy">Copy mine</button><button type="button" class="btn" data-sq12="again">Start again</button><span class="sk12-note">Not saved. Copy it to keep it.</span></div>'}
  return h+'</section>'}
 
 /* ---------- mounting in the Read view ---------- */
@@ -165,7 +165,7 @@ const GR12={
   role:["Read the passage aloud twice. The second time, lean hard on one word in Lady Macbeth’s speech. Which word, and why?","Stage the moment. Where does she stand, who can hear her, and who do the lords look at? Decide, and point to a line that supports it.","Find the weakest point in the group’s reading. What would someone who disagrees say about ‘You look but on a stool’?","Write one sentence the group agrees on, using a quotation of five words or fewer. Cut anything the lines cannot prove."]},
  "1.7":{x:[["Macbeth","I dare do all that may become a man,"],["Macbeth","Who dares do more, is none."],["Lady Macbeth","What beast was’t then"],["Lady Macbeth","That made you break this enterprise to me?"],["Lady Macbeth","When you durst do it, then you were a man;"],["Lady Macbeth","And to be more than what you were, you would"],["Lady Macbeth","Be so much more the man."]],
   q:"What happens to the word ‘man’ between Macbeth’s speech and hers?",
-  r:["A reading: Macbeth uses ‘man’ as a limit (‘all that may become a man’), and Lady Macbeth turns it into a test of daring. Whoever controls the meaning of the word controls the argument.",
+  r:["A reading: Macbeth uses ‘man’ as a limit (‘all that may become a man’), and Lady Macbeth turns it into a test of daring. She wins the argument by changing what the word means.",
      "A reading: she uses his own word against him, so refusing the murder counts as failing to be a man. The word stays the same but its meaning has moved, and he does not challenge it."],
   c:"To test both readings, add Macbeth’s next words: ‘If we should fail?’ Does he sound persuaded, or still worried?",
   c1:["If we should fail?"],

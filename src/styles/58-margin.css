@@ -1,0 +1,16 @@
+/* Methods in the margin of the Play (25 Dec 2026) */
+.mg summary{cursor:pointer;font-family:var(--f-lab);color:var(--blood);min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}.mg summary::-webkit-details-marker{display:none}
+.mg summary::before{content:"☙";font-family:var(--f-display);line-height:1}
+.mg{font-family:var(--f-body);font-size:1rem;line-height:1.45;margin:2px 0 8px;padding:0 0 0 4.4ch}.mg-b{padding-bottom:8px;max-width:60ch}.mg p{margin:0;color:var(--ink-2)}
+.mg q{quotes:"‘" "’";font-family:var(--f-display);font-style:italic;color:var(--ink)}.mg-p{float:right;width:108px;margin:2px 0 6px 14px}.mg-p .mp{border:1.5px solid var(--ink)}
+@media (min-width:1240px){
+ .rd-text.has-mg{max-width:none;display:flow-root}
+ .has-mg .mg{float:right;clear:right;width:min(330px,39%);margin:0 0 22px 28px;padding:8px 0 0;border-top:1px solid var(--ink);font-size:.95rem}
+ .mg summary{min-height:26px}.mg-b{padding:0}
+ .has-mg .rl,.has-mg .rs,.has-mg .rd-d{max-width:44rem}
+ .has-mg .rd-d,.has-mg .rs{overflow:hidden}
+}
+[data-present] .mg{display:none}
+@media print{.mg{display:none}}
+.rt-fold{border-block:1px solid var(--rule);margin:16px 0 6px}.rt-fold summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-family:var(--f-lab)}.rt-fold summary::after{content:"+";margin-left:auto;font-family:var(--f-num);font-size:1.3rem;color:var(--blood)}.rt-fold[open] summary::after{content:"–"}.rt-fold .rd-tools{border:0;margin:0;padding:4px 0 14px}
+@media (min-width:1240px){.has-mg .rl{margin-left:0;padding-left:0}.has-mg .mg{font-size:1rem}}

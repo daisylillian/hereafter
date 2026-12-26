@@ -25,7 +25,7 @@ const WI12={
    ol:["Your face, my thane, is as a book, where men / May read strange matters;","People can read his face like a book."]}],
  "1.7":[
   {who:"Macbeth",when:"Alone, while the King eats",w:[["to tell Duncan everything","the murder done with nothing to follow it","to leave Scotland"],1],
-   wl:["If th’assassination / Could trammel up the consequence,","He wishes the killing could catch up, like a net, everything that would follow from it."],
+   wl:["If th’assassination / Could trammel up the consequence,","He wishes the killing could catch, like a net, everything that would follow from it."],
    o:[["violence comes back on whoever starts it","the guards are awake","Lady Macbeth has refused"],0],
    ol:["We still have judgement here, that we but teach / Bloody instructions, which being taught, return / To plague th’inventor.","In this life, he says, bloody lessons come back to plague the one who taught them."]},
   {who:"Macbeth",when:"When Lady Macbeth finds him",w:[["to kill Duncan tonight","to stop the plan","to be named Prince"],1],
@@ -63,7 +63,7 @@ function wi12HTML(id){const s=wi12S(id).wi,L=WI12[id];if(!L)return"";const d=L[s
   (both?'<p class="sk12-sum"><span class="sk12-tag">In one sentence</span>'+esc(d.who)+' wants '+esc(d.w[0][d.w[1]])+', but '+esc(d.o[0][d.o[1]])+'.</p>':'<div class="sk12-row"><button type="button" class="btn" data-wi12="show">Just show me</button></div>')+'</div>'+
   '<div class="sk12-row">'+(both&&s.i<L.length-1?'<button type="button" class="btn" data-wi12="next">Next moment</button>':'')+(s.i>0?'<button type="button" class="btn" data-wi12="prev">Back a moment</button>':'')+'</div>';
  if(both&&s.i===L.length-1)h+='<div class="sk12-card"><label class="sk12-try" for="wi12-in">Your turn: choose any character in this scene and finish the sentence.</label>'+
-  '<textarea id="wi12-in" data-wi12-in rows="2" placeholder="… wants …, but …">'+esc(s.txt)+'</textarea><div class="sk12-row"><button type="button" class="btn" data-wi12="copy">Copy</button><button type="button" class="btn" data-wi12="again">Start again</button><span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div>';
+  '<textarea id="wi12-in" data-wi12-in rows="2" placeholder="… wants …, but …">'+esc(s.txt)+'</textarea><div class="sk12-row"><button type="button" class="btn" data-wi12="copy">Copy</button><button type="button" class="btn" data-wi12="again">Start again</button><span class="sk12-note">Not saved. Copy it to keep it.</span></div></div>';
  return h+'</section>'}
 function ut12HTML(id){const s=wi12S(id).ut,L=UT12[id];if(!L)return"";const d=L[s.i],T=ut12Toks(d.q),done=s.shown||s.step>=3;
  const seen=r=>done||UT12R.indexOf(r)<s.step;
@@ -80,7 +80,7 @@ function ut12HTML(id){const s=wi12S(id).ut,L=UT12[id];if(!L)return"";const d=L[s
  h+='<p class="sk12-lab">In plain order</p><p class="sk12-para ut12-plain" id="ut12-p"><span class="ut12-w">'+esc(part("w"))+'</span> → <span class="ut12-v">'+esc(part("v"))+'</span> → <span class="ut12-o">'+esc(part("o"))+'</span></p>'+
   '<p class="sk12-lab sk12-lab-a">In everyday words</p><p class="sk12-para">'+esc(d.p)+'</p>'+
   '<label class="sk12-try" for="ut12-in">Now say the line your way.</label><textarea id="ut12-in" data-ut12-in rows="2" placeholder="In my words…">'+esc(s.txt)+'</textarea>'+
-  '<div class="sk12-row"><button type="button" class="btn" data-ut12="copy">Copy</button>'+(L.length>1?'<button type="button" class="btn" data-ut12="next">Another sentence</button>':'')+'<span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div>';
+  '<div class="sk12-row"><button type="button" class="btn" data-ut12="copy">Copy</button>'+(L.length>1?'<button type="button" class="btn" data-ut12="next">Another sentence</button>':'')+'<span class="sk12-note">Not saved. Copy it to keep it.</span></div></div>';
  return h+'</section>'}
 function wi12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;
  const pg=document.querySelector("#read-body .rd-page");if(!pg)return;pg.querySelectorAll(":scope > .wi12, :scope > .ut12").forEach(e=>e.remove());

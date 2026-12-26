@@ -21,7 +21,7 @@ const XW12={"3.4":{d:[
    ["But I must also feel it as a man:","4.3","Macduff","c","Macduff, hearing terrible news, says a man must feel grief, not only bear it. It contradicts the idea, in Lady Macbeth’s question, that being a man means hiding what you feel."]],
   two:"In the extract, Lady Macbeth asks Macbeth ‘Are you a man?’ This shows she is questioning his masculinity. In Act 1 Scene 7 she also says ‘When you durst do it, then you were a man’. This shows she manipulates him.",
   one:"Lady Macbeth’s ‘Are you a man?’ reaches for the weapon that worked in 1.7, where ‘When you durst do it, then you were a man’ helped to push him towards murder; at the banquet the same taunt cannot stop what he sees, which suggests her hold over him is weakening.",
-  j:["Both moments sit in one sentence, so the link is the point, not an add-on","A verb does the joining: ‘reaches for the weapon that worked’","It ends on what has changed: the same taunt, a weaker effect (a reading)"]},
+  j:["Both moments sit in one sentence, so the link carries the argument","A verb does the joining: ‘reaches for the weapon that worked’","It ends on what has changed: the same taunt, a weaker effect (a reading)"]},
  {q:"Thou canst not say I did it:",sp:"Macbeth",n:"He speaks to the ghost in front of his guests. Notice ‘I did it’: other men killed Banquo for him.",
   m:[["I have done the deed.","2.2","Macbeth","c","With Duncan he struck the blow himself, and said so. With Banquo, others did it for him, and he clings to that. It contradicts: from ‘I have done the deed’ to ‘Thou canst not say I did it’."],
    ["Is this a dagger which I see before me,","2.1","Macbeth","d","Before Duncan’s murder he saw a dagger no one else could see, and Lady Macbeth makes the link herself: ‘This is the air-drawn dagger’. It develops: the visions grow from a weapon before the murder to a victim after one."],
@@ -59,12 +59,12 @@ function xw12HTML(id){const X=XW12[id];if(!X)return"";const s=xw12S(id);
    if(!s.cmp)h+='<div class="sk12-row"><button type="button" class="btn" data-xw12="cmp">Compare with a suggested account</button><button type="button" class="btn" data-xw12="copy">Copy mine</button></div></div>';
    else h+='<div class="sk12-cols"><div><p class="sk12-lab">Two halves</p><p class="sk12-para">'+esc(d.two)+'</p></div><div><p class="sk12-lab sk12-lab-a">Joined up</p><p class="sk12-para" id="xw12-one">'+esc(d.one)+'</p></div></div>'+
     '<p class="sk12-lab">What joins it</p><ul class="sk12-moves">'+d.j.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
-    '<div class="sk12-row"><button type="button" class="btn" data-xw12="copy">Copy mine</button><button type="button" class="btn" data-xw12="again">Start again</button><span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div>'}}
+    '<div class="sk12-row"><button type="button" class="btn" data-xw12="copy">Copy mine</button><button type="button" class="btn" data-xw12="again">Start again</button><span class="sk12-note">Not saved. Copy it to keep it.</span></div></div>'}}
  return h+'</section>'}
 function xw12Mount(){if(typeof S==="undefined"||S.view!=="read")return;const id=PLAY[R.si]&&PLAY[R.si].id;
- const pg=document.querySelector("#read-body .rd-page");if(!pg)return;pg.querySelectorAll(":scope > .xw12").forEach(e=>e.remove());
+ const pg=document.querySelector("#read-body .rd-page");if(!pg)return;pg.querySelectorAll(".xw12").forEach(e=>(e.closest(".tk12")||e).remove());
  if(!XW12[id]||YR.get()===9)return;const at=pg.querySelector(":scope > .ns12")||pg.querySelector(":scope > .rd-turn");
- if(at)at.insertAdjacentHTML("beforebegin",xw12HTML(id));else pg.insertAdjacentHTML("beforeend",xw12HTML(id))}
+ const h=xw12HTML(id);if(!h)return;const w=tk12Wrap("xw-"+id,"Extract and whole play","One detail from this scene, one moment from elsewhere.",h);if(at)at.insertAdjacentHTML("beforebegin",w);else pg.insertAdjacentHTML("beforeend",w)}
 {const _xw=renderRead;renderRead=function(){const v=_xw.apply(this,arguments);xw12Mount();return v}}
 function wp12Redo(box,html,cls,focusSel){box.outerHTML=html;const nb=document.querySelector("."+cls);if(!nb)return;
  const f=focusSel.split("|").map(q=>nb.querySelector(q)).find(Boolean)||nb.querySelector("h4");
@@ -121,7 +121,7 @@ function cb12HTML(){if(YR.get()===9)return"";const L=cb12List();if(!L.length)ret
   '<li><span class="sk12-k">An accurate reference</span><span class="cb12-t">'+esc(d.r)+'</span></li>'+
   '<li class="cb12-bad"><span class="sk12-k">An invented quotation: avoid</span><span class="cb12-t"><s>‘'+esc(d.x)+'’</s></span><span class="sk12-why">These words are not in the play. Inside quotation marks they claim to be.</span></li></ul>'+
   '<p class="sk12-note">AQA asks for references to the text, and quotations are not compulsory: an accurate reference to a moment also shows what you know. A rule of thumb, not an AQA rule: if you are unsure of the words, describe the moment accurately rather than invent a quotation.</p>'+
-  '<div class="sk12-row"><button type="button" class="btn" data-cb12="copy">Copy mine</button><button type="button" class="btn" data-cb12="again">Try it again</button><span class="sk12-note">Optional. Nothing is saved or marked.</span></div></div>';
+  '<div class="sk12-row"><button type="button" class="btn" data-cb12="copy">Copy mine</button><button type="button" class="btn" data-cb12="again">Try it again</button><span class="sk12-note">Not saved. Copy it to keep it.</span></div></div>';
  return h+cb12Foot(L,s)+'</section>'}
 const cb12Foot=(L,s)=>L.length>1?'<div class="sk12-row"><button type="button" class="btn" data-cb12="next">Another quotation</button><span class="sk12-count">'+(L.indexOf(s.i)+1)+' of '+L.length+'</span></div>':'';
 function cb12Mount(){if(typeof S==="undefined"||S.view!=="know")return;const kb=$("#know-body");if(!kb)return;const old=kb.querySelector(":scope > .cb12");if(old)old.remove();

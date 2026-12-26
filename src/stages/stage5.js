@@ -93,9 +93,9 @@ const PRO5=[
   ["Lay on, Macduff! Three lives to spare: / defeat the tyrant, if thou dare.","game:layon","","5.8"],
   ["The equivocator swears it true: / stake thy crowns, and see it through.","game:equiv"],
   ["Fate or freedom? Who can say? / Trace fate’s own thread, and have thy say.","trace:theme:fate"],
-  ["What makes a man? The lady knows, / or thinks she does: trace how it grows.","trace:motif:manhood"],
+  ["What makes a man? The lady knows, / or thinks she does: see where that goes.","trace:motif:manhood"],
   ["Good king, bad king, which is which? / The context card shall scratch that itch.","ctx:rule"],
-  ["From weak to best, the marks are given: / the AO guide shall show what’s driven.","view:aos"],
+  ["How are marks won, from weak to best? / The AO guide shall tell the rest.","view:aos"],
   ["From the real king’s day to thine: / the timeline shows the whole long line.","cx4:timeline"],
   ["Spin or truth? We spin it well: / which is which? Canst thou tell?","game:spin"],
   ["Rising, falling, blood and dread: / see the shape of all the dead.","view:arcs"]]
@@ -180,7 +180,7 @@ const HT5=[["Start here",["Read the whole play","Move through the play","Choose 
  ["Finding your way, and fun",["Find anything","Make it comfortable","Props","Ask the weïrd sisters","Which character art thou?","Hunt for secrets"]]];
 function howtoHTML(){const used=new Set(),strip=s=>s.replace(/\.$/,"").trim();const groups=HT5.map(([g,names])=>[g,names.map(n=>HOWTO.find(h=>strip(h[0])===n)).filter(h=>h&&!used.has(h)&&used.add(h))]);
  const rest=HOWTO.filter(h=>!used.has(h));if(rest.length)groups.push(["And more",rest]);
- return '<div class="ht5-quick"><div><span class="ht5-n">1</span><p><b>Choose your year and how much to show.</b> Year 9 or GCSE, then Story, Study or Stretch, in the bar at the top. They change what you see.</p></div><div><span class="ht5-n">2</span><p><b>Open a moment or a scene.</b> Tap a dot on the red thread for one of 24 key moments, or read the whole play, scene by scene.</p></div><div><span class="ht5-n">3</span><p><b>Pick a depth.</b> Story, Study or Stretch, as much as you need.</p></div></div>'+
+ return '<div class="ht5-quick"><div><span class="ht5-n">1</span><p><b>Choose your year and how much to show.</b> Year 9 or GCSE, then Story, Study or Stretch, in the bar at the top. They change what you see.</p></div><div><span class="ht5-n">2</span><p><b>Open a moment or a scene.</b> Tap a dot on the red thread for one of 24 key moments, or read the whole play, scene by scene.</p></div><div><span class="ht5-n">3</span><p><b>Pick a depth.</b> Start with Story, and move up when you are ready.</p></div></div>'+
  '<div class="ht5-tools"><label class="sr-only" for="ht5-s">Find a feature</label><input id="ht5-s" class="qb-search" type="search" placeholder="Find a feature, e.g. flashcards, save, timer" autocomplete="off"><button type="button" class="small-btn" data-ht5="open">Open all</button><button type="button" class="small-btn" data-ht5="close">Close all</button></div><p class="mono ht5-none" hidden>Nothing matches. Try one word.</p>'+
  groups.map(([g,items],i)=>'<details class="ht5-g"'+(i===0?" open":"")+'><summary><span class="ht5-gn">'+esc(g)+'</span><span class="mono">'+items.length+'</span></summary><ol class="howto">'+items.map(h=>'<li><b>'+h[0]+'</b> '+h[1]+'</li>').join("")+'</ol></details>').join("")}
 function htFilter(q){q=fold(q.trim());let any=false;document.querySelectorAll("#home-body .ht5-g").forEach(d=>{let n=0;d.querySelectorAll("li").forEach(li=>{const m=!q||fold(li.textContent).includes(q);li.hidden=!m;if(m)n++});d.hidden=!n;if(q&&n)d.open=true;if(n)any=true});const no=document.querySelector("#home-body .ht5-none");if(no)no.hidden=any}
@@ -215,9 +215,9 @@ function thickEgg(){const d=$("#dusk5");if(d&&!calm()){d.hidden=false;d.classLis
  egg("thickens","raven","Light thickens","<blockquote>Light thickens, / And the crow makes wing to th’ rooky wood. / Good things of day begin to droop and drowse, / Whiles night’s black agents to their preys do rouse.</blockquote><p>Macbeth, 3.2, as he waits for Banquo’s murder. He never tells his wife the plan: he paints the dusk instead.</p>")}
 function loonEgg(){const r=document.documentElement;if(!calm()){r.classList.remove("pale5");void r.offsetWidth;r.classList.add("pale5");setTimeout(()=>r.classList.remove("pale5"),3600)}
  spawn("goose5",G("goose"),1,7000,()=>({}));
- egg("loon","goose","The cream-faced loon","<blockquote>The devil damn thee black, thou cream-faced loon: / Where got’st thou that goose look?</blockquote><p>Macbeth, 5.3, to a terrified servant bringing news of ten thousand soldiers. ‘Loon’ meant a fool; the boy is white with fear. The more frightened Macbeth is, the crueller his insults get.</p>")}
+ egg("loon","goose","The cream-faced loon","<blockquote>The devil damn thee black, thou cream-faced loon. / Where got’st thou that goose-look?</blockquote><p>Macbeth, 5.3, to a terrified servant bringing news of ten thousand soldiers. ‘Loon’ meant a fool; the boy is white with fear. He mocks fear in others while telling himself he feels none.</p>")}
 function owlEgg(el){if(el&&!calm()){el.classList.remove("shriek");void el.offsetWidth;el.classList.add("shriek");clearTimeout(el._shriek5);el._shriek5=setTimeout(()=>el.classList.remove("shriek"),1900)}
- egg("owl","owl","The fatal bellman","<blockquote>It was the owl that shrieked, the fatal bellman, / Which gives the stern’st good-night.</blockquote><p>Lady Macbeth, 2.2, while Macbeth is killing Duncan. The bellman rang a bell outside a condemned prisoner’s cell the night before execution. An owl calling by day was an omen of death.</p>")}
+ egg("owl","owl","The fatal bellman","<blockquote>It was the owl that shrieked, / The fatal bellman, which gives the stern’st good night.</blockquote><p>Lady Macbeth, 2.2, while Macbeth is killing Duncan. The bellman rang a bell outside a condemned prisoner’s cell the night before execution. An owl’s cry was thought to warn of a death.</p>")}
 let buf5="";document.addEventListener("keydown",ev=>{if(ev.key.length!==1||ev.metaKey||ev.ctrlKey||ev.altKey)return;buf5=(buf5+ev.key.toLowerCase()).slice(-40);const s=buf5.replace(/[^a-z]/g,"");
  if(s.endsWith("raven")){buf5="";ravenEgg()}else if(s.endsWith("lightthickens")){buf5="";thickEgg()}else if(s.endsWith("creamfacedloon")){buf5="";loonEgg()}});
 document.body.insertAdjacentHTML("beforeend",'<div id="dusk5" class="dusk5" hidden aria-hidden="true"></div>');
